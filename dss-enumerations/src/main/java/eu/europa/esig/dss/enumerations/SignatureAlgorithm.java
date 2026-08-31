@@ -365,7 +365,13 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
     /**
      * EDDSA with SHAKE256-512
      */
-    ED448(EncryptionAlgorithm.EDDSA, DigestAlgorithm.SHAKE256_512);
+    ED448(EncryptionAlgorithm.EDDSA, DigestAlgorithm.SHAKE256_512),
+
+    ML_DSA_44(EncryptionAlgorithm.ML_DSA, null),
+
+    ML_DSA_65(EncryptionAlgorithm.ML_DSA, null),
+
+    ML_DSA_87(EncryptionAlgorithm.ML_DSA, null);
 
     /**
      * The encryption algorithm
@@ -451,6 +457,13 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         xmlAlgorithms.put("http://www.w3.org/2001/04/xmldsig-more#hmac-sha512", HMAC_SHA512);
         xmlAlgorithms.put("http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160", HMAC_RIPEMD160);
         // Following end.
+
+        // TODO From a draft but not present in the standard at the moment
+        // https://www.ietf.org/archive/id/draft-eastlake-rfc9231bis-xmlsec-uris-09.html#name-ml-dsa
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44", ML_DSA_44);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65", ML_DSA_65);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87", ML_DSA_87);
+
         return xmlAlgorithms;
     }
 
@@ -562,6 +575,10 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
 
         oidAlgorithms.put("1.2.840.113549.1.1.10", RSA_SSA_PSS_SHA1_MGF1);
 
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.17", ML_DSA_44);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.18", ML_DSA_65);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.19", ML_DSA_87);
+
         return oidAlgorithms;
     }
 
@@ -672,6 +689,11 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         javaAlgorithms.put("SHA3-512withHMAC", HMAC_SHA3_512);
 
         javaAlgorithms.put("RIPEMD160withHMAC", HMAC_RIPEMD160);
+
+        javaAlgorithms.put("ML-DSA-44", ML_DSA_44);
+        javaAlgorithms.put("ML-DSA-65", ML_DSA_65);
+        javaAlgorithms.put("ML-DSA-87", ML_DSA_87);
+
         return javaAlgorithms;
     }
 
@@ -772,6 +794,11 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
 
         // RFC 9053, deprecated
         coseAlgorithms.put(-8L, ED25519);
+
+        // RFC 9964
+        coseAlgorithms.put(-48L, ML_DSA_44);
+        coseAlgorithms.put(-49L, ML_DSA_65);
+        coseAlgorithms.put(-50L, ML_DSA_87);
 
         return coseAlgorithms;
     }
@@ -1067,6 +1094,8 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
      * @return {@link String} name
      */
     public String getName() {
+        // TODO PQC
+
         if (this == ED25519 || this == ED448) {
             return toString();
         }

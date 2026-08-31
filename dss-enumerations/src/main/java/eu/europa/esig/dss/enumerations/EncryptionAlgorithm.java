@@ -54,7 +54,9 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 	EDDSA("EdDSA", "", "EdDSA"),
 
 	/** HMAC */
-	HMAC("HMAC", "", "");
+	HMAC("HMAC", "", ""),
+
+    ML_DSA("ML-DSA", "", "");
 
 	/** The name of the algorithm */
 	private String name;
@@ -128,6 +130,10 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 		if ("Ed25519".equals(name) || "Ed448".equals(name)) {
 			return EDDSA;
 		}
+
+        if ("ML-DSA-44".equals(name) || "ML-DSA-65".equals(name) || "ML-DSA-87".equals(name)) {
+            return ML_DSA;
+        }
 
 		for (EncryptionAlgorithm encryptionAlgo : values()) {
 			if (encryptionAlgo.getName().equals(name) || encryptionAlgo.name().equals(name)) {
