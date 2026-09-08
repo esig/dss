@@ -97,11 +97,18 @@
                 </xs:annotation>
             </xs:element>
 
-            <xs:element name="keyAlgo" type="KeyAlgo">
-                <xs:annotation>
-                    <xs:documentation>Configuration of a key pair linked to the certificate.</xs:documentation>
-                </xs:annotation>
-            </xs:element>
+            <xs:choice>
+                <xs:element name="pqcKeyAlgo" type="PQCKeyAlgo">
+                    <xs:annotation>
+                        <xs:documentation>Configuration of a PQC key pair linked to the certificate.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="keyAlgo" type="KeyAlgo">
+                    <xs:annotation>
+                        <xs:documentation>Configuration of a key pair linked to the certificate.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:choice>
             <xs:element name="digestAlgo" type="xs:string" minOccurs="0">
                 <xs:annotation>
                     <xs:documentation>Digest Algorithm to be used on other certificate creation. NOTE: shall be defined in cases, when there is a need to encryption algorithm keys, such as for certificates with Ed448 or Ed25519 algorithms.</xs:documentation>
@@ -365,6 +372,17 @@
         <xs:attribute name="pss" type="xs:boolean" use="optional">
             <xs:annotation>
                 <xs:documentation>Defines whether Mask Generation Function (PSS) should be used. The value is used on other certificates creation.</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+    </xs:complexType>
+
+    <xs:complexType name="PQCKeyAlgo">
+        <xs:annotation>
+            <xs:documentation>Configuration of a certificate's key pair for PQC.</xs:documentation>
+        </xs:annotation>
+        <xs:attribute name="algorithm" type="xs:string">
+            <xs:annotation>
+                <xs:documentation>The PQC algorithm name.</xs:documentation>
             </xs:annotation>
         </xs:attribute>
     </xs:complexType>

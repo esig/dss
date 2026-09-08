@@ -27,6 +27,7 @@ import eu.europa.esig.dss.model.x509.CertificateToken;
 import eu.europa.esig.dss.pki.exception.PKIException;
 import eu.europa.esig.dss.pki.jaxb.builder.JAXBCertEntityBuilder;
 import eu.europa.esig.dss.pki.jaxb.builder.KeyPairBuilder;
+import eu.europa.esig.dss.pki.jaxb.builder.PQCKeyPairBuilder;
 import eu.europa.esig.dss.pki.jaxb.builder.X500NameBuilder;
 import eu.europa.esig.dss.pki.jaxb.builder.X509CertificateBuilder;
 import eu.europa.esig.dss.pki.jaxb.model.EntityId;
@@ -233,7 +234,7 @@ public class JAXBPKILoader {
                     .subject(subjectX500Name, BigInteger.valueOf(certificateType.getSerialNumber()), subjectKeyPair.getPublic());
 
             EncryptionAlgorithm encryptionAlgorithm = EncryptionAlgorithm.forKey(issuerKeyPair.getPrivate());
-            boolean pss = Utils.isTrue(issuerCertificateType.getKeyAlgo().isPss()); // TODO : deprecate ?
+            boolean pss = issuerCertificateType.getKeyAlgo() != null && Utils.isTrue(issuerCertificateType.getKeyAlgo().isPss()); // TODO : deprecate ?
             encryptionAlgorithm = pss && EncryptionAlgorithm.RSA == encryptionAlgorithm ? EncryptionAlgorithm.RSASSA_PSS : encryptionAlgorithm;
             DigestAlgorithm digestAlgo = issuerCertificateType.getDigestAlgo();
             final SignatureAlgorithm signatureAlgo = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgo);
@@ -388,7 +389,11 @@ public class JAXBPKILoader {
             keyPair = keyPairs.get(new EntityId(certType.getCrossCertificate()));
         }
         if (keyPair == null) {
-            keyPair = build(certType.getKeyAlgo(), certType.getDigestAlgo());
+            if (certType.getPqcKeyAlgo() != null) {
+                keyPair = new PQCKeyPairBuilder(certType.getPqcKeyAlgo().getAlgorithm()).build();
+            } else {
+                keyPair = build(certType.getKeyAlgo(), certType.getDigestAlgo());
+            }
             if (certType.getCrossCertificate() != null) {
                 keyPairs.put(new EntityId(certType.getCrossCertificate()), keyPair);
             }

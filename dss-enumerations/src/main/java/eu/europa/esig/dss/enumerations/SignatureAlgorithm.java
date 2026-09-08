@@ -24,9 +24,11 @@ import java.io.IOException;
 import java.security.AlgorithmParameters;
 import java.security.GeneralSecurityException;
 import java.security.spec.PSSParameterSpec;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
@@ -867,6 +869,26 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         return coseAlgorithms;
     }
 
+    private static final List<SignatureAlgorithm> PQC_ALGORITHMS = registerPQCAlgorithms();
+
+    private static List<SignatureAlgorithm> registerPQCAlgorithms() {
+        return Arrays.asList(ML_DSA_44,
+                ML_DSA_65,
+                ML_DSA_87,
+                SLH_DSA_SHA2_128S,
+                SLH_DSA_SHA2_128F,
+                SLH_DSA_SHA2_192S,
+                SLH_DSA_SHA2_192F,
+                SLH_DSA_SHA2_256S,
+                SLH_DSA_SHA2_256F,
+                SLH_DSA_SHAKE_128S,
+                SLH_DSA_SHAKE_128F,
+                SLH_DSA_SHAKE_192S,
+                SLH_DSA_SHAKE_192F,
+                SLH_DSA_SHAKE_256S,
+                SLH_DSA_SHAKE_256F);
+    }
+
     /**
      * Returns a corresponding {@code SignatureAlgorithm} by the XML URI string
      *
@@ -1139,6 +1161,15 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
      */
     public Long getCOSEId() {
         return COSE_ALGORITHMS_FOR_KEY.get(this);
+    }
+
+    /**
+     * Check if the algorithm is a PQC algorithm
+     *
+     * @return true if the signature algorithm is a PQC algorithm, false otherwise
+     */
+    public boolean isPQCAlgorithm() {
+        return PQC_ALGORITHMS.contains(this);
     }
 
     /**

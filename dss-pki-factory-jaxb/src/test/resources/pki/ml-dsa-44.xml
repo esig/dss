@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pki xmlns="http://pki-factory.nowina.lu/pki-factory" name="ml-dsa-44-pki">
+
+    <certificate>
+        <serialNumber>3000</serialNumber>
+        <subject>ML-DSA-44-root-ca</subject>
+        <issuer serialNumber="1000">ML-DSA-44-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="ML-DSA-44"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>3001</serialNumber>
+        <subject>ML-DSA-44-ocsp-responder</subject>
+        <issuer serialNumber="1000">ML-DSA-44-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="ML-DSA-44"/>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.9</extendedKeyUsage> <!-- ocsp-signing -->
+        </extendedKeyUsages>
+        <ocspNoCheck/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>3002</serialNumber>
+        <subject>ML-DSA-44-good-ca</subject>
+        <issuer serialNumber="1000">ML-DSA-44-root-ca</issuer>
+        <ocspResponder serialNumber="1001">ML-DSA-44-root-ca</ocspResponder>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="ML-DSA-44"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+        <crl>ML-DSA-44-root-ca</crl>
+        <caIssuers>ML-DSA-44-root-ca</caIssuers>
+    </certificate>
+
+    <certificate>
+        <serialNumber>3100</serialNumber>
+        <subject>ML-DSA-44-good-user</subject>
+        <issuer serialNumber="1002">ML-DSA-44-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="ML-DSA-44"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>ML-DSA-44-good-ca</ocsp>
+        <caIssuers>ML-DSA-44-good-ca</caIssuers>
+    </certificate>
+
+</pki>
+

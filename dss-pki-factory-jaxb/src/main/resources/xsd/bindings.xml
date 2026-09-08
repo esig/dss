@@ -49,6 +49,16 @@
             </jaxb:property>
         </jaxb:bindings>
 
+        <jaxb:bindings node="//xs:complexType[@name='PQCKeyAlgo']//xs:attribute[@name='algorithm']">
+            <jaxb:property>
+                <jaxb:baseType>
+                    <jaxb:javaType name="eu.europa.esig.dss.enumerations.SignatureAlgorithm"
+                                   parseMethod="eu.europa.esig.dss.jaxb.parsers.SignatureAlgorithmParser.parse"
+                                   printMethod="eu.europa.esig.dss.jaxb.parsers.SignatureAlgorithmParser.print" />
+                </jaxb:baseType>
+            </jaxb:property>
+        </jaxb:bindings>
+
     </jaxb:bindings>
 
 </jaxb:bindings>
