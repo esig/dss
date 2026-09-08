@@ -1,0 +1,121 @@
+package eu.europa.esig.dss.token;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.ByteArrayOutputStream;
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.KeyStore.PasswordProtection;
+import java.security.Signature;
+import java.security.cert.Certificate;
+import java.security.cert.X509Certificate;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collection;
+import java.util.Date;
+import java.util.List;
+
+import org.bouncycastle.asn1.x500.X500Name;
+import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter;
+import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder;
+import org.bouncycastle.operator.ContentSigner;
+import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
+import eu.europa.esig.dss.model.SignatureValue;
+import eu.europa.esig.dss.model.ToBeSigned;
+import eu.europa.esig.dss.spi.DSSSecurityProvider;
+
+class SignSLHDSATest {
+
+    static {
+        DSSSecurityProvider.initSystemProviders();
+    }
+
+    private static final Logger LOG = LoggerFactory.getLogger(SignSLHDSATest.class);
+
+    static Collection<SignatureAlgorithm> getSLHDSAAlgorithms() {
+        return Arrays.asList(
+                SignatureAlgorithm.SLH_DSA_SHA2_128S,
+                SignatureAlgorithm.SLH_DSA_SHA2_128F,
+                SignatureAlgorithm.SLH_DSA_SHA2_192S,
+                SignatureAlgorithm.SLH_DSA_SHA2_192F,
+                SignatureAlgorithm.SLH_DSA_SHA2_256S,
+                SignatureAlgorithm.SLH_DSA_SHA2_256F,
+                SignatureAlgorithm.SLH_DSA_SHAKE_128S,
+                SignatureAlgorithm.SLH_DSA_SHAKE_128F,
+                SignatureAlgorithm.SLH_DSA_SHAKE_192S,
+                SignatureAlgorithm.SLH_DSA_SHAKE_192F,
+                SignatureAlgorithm.SLH_DSA_SHAKE_256S,
+                SignatureAlgorithm.SLH_DSA_SHAKE_256F);
+    }
+
+    @ParameterizedTest(name = "test sign {0}")
+    @MethodSource("getSLHDSAAlgorithms")
+    void testSign(SignatureAlgorithm signatureAlgorithm) throws Exception {
+        PasswordProtection password = new PasswordProtection("test".toCharArray());
+        try (Pkcs12SignatureToken signatureToken = createPkcs12Token(signatureAlgorithm, password)) {
+            List<DSSPrivateKeyEntry> keys = signatureToken.getKeys();
+            KSPrivateKeyEntry entry = (KSPrivateKeyEntry) keys.get(0);
+
+            ToBeSigned toBeSigned = new ToBeSigned("Hello world".getBytes(StandardCharsets.UTF_8));
+
+            SignatureValue signValue = signatureToken.sign(toBeSigned, signatureAlgorithm, entry);
+            assertNotNull(signValue.getAlgorithm());
+            LOG.info("Sig value : {}", Base64.getEncoder().encodeToString(signValue.getValue()));
+
+            try {
+                Signature sig = Signature.getInstance(
+                        signValue.getAlgorithm().getJCEId(),
+                        DSSSecurityProvider.getSecurityProviderName());
+                sig.initVerify(entry.getCertificate().getPublicKey());
+                sig.update(toBeSigned.getBytes());
+                assertTrue(sig.verify(signValue.getValue()));
+            } catch (GeneralSecurityException e) {
+                Assertions.fail(e.getMessage());
+            }
+        }
+    }
+
+    private Pkcs12SignatureToken createPkcs12Token(SignatureAlgorithm signatureAlgorithm, PasswordProtection password) throws Exception {
+        KeyPairGenerator kpg = KeyPairGenerator.getInstance(signatureAlgorithm.getJCEId(), DSSSecurityProvider.getSecurityProviderName());
+        KeyPair keyPair = kpg.generateKeyPair();
+
+        X500Name subject = new X500Name("CN=Test");
+        Date notBefore = new Date();
+        Date notAfter = new Date(notBefore.getTime() + 365L * 24 * 60 * 60 * 1000);
+        JcaX509v3CertificateBuilder certBuilder = new JcaX509v3CertificateBuilder(
+                subject,
+                BigInteger.valueOf(System.currentTimeMillis()),
+                notBefore,
+                notAfter,
+                subject,
+                keyPair.getPublic());
+        ContentSigner contentSigner = new JcaContentSignerBuilder(signatureAlgorithm.getJCEId())
+                .setProvider(DSSSecurityProvider.getSecurityProviderName())
+                .build(keyPair.getPrivate());
+        X509Certificate certificate = new JcaX509CertificateConverter()
+                .setProvider(DSSSecurityProvider.getSecurityProviderName())
+                .getCertificate(certBuilder.build(contentSigner));
+
+        KeyStore ks = KeyStore.getInstance("PKCS12");
+        ks.load(null, null);
+        ks.setKeyEntry("test", keyPair.getPrivate(), password.getPassword(), new Certificate[]{certificate});
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        ks.store(baos, password.getPassword());
+
+        return new Pkcs12SignatureToken(baos.toByteArray(), password);
+    }
+
+}
+

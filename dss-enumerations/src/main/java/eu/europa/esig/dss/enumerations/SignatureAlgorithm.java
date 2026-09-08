@@ -371,7 +371,20 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
 
     ML_DSA_65(EncryptionAlgorithm.ML_DSA, null),
 
-    ML_DSA_87(EncryptionAlgorithm.ML_DSA, null);
+    ML_DSA_87(EncryptionAlgorithm.ML_DSA, null),
+
+    SLH_DSA_SHA2_128S(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHA2_128F(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHA2_192S(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHA2_192F(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHA2_256S(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHA2_256F(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHAKE_128S(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHAKE_128F(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHAKE_192S(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHAKE_192F(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHAKE_256S(EncryptionAlgorithm.SLH_DSA, null),
+    SLH_DSA_SHAKE_256F(EncryptionAlgorithm.SLH_DSA, null);
 
     /**
      * The encryption algorithm
@@ -463,6 +476,20 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44", ML_DSA_44);
         xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65", ML_DSA_65);
         xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87", ML_DSA_87);
+
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s", SLH_DSA_SHA2_128S);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f", SLH_DSA_SHA2_128F);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s", SLH_DSA_SHA2_192S);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f", SLH_DSA_SHA2_192F);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s", SLH_DSA_SHA2_256S);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f", SLH_DSA_SHA2_256F);
+
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s", SLH_DSA_SHAKE_128S);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f", SLH_DSA_SHAKE_128F);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s", SLH_DSA_SHAKE_192S);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f", SLH_DSA_SHAKE_192F);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s", SLH_DSA_SHAKE_256S);
+        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f", SLH_DSA_SHAKE_256F);
 
         return xmlAlgorithms;
     }
@@ -579,6 +606,19 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         oidAlgorithms.put("2.16.840.1.101.3.4.3.18", ML_DSA_65);
         oidAlgorithms.put("2.16.840.1.101.3.4.3.19", ML_DSA_87);
 
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.20", SLH_DSA_SHA2_128S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.21", SLH_DSA_SHA2_128F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.22", SLH_DSA_SHA2_192S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.23", SLH_DSA_SHA2_192F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.24", SLH_DSA_SHA2_256S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.25", SLH_DSA_SHA2_256F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.26", SLH_DSA_SHAKE_128S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.27", SLH_DSA_SHAKE_128F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.28", SLH_DSA_SHAKE_192S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.29", SLH_DSA_SHAKE_192F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.30", SLH_DSA_SHAKE_256S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.31", SLH_DSA_SHAKE_256F);
+
         return oidAlgorithms;
     }
 
@@ -694,6 +734,19 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         javaAlgorithms.put("ML-DSA-65", ML_DSA_65);
         javaAlgorithms.put("ML-DSA-87", ML_DSA_87);
 
+        javaAlgorithms.put("SLH-DSA-SHA2-128s", SLH_DSA_SHA2_128S);
+        javaAlgorithms.put("SLH-DSA-SHA2-128f", SLH_DSA_SHA2_128F);
+        javaAlgorithms.put("SLH-DSA-SHA2-192s", SLH_DSA_SHA2_192S);
+        javaAlgorithms.put("SLH-DSA-SHA2-192f", SLH_DSA_SHA2_192F);
+        javaAlgorithms.put("SLH-DSA-SHA2-256s", SLH_DSA_SHA2_256S);
+        javaAlgorithms.put("SLH-DSA-SHA2-256f", SLH_DSA_SHA2_256F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-128s", SLH_DSA_SHAKE_128S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-128f", SLH_DSA_SHAKE_128F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-192s", SLH_DSA_SHAKE_192S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-192f", SLH_DSA_SHAKE_192F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-256s", SLH_DSA_SHAKE_256S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-256f", SLH_DSA_SHAKE_256F);
+
         return javaAlgorithms;
     }
 
@@ -799,6 +852,8 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         coseAlgorithms.put(-48L, ML_DSA_44);
         coseAlgorithms.put(-49L, ML_DSA_65);
         coseAlgorithms.put(-50L, ML_DSA_87);
+
+        // TODO add SLH-DSA when defined, not yet specified in last draft https://www.ietf.org/archive/id/draft-ietf-cose-sphincs-plus-10.html
 
         return coseAlgorithms;
     }
