@@ -1,6 +1,7 @@
 package eu.europa.esig.dss.token;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
@@ -14,11 +15,10 @@ import java.security.KeyStore.PasswordProtection;
 import java.security.Signature;
 import java.security.cert.Certificate;
 import java.security.cert.X509Certificate;
-import java.util.Arrays;
 import java.util.Base64;
-import java.util.Collection;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Stream;
 
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter;
@@ -27,6 +27,7 @@ import org.bouncycastle.operator.ContentSigner;
 import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,25 +45,25 @@ class SignSLHDSATest {
 
     private static final Logger LOG = LoggerFactory.getLogger(SignSLHDSATest.class);
 
-    static Collection<SignatureAlgorithm> getSLHDSAAlgorithms() {
-        return Arrays.asList(
-                SignatureAlgorithm.SLH_DSA_SHA2_128S,
-                SignatureAlgorithm.SLH_DSA_SHA2_128F,
-                SignatureAlgorithm.SLH_DSA_SHA2_192S,
-                SignatureAlgorithm.SLH_DSA_SHA2_192F,
-                SignatureAlgorithm.SLH_DSA_SHA2_256S,
-                SignatureAlgorithm.SLH_DSA_SHA2_256F,
-                SignatureAlgorithm.SLH_DSA_SHAKE_128S,
-                SignatureAlgorithm.SLH_DSA_SHAKE_128F,
-                SignatureAlgorithm.SLH_DSA_SHAKE_192S,
-                SignatureAlgorithm.SLH_DSA_SHAKE_192F,
-                SignatureAlgorithm.SLH_DSA_SHAKE_256S,
-                SignatureAlgorithm.SLH_DSA_SHAKE_256F);
+    static Stream<Arguments> getSLHDSAAlgorithms() {
+        return Stream.of(
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHA2_128S, 7856),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHA2_128F, 17088),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHA2_192S, 16224),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHA2_192F, 35664),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHA2_256S, 29792),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHA2_256F, 49856),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHAKE_128S, 7856),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHAKE_128F, 17088),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHAKE_192S, 16224),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHAKE_192F, 35664),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHAKE_256S, 29792),
+                Arguments.of(SignatureAlgorithm.SLH_DSA_SHAKE_256F, 49856));
     }
 
     @ParameterizedTest(name = "test sign {0}")
     @MethodSource("getSLHDSAAlgorithms")
-    void testSign(SignatureAlgorithm signatureAlgorithm) throws Exception {
+    void testSign(SignatureAlgorithm signatureAlgorithm, int expectedLength) throws Exception {
         PasswordProtection password = new PasswordProtection("test".toCharArray());
         try (Pkcs12SignatureToken signatureToken = createPkcs12Token(signatureAlgorithm, password)) {
             List<DSSPrivateKeyEntry> keys = signatureToken.getKeys();
@@ -72,6 +73,7 @@ class SignSLHDSATest {
 
             SignatureValue signValue = signatureToken.sign(toBeSigned, signatureAlgorithm, entry);
             assertNotNull(signValue.getAlgorithm());
+            assertEquals(expectedLength, signValue.getValue().length);
             LOG.info("Sig value : {}", Base64.getEncoder().encodeToString(signValue.getValue()));
 
             try {
