@@ -4,10 +4,10 @@
     <certificate>
         <serialNumber>4000</serialNumber>
         <subject>SLH-DSA-SHA2-128S-root-ca</subject>
-        <issuer serialNumber="1000">SLH-DSA-SHA2-128S-root-ca</issuer>
+        <issuer serialNumber="4000">SLH-DSA-SHA2-128S-root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128s"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128S"/>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
             <keyUsage>keyCertSign</keyUsage>
@@ -18,10 +18,10 @@
     <certificate>
         <serialNumber>4001</serialNumber>
         <subject>SLH-DSA-SHA2-128S-ocsp-responder</subject>
-        <issuer serialNumber="1000">SLH-DSA-SHA2-128S-root-ca</issuer>
+        <issuer serialNumber="4000">SLH-DSA-SHA2-128S-root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128s"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128S"/>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
         </keyUsages>
@@ -34,11 +34,11 @@
     <certificate>
         <serialNumber>4002</serialNumber>
         <subject>SLH-DSA-SHA2-128S-good-ca</subject>
-        <issuer serialNumber="1000">SLH-DSA-SHA2-128S-root-ca</issuer>
-        <ocspResponder serialNumber="1001">SLH-DSA-SHA2-128S-root-ca</ocspResponder>
+        <issuer serialNumber="4000">SLH-DSA-SHA2-128S-root-ca</issuer>
+        <ocspResponder serialNumber="4001">SLH-DSA-SHA2-128S-root-ca</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128s"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128S"/>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
             <keyUsage>keyCertSign</keyUsage>
@@ -51,10 +51,10 @@
     <certificate>
         <serialNumber>4100</serialNumber>
         <subject>SLH-DSA-SHA2-128S-good-user</subject>
-        <issuer serialNumber="1002">SLH-DSA-SHA2-128S-root-ca</issuer>
+        <issuer serialNumber="4002">SLH-DSA-SHA2-128S-root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128s"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128S"/>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
         </keyUsages>

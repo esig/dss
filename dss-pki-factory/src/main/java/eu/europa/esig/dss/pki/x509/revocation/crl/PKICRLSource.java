@@ -313,6 +313,11 @@ public class PKICRLSource implements CRLSource {
         } else {
             signatureEncryptionAlgorithm = crlIssuer.getEncryptionAlgorithm();
         }
+
+        if (EncryptionAlgorithm.ML_DSA == signatureEncryptionAlgorithm || EncryptionAlgorithm.SLH_DSA == signatureEncryptionAlgorithm) {
+            return crlIssuer.getCertificateToken().getSignatureAlgorithm();
+        }
+
         return SignatureAlgorithm.getAlgorithm(signatureEncryptionAlgorithm, digestAlgorithm);
     }
 

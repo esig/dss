@@ -4,7 +4,7 @@
     <certificate>
         <serialNumber>3000</serialNumber>
         <subject>ML-DSA-44-root-ca</subject>
-        <issuer serialNumber="1000">ML-DSA-44-root-ca</issuer>
+        <issuer serialNumber="3000">ML-DSA-44-root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
         <pqcKeyAlgo algorithm="ML-DSA-44"/>
@@ -18,7 +18,7 @@
     <certificate>
         <serialNumber>3001</serialNumber>
         <subject>ML-DSA-44-ocsp-responder</subject>
-        <issuer serialNumber="1000">ML-DSA-44-root-ca</issuer>
+        <issuer serialNumber="3000">ML-DSA-44-root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
         <pqcKeyAlgo algorithm="ML-DSA-44"/>
@@ -34,8 +34,8 @@
     <certificate>
         <serialNumber>3002</serialNumber>
         <subject>ML-DSA-44-good-ca</subject>
-        <issuer serialNumber="1000">ML-DSA-44-root-ca</issuer>
-        <ocspResponder serialNumber="1001">ML-DSA-44-root-ca</ocspResponder>
+        <issuer serialNumber="3000">ML-DSA-44-root-ca</issuer>
+        <ocspResponder serialNumber="3001">ML-DSA-44-root-ca</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
         <pqcKeyAlgo algorithm="ML-DSA-44"/>
@@ -51,7 +51,7 @@
     <certificate>
         <serialNumber>3100</serialNumber>
         <subject>ML-DSA-44-good-user</subject>
-        <issuer serialNumber="1002">ML-DSA-44-root-ca</issuer>
+        <issuer serialNumber="3002">ML-DSA-44-root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
         <pqcKeyAlgo algorithm="ML-DSA-44"/>

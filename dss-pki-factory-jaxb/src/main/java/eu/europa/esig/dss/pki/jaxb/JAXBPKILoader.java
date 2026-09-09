@@ -23,6 +23,7 @@ package eu.europa.esig.dss.pki.jaxb;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
+import eu.europa.esig.dss.jaxb.parsers.SignatureAlgorithmParser;
 import eu.europa.esig.dss.model.x509.CertificateToken;
 import eu.europa.esig.dss.pki.exception.PKIException;
 import eu.europa.esig.dss.pki.jaxb.builder.JAXBCertEntityBuilder;
@@ -234,13 +235,18 @@ public class JAXBPKILoader {
                     .subject(subjectX500Name, BigInteger.valueOf(certificateType.getSerialNumber()), subjectKeyPair.getPublic());
 
             EncryptionAlgorithm encryptionAlgorithm = EncryptionAlgorithm.forKey(issuerKeyPair.getPrivate());
-            boolean pss = issuerCertificateType.getKeyAlgo() != null && Utils.isTrue(issuerCertificateType.getKeyAlgo().isPss()); // TODO : deprecate ?
-            encryptionAlgorithm = pss && EncryptionAlgorithm.RSA == encryptionAlgorithm ? EncryptionAlgorithm.RSASSA_PSS : encryptionAlgorithm;
-            DigestAlgorithm digestAlgo = issuerCertificateType.getDigestAlgo();
-            final SignatureAlgorithm signatureAlgo = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgo);
-            if (signatureAlgo == null) {
-                throw new IllegalArgumentException(String.format("Unable to find a SignatureAlgorithm for combination of " +
-                        "[EncryptionAlgo: %s, DigestAlgo: %s, Pss: %s]", EncryptionAlgorithm.forKey(issuerKeyPair.getPrivate()), digestAlgo, pss));
+            final SignatureAlgorithm signatureAlgo;
+            if (issuerCertificateType.getPqcKeyAlgo() != null) {
+                signatureAlgo = issuerCertificateType.getPqcKeyAlgo().getAlgorithm();
+            } else {
+                boolean pss = Utils.isTrue(issuerCertificateType.getKeyAlgo().isPss()); // TODO : deprecate ?
+                encryptionAlgorithm = pss && EncryptionAlgorithm.RSA == encryptionAlgorithm ? EncryptionAlgorithm.RSASSA_PSS : encryptionAlgorithm;
+                DigestAlgorithm digestAlgo = issuerCertificateType.getDigestAlgo();
+                signatureAlgo = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgo);
+                if (signatureAlgo == null) {
+                    throw new IllegalArgumentException(String.format("Unable to find a SignatureAlgorithm for combination of " +
+                            "[EncryptionAlgo: %s, DigestAlgo: %s, Pss: %s]", EncryptionAlgorithm.forKey(issuerKeyPair.getPrivate()), digestAlgo, pss));
+                }
             }
 
             certBuilder.issuer(issuerX500Name, issuerKeyPair, signatureAlgo)

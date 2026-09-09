@@ -734,18 +734,18 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         javaAlgorithms.put("ML-DSA-65", ML_DSA_65);
         javaAlgorithms.put("ML-DSA-87", ML_DSA_87);
 
-        javaAlgorithms.put("SLH-DSA-SHA2-128s", SLH_DSA_SHA2_128S);
-        javaAlgorithms.put("SLH-DSA-SHA2-128f", SLH_DSA_SHA2_128F);
-        javaAlgorithms.put("SLH-DSA-SHA2-192s", SLH_DSA_SHA2_192S);
-        javaAlgorithms.put("SLH-DSA-SHA2-192f", SLH_DSA_SHA2_192F);
-        javaAlgorithms.put("SLH-DSA-SHA2-256s", SLH_DSA_SHA2_256S);
-        javaAlgorithms.put("SLH-DSA-SHA2-256f", SLH_DSA_SHA2_256F);
-        javaAlgorithms.put("SLH-DSA-SHAKE-128s", SLH_DSA_SHAKE_128S);
-        javaAlgorithms.put("SLH-DSA-SHAKE-128f", SLH_DSA_SHAKE_128F);
-        javaAlgorithms.put("SLH-DSA-SHAKE-192s", SLH_DSA_SHAKE_192S);
-        javaAlgorithms.put("SLH-DSA-SHAKE-192f", SLH_DSA_SHAKE_192F);
-        javaAlgorithms.put("SLH-DSA-SHAKE-256s", SLH_DSA_SHAKE_256S);
-        javaAlgorithms.put("SLH-DSA-SHAKE-256f", SLH_DSA_SHAKE_256F);
+        javaAlgorithms.put("SLH-DSA-SHA2-128S", SLH_DSA_SHA2_128S);
+        javaAlgorithms.put("SLH-DSA-SHA2-128F", SLH_DSA_SHA2_128F);
+        javaAlgorithms.put("SLH-DSA-SHA2-192S", SLH_DSA_SHA2_192S);
+        javaAlgorithms.put("SLH-DSA-SHA2-192F", SLH_DSA_SHA2_192F);
+        javaAlgorithms.put("SLH-DSA-SHA2-256S", SLH_DSA_SHA2_256S);
+        javaAlgorithms.put("SLH-DSA-SHA2-256F", SLH_DSA_SHA2_256F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-128S", SLH_DSA_SHAKE_128S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-128F", SLH_DSA_SHAKE_128F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-192S", SLH_DSA_SHAKE_192S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-192F", SLH_DSA_SHAKE_192F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-256S", SLH_DSA_SHAKE_256S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-256F", SLH_DSA_SHAKE_256F);
 
         return javaAlgorithms;
     }

@@ -410,6 +410,11 @@ public class PKIOCSPSource implements OCSPSource {
         } else {
             currentEncryptionAlgorithm = ocspResponder.getEncryptionAlgorithm();
         }
+
+        if (EncryptionAlgorithm.ML_DSA == currentEncryptionAlgorithm || EncryptionAlgorithm.SLH_DSA == currentEncryptionAlgorithm) {
+            return ocspResponder.getCertificateToken().getSignatureAlgorithm();
+        }
+
         return SignatureAlgorithm.getAlgorithm(currentEncryptionAlgorithm, digestAlgorithm);
     }
 
