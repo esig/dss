@@ -240,6 +240,16 @@ public abstract class AbstractSerializableSignatureParameters<TP extends Seriali
 		}
 	}
 
+    /**
+     * Sets the signature algorithm to be used for the signature creation.
+     * Note: If it is signed with a PQC algorithm, the signature algorithm is automatically extracted from the certificate.
+     *
+     * @param signatureAlgorithm {@link SignatureAlgorithm}
+     */
+    public void setSignatureAlgorithm(final SignatureAlgorithm signatureAlgorithm) {
+        this.signatureAlgorithm = signatureAlgorithm;
+    }
+
 	@Override
 	public SignatureAlgorithm getSignatureAlgorithm() {
 		return signatureAlgorithm;

@@ -1975,7 +1975,13 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 		DigestMethodType digestMethod = signatureIdentifier.getDigestAlgAndValue().getDigestMethod();
 		assertNotNull(digestMethod);
 		assertNotNull(digestMethod.getAlgorithm());
-		assertNotNull(DigestAlgorithm.forXML(digestMethod.getAlgorithm()));
+        if (DSSUtils.isUrnOid(digestMethod.getAlgorithm())) {
+            DigestAlgorithm digestAlgorithm = DigestAlgorithm.forOID(DSSUtils.getOidCode(digestMethod.getAlgorithm()));
+            assertNotNull(digestAlgorithm);
+            assertNull(digestAlgorithm.getUri());
+        } else {
+            assertNotNull(DigestAlgorithm.forXML(digestMethod.getAlgorithm()));
+        }
 		assertNotNull(signatureIdentifier.getDigestAlgAndValue().getDigestValue());
 		assertNotNull(signatureIdentifier.getSignatureValue());
 	}

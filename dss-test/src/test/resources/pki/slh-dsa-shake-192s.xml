@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pki xmlns="http://pki-factory.nowina.lu/pki-factory" name="SLH-DSA-SHAKE-192S-pki">
+
+    <certificate>
+        <serialNumber>12000</serialNumber>
+        <subject>SLH-DSA-SHAKE-192S-root-ca</subject>
+        <issuer serialNumber="12000">SLH-DSA-SHAKE-192S-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-192S"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>12001</serialNumber>
+        <subject>SLH-DSA-SHAKE-192S-ocsp-responder</subject>
+        <issuer serialNumber="12000">SLH-DSA-SHAKE-192S-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-192S"/>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.9</extendedKeyUsage> <!-- ocsp-signing -->
+        </extendedKeyUsages>
+        <ocspNoCheck/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>12002</serialNumber>
+        <subject>SLH-DSA-SHAKE-192S-good-ca</subject>
+        <issuer serialNumber="12000">SLH-DSA-SHAKE-192S-root-ca</issuer>
+        <ocspResponder serialNumber="12001">SLH-DSA-SHAKE-192S-root-ca</ocspResponder>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-192S"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+        <crl>SLH-DSA-SHAKE-192S-root-ca</crl>
+        <caIssuers>SLH-DSA-SHAKE-192S-root-ca</caIssuers>
+    </certificate>
+
+    <certificate>
+        <serialNumber>12100</serialNumber>
+        <subject>SLH-DSA-SHAKE-192S-good-user</subject>
+        <issuer serialNumber="12002">SLH-DSA-SHAKE-192S-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-192S"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHAKE-192S-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHAKE-192S-good-ca</caIssuers>
+    </certificate>
+
+</pki>
+

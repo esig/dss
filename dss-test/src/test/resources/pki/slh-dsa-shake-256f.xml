@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pki xmlns="http://pki-factory.nowina.lu/pki-factory" name="SLH-DSA-SHAKE-256F-pki">
+
+    <certificate>
+        <serialNumber>15000</serialNumber>
+        <subject>SLH-DSA-SHAKE-256F-root-ca</subject>
+        <issuer serialNumber="15000">SLH-DSA-SHAKE-256F-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>15001</serialNumber>
+        <subject>SLH-DSA-SHAKE-256F-ocsp-responder</subject>
+        <issuer serialNumber="15000">SLH-DSA-SHAKE-256F-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F"/>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.9</extendedKeyUsage> <!-- ocsp-signing -->
+        </extendedKeyUsages>
+        <ocspNoCheck/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>15002</serialNumber>
+        <subject>SLH-DSA-SHAKE-256F-good-ca</subject>
+        <issuer serialNumber="15000">SLH-DSA-SHAKE-256F-root-ca</issuer>
+        <ocspResponder serialNumber="15001">SLH-DSA-SHAKE-256F-root-ca</ocspResponder>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+        <crl>SLH-DSA-SHAKE-256F-root-ca</crl>
+        <caIssuers>SLH-DSA-SHAKE-256F-root-ca</caIssuers>
+    </certificate>
+
+    <certificate>
+        <serialNumber>15100</serialNumber>
+        <subject>SLH-DSA-SHAKE-256F-good-user</subject>
+        <issuer serialNumber="15002">SLH-DSA-SHAKE-256F-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHAKE-256F-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHAKE-256F-good-ca</caIssuers>
+    </certificate>
+
+</pki>
+

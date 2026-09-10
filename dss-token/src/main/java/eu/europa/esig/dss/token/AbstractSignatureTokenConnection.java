@@ -224,6 +224,12 @@ public abstract class AbstractSignatureTokenConnection implements SignatureToken
 			throw new IllegalArgumentException(String.format("The provided SignatureAlgorithm '%s' cannot be used to sign with " +
 					"the token's implied EncryptionAlgorithm '%s'", signatureAlgorithm.getName(), keyEntry.getEncryptionAlgorithm().getName()));
 		}
+
+        SignatureAlgorithm keySignatureAlgorithm = keyEntry.getCertificate().getSignatureAlgorithm();
+        if (keySignatureAlgorithm.isPQCAlgorithm() && !keySignatureAlgorithm.equals(signatureAlgorithm)) {
+            throw new IllegalArgumentException(String.format("The provided SignatureAlgorithm '%s' cannot be used with " +
+                    "the token's SignatureAlgorithm '%s'", signatureAlgorithm.getName(), keySignatureAlgorithm.getName()));
+        }
 	}
 
 	private void assertDigestAlgorithmValid(Digest digest, SignatureAlgorithm signatureAlgorithm) {

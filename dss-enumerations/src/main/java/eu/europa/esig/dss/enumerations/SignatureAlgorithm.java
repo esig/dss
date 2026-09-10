@@ -1178,7 +1178,9 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
      * @return {@link String} name
      */
     public String getName() {
-        // TODO PQC
+        if (isPQCAlgorithm()) {
+            return getJCEId();
+        }
 
         if (this == ED25519 || this == ED448) {
             return toString();

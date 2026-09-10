@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pki xmlns="http://pki-factory.nowina.lu/pki-factory" name="SLH-DSA-SHA2-256S-pki">
+
+    <certificate>
+        <serialNumber>8000</serialNumber>
+        <subject>SLH-DSA-SHA2-256S-root-ca</subject>
+        <issuer serialNumber="8000">SLH-DSA-SHA2-256S-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256S"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>8001</serialNumber>
+        <subject>SLH-DSA-SHA2-256S-ocsp-responder</subject>
+        <issuer serialNumber="8000">SLH-DSA-SHA2-256S-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256S"/>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.9</extendedKeyUsage> <!-- ocsp-signing -->
+        </extendedKeyUsages>
+        <ocspNoCheck/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>8002</serialNumber>
+        <subject>SLH-DSA-SHA2-256S-good-ca</subject>
+        <issuer serialNumber="8000">SLH-DSA-SHA2-256S-root-ca</issuer>
+        <ocspResponder serialNumber="8001">SLH-DSA-SHA2-256S-root-ca</ocspResponder>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256S"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+        <crl>SLH-DSA-SHA2-256S-root-ca</crl>
+        <caIssuers>SLH-DSA-SHA2-256S-root-ca</caIssuers>
+    </certificate>
+
+    <certificate>
+        <serialNumber>8100</serialNumber>
+        <subject>SLH-DSA-SHA2-256S-good-user</subject>
+        <issuer serialNumber="8002">SLH-DSA-SHA2-256S-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256S"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHA2-256S-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHA2-256S-good-ca</caIssuers>
+    </certificate>
+
+</pki>
+
