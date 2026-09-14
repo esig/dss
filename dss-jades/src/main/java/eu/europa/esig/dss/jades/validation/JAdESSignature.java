@@ -32,6 +32,21 @@ import eu.europa.esig.dss.jades.DSSJsonUtils;
 import eu.europa.esig.dss.jades.JAdESHeaderParameterNames;
 import eu.europa.esig.dss.jades.jwt.JWTClaimNames;
 import eu.europa.esig.dss.jades.signature.HttpHeadersPayloadBuilder;
+import eu.europa.esig.dss.jades.validation.jose4j.MlDsaAlgorithm.MlDsa44Algorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.MlDsaAlgorithm.MlDsa65Algorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.MlDsaAlgorithm.MlDsa87Algorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaSha2128FAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaSha2128SAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaSha2192FAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaSha2192SAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaSha2256FAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaSha2256SAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaShake128FAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaShake128SAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaShake192FAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaShake192SAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaShake256FAlgorithm;
+import eu.europa.esig.dss.jades.validation.jose4j.SlhDsaAlgorithm.SlhDsaShake256SAlgorithm;
 import eu.europa.esig.dss.jades.validation.scope.JAdESSignatureScopeFinder;
 import eu.europa.esig.dss.jades.validation.timestamp.JAdESTimestampSource;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -63,6 +78,8 @@ import eu.europa.esig.dss.spi.x509.revocation.crl.OfflineCRLSource;
 import eu.europa.esig.dss.spi.x509.revocation.ocsp.OfflineOCSPSource;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampToken;
 import eu.europa.esig.dss.utils.Utils;
+
+import org.jose4j.jwa.AlgorithmFactoryFactory;
 import org.jose4j.jwx.HeaderParameterNames;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -99,6 +116,25 @@ public class JAdESSignature extends DefaultAdvancedSignature {
 
 	/** The list of unsigned properties embedded into the 'etsiU' array */
 	private JAdESEtsiUHeader etsiUHeader;
+
+    static {
+        // jose4j does not support PQC algorithm at the moment so we register our own custom implementation
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MlDsa44Algorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MlDsa65Algorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MlDsa87Algorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaSha2128SAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaSha2128FAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaSha2192SAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaSha2192FAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaSha2256SAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaSha2256FAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaShake128SAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaShake128FAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaShake192SAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaShake192FAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaShake256SAlgorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SlhDsaShake256FAlgorithm());
+    }
 
 	/**
 	 * Default constructor
