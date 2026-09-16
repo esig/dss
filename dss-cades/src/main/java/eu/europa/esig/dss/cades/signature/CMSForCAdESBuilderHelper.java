@@ -27,6 +27,7 @@ import eu.europa.esig.dss.cms.CMSSignerInfoGeneratorBuilder;
 import eu.europa.esig.dss.cms.operator.CustomContentSigner;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
+import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.spi.x509.CertificateSource;
 import org.bouncycastle.asn1.cms.AttributeTable;
 import org.bouncycastle.cms.SignerInfoGenerator;
@@ -194,7 +195,7 @@ public class CMSForCAdESBuilderHelper {
                                                                                 AttributeTable unsignedAttributes) {
         return initCMSSignerInfoGeneratorBuilder()
                 .setSigningCertificate(signatureParameters.getSigningCertificate())
-                .setDigestAlgorithm(signatureParameters.getReferenceDigestAlgorithm())
+                .setDigestAlgorithm(DSSUtils.getReferenceDigestAlgorithmOrDefault(signatureParameters))
                 .setSignedAttributes(signedAttributes)
                 .setUnsignedAttributes(unsignedAttributes);
     }
