@@ -1,4 +1,4 @@
-package eu.europa.esig.dss.jades.validation.jose4j;
+package eu.europa.esig.dss.jades.validation.pqc;
 
 import java.security.PrivateKey;
 import java.security.PublicKey;
@@ -14,15 +14,15 @@ import org.jose4j.lang.InvalidKeyException;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 
 /**
- * Abstract implementation of {@link BaseSignatureAlgorithm} to support SLH-DSA algorithms
+ * Base implementation of a jose4j {@link BaseSignatureAlgorithm} for the SLH-DSA family of post-quantum signature algorithms.
  */
-public abstract class SlhDsaAlgorithm extends BaseSignatureAlgorithm {
+public abstract class SLHDSAAlgorithm extends BaseSignatureAlgorithm {
 
     private final SignatureAlgorithm expectedAlgorithm;
     private final int expectedPrivateKeyLength;
     private final int expectedPublicKeyLength;
 
-    protected SlhDsaAlgorithm(SignatureAlgorithm signatureAlgorithm, int expectedPrivateKeyLength, int expectedPublicKeyLength) {
+    protected SLHDSAAlgorithm(SignatureAlgorithm signatureAlgorithm, int expectedPrivateKeyLength, int expectedPublicKeyLength) {
         super(signatureAlgorithm.getJWAId(), signatureAlgorithm.getJWAId(), signatureAlgorithm.getEncryptionAlgorithm().getName());
         this.expectedAlgorithm = signatureAlgorithm;
         this.expectedPrivateKeyLength = expectedPrivateKeyLength;
@@ -75,122 +75,158 @@ public abstract class SlhDsaAlgorithm extends BaseSignatureAlgorithm {
         }
     }
 
-    public static class SlhDsaSha2128SAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHA2-128s.
+     */
+    public static class SLHDSASha2128SAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 64;
         private static final int PUBLIC_KEY_LENGTH = 32;
 
-        public SlhDsaSha2128SAlgorithm() {
+        public SLHDSASha2128SAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHA2_128S, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaSha2128FAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHA2-128f.
+     */
+    public static class SLHDSASha2128FAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 64;
         private static final int PUBLIC_KEY_LENGTH = 32;
 
-        public SlhDsaSha2128FAlgorithm() {
+        public SLHDSASha2128FAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHA2_128F, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaSha2192SAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHA2-192s.
+     */
+    public static class SLHDSASha2192SAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 96;
         private static final int PUBLIC_KEY_LENGTH = 48;
 
-        public SlhDsaSha2192SAlgorithm() {
+        public SLHDSASha2192SAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHA2_192S, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaSha2192FAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHA2-192f.
+     */
+    public static class SLHDSASha2192FAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 96;
         private static final int PUBLIC_KEY_LENGTH = 48;
 
-        public SlhDsaSha2192FAlgorithm() {
+        public SLHDSASha2192FAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHA2_192F, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaSha2256SAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHA2-256s.
+     */
+    public static class SLHDSASha2256SAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 128;
         private static final int PUBLIC_KEY_LENGTH = 64;
 
-        public SlhDsaSha2256SAlgorithm() {
+        public SLHDSASha2256SAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHA2_256S, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaSha2256FAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHA2-256f.
+     */
+    public static class SLHDSASha2256FAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 128;
         private static final int PUBLIC_KEY_LENGTH = 64;
 
-        public SlhDsaSha2256FAlgorithm() {
+        public SLHDSASha2256FAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHA2_256F, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaShake128SAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHAKE-128s.
+     */
+    public static class SLHDSAShake128SAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 64;
         private static final int PUBLIC_KEY_LENGTH = 32;
 
-        public SlhDsaShake128SAlgorithm() {
+        public SLHDSAShake128SAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHAKE_128S, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaShake128FAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHAKE-128f.
+     */
+    public static class SLHDSAShake128FAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 64;
         private static final int PUBLIC_KEY_LENGTH = 32;
 
-        public SlhDsaShake128FAlgorithm() {
+        public SLHDSAShake128FAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHAKE_128F, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaShake192SAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHAKE-192s.
+     */
+    public static class SLHDSAShake192SAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 96;
         private static final int PUBLIC_KEY_LENGTH = 48;
 
-        public SlhDsaShake192SAlgorithm() {
+        public SLHDSAShake192SAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHAKE_192S, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaShake192FAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHAKE-192f.
+     */
+    public static class SLHDSAShake192FAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 96;
         private static final int PUBLIC_KEY_LENGTH = 48;
 
-        public SlhDsaShake192FAlgorithm() {
+        public SLHDSAShake192FAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHAKE_192F, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaShake256SAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHAKE-256s.
+     */
+    public static class SLHDSAShake256SAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 128;
         private static final int PUBLIC_KEY_LENGTH = 64;
 
-        public SlhDsaShake256SAlgorithm() {
+        public SLHDSAShake256SAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHAKE_256S, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }
 
-    public static class SlhDsaShake256FAlgorithm extends SlhDsaAlgorithm {
+    /**
+     * jose4j signature algorithm implementation for SLH-DSA-SHAKE-256f.
+     */
+    public static class SLHDSAShake256FAlgorithm extends SLHDSAAlgorithm {
 
         private static final int PRIVATE_KEY_LENGTH = 128;
         private static final int PUBLIC_KEY_LENGTH = 64;
 
-        public SlhDsaShake256FAlgorithm() {
+        public SLHDSAShake256FAlgorithm() {
             super(SignatureAlgorithm.SLH_DSA_SHAKE_256F, PRIVATE_KEY_LENGTH, PUBLIC_KEY_LENGTH);
         }
     }

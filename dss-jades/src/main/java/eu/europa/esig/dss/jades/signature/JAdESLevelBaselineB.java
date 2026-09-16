@@ -887,8 +887,8 @@ public class JAdESLevelBaselineB {
 		
 		sigDParams.put(JAdESHeaderParameterNames.M_ID, SigDMechanism.OBJECT_ID_BY_URI_HASH.getJAdESUri());
 		sigDParams.put(JAdESHeaderParameterNames.PARS, getSignedDataReferences(detachedContents));
-		
-		DigestAlgorithm digestAlgorithm = getReferenceDigestAlgorithmOrDefault();
+
+		DigestAlgorithm digestAlgorithm = DSSUtils.getReferenceDigestAlgorithmOrDefault(parameters);
 		sigDParams.put(JAdESHeaderParameterNames.HASH_M, digestAlgorithm.getJAdESId());
 		sigDParams.put(JAdESHeaderParameterNames.HASH_V, getSignedDataDigests(detachedContents, digestAlgorithm));
 		
@@ -904,11 +904,7 @@ public class JAdESLevelBaselineB {
 		}
 		return new JSONArray(references);
 	}
-	
-	private DigestAlgorithm getReferenceDigestAlgorithmOrDefault() {
-		return parameters.getReferenceDigestAlgorithm() != null ? parameters.getReferenceDigestAlgorithm() : parameters.getDigestAlgorithm();
-	}
-	
+
 	private JSONArray getSignedDataDigests(List<DSSDocument> detachedContents, DigestAlgorithm digestAlgorithm) {
 		/*
 		 * The hashV member shall be a non-empty array of strings. Each element of the

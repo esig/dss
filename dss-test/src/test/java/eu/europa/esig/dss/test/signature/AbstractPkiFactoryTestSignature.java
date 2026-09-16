@@ -458,16 +458,19 @@ public abstract class AbstractPkiFactoryTestSignature<SP extends SerializableSig
 		super.checkMessageDigestAlgorithm(diagnosticData);
 
 		AbstractSerializableSignatureParameters<TP> signatureParameters = (AbstractSerializableSignatureParameters<TP>) getSignatureParameters();
-		DigestAlgorithm expectedDigestAlgorithm = signatureParameters.getReferenceDigestAlgorithm();
-		if (expectedDigestAlgorithm == null) {
-			expectedDigestAlgorithm = getSignatureParameters().getDigestAlgorithm();
-		}
 
 		SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
 		List<XmlDigestMatcher> digestMatchers = signature.getDigestMatchers();
 		assertTrue(Utils.isCollectionNotEmpty(digestMatchers));
 		for (XmlDigestMatcher xmlDigestMatcher : digestMatchers) {
 			if (!DigestMatcherType.MANIFEST_ENTRY.equals(xmlDigestMatcher.getType())) {
+                DigestAlgorithm expectedDigestAlgorithm;
+                if (DigestMatcherType.COSE_SIG_STRUCTURE.equals(xmlDigestMatcher.getType())
+                    ||DigestMatcherType.JWS_SIGNING_INPUT.equals(xmlDigestMatcher.getType())) {
+                    expectedDigestAlgorithm = signatureParameters.getDigestAlgorithm();
+                } else {
+                    expectedDigestAlgorithm = DSSUtils.getReferenceDigestAlgorithmOrDefault(signatureParameters);
+                }
 				assertEquals(expectedDigestAlgorithm, xmlDigestMatcher.getDigestMethod());
 			}
 		}

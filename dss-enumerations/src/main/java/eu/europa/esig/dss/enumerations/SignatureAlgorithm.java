@@ -369,9 +369,9 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
      */
     ED448(EncryptionAlgorithm.EDDSA, DigestAlgorithm.SHAKE256_512),
 
-    ML_DSA_44(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256),
-    ML_DSA_65(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256),
-    ML_DSA_87(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256),
+    ML_DSA_44(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
+    ML_DSA_65(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
+    ML_DSA_87(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
 
     SLH_DSA_SHA2_128S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA256),
     SLH_DSA_SHA2_128F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA256),
@@ -379,8 +379,8 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
     SLH_DSA_SHA2_192F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
     SLH_DSA_SHA2_256S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
     SLH_DSA_SHA2_256F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
-    SLH_DSA_SHAKE_128S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE128),
-    SLH_DSA_SHAKE_128F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE128),
+    SLH_DSA_SHAKE_128S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+    SLH_DSA_SHAKE_128F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
     SLH_DSA_SHAKE_192S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
     SLH_DSA_SHAKE_192F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
     SLH_DSA_SHAKE_256S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),

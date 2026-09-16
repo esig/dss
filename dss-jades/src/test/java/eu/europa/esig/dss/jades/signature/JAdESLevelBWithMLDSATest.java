@@ -17,7 +17,7 @@ import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 
 @Tag("slow")
-class JAdESLevelBWithSlhDsaTest extends AbstractJAdESTestSignature {
+class JAdESLevelBWithMLDSATest extends AbstractJAdESTestSignature {
 
 	private DocumentSignatureService<JAdESSignatureParameters, JAdESTimestampParameters> service;
 	private JAdESSignatureParameters signatureParameters;
@@ -26,14 +26,14 @@ class JAdESLevelBWithSlhDsaTest extends AbstractJAdESTestSignature {
 	private String signingAlias;
 
     private static Stream<Arguments> data() {
-        // TODO add other algorithms when supported
         return Stream.of(
-                Arguments.of(SLH_DSA_SHA2_128S_GOOD_USER),
-                Arguments.of(SLH_DSA_SHAKE_128S_GOOD_USER)
+                Arguments.of(ML_DSA_44_GOOD_USER),
+                Arguments.of(ML_DSA_65_GOOD_USER),
+                Arguments.of(ML_DSA_87_GOOD_USER)
         );
     }
 
-    @ParameterizedTest(name = "Sign with SLH-DSA certificate with alias {0}")
+    @ParameterizedTest(name = "Sign with ML-DSA certificate with alias {0}")
 	@MethodSource("data")
 	void init(String signingAlias) {
 		this.signingAlias = signingAlias;
