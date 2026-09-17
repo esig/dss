@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pki xmlns="http://pki-factory.nowina.lu/pki-factory" name="SLH-DSA-SHA2-pki">
+
+    <certificate>
+        <serialNumber>9000</serialNumber>
+        <subject>SLH-DSA-SHA2-root-ca</subject>
+        <issuer serialNumber="9000">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256F"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+        <trustAnchor/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>9001</serialNumber>
+        <subject>SLH-DSA-SHA2-ocsp-responder</subject>
+        <issuer serialNumber="9000">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256F"/>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.9</extendedKeyUsage> <!-- ocsp-signing -->
+        </extendedKeyUsages>
+        <ocspNoCheck/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>9002</serialNumber>
+        <subject>SLH-DSA-SHA2-good-ca</subject>
+        <issuer serialNumber="9000">SLH-DSA-SHA2-root-ca</issuer>
+        <ocspResponder serialNumber="9001">SLH-DSA-SHA2-root-ca</ocspResponder>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256F"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+        <crl>SLH-DSA-SHA2-root-ca</crl>
+        <caIssuers>SLH-DSA-SHA2-root-ca</caIssuers>
+    </certificate>
+
+    <certificate>
+        <serialNumber>9100</serialNumber>
+        <subject>SLH-DSA-SHA2-128S-good-user</subject>
+        <issuer serialNumber="9002">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128S"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHA2-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHA2-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>9101</serialNumber>
+        <subject>SLH-DSA-SHA2-128F-good-user</subject>
+        <issuer serialNumber="9002">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-128F"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHA2-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHA2-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>9102</serialNumber>
+        <subject>SLH-DSA-SHA2-192S-good-user</subject>
+        <issuer serialNumber="9002">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-192S"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHA2-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHA2-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>9103</serialNumber>
+        <subject>SLH-DSA-SHA2-192F-good-user</subject>
+        <issuer serialNumber="9002">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-192F"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHA2-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHA2-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>9104</serialNumber>
+        <subject>SLH-DSA-SHA2-256S-good-user</subject>
+        <issuer serialNumber="9002">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256S"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHA2-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHA2-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>9105</serialNumber>
+        <subject>SLH-DSA-SHA2-256F-good-user</subject>
+        <issuer serialNumber="9002">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256F"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>SLH-DSA-SHA2-good-ca</ocsp>
+        <caIssuers>SLH-DSA-SHA2-good-ca</caIssuers>
+    </certificate>
+
+    <certificate>
+        <serialNumber>9200</serialNumber>
+        <subject>SLH-DSA-SHA2-good-tsa</subject>
+        <issuer serialNumber="9000">SLH-DSA-SHA2-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHA2-256F"/>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.8</extendedKeyUsage> <!-- time-stamping -->
+        </extendedKeyUsages>
+        <crl>SLH-DSA-SHA2-root-ca</crl>
+        <caIssuers>SLH-DSA-SHA2-root-ca</caIssuers>
+    </certificate>
+
+</pki>
+

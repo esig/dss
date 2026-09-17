@@ -421,6 +421,10 @@ public class KeyEntityTSPSource implements TSPSource {
             }
             keyAlgorithm = encryptionAlgorithm;
         }
+
+        if (EncryptionAlgorithm.ML_DSA.equals(keyAlgorithm) || EncryptionAlgorithm.SLH_DSA.equals(keyAlgorithm)) {
+            return SignatureAlgorithm.forJAVA(privateKey.getAlgorithm());
+        }
         return SignatureAlgorithm.getAlgorithm(keyAlgorithm, digestAlgorithm);
     }
 

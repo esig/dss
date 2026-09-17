@@ -159,8 +159,8 @@ public abstract class AbstractSignatureParameters<TP extends SerializableTimesta
 		this.signingCertificate = signingCertificate;
         setEncryptionAlgorithm(EncryptionAlgorithm.forKey(signingCertificate.getPublicKey()));
 
-        SignatureAlgorithm signatureAlgorithm = signingCertificate.getSignatureAlgorithm();
-        if (signatureAlgorithm.isPQCAlgorithm()) {
+        if (EncryptionAlgorithm.ML_DSA == getEncryptionAlgorithm() || EncryptionAlgorithm.SLH_DSA == getEncryptionAlgorithm()) {
+            SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.forJAVA(signingCertificate.getPublicKey().getAlgorithm());
             setDigestAlgorithm(signatureAlgorithm.getDigestAlgorithm());
             setSignatureAlgorithm(signatureAlgorithm);
         }
@@ -177,7 +177,7 @@ public abstract class AbstractSignatureParameters<TP extends SerializableTimesta
 
 	/**
 	 * Set signed data
-	 * 
+	 *
 	 * @param signedData data that was used when creating the signature value.
 	 */
 	public void setSignedData(final byte[] signedData) {
