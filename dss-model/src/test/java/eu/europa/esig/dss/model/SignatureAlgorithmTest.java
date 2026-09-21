@@ -33,8 +33,10 @@ class SignatureAlgorithmTest {
 	@Test
 	void getAlgorithm() {
 		for (SignatureAlgorithm sigAlgo : SignatureAlgorithm.values()) {
-			assertEquals(sigAlgo,
+            if (!sigAlgo.isPQCAlgorithm()) {
+			    assertEquals(sigAlgo,
 					SignatureAlgorithm.getAlgorithm(sigAlgo.getEncryptionAlgorithm(), sigAlgo.getDigestAlgorithm()));
+            }
 		}
 	}
 

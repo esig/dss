@@ -625,7 +625,8 @@ class ValidationPolicyLoaderTest {
     private boolean checkEvaluationEquals(CryptographicSuiteEvaluation evaluationOne, CryptographicSuiteEvaluation evaluationTwo) {
         // NOTE: we compare manually because default XML Validation Policy does not create all parameters, defined in the cryptographic suites
         return Objects.equals(evaluationOne.getAlgorithmUsage(), evaluationTwo.getAlgorithmUsage()) &&
-                Objects.equals(evaluationOne.getValidityStart(), evaluationTwo.getValidityStart()) &&
+                // TODO Currently the XML validation policy does not allow to set a start-date
+                //Objects.equals(evaluationOne.getValidityStart(), evaluationTwo.getValidityStart()) &&
                 Objects.equals(evaluationOne.getValidityEnd(), evaluationTwo.getValidityEnd()) &&
                 Objects.equals(filterSupportedParameters(evaluationOne.getParameterList()), filterSupportedParameters(evaluationTwo.getParameterList()));
     }

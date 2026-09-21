@@ -165,7 +165,9 @@ public abstract class DigestAlgorithmObsolescenceValidation<T> extends Algorithm
         }
         return digestMatchers.stream().filter(d ->
                         digestAlgorithm == d.getDigestMethod() && position == ValidationProcessUtils.getDigestMatcherCryptoPosition(d)
-                                && DigestMatcherType.COUNTER_SIGNED_SIGNATURE_VALUE != d.getType()) // COUNTER_SIGNED_SIGNATURE_VALUE is an internal variable
+                                && DigestMatcherType.COUNTER_SIGNED_SIGNATURE_VALUE != d.getType()  // COUNTER_SIGNED_SIGNATURE_VALUE is an internal variable
+                                && DigestMatcherType.JWS_SIGNING_INPUT != d.getType() // Digest algorithm is part of the signature algorithm
+                                && DigestMatcherType.COSE_SIG_STRUCTURE != d.getType())
                 .collect(Collectors.toList());
     }
 

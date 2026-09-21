@@ -1630,6 +1630,171 @@
          },
          {
             "AlgorithmIdentifier":{
+               "Name":"ML-DSA-44",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.17",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"ML-DSA-65",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.18",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"ML-DSA-87",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.19",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"SLH-DSA-SHA2-192S",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.22",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"SLH-DSA-SHA2-192F",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.23",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"SLH-DSA-SHA2-256S",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.24",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"SLH-DSA-SHA2-256F",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.25",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"SLH-DSA-SHAKE-192S",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.28",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"SLH-DSA-SHAKE-192F",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.29",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"SLH-DSA-SHAKE-256S",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.30",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name":"SLH-DSA-SHAKE-256F",
+               "ObjectIdentifier":"2.16.840.1.101.3.4.3.31",
+               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f"
+            },
+            "Evaluation": [
+               {
+                  "Validity":{
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation":"R"
+               }
+            ]
+         },
+          {
+             "AlgorithmIdentifier":{
                "Name":"FRP256v1",
                "ObjectIdentifier":"1.2.250.1.223.101.256.1"
             },

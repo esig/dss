@@ -519,6 +519,9 @@ public class EtsiValidationPolicy implements ValidationPolicy {
 	 */
 	private void initializeCryptographicSuite(CryptographicConstraint cryptographicConstraint, CryptographicConstraint defaultConstraint) {
 		if (defaultConstraint != null) {
+            if (cryptographicConstraint.getAcceptablePQCSignatureAlgo() == null) {
+                cryptographicConstraint.setAcceptablePQCSignatureAlgo(defaultConstraint.getAcceptablePQCSignatureAlgo());
+            }
 			if (cryptographicConstraint.getAcceptableDigestAlgo() == null) {
 				cryptographicConstraint.setAcceptableDigestAlgo(defaultConstraint.getAcceptableDigestAlgo());
 			}

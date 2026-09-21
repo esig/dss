@@ -145,7 +145,7 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
 
             Map<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> acceptableDigestAlgorithmsMap = getAcceptableDigestAlgorithms();
 
-            // Step 1. Build evaluations based on acceptable algo list
+            // Step 1a. Build evaluations based on acceptable encryption algo list
             ListAlgo encryptionAlgo = ((CryptographicConstraint) constraint).getAcceptableEncryptionAlgo();
             if (encryptionAlgo != null) {
                 List<Algo> algos = encryptionAlgo.getAlgos();
@@ -163,6 +163,21 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
                     }
                 }
             }
+
+            // Step 1b. Build evaluations based on acceptable PQC algo list
+            ListAlgo pqcAlgo = ((CryptographicConstraint) constraint).getAcceptablePQCSignatureAlgo();
+            if (pqcAlgo != null) {
+                List<Algo> algos = pqcAlgo.getAlgos();
+                if (algos != null && !algos.isEmpty()) {
+                    for (Algo algo : algos) {
+                        SignatureAlgorithm signatureAlgorithm = toSignatureAlgorithm(algo.getValue());
+                        if (signatureAlgorithm != null && signatureAlgorithm.isPQCAlgorithm()) {
+                            acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>());
+                        }
+                    }
+                }
+            }
+
             // Step 2a. Build evaluations based on expiration dates (for acceptable signature algos only)
             AlgoExpirationDate algoExpirationDate = ((CryptographicConstraint) constraint).getAlgoExpirationDate();
             if (algoExpirationDate != null) {
@@ -171,7 +186,7 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
                 if (algos != null && !algos.isEmpty()) {
                     for (Algo algo : algos) {
                         EncryptionAlgorithm encryptionAlgorithm = toEncryptionAlgorithm(algo.getValue());
-                        if (encryptionAlgorithm != null) {
+                        if (encryptionAlgorithm != null && !encryptionAlgorithm.isPQCAlgorithm()) {
                             for (Map.Entry<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> entry : acceptableDigestAlgorithmsMap.entrySet()) {
                                 SignatureAlgorithm signatureAlgorithm = findSignatureAlgorithm(encryptionAlgorithm, entry.getKey());
                                 if (signatureAlgorithm != null && acceptableSignatureAlgorithms.containsKey(signatureAlgorithm)) {
@@ -180,6 +195,14 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
                                     acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>())
                                             .add(evaluation);
                                 }
+                            }
+                        } else {
+                            SignatureAlgorithm signatureAlgorithm = toSignatureAlgorithm(algo.getValue());
+                            if (signatureAlgorithm != null
+                                    && acceptableSignatureAlgorithms.containsKey(signatureAlgorithm)) {
+                                CryptographicSuiteEvaluation evaluation = buildEvaluation(signatureAlgorithm, algo, dateFormat);
+                                acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>())
+                                        .add(evaluation);
                             }
                         }
                     }
@@ -288,6 +311,17 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
         return parameters;
     }
 
+    private CryptographicSuiteEvaluation buildEvaluation(SignatureAlgorithm signatureAlgorithm, Algo algo, SimpleDateFormat simpleDateFormat) {
+        CryptographicSuiteEvaluation evaluation = new CryptographicSuiteEvaluation();
+        evaluation.setParameterList(new ArrayList<>());
+        if (simpleDateFormat != null) {
+            evaluation.setValidityEnd(getDate(algo, simpleDateFormat));
+        }
+        evaluation.setAlgorithmUsage(buildUsages());
+
+        return evaluation;
+    }
+
     private String getParameterName(EncryptionAlgorithm encryptionAlgorithm) {
         if (encryptionAlgorithm == null) {
             return null;
@@ -350,6 +384,15 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
     private EncryptionAlgorithm toEncryptionAlgorithm(String algorithmName) {
         try {
             return EncryptionAlgorithm.forName(algorithmName);
+        } catch (IllegalArgumentException e) {
+            // continue silently
+            return null;
+        }
+    }
+
+    private SignatureAlgorithm toSignatureAlgorithm(String signatureAlgorithm) {
+        try {
+            return SignatureAlgorithm.forJAVA(signatureAlgorithm);
         } catch (IllegalArgumentException e) {
             // continue silently
             return null;

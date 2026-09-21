@@ -135,6 +135,8 @@ public abstract class PKIFactoryAccess {
     protected static final String SELF_SIGNED_LONG_TSA = "self-signed-long-tsa";
     protected static final String EXPIRED_TSA = "expired-tsa";
     protected static final String ML_DSA_GOOD_TSA = "ML-DSA-good-tsa";
+    protected static final String SLH_DSA_SHA2_GOOD_TSA = "SLH-DSA-SHA2-good-tsa";
+    protected static final String SLH_DSA_SHAKE_GOOD_TSA = "SLH-DSA-SHAKE-good-tsa";
 
     /* Produces timestamp with a fail status */
     private static final String FAIL_GOOD_TSA_ONLINE = "fail/good-tsa";
@@ -555,6 +557,14 @@ public abstract class PKIFactoryAccess {
 
     protected TSPSource getMLDSAGoodTsa() {
         return getPKITSPSourceByName(ML_DSA_GOOD_TSA);
+    }
+
+    protected TSPSource getSLHDSASHA2GoodTsa() {
+        return getPKITSPSourceByName(SLH_DSA_SHA2_GOOD_TSA);
+    }
+
+    protected TSPSource getSLHDSASHAKEGoodTsa() {
+        return getPKITSPSourceByName(SLH_DSA_SHAKE_GOOD_TSA);
     }
 
     protected TSPSource getGoodTsaByTime(Date date) {

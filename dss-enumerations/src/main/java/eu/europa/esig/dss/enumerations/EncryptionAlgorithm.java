@@ -245,4 +245,12 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 		return X25519 == this || X448 == this || EDDSA == this;
 	}
 
+    /**
+     * Verifies if the encryption algorithm is a PQC algorithm
+     *
+     * @return TRUE if the algorithm is a PQC algorithm, FALSE otherwise
+     */
+    public boolean isPQCAlgorithm() {
+        return ML_DSA == this || SLH_DSA == this;
+    }
 }
