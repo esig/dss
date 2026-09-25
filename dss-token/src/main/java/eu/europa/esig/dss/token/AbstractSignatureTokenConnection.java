@@ -249,8 +249,8 @@ public abstract class AbstractSignatureTokenConnection implements SignatureToken
 		}
 
         if (EncryptionAlgorithm.ML_DSA == keyEntry.getEncryptionAlgorithm() || EncryptionAlgorithm.SLH_DSA == keyEntry.getEncryptionAlgorithm()) {
-            SignatureAlgorithm keySignatureAlgorithm = SignatureAlgorithm.forJAVA(keyEntry.getCertificate().getPublicKey().getAlgorithm());
-            if (keySignatureAlgorithm.isPQCAlgorithm() && !keySignatureAlgorithm.equals(signatureAlgorithm)) {
+			SignatureAlgorithm keySignatureAlgorithm = SignatureAlgorithm.forKey(keyEntry.getCertificate().getPublicKey());
+            if (!signatureAlgorithm.equals(keySignatureAlgorithm)) {
                 throw new IllegalArgumentException(String.format("The provided SignatureAlgorithm '%s' cannot be used with " +
                         "the token's SignatureAlgorithm '%s'", signatureAlgorithm.getName(), keySignatureAlgorithm.getName()));
             }
