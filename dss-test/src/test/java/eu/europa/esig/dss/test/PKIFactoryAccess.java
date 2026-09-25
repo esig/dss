@@ -134,6 +134,8 @@ public abstract class PKIFactoryAccess {
     protected static final String SELF_SIGNED_TSA = "self-signed-tsa";
     protected static final String SELF_SIGNED_LONG_TSA = "self-signed-long-tsa";
     protected static final String EXPIRED_TSA = "expired-tsa";
+    protected static final String ED25519_TSA = "Ed25519-good-tsa";
+    protected static final String ED448_TSA = "Ed448-good-tsa";
     protected static final String ML_DSA_GOOD_TSA = "ML-DSA-good-tsa";
     protected static final String SLH_DSA_SHA2_GOOD_TSA = "SLH-DSA-SHA2-good-tsa";
     protected static final String SLH_DSA_SHAKE_GOOD_TSA = "SLH-DSA-SHAKE-good-tsa";
@@ -553,6 +555,18 @@ public abstract class PKIFactoryAccess {
 
     protected TSPSource getSelfSignedTsa() {
         return getPKITSPSourceByName(SELF_SIGNED_TSA);
+    }
+
+    protected TSPSource getEd25519Tsa() {
+        PKITSPSource tspSource = getPKITSPSourceByName(ED25519_TSA);
+        tspSource.setDigestAlgorithm(DigestAlgorithm.SHA512);
+        return tspSource;
+    }
+
+    protected TSPSource getEd448Tsa() {
+        PKITSPSource tspSource = getPKITSPSourceByName(ED448_TSA);
+        tspSource.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
+        return tspSource;
     }
 
     protected TSPSource getMLDSAGoodTsa() {

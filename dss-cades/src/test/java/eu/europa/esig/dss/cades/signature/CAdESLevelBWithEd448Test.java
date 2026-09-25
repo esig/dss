@@ -21,7 +21,10 @@
 package eu.europa.esig.dss.cades.signature;
 
 import eu.europa.esig.dss.cades.CAdESSignatureParameters;
+import eu.europa.esig.dss.diagnostic.DiagnosticData;
+import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -55,6 +58,16 @@ class CAdESLevelBWithEd448Test extends AbstractCAdESTestSignature {
         signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
 
         service = new CAdESService(getOfflineCertificateVerifier());
+    }
+
+    @Override
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
+        super.checkBLevelValid(diagnosticData);
+
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertEquals(SignatureAlgorithm.ED448, signature.getSignatureAlgorithm());
+        assertEquals(DigestAlgorithm.SHAKE256_512, signature.getDigestAlgorithm());
+        assertEquals(DigestAlgorithm.SHAKE256_512, signature.getMessageDigest().getDigestMethod());
     }
 
     @Override

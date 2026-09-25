@@ -1075,10 +1075,19 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
      * @return the corresponding combination of both algorithms
      */
     public static SignatureAlgorithm getAlgorithm(final EncryptionAlgorithm encryptionAlgorithm, final DigestAlgorithm digestAlgorithm) {
-        for (SignatureAlgorithm currentAlgo : values()) {
-            if (Objects.equals(currentAlgo.getEncryptionAlgorithm(), encryptionAlgorithm)
-                    && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
-                return currentAlgo;
+        if (EncryptionAlgorithm.EDDSA.isEquivalent(encryptionAlgorithm)) {
+            for (SignatureAlgorithm currentAlgo : values()) {
+                if (EncryptionAlgorithm.EDDSA.isEquivalent(currentAlgo.getEncryptionAlgorithm())
+                        && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
+                    return currentAlgo;
+                }
+            }
+        } else {
+            for (SignatureAlgorithm currentAlgo : values()) {
+                if (Objects.equals(currentAlgo.getEncryptionAlgorithm(), encryptionAlgorithm)
+                        && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
+                    return currentAlgo;
+                }
             }
         }
         return null;

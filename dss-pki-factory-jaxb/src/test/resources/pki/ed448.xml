@@ -14,6 +14,7 @@
             <keyUsage>keyCertSign</keyUsage>
         </keyUsages>
         <ca/>
+        <trustAnchor />
     </certificate>
 
     <certificate>
@@ -31,7 +32,6 @@
             <extendedKeyUsage>1.3.6.1.5.5.7.3.9</extendedKeyUsage> <!-- ocsp-signing -->
         </extendedKeyUsages>
         <ocspNoCheck/>
-        <!-- 		<trustAnchor /> -->
     </certificate>
 
     <certificate>
@@ -50,7 +50,6 @@
         <ca/>
         <crl>Ed448-root-ca</crl>
         <caIssuers>Ed448-root-ca</caIssuers>
-        <!-- 		<trustAnchor /> -->
     </certificate>
 
     <certificate>
@@ -68,21 +67,23 @@
         <caIssuers>Ed448-good-ca</caIssuers>
     </certificate>
 
-    <!-- 	TSA doesn't work : https://github.com/bcgit/bc-java/issues/692 -->
-    <!-- 	<certificate> -->
-    <!-- 		<serialNumber>1200</serialNumber> -->
-    <!-- 		<subject>Ed448-good-tsa</subject> -->
-    <!-- 		<issuer serialNumber="1000">Ed448-root-ca</issuer> -->
-    <!-- 		<keyAlgo encryption="Ed448" /> -->
-    <!-- 		<notBefore month="-11"/> -->
-    <!-- 		<notAfter month="11"/> -->
-    <!-- 		<keyUsages> -->
-    <!-- 			<keyUsage>digitalSignature</keyUsage> -->
-    <!-- 		</keyUsages> -->
-    <!-- 		<tsa /> -->
-    <!-- 		<crl>Ed448-root-ca</crl> -->
-    <!-- 		<aia>Ed448-root-ca</aia> -->
-    <!-- 		<trustAnchor /> -->
-    <!-- 	</certificate> -->
+    <certificate>
+        <serialNumber>1200</serialNumber>
+        <subject>Ed448-good-tsa</subject>
+        <issuer serialNumber="1000">Ed448-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <keyAlgo encryption="Ed448" />
+        <digestAlgo>SHAKE256-512</digestAlgo>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.8</extendedKeyUsage> <!-- time-stamping -->
+        </extendedKeyUsages>
+        <crl>Ed448-root-ca</crl>
+        <caIssuers>Ed448-root-ca</caIssuers>
+        <trustAnchor />
+    </certificate>
 
 </pki>

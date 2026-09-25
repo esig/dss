@@ -97,6 +97,8 @@ public class RevocationDataVerifier {
         DEFAULT_ENCRYPTION_ALGORITHMS_KEY_LENGTH_MAP.put(EncryptionAlgorithm.PLAIN_ECDSA, 256);
 
         DEFAULT_SIGNATURE_ALGORITHMS = new EnumMap<>(SignatureAlgorithm.class);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ED25519, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ED448, 0);
         DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ML_DSA_44, 0);
         DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ML_DSA_65, 0);
         DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ML_DSA_87, 0);

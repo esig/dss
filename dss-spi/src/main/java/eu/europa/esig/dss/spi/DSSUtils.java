@@ -25,13 +25,11 @@ import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.ObjectIdentifier;
 import eu.europa.esig.dss.enumerations.ObjectIdentifierQualifier;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
-import eu.europa.esig.dss.model.AbstractSerializableSignatureParameters;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.Digest;
 import eu.europa.esig.dss.model.DigestDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
-import eu.europa.esig.dss.model.SerializableTimestampParameters;
 import eu.europa.esig.dss.model.SignatureValue;
 import eu.europa.esig.dss.model.UserNotice;
 import eu.europa.esig.dss.model.identifier.TokenIdentifier;
@@ -600,6 +598,9 @@ public final class DSSUtils {
 	 * @return digest value
 	 */
 	public static byte[] digest(DigestAlgorithm digestAlgorithm, DSSDocument document) {
+		if (DigestAlgorithm.SHAKE128 == digestAlgorithm || DigestAlgorithm.SHAKE256 == digestAlgorithm) {
+			return digest(digestAlgorithm, toByteArray(document));
+		}
 		return document.getDigestValue(digestAlgorithm);
 	}
 
@@ -1481,30 +1482,5 @@ public final class DSSUtils {
 
 		return urlString.substring(doubleslash, end);
 	}
-
-    /**
-     * Returns params.referenceDigestAlgorithm if exists.
-     * If not, it returns params.digestAlgorithm, or SHA-512 if it's one of the SHAKE algorithms
-     *
-     * @param params {@link AbstractSerializableSignatureParameters}
-     * @return {@link DigestAlgorithm}
-     */
-    public static DigestAlgorithm getReferenceDigestAlgorithmOrDefault(AbstractSerializableSignatureParameters<? extends SerializableTimestampParameters> params) {
-        if (params.getReferenceDigestAlgorithm() != null) {
-            return params.getReferenceDigestAlgorithm();
-        }
-
-        DigestAlgorithm digestAlgorithm = params.getDigestAlgorithm();
-        if (digestAlgorithm != null
-                && DigestAlgorithm.SHAKE128 != digestAlgorithm
-                && DigestAlgorithm.SHAKE256 != digestAlgorithm
-                && DigestAlgorithm.SHAKE256_512 != digestAlgorithm) {
-            LOG.debug("No reference digest algorithm detected, defaulting to the digest algorithm {}", digestAlgorithm);
-            return digestAlgorithm;
-        }
-
-        LOG.debug("No reference digest algorithm detected and the digest algorithm is {}, defaulting to SHA-512.", digestAlgorithm);
-        return DigestAlgorithm.SHA512;
-    }
 
 }
