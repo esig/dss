@@ -24,6 +24,7 @@ import eu.europa.esig.dss.asic.common.ASiCContent;
 import eu.europa.esig.dss.asic.common.ASiCUtils;
 import eu.europa.esig.dss.asic.common.validation.ASiCManifestParser;
 import eu.europa.esig.dss.enumerations.ASiCContainerType;
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.utils.Utils;
 import org.slf4j.Logger;
@@ -79,6 +80,34 @@ public class ASiCWithCAdESUtils {
 		}
 		LOG.warn("Unable to extract a signed document. Reason : Unknown asic container type.");
 		return null;
+	}
+
+	/**
+	 * Returns referenceDigestAlgorithm if exists, signatureDigestAlgorithm otherwise
+	 *
+	 * @param signatureDigestAlgorithm {@link DigestAlgorithm} used on signature creation
+	 * @param referenceDigestAlgorithm {@link DigestAlgorithm} used on references creation, if defined
+	 */
+	public static DigestAlgorithm getReferenceDigestAlgorithmOrDefault(
+			DigestAlgorithm signatureDigestAlgorithm, DigestAlgorithm referenceDigestAlgorithm) {
+		DigestAlgorithm digestAlgorithm;
+		if (referenceDigestAlgorithm != null) {
+			digestAlgorithm = referenceDigestAlgorithm;
+
+			if (digestAlgorithm.getUri() == null) {
+				throw new IllegalArgumentException(String.format("The Reference DigestAlgorithm '%s' is not supported for ASiC with CAdES creation! " +
+						"Define another algorithm within #setReferenceDigestAlgorithm method.", digestAlgorithm));
+			}
+
+		} else {
+			digestAlgorithm = signatureDigestAlgorithm;
+			if (digestAlgorithm == null || digestAlgorithm.getUri() == null) {
+				LOG.debug("No reference digest algorithm detected and the signature digest algorithm is {} " +
+						"not supported for ASiC with CAdES references! Defaulting to SHA-512.", digestAlgorithm);
+				digestAlgorithm = DigestAlgorithm.SHA512;
+			}
+		}
+		return digestAlgorithm;
 	}
 
 }

@@ -20,7 +20,11 @@
  */
 package eu.europa.esig.dss.cbades.signature;
 
+import eu.europa.esig.dss.diagnostic.DiagnosticData;
+import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -54,6 +58,18 @@ class CBAdESLevelBWithEd448Test extends AbstractCBAdESTestSignature {
         signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
 
         service = new CBAdESService(getOfflineCertificateVerifier());
+    }
+
+    @Override
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
+        super.checkBLevelValid(diagnosticData);
+
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertEquals(SignatureAlgorithm.ED448, signature.getSignatureAlgorithm());
+        assertEquals(DigestAlgorithm.SHAKE256_512, signature.getDigestAlgorithm());
+        for (XmlDigestMatcher xmlDigestMatcher : signature.getDigestMatchers()) {
+            assertEquals(DigestAlgorithm.SHAKE256_512, xmlDigestMatcher.getDigestMethod());
+        }
     }
 
     @Override

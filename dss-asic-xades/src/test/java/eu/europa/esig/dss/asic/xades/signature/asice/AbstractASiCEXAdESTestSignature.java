@@ -20,6 +20,7 @@
  */
 package eu.europa.esig.dss.asic.xades.signature.asice;
 
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.xml.utils.DomUtils;
 import eu.europa.esig.dss.asic.common.ASiCContent;
 import eu.europa.esig.dss.asic.common.signature.AbstractASiCTestSignature;
@@ -161,6 +162,11 @@ public abstract class AbstractASiCEXAdESTestSignature extends
 				}
 			}
 		}
+	}
+
+	@Override
+	protected boolean digestAlgorithmSupported(DigestAlgorithm digestAlgorithm) {
+		return digestAlgorithm != null && digestAlgorithm.getUri() != null;
 	}
 
 }

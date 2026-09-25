@@ -223,6 +223,11 @@ public class PAdESTimestampParameters extends CAdESTimestampParameters implement
 	}
 
 	@Override
+	public DigestAlgorithm getReferenceDigestAlgorithm() {
+		return getDigestAlgorithm();
+	}
+
+	@Override
 	public void reinit() {
 		pdfSignatureCache = null;
 	}

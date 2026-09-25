@@ -25,7 +25,9 @@ import eu.europa.esig.dss.asic.cades.ASiCWithCAdESFilenameFactory;
 import eu.europa.esig.dss.asic.cades.signature.ASiCWithCAdESDataToSignHelperBuilder;
 import eu.europa.esig.dss.asic.cades.signature.manifest.ASiCEWithCAdESManifestBuilder;
 import eu.europa.esig.dss.asic.cades.signature.manifest.ASiCWithCAdESTimestampManifestBuilder;
+import eu.europa.esig.dss.asic.cades.validation.ASiCWithCAdESUtils;
 import eu.europa.esig.dss.asic.common.ASiCContent;
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 
 /**
  * This class is used to create a {@code GetDataToSignASiCWithCAdESHelper} for timestamp creation
@@ -46,7 +48,9 @@ public class ASiCWithCAdESTimestampDataToSignHelperBuilder extends ASiCWithCAdES
     protected ASiCEWithCAdESManifestBuilder getManifestBuilder(ASiCContent asicContent, ASiCWithCAdESCommonParameters parameters) {
         // Required as a part of the created manifest file
         String timestampFilename = asicFilenameFactory.getTimestampFilename(asicContent);
-        return new ASiCWithCAdESTimestampManifestBuilder(asicContent, parameters.getDigestAlgorithm(), timestampFilename, asicFilenameFactory);
+        DigestAlgorithm digestAlgorithm = ASiCWithCAdESUtils.getReferenceDigestAlgorithmOrDefault(
+                parameters.getDigestAlgorithm(), parameters.getReferenceDigestAlgorithm());
+        return new ASiCWithCAdESTimestampManifestBuilder(asicContent, digestAlgorithm, timestampFilename, asicFilenameFactory);
     }
 
 }

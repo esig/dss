@@ -469,11 +469,25 @@ public abstract class AbstractPkiFactoryTestSignature<SP extends SerializableSig
                     ||DigestMatcherType.JWS_SIGNING_INPUT.equals(xmlDigestMatcher.getType())) {
                     expectedDigestAlgorithm = signatureParameters.getDigestAlgorithm();
                 } else {
-                    expectedDigestAlgorithm = DSSUtils.getReferenceDigestAlgorithmOrDefault(signatureParameters);
+					expectedDigestAlgorithm = signatureParameters.getReferenceDigestAlgorithm();
+					if (expectedDigestAlgorithm == null) {
+						expectedDigestAlgorithm = getSignatureParameters().getDigestAlgorithm();
+						if (!digestAlgorithmSupported(expectedDigestAlgorithm)) {
+							expectedDigestAlgorithm = defaultDigestAlgortihm();
+						}
+					}
                 }
 				assertEquals(expectedDigestAlgorithm, xmlDigestMatcher.getDigestMethod());
 			}
 		}
+	}
+
+	protected boolean digestAlgorithmSupported(DigestAlgorithm digestAlgorithm) {
+		return true;
+	}
+
+	protected DigestAlgorithm defaultDigestAlgortihm() {
+		return DigestAlgorithm.SHA512;
 	}
 
 	@Override

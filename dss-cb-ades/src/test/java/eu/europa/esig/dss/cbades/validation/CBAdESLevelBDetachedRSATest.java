@@ -23,7 +23,7 @@ package eu.europa.esig.dss.cbades.validation;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
 
-class CBAdESLevelBWithRSATest extends AbstractCBAdESTestValidation {
+class CBAdESLevelBDetachedRSATest extends AbstractCBAdESTestValidation {
 
     @Override
     protected DSSDocument getSignedDocument() {

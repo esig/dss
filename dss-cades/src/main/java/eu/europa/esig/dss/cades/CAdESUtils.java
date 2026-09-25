@@ -751,4 +751,17 @@ public final class CAdESUtils {
 		return DSSASN1Utils.getDEREncoded(derTaggedObject);
 	}
 
+	/**
+	 * Returns {@code referenceDigestAlgorithm} if exists.
+	 * If not, it returns {@code digestAlgorithm}.
+	 *
+	 * @param digestAlgorithm {@link DigestAlgorithm} used on signature creation
+	 * @param referenceDigestAlgorithm {@link DigestAlgorithm} used on references creation, if defined
+	 * @return {@link DigestAlgorithm}
+	 */
+	public static DigestAlgorithm getReferenceDigestAlgorithmOrDefault(
+			DigestAlgorithm digestAlgorithm, DigestAlgorithm referenceDigestAlgorithm) {
+		return referenceDigestAlgorithm != null ? referenceDigestAlgorithm : digestAlgorithm;
+	}
+
 }

@@ -29,13 +29,14 @@ import eu.europa.esig.dss.cades.signature.CAdESLevelBaselineLTA;
 import eu.europa.esig.dss.cades.signature.CAdESLevelBaselineT;
 import eu.europa.esig.dss.cades.signature.CAdESSignatureExtension;
 import eu.europa.esig.dss.enumerations.ASiCContainerType;
-import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.spi.exception.IllegalInputException;
 import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandlerBuilder;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.spi.x509.tsp.TSPSource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
 import java.util.Collections;
@@ -52,6 +53,8 @@ import static eu.europa.esig.dss.enumerations.SignatureLevel.CAdES_BASELINE_T;
 public class ASiCWithCAdESSignatureExtension implements Serializable {
 
     private static final long serialVersionUID = 4054926235641779454L;
+
+    private static final Logger LOG = LoggerFactory.getLogger(ASiCWithCAdESSignatureExtension.class);
 
     /** The CertificateVerifier used for a certificate chain validation */
     protected final CertificateVerifier certificateVerifier;
@@ -133,16 +136,6 @@ public class ASiCWithCAdESSignatureExtension implements Serializable {
         } else {
             return asicContent.getSignedDocuments();
         }
-    }
-
-    /**
-     * Returns params.referenceDigestAlgorithm if exists, params.digestAlgorithm otherwise
-     *
-     * @param params {@link CAdESSignatureParameters}
-     * @return {@link DigestAlgorithm}
-     */
-    protected DigestAlgorithm getReferenceDigestAlgorithmOrDefault(CAdESSignatureParameters params) {
-        return params.getReferenceDigestAlgorithm() != null ? params.getReferenceDigestAlgorithm() : params.getDigestAlgorithm();
     }
 
     /**

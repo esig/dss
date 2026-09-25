@@ -23,6 +23,7 @@ package eu.europa.esig.dss.enumerations;
 import java.io.IOException;
 import java.security.AlgorithmParameters;
 import java.security.GeneralSecurityException;
+import java.security.Key;
 import java.security.spec.PSSParameterSpec;
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -1081,6 +1082,17 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
             }
         }
         return null;
+    }
+
+    /**
+     * Returns the signature algorithm associated to the given key.
+     *
+     * @param key the key
+     * @return the linked signature algorithm
+     * @throws IllegalArgumentException if the key doesn't match any algorithm
+     */
+    public static SignatureAlgorithm forKey(Key key) {
+        return forJAVA(key.getAlgorithm());
     }
 
     /**
