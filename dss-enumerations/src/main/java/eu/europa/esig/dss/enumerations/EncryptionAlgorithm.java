@@ -133,7 +133,7 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 			return EDDSA;
 		}
 
-        if ("ML-DSA-44".equals(name) || "ML-DSA-65".equals(name) || "ML-DSA-87".equals(name)) {
+		if (name != null && name.startsWith("ML-DSA")) {
             return ML_DSA;
         }
 

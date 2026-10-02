@@ -151,12 +151,18 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
                 List<Algo> algos = encryptionAlgo.getAlgos();
                 if (algos != null && !algos.isEmpty()) {
                     for (Algo algo : algos) {
-                        EncryptionAlgorithm encryptionAlgorithm = toEncryptionAlgorithm(algo.getValue());
-                        if (encryptionAlgorithm != null) {
-                            for (DigestAlgorithm digestAlgorithm : acceptableDigestAlgorithmsMap.keySet()) {
-                                SignatureAlgorithm signatureAlgorithm = findSignatureAlgorithm(encryptionAlgorithm, digestAlgorithm);
-                                if (signatureAlgorithm != null) {
-                                    acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>());
+                        SignatureAlgorithm signatureAlgorithm = toSignatureAlgorithm(algo.getValue());
+                        if (signatureAlgorithm != null) {
+                            acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>());
+
+                        } else {
+                            EncryptionAlgorithm encryptionAlgorithm = toEncryptionAlgorithm(algo.getValue());
+                            if (encryptionAlgorithm != null) {
+                                for (DigestAlgorithm digestAlgorithm : acceptableDigestAlgorithmsMap.keySet()) {
+                                    signatureAlgorithm = findSignatureAlgorithm(encryptionAlgorithm, digestAlgorithm);
+                                    if (signatureAlgorithm != null) {
+                                        acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>());
+                                    }
                                 }
                             }
                         }
@@ -185,24 +191,25 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
                 List<Algo> algos = algoExpirationDate.getAlgos();
                 if (algos != null && !algos.isEmpty()) {
                     for (Algo algo : algos) {
-                        EncryptionAlgorithm encryptionAlgorithm = toEncryptionAlgorithm(algo.getValue());
-                        if (encryptionAlgorithm != null && !encryptionAlgorithm.isPQCAlgorithm()) {
-                            for (Map.Entry<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> entry : acceptableDigestAlgorithmsMap.entrySet()) {
-                                SignatureAlgorithm signatureAlgorithm = findSignatureAlgorithm(encryptionAlgorithm, entry.getKey());
-                                if (signatureAlgorithm != null && acceptableSignatureAlgorithms.containsKey(signatureAlgorithm)) {
-                                    Date digestAlgoValidityEnd = getAlgorithmExpirationDate(entry.getValue());
-                                    CryptographicSuiteEvaluation evaluation = buildEvaluation(encryptionAlgorithm, algo, dateFormat, digestAlgoValidityEnd);
-                                    acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>())
-                                            .add(evaluation);
-                                }
-                            }
+                        SignatureAlgorithm signatureAlgorithm = toSignatureAlgorithm(algo.getValue());
+                        if (signatureAlgorithm != null
+                                && acceptableSignatureAlgorithms.containsKey(signatureAlgorithm)) {
+                            CryptographicSuiteEvaluation evaluation = buildEvaluation(signatureAlgorithm, algo, dateFormat);
+                            acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>())
+                                    .add(evaluation);
+
                         } else {
-                            SignatureAlgorithm signatureAlgorithm = toSignatureAlgorithm(algo.getValue());
-                            if (signatureAlgorithm != null
-                                    && acceptableSignatureAlgorithms.containsKey(signatureAlgorithm)) {
-                                CryptographicSuiteEvaluation evaluation = buildEvaluation(signatureAlgorithm, algo, dateFormat);
-                                acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>())
-                                        .add(evaluation);
+                            EncryptionAlgorithm encryptionAlgorithm = toEncryptionAlgorithm(algo.getValue());
+                            if (encryptionAlgorithm != null && !encryptionAlgorithm.isPQCAlgorithm()) {
+                                for (Map.Entry<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> entry : acceptableDigestAlgorithmsMap.entrySet()) {
+                                    signatureAlgorithm = findSignatureAlgorithm(encryptionAlgorithm, entry.getKey());
+                                    if (signatureAlgorithm != null && acceptableSignatureAlgorithms.containsKey(signatureAlgorithm)) {
+                                        Date digestAlgoValidityEnd = getAlgorithmExpirationDate(entry.getValue());
+                                        CryptographicSuiteEvaluation evaluation = buildEvaluation(encryptionAlgorithm, algo, dateFormat, digestAlgoValidityEnd);
+                                        acceptableSignatureAlgorithms.computeIfAbsent(signatureAlgorithm, v -> new HashSet<>())
+                                                .add(evaluation);
+                                    }
+                                }
                             }
                         }
                     }
@@ -214,15 +221,23 @@ public class CryptographicConstraintWrapper extends LevelConstraintWrapper imple
                 List<Algo> algos = miniPublicKeySize.getAlgos();
                 if (algos != null && !algos.isEmpty()) {
                     for (Algo algo : algos) {
-                        EncryptionAlgorithm encryptionAlgorithm = toEncryptionAlgorithm(algo.getValue());
-                        if (encryptionAlgorithm != null) {
-                            for (Map.Entry<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> entry : acceptableDigestAlgorithmsMap.entrySet()) {
-                                SignatureAlgorithm signatureAlgorithm = findSignatureAlgorithm(encryptionAlgorithm, entry.getKey());
-                                if (signatureAlgorithm != null && acceptableSignatureAlgorithms.containsKey(signatureAlgorithm)) {
-                                    Set<CryptographicSuiteEvaluation> evaluations = acceptableSignatureAlgorithms.get(signatureAlgorithm);
-                                    Date digestAlgoValidityEnd = getAlgorithmExpirationDate(entry.getValue());
-                                    evaluations = getFloorEvaluations(evaluations, encryptionAlgorithm, algo, digestAlgoValidityEnd);
-                                    acceptableSignatureAlgorithms.put(signatureAlgorithm, evaluations);
+                        SignatureAlgorithm signatureAlgorithm = toSignatureAlgorithm(algo.getValue());
+                        if (signatureAlgorithm != null) {
+                            Set<CryptographicSuiteEvaluation> evaluations = acceptableSignatureAlgorithms.get(signatureAlgorithm);
+                            List<CryptographicSuiteParameter> parameters = buildParameters(signatureAlgorithm.getEncryptionAlgorithm(), algo);
+                            evaluations.forEach(e -> e.setParameterList(parameters));
+
+                        } else {
+                            EncryptionAlgorithm encryptionAlgorithm = toEncryptionAlgorithm(algo.getValue());
+                            if (encryptionAlgorithm != null) {
+                                for (Map.Entry<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> entry : acceptableDigestAlgorithmsMap.entrySet()) {
+                                    signatureAlgorithm = findSignatureAlgorithm(encryptionAlgorithm, entry.getKey());
+                                    if (signatureAlgorithm != null && acceptableSignatureAlgorithms.containsKey(signatureAlgorithm)) {
+                                        Set<CryptographicSuiteEvaluation> evaluations = acceptableSignatureAlgorithms.get(signatureAlgorithm);
+                                        Date digestAlgoValidityEnd = getAlgorithmExpirationDate(entry.getValue());
+                                        evaluations = getFloorEvaluations(evaluations, encryptionAlgorithm, algo, digestAlgoValidityEnd);
+                                        acceptableSignatureAlgorithms.put(signatureAlgorithm, evaluations);
+                                    }
                                 }
                             }
                         }

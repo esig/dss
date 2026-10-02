@@ -1629,6 +1629,36 @@
             ]
          },
          {
+            "AlgorithmIdentifier": {
+               "Name": "id-Ed25519",
+               "ObjectIdentifier": "1.3.101.112",
+               "URI": "http://www.w3.org/2021/04/xmldsig-more#eddsa-ed25519"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "id-Ed448",
+               "ObjectIdentifier": "1.3.101.113",
+               "URI": "http://www.w3.org/2021/04/xmldsig-more#eddsa-ed448"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ]
+         },
+         {
             "AlgorithmIdentifier":{
                "Name":"ML-DSA-44",
                "ObjectIdentifier":"2.16.840.1.101.3.4.3.17",

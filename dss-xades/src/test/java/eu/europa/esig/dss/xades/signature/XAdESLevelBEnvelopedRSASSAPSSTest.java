@@ -20,6 +20,9 @@
  */
 package eu.europa.esig.dss.xades.signature;
 
+import eu.europa.esig.dss.diagnostic.DiagnosticData;
+import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
@@ -33,6 +36,7 @@ import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.xades.XAdESSignatureParameters;
 import eu.europa.esig.dss.xades.XAdESTimestampParameters;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -46,6 +50,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Tag("slow")
 class XAdESLevelBEnvelopedRSASSAPSSTest extends AbstractXAdESTestSignature {
 
     private DocumentSignatureService<XAdESSignatureParameters, XAdESTimestampParameters> service;
@@ -53,21 +58,26 @@ class XAdESLevelBEnvelopedRSASSAPSSTest extends AbstractXAdESTestSignature {
     private DSSDocument documentToSign;
 
     private static Stream<Arguments> data() {
+
         List<Arguments> args = new ArrayList<>();
 
         for (DigestAlgorithm digestAlgo : DigestAlgorithm.values()) {
             SignatureAlgorithm sa = SignatureAlgorithm.getAlgorithm(EncryptionAlgorithm.RSASSA_PSS, digestAlgo);
             if (sa != null && Utils.isStringNotBlank(sa.getUri())) {
-                args.add(Arguments.of(digestAlgo));
+                for (DigestAlgorithm digestRef : DigestAlgorithm.values()) {
+                    if (Utils.isStringNotBlank(digestRef.getUri()) && DigestAlgorithm.MD2 != digestRef) {
+                        args.add(Arguments.of(digestAlgo, digestRef));
+                    }
+                }
             }
         }
 
         return args.stream();
     }
 
-    @ParameterizedTest(name = "Combination {index} of RSASSA-PSS with digest algorithm {0}")
+    @ParameterizedTest(name = "Combination {index} of RSASSA-PSS with {0} and reference digest algorithm {1}")
     @MethodSource("data")
-    void init(DigestAlgorithm digestAlgo) {
+    void init(DigestAlgorithm digestAlgo, DigestAlgorithm referenceDigestAlgorithm) {
         documentToSign = new FileDocument(new File("src/test/resources/sample.xml"));
 
         signatureParameters = new XAdESSignatureParameters();
@@ -78,6 +88,7 @@ class XAdESLevelBEnvelopedRSASSAPSSTest extends AbstractXAdESTestSignature {
         signatureParameters.setEncryptionAlgorithm(EncryptionAlgorithm.RSASSA_PSS);
         signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPED);
         signatureParameters.setSignatureLevel(SignatureLevel.XAdES_BASELINE_B);
+        signatureParameters.setReferenceDigestAlgorithm(referenceDigestAlgorithm);
 
         service = new XAdESService(getOfflineCertificateVerifier());
 
@@ -99,6 +110,18 @@ class XAdESLevelBEnvelopedRSASSAPSSTest extends AbstractXAdESTestSignature {
     @Override
     public void signAndVerify() {
         // skip
+    }
+
+    @Override
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
+        super.checkBLevelValid(diagnosticData);
+
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertEquals(EncryptionAlgorithm.RSASSA_PSS, signature.getEncryptionAlgorithm());
+        assertEquals(getSignatureParameters().getDigestAlgorithm(), signature.getDigestAlgorithm());
+        for (XmlDigestMatcher xmlDigestMatcher : signature.getDigestMatchers()) {
+            assertEquals(getSignatureParameters().getReferenceDigestAlgorithm(), xmlDigestMatcher.getDigestMethod());
+        }
     }
 
     @Override

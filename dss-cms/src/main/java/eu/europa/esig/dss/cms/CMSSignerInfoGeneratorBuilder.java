@@ -141,7 +141,7 @@ public class CMSSignerInfoGeneratorBuilder {
      */
     protected DigestCalculatorProvider getDigestCalculatorProvider(DSSDocument toSignDocument) {
         if (toSignDocument != null && digestAlgorithm != null) {
-            return new CustomMessageDigestCalculatorProvider(digestAlgorithm, toSignDocument.getDigestValue(digestAlgorithm));
+            return new CustomMessageDigestCalculatorProvider(digestAlgorithm, DSSUtils.digest(digestAlgorithm, toSignDocument));
         } else if (toSignDocument instanceof DigestDocument) {
             return new PrecomputedDigestCalculatorProvider(toSignDocument);
         }

@@ -587,7 +587,8 @@
 			<Algo>DSA</Algo>
 			<Algo>ECDSA</Algo>
 			<Algo>PLAIN-ECDSA</Algo>
-<!-- 		<Algo>EdDSA</Algo> 				Not referenced in ETSI/SOGIS -->
+ 			<Algo>Ed25519</Algo>
+			<Algo>Ed448</Algo>
 		</AcceptableEncryptionAlgo>
 		<MiniPublicKeySize>
 			<Algo Size="1024">DSA</Algo>
@@ -595,7 +596,6 @@
 			<Algo Size="786">RSASSA-PSS</Algo>
 			<Algo Size="160">ECDSA</Algo>
 			<Algo Size="160">PLAIN-ECDSA</Algo>
-<!-- 		<Algo Size="24">EdDSA</Algo> 		Not referenced in ETSI/SOGIS -->
 		</MiniPublicKeySize>
 		<AcceptableDigestAlgo>
 <!--		<Algo>MD2</Algo> 		Not referenced in ETSI/SOGIS -->
@@ -648,6 +648,8 @@
 			<Algo Date="2012-08-01" Size="163">PLAIN-ECDSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
 			<Algo Date="2021-10-01" Size="224">PLAIN-ECDSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
 			<Algo Size="256">PLAIN-ECDSA</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->
+			<Algo>Ed25519</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->
+			<Algo>Ed448</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->
 			<!-- end Encryption algorithms -->
 			<!-- PQC Signature algorithms -->
 			<Algo>ML-DSA-44</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->

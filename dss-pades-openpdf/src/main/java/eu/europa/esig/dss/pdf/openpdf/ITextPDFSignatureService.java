@@ -34,6 +34,7 @@ import com.lowagie.text.pdf.PdfStamper;
 import com.lowagie.text.pdf.PdfStream;
 import com.lowagie.text.pdf.PdfString;
 import com.lowagie.text.pdf.PdfWriter;
+import eu.europa.esig.dss.cades.CAdESUtils;
 import eu.europa.esig.dss.enumerations.CertificationPermission;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.MimeTypeEnum;
@@ -282,7 +283,8 @@ public class ITextPDFSignatureService extends AbstractPDFSignatureService {
 			PdfStamper stp = prepareStamper(documentReader, os, parameters);
 			PdfSignatureAppearance sap = stp.getSignatureAppearance();
 
-			final DigestAlgorithm digestAlgorithm = parameters.getDigestAlgorithm();
+			final DigestAlgorithm digestAlgorithm = CAdESUtils.getReferenceDigestAlgorithmOrDefault(
+					parameters.getDigestAlgorithm(), parameters.getReferenceDigestAlgorithm());
 			final byte[] digest = DSSUtils.digest(digestAlgorithm, sap.getRangeStream());
 			final DSSMessageDigest messageDigest = new DSSMessageDigest(digestAlgorithm, digest);
 			if (LOG.isDebugEnabled()) {

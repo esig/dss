@@ -78,8 +78,7 @@ class SignSLHDSATest {
 
             try {
                 Signature sig = Signature.getInstance(
-                        signValue.getAlgorithm().getJCEId(),
-                        DSSSecurityProvider.getSecurityProviderName());
+                        signValue.getAlgorithm().getJCEId());
                 sig.initVerify(entry.getCertificate().getPublicKey());
                 sig.update(toBeSigned.getBytes());
                 assertTrue(sig.verify(signValue.getValue()));
@@ -90,7 +89,7 @@ class SignSLHDSATest {
     }
 
     private Pkcs12SignatureToken createPkcs12Token(SignatureAlgorithm signatureAlgorithm, PasswordProtection password) throws Exception {
-        KeyPairGenerator kpg = KeyPairGenerator.getInstance(signatureAlgorithm.getJCEId(), DSSSecurityProvider.getSecurityProviderName());
+        KeyPairGenerator kpg = KeyPairGenerator.getInstance(signatureAlgorithm.getJCEId());
         KeyPair keyPair = kpg.generateKeyPair();
 
         X500Name subject = new X500Name("CN=Test");
@@ -104,10 +103,8 @@ class SignSLHDSATest {
                 subject,
                 keyPair.getPublic());
         ContentSigner contentSigner = new JcaContentSignerBuilder(signatureAlgorithm.getJCEId())
-                .setProvider(DSSSecurityProvider.getSecurityProviderName())
                 .build(keyPair.getPrivate());
         X509Certificate certificate = new JcaX509CertificateConverter()
-                .setProvider(DSSSecurityProvider.getSecurityProviderName())
                 .getCertificate(certBuilder.build(contentSigner));
 
         KeyStore ks = KeyStore.getInstance("PKCS12");

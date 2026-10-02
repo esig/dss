@@ -44,6 +44,13 @@ public interface ASiCWithCAdESCommonParameters extends Serializable {
 	 * @return {@link DigestAlgorithm}
 	 */
 	DigestAlgorithm getDigestAlgorithm();
+
+	/**
+	 * Returns a DigestAlgorithm to be used to hash a data to be timestamped
+	 *
+	 * @return {@link DigestAlgorithm}
+	 */
+	DigestAlgorithm getReferenceDigestAlgorithm();
 	
 	/**
 	 * Returns a signing date

@@ -405,6 +405,9 @@ class DefaultCryptographicSuiteTest {
                 new EvaluationDTO("2014-08-01", Collections.singletonList(new ParameterDTO(256, PLENGTH)))
         ));
 
+        expectedMap.put(SignatureAlgorithm.ED25519, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.ED448, createEvaluations(new EvaluationDTO(null, null)));
+
         expectedMap.put(SignatureAlgorithm.ML_DSA_44, createEvaluations(new EvaluationDTO(null, null)));
         expectedMap.put(SignatureAlgorithm.ML_DSA_65, createEvaluations(new EvaluationDTO(null, null)));
         expectedMap.put(SignatureAlgorithm.ML_DSA_87, createEvaluations(new EvaluationDTO(null, null)));

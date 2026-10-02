@@ -23,6 +23,7 @@ package eu.europa.esig.dss.enumerations;
 import java.io.IOException;
 import java.security.AlgorithmParameters;
 import java.security.GeneralSecurityException;
+import java.security.Key;
 import java.security.spec.PSSParameterSpec;
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -878,6 +879,9 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         return coseAlgorithms;
     }
 
+    /**
+     * List of PQC-safe signature algorithms
+     */
     private static final List<SignatureAlgorithm> PQC_ALGORITHMS = registerPQCAlgorithms();
 
     private static List<SignatureAlgorithm> registerPQCAlgorithms() {
@@ -1074,13 +1078,55 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
      * @return the corresponding combination of both algorithms
      */
     public static SignatureAlgorithm getAlgorithm(final EncryptionAlgorithm encryptionAlgorithm, final DigestAlgorithm digestAlgorithm) {
-        for (SignatureAlgorithm currentAlgo : values()) {
-            if (Objects.equals(currentAlgo.getEncryptionAlgorithm(), encryptionAlgorithm)
-                    && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
-                return currentAlgo;
+        if (EncryptionAlgorithm.EDDSA.isEquivalent(encryptionAlgorithm)) {
+            for (SignatureAlgorithm currentAlgo : values()) {
+                if (EncryptionAlgorithm.EDDSA.isEquivalent(currentAlgo.getEncryptionAlgorithm())
+                        && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
+                    return currentAlgo;
+                }
+            }
+        } else {
+            for (SignatureAlgorithm currentAlgo : values()) {
+                if (Objects.equals(currentAlgo.getEncryptionAlgorithm(), encryptionAlgorithm)
+                        && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
+                    return currentAlgo;
+                }
             }
         }
         return null;
+    }
+
+    /**
+     * Returns the signature algorithm associated to the given key.
+     *
+     * @param key the key
+     * @return the linked signature algorithm
+     * @throws IllegalArgumentException if the key doesn't match any algorithm
+     */
+    public static SignatureAlgorithm forKey(Key key) {
+        Objects.requireNonNull(key, "Key cannot be null!");
+        if ("ML-DSA".equals(key.getAlgorithm())) {
+            return forMLDSA(key);
+        }
+        return forJAVA(key.getAlgorithm());
+    }
+
+    private static SignatureAlgorithm forMLDSA(Key key) {
+        // TODO : workaround to handle JDK ML-DSA keys. See https://github.com/bcgit/bc-java/issues/2467
+        byte[] encoded = key.getEncoded();
+        if (encoded == null) {
+            throw new IllegalArgumentException(String.format("Not supported implementation '%s'. " +
+                    "Null encoded key was obtained!", key.getClass().getSimpleName()));
+        }
+        int keyLength = encoded.length;
+        if (keyLength >= 2592) {
+            return SignatureAlgorithm.ML_DSA_87;
+        } else if (keyLength >= 1952) {
+            return SignatureAlgorithm.ML_DSA_65;
+        } else if (keyLength >= 1312) {
+            return SignatureAlgorithm.ML_DSA_44;
+        }
+        throw new IllegalArgumentException(String.format("Key length '%s' is too small for ML-DSA key!", keyLength));
     }
 
     /**

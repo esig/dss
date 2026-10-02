@@ -20,6 +20,7 @@
  */
 package eu.europa.esig.dss.asic.xades.signature.asics;
 
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.xml.utils.DomUtils;
 import eu.europa.esig.dss.asic.common.ASiCContent;
 import eu.europa.esig.dss.asic.common.signature.AbstractASiCTestSignature;
@@ -135,6 +136,24 @@ public abstract class AbstractASiCSXAdESTestSignature
 			}
 			assertTrue(contentFileFound);
 		}
+	}
+
+	@Override
+	protected boolean digestAlgorithmSupported(DigestAlgorithm digestAlgorithm) {
+		return digestAlgorithm != null && digestAlgorithm.getUri() != null;
+	}
+
+	@Override
+	protected void checkCertificateValuesEncapsulation(DiagnosticData diagnosticData) {
+		SignatureLevel signatureFormat = getSignatureParameters().getSignatureLevel();
+		if (getSignatureParameters().isEn319132() &&
+				(SignatureLevel.XAdES_BASELINE_B == signatureFormat ||
+						SignatureLevel.XAdES_BASELINE_T == signatureFormat ||
+						SignatureLevel.XAdES_BASELINE_LT == signatureFormat ||
+						SignatureLevel.XAdES_BASELINE_LTA == signatureFormat)) {
+			super.checkCertificateValuesEncapsulation(diagnosticData);
+		}
+		// skip for not BASELINE profiles
 	}
 	
 }

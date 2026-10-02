@@ -97,6 +97,8 @@ class CAdESLevelBWithECDSATest extends AbstractCAdESTestSignature {
 
 		SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
 		assertEquals(EncryptionAlgorithm.ECDSA, signature.getEncryptionAlgorithm());
+		assertEquals(getSignatureParameters().getDigestAlgorithm(), signature.getDigestAlgorithm());
+		assertEquals(getSignatureParameters().getReferenceDigestAlgorithm(), signature.getMessageDigest().getDigestMethod());
 	}
 
 	@Override
