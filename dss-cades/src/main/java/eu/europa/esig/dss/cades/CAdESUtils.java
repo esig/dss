@@ -23,6 +23,7 @@ package eu.europa.esig.dss.cades;
 import eu.europa.esig.dss.cms.CMS;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EvidenceRecordIncorporationType;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.TimestampType;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
@@ -732,4 +733,28 @@ public final class CAdESUtils {
 		return referenceDigestAlgorithm != null ? referenceDigestAlgorithm : digestAlgorithm;
 	}
 
+    /**
+     * Return the digest algorithm to use for CAdES signed attributes.
+     * For most cases, it returns the digest algorithm from the provided parameters.
+     * For SLH-DSA algorithms based on SHAKE, it returns SHAKE128_256 or SHAKE256_512 based on the signature algorithm.
+     * See https://www.rfc-editor.org/info/rfc9814/#section-4-7.2.1
+     *
+     * @param parameters {@link CAdESSignatureParameters}
+     * @return {@link DigestAlgorithm}
+     */
+    public static DigestAlgorithm getSignedAttributeDigestAlgorithm(CAdESSignatureParameters parameters) {
+        if (parameters.getSignatureAlgorithm() != null) {
+            if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128S
+                || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128F) {
+                return DigestAlgorithm.SHAKE128_256;
+            } else if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_192S
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_192F
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_256S
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_256F) {
+                return DigestAlgorithm.SHAKE256_512;
+            }
+        }
+
+        return parameters.getDigestAlgorithm();
+    }
 }

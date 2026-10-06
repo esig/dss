@@ -567,7 +567,7 @@ public class CAdESLevelBaselineB {
 			return;
 		}
 
-		CAdESUtils.addSigningCertificateAttribute(signedAttributes, parameters.getDigestAlgorithm(), parameters.getSigningCertificate());
+		CAdESUtils.addSigningCertificateAttribute(signedAttributes, CAdESUtils.getSignedAttributeDigestAlgorithm(parameters), parameters.getSigningCertificate());
 	}
 
 	/**

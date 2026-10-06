@@ -68,7 +68,10 @@ public enum DigestAlgorithm implements OidAndUriBasedEnum {
 	/** SHAKE-128 */
 	SHAKE128("SHAKE-128", "SHAKE-128", "2.16.840.1.101.3.4.2.11", null, -18L),
 
-	/** SHAKE-256 */
+    /** SHAKE-128 + output 256bits */
+    SHAKE128_256("SHAKE128-256", "SHAKE128-256", "2.16.840.1.101.3.4.2.17", null, -44L),
+
+    /** SHAKE-256 */
 	SHAKE256("SHAKE-256", "SHAKE-256", "2.16.840.1.101.3.4.2.12", null),
 
 	/** SHAKE-256 + output 512bits */

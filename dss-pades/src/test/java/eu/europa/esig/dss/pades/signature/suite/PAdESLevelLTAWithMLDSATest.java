@@ -1,0 +1,92 @@
+package eu.europa.esig.dss.pades.signature.suite;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.stream.Stream;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import eu.europa.esig.dss.enumerations.Indication;
+import eu.europa.esig.dss.enumerations.SignatureLevel;
+import eu.europa.esig.dss.enumerations.SignaturePackaging;
+import eu.europa.esig.dss.model.DSSDocument;
+import eu.europa.esig.dss.model.InMemoryDocument;
+import eu.europa.esig.dss.pades.PAdESSignatureParameters;
+import eu.europa.esig.dss.pades.PAdESTimestampParameters;
+import eu.europa.esig.dss.pades.signature.PAdESService;
+import eu.europa.esig.dss.signature.DocumentSignatureService;
+import eu.europa.esig.dss.simplereport.SimpleReport;
+
+class PAdESLevelLTAWithMLDSATest extends AbstractPAdESTestSignature {
+
+    private DocumentSignatureService<PAdESSignatureParameters, PAdESTimestampParameters> service;
+    private PAdESSignatureParameters signatureParameters;
+    private DSSDocument documentToSign;
+
+    private String signingAlias;
+
+    private static Stream<Arguments> data() {
+        return Stream.of(
+                Arguments.of(ML_DSA_44_GOOD_USER),
+                Arguments.of(ML_DSA_65_GOOD_USER),
+                Arguments.of(ML_DSA_87_GOOD_USER)
+        );
+    }
+
+    @ParameterizedTest(name = "Sign with ML-DSA certificate with alias {0}")
+    @MethodSource("data")
+    void init(String signingAlias) throws Exception {
+        this.signingAlias = signingAlias;
+
+        documentToSign = new InMemoryDocument(getClass().getResourceAsStream("/sample.pdf"));
+
+        signatureParameters = new PAdESSignatureParameters();
+        signatureParameters.setSigningCertificate(getSigningCert());
+        signatureParameters.setCertificateChain(getCertificateChain());
+        signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
+        signatureParameters.setSignatureLevel(SignatureLevel.PAdES_BASELINE_LTA);
+        signatureParameters.setContentSize(42000);
+
+        service = new PAdESService(getCompleteCertificateVerifier());
+        // Fix signature size issue for timestamp before using PQC tsa
+        //service.setTspSource(getMLDSAGoodTsa());
+        service.setTspSource(getGoodTsa());
+
+        super.signAndVerify();
+    }
+
+    @Override
+    public void signAndVerify() {
+        // skip global test
+    }
+
+    @Override
+    protected DocumentSignatureService<PAdESSignatureParameters, PAdESTimestampParameters> getService() {
+        return service;
+    }
+
+    @Override
+    protected PAdESSignatureParameters getSignatureParameters() {
+        return signatureParameters;
+    }
+
+    @Override
+    protected DSSDocument getDocumentToSign() {
+        return documentToSign;
+    }
+
+    @Override
+    protected String getSigningAlias() {
+        return signingAlias;
+    }
+
+    @Override
+    protected void verifySimpleReport(SimpleReport simpleReport) {
+        super.verifySimpleReport(simpleReport);
+
+        // Uncomment this after fixing the check of the message digest
+        // assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+    }
+}

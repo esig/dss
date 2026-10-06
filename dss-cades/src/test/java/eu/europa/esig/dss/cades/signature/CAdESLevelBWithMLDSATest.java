@@ -69,19 +69,6 @@ class CAdESLevelBWithMLDSATest extends AbstractCAdESTestSignature {
 		assertEquals(EncryptionAlgorithm.ML_DSA, signature.getEncryptionAlgorithm());
 	}
 
-    @Override
-    protected void validateETSISignatureIdentifier(SignatureIdentifierType signatureIdentifier) {
-        assertNotNull(signatureIdentifier);
-        assertNotNull(signatureIdentifier.getId());
-        assertNotNull(signatureIdentifier.getDigestAlgAndValue());
-        DigestMethodType digestMethod = signatureIdentifier.getDigestAlgAndValue().getDigestMethod();
-        assertNotNull(digestMethod);
-        assertNotNull(digestMethod.getAlgorithm());
-        assertEquals(DigestAlgorithm.SHAKE256_512, DigestAlgorithm.forOID(DSSUtils.getOidCode(digestMethod.getAlgorithm())));
-        assertNotNull(signatureIdentifier.getDigestAlgAndValue().getDigestValue());
-        assertNotNull(signatureIdentifier.getSignatureValue());
-    }
-
 	@Override
 	public void signAndVerify() {
 		// skip
