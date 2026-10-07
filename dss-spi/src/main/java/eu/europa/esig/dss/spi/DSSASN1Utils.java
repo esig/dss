@@ -481,6 +481,10 @@ public final class DSSASN1Utils {
 			// Special case, requiring the parameter definition. BC handles only the signature algorithm properly.
 			ASN1ObjectIdentifier asn1OID = new ASN1ObjectIdentifier(DigestAlgorithm.SHAKE256_512.getOid());
 			return new AlgorithmIdentifier(asn1OID, new ASN1Integer(512));
+		} else if (DigestAlgorithm.SHAKE128_256 == digestAlgorithm) {
+			// Same special case as above
+			ASN1ObjectIdentifier asn1OID = new ASN1ObjectIdentifier(DigestAlgorithm.SHAKE128_256.getOid());
+			return new AlgorithmIdentifier(asn1OID, new ASN1Integer(256));
 		} else {
 			// General handling
 			return new DefaultDigestAlgorithmIdentifierFinder().find(digestAlgorithm.getOid());

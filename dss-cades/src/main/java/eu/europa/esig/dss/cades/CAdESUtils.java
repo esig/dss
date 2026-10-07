@@ -28,6 +28,7 @@ import eu.europa.esig.dss.enumerations.TimestampType;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.x509.CertificateToken;
+import eu.europa.esig.dss.signature.AbstractSignatureParameters;
 import eu.europa.esig.dss.signature.resources.InMemoryResourcesHandlerBuilder;
 import eu.europa.esig.dss.spi.DSSASN1Utils;
 import eu.europa.esig.dss.spi.DSSUtils;
@@ -739,10 +740,10 @@ public final class CAdESUtils {
      * For SLH-DSA algorithms based on SHAKE, it returns SHAKE128_256 or SHAKE256_512 based on the signature algorithm.
      * See https://www.rfc-editor.org/info/rfc9814/#section-4-7.2.1
      *
-     * @param parameters {@link CAdESSignatureParameters}
+     * @param parameters {@link AbstractSignatureParameters}
      * @return {@link DigestAlgorithm}
      */
-    public static DigestAlgorithm getSignedAttributeDigestAlgorithm(CAdESSignatureParameters parameters) {
+    public static DigestAlgorithm getSignedAttributeDigestAlgorithm(AbstractSignatureParameters<?> parameters) {
         if (parameters.getSignatureAlgorithm() != null) {
             if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128S
                 || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128F) {

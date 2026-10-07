@@ -131,7 +131,14 @@ public abstract class AbstractCAdESTestSignature extends AbstractPkiFactoryTestD
 					assertNotNull(asn1Integer.getValue());
 					assertEquals(512, asn1Integer.getValue().intValue());
 
-				} else if (digestAlgosWithParameter().contains(digestAlgorithm)) {
+				} else if (DigestAlgorithm.SHAKE128_256 == digestAlgorithm) {
+                    // SHAKE128_256 is a special case, requiring the 256 bit value within the parameter definition
+                    ASN1Integer asn1Integer = ASN1Integer.getInstance(asn1Sequence.getObjectAt(1));
+                    assertNotNull(asn1Integer);
+                    assertNotNull(asn1Integer.getValue());
+                    assertEquals(256, asn1Integer.getValue().intValue());
+
+                } else if (digestAlgosWithParameter().contains(digestAlgorithm)) {
 					assertInstanceOf(DERNull.class, asn1Sequence.getObjectAt(1));
 				}
 
@@ -149,7 +156,7 @@ public abstract class AbstractCAdESTestSignature extends AbstractPkiFactoryTestD
 		// NOTE: SHA-1 and RIPEMD may be defined with NULL parameter present or omitted.
 		// On 14/07/2025 BC includes the NULL for them, thus we enforce it too and will detect possible changes.
 		return Arrays.asList(DigestAlgorithm.SHA1, DigestAlgorithm.MD2, DigestAlgorithm.MD5, DigestAlgorithm.RIPEMD160,
-				DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHAKE256_512);
+				DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHAKE128_256);
 	}
 
 	protected void checkSignedAttributesOrder(byte[] encoded) {

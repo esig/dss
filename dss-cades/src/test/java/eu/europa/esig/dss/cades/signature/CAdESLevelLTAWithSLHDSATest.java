@@ -66,10 +66,11 @@ class CAdESLevelLTAWithSLHDSATest extends AbstractCAdESTestSignature {
 		signatureParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_LTA);
 
 		service = new CAdESService(getCompleteCertificateVerifier());
+
         if (isSLHDSASHAKE) {
-            service.setTspSource(getSLHDSASHA2GoodTsa());
-        } else {
             service.setTspSource(getSLHDSASHAKEGoodTsa());
+        } else {
+            service.setTspSource(getSLHDSASHA2GoodTsa());
         }
 
 		super.signAndVerify();

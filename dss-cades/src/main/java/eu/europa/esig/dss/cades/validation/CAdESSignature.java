@@ -810,6 +810,10 @@ public class CAdESSignature extends DefaultAdvancedSignature {
 		if (Utils.isCollectionNotEmpty(messageDigestAlgorithms)) {
 			// try to match with found digest algorithm(s)
 			for (DigestAlgorithm digestAlgorithm : messageDigestAlgorithms) {
+                if ((DigestAlgorithm.SHAKE128.equals(digestAlgorithm) && messageDigestAlgorithms.contains(DigestAlgorithm.SHAKE128_256))
+                    ||(DigestAlgorithm.SHAKE256.equals(digestAlgorithm) && messageDigestAlgorithms.contains(DigestAlgorithm.SHAKE256_512))) {
+                    continue;
+                }
 				try {
 					byte[] base64Digest = DSSUtils.digest(digestAlgorithm, originalDocument);
 					if (Arrays.equals(messageDigest.getValue(), base64Digest)) {

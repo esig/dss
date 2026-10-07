@@ -471,10 +471,14 @@ public abstract class AbstractPkiFactoryTestSignature<SP extends SerializableSig
                 } else {
 					expectedDigestAlgorithm = signatureParameters.getReferenceDigestAlgorithm();
 					if (expectedDigestAlgorithm == null) {
-						expectedDigestAlgorithm = getSignatureParameters().getDigestAlgorithm();
-						if (!digestAlgorithmSupported(expectedDigestAlgorithm)) {
-							expectedDigestAlgorithm = defaultDigestAlgortihm();
-						}
+                        if (DigestMatcherType.MESSAGE_DIGEST.equals(xmlDigestMatcher.getType())) {
+                            expectedDigestAlgorithm = getMessageDigestDigestAlgorithm(getSignatureParameters());
+                        } else {
+                            expectedDigestAlgorithm = getSignatureParameters().getDigestAlgorithm();
+                            if (!digestAlgorithmSupported(expectedDigestAlgorithm)) {
+                                expectedDigestAlgorithm = defaultDigestAlgortihm();
+                            }
+                        }
 					}
                 }
 				assertEquals(expectedDigestAlgorithm, xmlDigestMatcher.getDigestMethod());
@@ -490,10 +494,26 @@ public abstract class AbstractPkiFactoryTestSignature<SP extends SerializableSig
 		return DigestAlgorithm.SHA512;
 	}
 
+    protected DigestAlgorithm getMessageDigestDigestAlgorithm(SerializableSignatureParameters parameters) {
+        if (parameters.getSignatureAlgorithm() != null) {
+            if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128S
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128F) {
+                return DigestAlgorithm.SHAKE128_256;
+            } else if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_192S
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_192F
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_256S
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_256F) {
+                return DigestAlgorithm.SHAKE256_512;
+            }
+        }
+
+        return parameters.getDigestAlgorithm();
+    }
+
 	@Override
 	protected void checkSignaturePolicyIdentifier(DiagnosticData diagnosticData) {
 		super.checkSignaturePolicyIdentifier(diagnosticData);
-		
+
 		Policy signaturePolicy = getSignatureParameters().bLevel().getSignaturePolicy();
 		if (signaturePolicy != null) {
 			SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
