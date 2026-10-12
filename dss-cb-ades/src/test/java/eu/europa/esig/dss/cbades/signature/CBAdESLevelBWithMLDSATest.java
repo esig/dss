@@ -6,6 +6,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -42,6 +43,8 @@ class CBAdESLevelBWithMLDSATest extends AbstractCBAdESTestSignature {
         signatureParameters.setCertificateChain(getCertificateChain());
         signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
         signatureParameters.setSignatureLevel(SignatureLevel.CB_AdES_BASELINE_B);
+        signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA512);
 
         service = new CBAdESService(getOfflineCertificateVerifier());
 

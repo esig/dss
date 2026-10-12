@@ -197,7 +197,7 @@ public class CMSForCAdESBuilderHelper {
         return initCMSSignerInfoGeneratorBuilder()
                 .setSigningCertificate(signatureParameters.getSigningCertificate())
                 .setDigestAlgorithm(CAdESUtils.getReferenceDigestAlgorithmOrDefault(
-                        CAdESUtils.getSignedAttributeDigestAlgorithm(signatureParameters), signatureParameters.getReferenceDigestAlgorithm()))
+                        signatureParameters.getDigestAlgorithm(), signatureParameters.getReferenceDigestAlgorithm()))
                 .setSignedAttributes(signedAttributes)
                 .setUnsignedAttributes(unsignedAttributes);
     }

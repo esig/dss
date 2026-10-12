@@ -1,14 +1,12 @@
 package eu.europa.esig.dss.pades.signature.suite;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import java.util.stream.Stream;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import eu.europa.esig.dss.enumerations.Indication;
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -47,12 +45,14 @@ class PAdESLevelLTAWithMLDSATest extends AbstractPAdESTestSignature {
         signatureParameters.setCertificateChain(getCertificateChain());
         signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
         signatureParameters.setSignatureLevel(SignatureLevel.PAdES_BASELINE_LTA);
+        signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA512);
+
         signatureParameters.setContentSize(42000);
+        signatureParameters.getArchiveTimestampParameters().setContentSize(22000);
 
         service = new PAdESService(getCompleteCertificateVerifier());
-        // Fix signature size issue for timestamp before using PQC tsa
-        //service.setTspSource(getMLDSAGoodTsa());
-        service.setTspSource(getGoodTsa());
+        service.setTspSource(getMLDSAGoodTsa());
 
         super.signAndVerify();
     }

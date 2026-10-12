@@ -161,7 +161,6 @@ public abstract class AbstractSignatureParameters<TP extends SerializableTimesta
 
         if (EncryptionAlgorithm.ML_DSA == getEncryptionAlgorithm() || EncryptionAlgorithm.SLH_DSA == getEncryptionAlgorithm()) {
             SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.forKey(signingCertificate.getPublicKey());
-            setDigestAlgorithm(signatureAlgorithm.getDigestAlgorithm());
             setSignatureAlgorithm(signatureAlgorithm);
         }
 	}

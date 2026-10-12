@@ -206,14 +206,14 @@ public abstract class AbstractSerializableSignatureParameters<TP extends Seriali
 
 	/**
 	 * Set the digest algorithm
-	 * 
+	 *
 	 * @param digestAlgorithm
 	 *            the digest algorithm to set
 	 */
 	public void setDigestAlgorithm(final DigestAlgorithm digestAlgorithm) {
 		Objects.requireNonNull(digestAlgorithm, "DigestAlgorithm cannot be null!");
 		this.digestAlgorithm = digestAlgorithm;
-		if (this.encryptionAlgorithm != null) {
+		if (this.encryptionAlgorithm != null && this.encryptionAlgorithm != EncryptionAlgorithm.SLH_DSA && this.encryptionAlgorithm != EncryptionAlgorithm.ML_DSA) {
 			signatureAlgorithm = SignatureAlgorithm.getAlgorithm(this.encryptionAlgorithm, this.digestAlgorithm);
 		}
 	}

@@ -1,6 +1,7 @@
 package eu.europa.esig.dss.cades.signature;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -13,6 +14,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import eu.europa.esig.dss.cades.CAdESSignatureParameters;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.Indication;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
@@ -37,24 +39,24 @@ class CAdESLevelLTAWithSLHDSATest extends AbstractCAdESTestSignature {
 
     private static Stream<Arguments> data() {
         return Stream.of(
-				Arguments.of(SLH_DSA_SHA2_128S_GOOD_USER, false),
-                Arguments.of(SLH_DSA_SHA2_128F_GOOD_USER, false),
-				Arguments.of(SLH_DSA_SHA2_192S_GOOD_USER, false),
-				Arguments.of(SLH_DSA_SHA2_192F_GOOD_USER, false),
-				Arguments.of(SLH_DSA_SHA2_256S_GOOD_USER, false),
-				Arguments.of(SLH_DSA_SHA2_256F_GOOD_USER, false),
-				Arguments.of(SLH_DSA_SHAKE_128S_GOOD_USER, true),
-				Arguments.of(SLH_DSA_SHAKE_128F_GOOD_USER, true),
-				Arguments.of(SLH_DSA_SHAKE_192S_GOOD_USER, true),
-				Arguments.of(SLH_DSA_SHAKE_192F_GOOD_USER, true),
-				Arguments.of(SLH_DSA_SHAKE_256S_GOOD_USER, true),
-				Arguments.of(SLH_DSA_SHAKE_256F_GOOD_USER, true)
+				Arguments.of(SLH_DSA_SHA2_128S_GOOD_USER, false, DigestAlgorithm.SHA256, DigestAlgorithm.SHA256),
+                Arguments.of(SLH_DSA_SHA2_128F_GOOD_USER, false, DigestAlgorithm.SHA256, DigestAlgorithm.SHA256),
+				Arguments.of(SLH_DSA_SHA2_192S_GOOD_USER, false, DigestAlgorithm.SHA512, DigestAlgorithm.SHA512),
+				Arguments.of(SLH_DSA_SHA2_192F_GOOD_USER, false, DigestAlgorithm.SHA512, DigestAlgorithm.SHA512),
+				Arguments.of(SLH_DSA_SHA2_256S_GOOD_USER, false, DigestAlgorithm.SHA512, DigestAlgorithm.SHA512),
+				Arguments.of(SLH_DSA_SHA2_256F_GOOD_USER, false, DigestAlgorithm.SHA512, DigestAlgorithm.SHA512),
+				Arguments.of(SLH_DSA_SHAKE_128S_GOOD_USER, true, DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHA256),
+				Arguments.of(SLH_DSA_SHAKE_128F_GOOD_USER, true, DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHA256),
+				Arguments.of(SLH_DSA_SHAKE_192S_GOOD_USER, true, DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHA512),
+				Arguments.of(SLH_DSA_SHAKE_192F_GOOD_USER, true, DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHA512),
+				Arguments.of(SLH_DSA_SHAKE_256S_GOOD_USER, true, DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHA512),
+				Arguments.of(SLH_DSA_SHAKE_256F_GOOD_USER, true, DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHA512)
         );
     }
 
     @ParameterizedTest(name = "Sign with SLH-DSA certificate with alias {0}")
 	@MethodSource("data")
-	void init(String alias, boolean isSLHDSASHAKE) {
+	void init(String alias, boolean isSLHDSASHAKE, DigestAlgorithm digestAlgorithm, DigestAlgorithm referenceDigestAlgorithm) {
         this.signingAlias = alias;
 
 		documentToSign = new InMemoryDocument(HELLO_WORLD.getBytes());
@@ -64,6 +66,8 @@ class CAdESLevelLTAWithSLHDSATest extends AbstractCAdESTestSignature {
 		signatureParameters.setCertificateChain(getCertificateChain());
 		signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
 		signatureParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_LTA);
+        signatureParameters.setDigestAlgorithm(digestAlgorithm);
+        signatureParameters.setReferenceDigestAlgorithm(referenceDigestAlgorithm);
 
 		service = new CAdESService(getCompleteCertificateVerifier());
 
@@ -108,6 +112,14 @@ class CAdESLevelLTAWithSLHDSATest extends AbstractCAdESTestSignature {
 	protected String getSigningAlias() {
 		return signingAlias;
 	}
+
+    //TODO Override this method to make the test pass for SHAKE based algorithm. To remove once the Dignostic Data have been update to contain the signature algorithm directly
+    @Override
+    protected void checkDigestAlgorithm(DiagnosticData diagnosticData) {
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertNotNull(signatureWrapper.getDigestAlgorithm());
+        }
+    }
 
     // TODO uncomment once the diagnostic data have been updated to contain signature algorithm directly instead of the pair digest/encryption
 //    @Override

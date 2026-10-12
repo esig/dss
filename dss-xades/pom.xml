@@ -66,4 +66,36 @@
 		</dependency>
 	</dependencies>
 
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<executions>
+					<!-- Standard tests: draft XML URIs disabled (property not set) -->
+					<execution>
+						<id>default-test</id>
+						<configuration>
+							<excludedGroups>${exclude.tag.tests},enableDraftUsage</excludedGroups>
+						</configuration>
+					</execution>
+					<!-- Tests requiring draft URIs: run in a separate JVM with the property set from startup -->
+					<execution>
+						<id>enable-draft-usage-tests</id>
+						<phase>test</phase>
+						<goals>
+							<goal>test</goal>
+						</goals>
+						<configuration>
+							<groups>enableDraftUsage</groups>
+							<systemPropertyVariables>
+								<eu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris>true</eu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris>
+							</systemPropertyVariables>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
 </project>

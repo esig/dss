@@ -472,25 +472,27 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         xmlAlgorithms.put("http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160", HMAC_RIPEMD160);
         // Following end.
 
-        // TODO From a draft but not present in the standard at the moment
-        // https://www.ietf.org/archive/id/draft-eastlake-rfc9231bis-xmlsec-uris-09.html#name-ml-dsa
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44", ML_DSA_44);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65", ML_DSA_65);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87", ML_DSA_87);
+        if (Boolean.getBoolean("eu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris")) {
+            // TODO From a draft but not present in the standard at the moment
+            // https://www.ietf.org/archive/id/draft-eastlake-rfc9231bis-xmlsec-uris-09.html#name-ml-dsa
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44", ML_DSA_44);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65", ML_DSA_65);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87", ML_DSA_87);
 
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s", SLH_DSA_SHA2_128S);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f", SLH_DSA_SHA2_128F);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s", SLH_DSA_SHA2_192S);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f", SLH_DSA_SHA2_192F);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s", SLH_DSA_SHA2_256S);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f", SLH_DSA_SHA2_256F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s", SLH_DSA_SHA2_128S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f", SLH_DSA_SHA2_128F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s", SLH_DSA_SHA2_192S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f", SLH_DSA_SHA2_192F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s", SLH_DSA_SHA2_256S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f", SLH_DSA_SHA2_256F);
 
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s", SLH_DSA_SHAKE_128S);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f", SLH_DSA_SHAKE_128F);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s", SLH_DSA_SHAKE_192S);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f", SLH_DSA_SHAKE_192F);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s", SLH_DSA_SHAKE_256S);
-        xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f", SLH_DSA_SHAKE_256F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s", SLH_DSA_SHAKE_128S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f", SLH_DSA_SHAKE_128F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s", SLH_DSA_SHAKE_192S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f", SLH_DSA_SHAKE_192F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s", SLH_DSA_SHAKE_256S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f", SLH_DSA_SHAKE_256F);
+        }
 
         return xmlAlgorithms;
     }

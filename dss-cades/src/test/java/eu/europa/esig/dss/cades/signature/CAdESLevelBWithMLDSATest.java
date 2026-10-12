@@ -55,6 +55,8 @@ class CAdESLevelBWithMLDSATest extends AbstractCAdESTestSignature {
 		signatureParameters.setCertificateChain(getCertificateChain());
 		signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
 		signatureParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_B);
+        signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA512);
 
 		service = new CAdESService(getOfflineCertificateVerifier());
 

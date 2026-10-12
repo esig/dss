@@ -12,6 +12,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import eu.europa.esig.dss.cades.CAdESSignatureParameters;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.Indication;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
@@ -52,6 +53,8 @@ class CAdESLevelLTAWithMLDSATest extends AbstractCAdESTestSignature {
 		signatureParameters.setCertificateChain(getCertificateChain());
 		signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
 		signatureParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_LTA);
+        signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA512);
 
 		service = new CAdESService(getCompleteCertificateVerifier());
         service.setTspSource(getMLDSAGoodTsa());

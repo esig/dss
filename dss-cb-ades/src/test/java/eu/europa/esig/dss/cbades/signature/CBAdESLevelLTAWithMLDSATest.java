@@ -51,6 +51,8 @@ class CBAdESLevelLTAWithMLDSATest extends AbstractCBAdESTestSignature {
         signatureParameters.setCertificateChain(getCertificateChain());
         signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
         signatureParameters.setSignatureLevel(SignatureLevel.CB_AdES_BASELINE_LTA);
+        signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA512);
 
         service = new CBAdESService(getCompleteCertificateVerifier());
         service.setTspSource(getMLDSAGoodTsa());

@@ -733,29 +733,4 @@ public final class CAdESUtils {
 			DigestAlgorithm digestAlgorithm, DigestAlgorithm referenceDigestAlgorithm) {
 		return referenceDigestAlgorithm != null ? referenceDigestAlgorithm : digestAlgorithm;
 	}
-
-    /**
-     * Return the digest algorithm to use for CAdES signed attributes.
-     * For most cases, it returns the digest algorithm from the provided parameters.
-     * For SLH-DSA algorithms based on SHAKE, it returns SHAKE128_256 or SHAKE256_512 based on the signature algorithm.
-     * See https://www.rfc-editor.org/info/rfc9814/#section-4-7.2.1
-     *
-     * @param parameters {@link AbstractSignatureParameters}
-     * @return {@link DigestAlgorithm}
-     */
-    public static DigestAlgorithm getSignedAttributeDigestAlgorithm(AbstractSignatureParameters<?> parameters) {
-        if (parameters.getSignatureAlgorithm() != null) {
-            if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128S
-                || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128F) {
-                return DigestAlgorithm.SHAKE128_256;
-            } else if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_192S
-                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_192F
-                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_256S
-                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_256F) {
-                return DigestAlgorithm.SHAKE256_512;
-            }
-        }
-
-        return parameters.getDigestAlgorithm();
-    }
 }
