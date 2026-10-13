@@ -10,6 +10,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.SigDMechanism;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
@@ -21,6 +22,10 @@ import eu.europa.esig.dss.signature.DocumentSignatureService;
 
 @Tag("slow")
 class JAdESLevelBDetachedWithSLHDSATest extends AbstractJAdESTestSignature {
+
+    static {
+        System.setProperty("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus", "true");
+    }
 
 	private DocumentSignatureService<JAdESSignatureParameters, JAdESTimestampParameters> service;
 	private JAdESSignatureParameters signatureParameters;
@@ -49,6 +54,8 @@ class JAdESLevelBDetachedWithSLHDSATest extends AbstractJAdESTestSignature {
 		signatureParameters.setSignaturePackaging(SignaturePackaging.DETACHED);
 		signatureParameters.setSignatureLevel(SignatureLevel.JAdES_BASELINE_B);
         signatureParameters.setSigDMechanism(sigDMechanism);
+        signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHA256);
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA256);
 
 		service = new JAdESService(getOfflineCertificateVerifier());
 

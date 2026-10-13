@@ -122,18 +122,22 @@ public class JAdESSignature extends DefaultAdvancedSignature {
 		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MLDSA44Algorithm());
 		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MLDSA65Algorithm());
 		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MLDSA87Algorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2128SAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2128FAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2192SAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2192FAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2256SAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2256FAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake128SAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake128FAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake192SAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake192FAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake256SAlgorithm());
-		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake256FAlgorithm());
+
+        // SLH-DSA not supported by default
+        if (Boolean.getBoolean("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus")) {
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2128SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2128FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2192SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2192FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2256SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2256FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake128SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake128FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake192SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake192FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake256SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake256FAlgorithm());
+        }
     }
 
 	/**

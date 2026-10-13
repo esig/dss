@@ -798,10 +798,13 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         jsonWebAlgorithms.put("ML-DSA-65", ML_DSA_65);
         jsonWebAlgorithms.put("ML-DSA-87", ML_DSA_87);
 
-        // TODO from this https://www.ietf.org/archive/id/draft-ietf-cose-sphincs-plus-10.html#name-the-slh-dsa-algorithm-famil
-        // This is still a draft and only proposed values for these 2
-        jsonWebAlgorithms.put("SLH-DSA-SHA2-128s", SLH_DSA_SHA2_128S);
-        jsonWebAlgorithms.put("SLH-DSA-SHAKE-128s", SLH_DSA_SHAKE_128S);
+
+        if (Boolean.getBoolean("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus")) {
+            // TODO from this https://www.ietf.org/archive/id/draft-ietf-cose-sphincs-plus-10.html#name-the-slh-dsa-algorithm-famil
+            // This is still a draft and only proposed values for these 2
+            jsonWebAlgorithms.put("SLH-DSA-SHA2-128s", SLH_DSA_SHA2_128S);
+            jsonWebAlgorithms.put("SLH-DSA-SHAKE-128s", SLH_DSA_SHAKE_128S);
+        }
 
         return jsonWebAlgorithms;
     }

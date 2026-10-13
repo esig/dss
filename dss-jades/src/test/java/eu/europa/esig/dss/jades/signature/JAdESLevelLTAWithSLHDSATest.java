@@ -8,6 +8,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.JWSSerializationType;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
@@ -20,6 +21,10 @@ import eu.europa.esig.dss.signature.DocumentSignatureService;
 @Tag("slow")
 class JAdESLevelLTAWithSLHDSATest extends AbstractJAdESTestSignature {
 
+    static {
+        System.setProperty("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus", "true");
+    }
+
 	private DocumentSignatureService<JAdESSignatureParameters, JAdESTimestampParameters> service;
 	private JAdESSignatureParameters signatureParameters;
 	private DSSDocument documentToSign;
@@ -29,14 +34,14 @@ class JAdESLevelLTAWithSLHDSATest extends AbstractJAdESTestSignature {
     private static Stream<Arguments> data() {
         // TODO add other algorithms when supported
         return Stream.of(
-                Arguments.of(SLH_DSA_SHA2_128S_GOOD_USER, false),
-                Arguments.of(SLH_DSA_SHAKE_128S_GOOD_USER, true)
+                Arguments.of(SLH_DSA_SHA2_128S_GOOD_USER, false, DigestAlgorithm.SHA256, DigestAlgorithm.SHA256),
+                Arguments.of(SLH_DSA_SHAKE_128S_GOOD_USER, true, DigestAlgorithm.SHAKE256_512, DigestAlgorithm.SHA256)
         );
     }
 
     @ParameterizedTest(name = "Sign with SLH-DSA certificate with alias {0}")
 	@MethodSource("data")
-	void init(String signingAlias, boolean isSLHDSASHAKE) {
+	void init(String signingAlias, boolean isSLHDSASHAKE, DigestAlgorithm digestAlgorithm, DigestAlgorithm referenceDigestAlgorithm) {
 		this.signingAlias = signingAlias;
 
 		documentToSign = new FileDocument(new File("src/test/resources/sample.json"));
@@ -47,6 +52,8 @@ class JAdESLevelLTAWithSLHDSATest extends AbstractJAdESTestSignature {
 		signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
 		signatureParameters.setSignatureLevel(SignatureLevel.JAdES_BASELINE_LTA);
         signatureParameters.setJwsSerializationType(JWSSerializationType.JSON_SERIALIZATION);
+        signatureParameters.setDigestAlgorithm(digestAlgorithm);
+        signatureParameters.setReferenceDigestAlgorithm(referenceDigestAlgorithm);
 
 		service = new JAdESService(getCompleteCertificateVerifier());
         if (isSLHDSASHAKE) {
