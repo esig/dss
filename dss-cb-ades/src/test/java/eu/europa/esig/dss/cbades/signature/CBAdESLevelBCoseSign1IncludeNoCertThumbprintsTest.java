@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class CBAdESLevelBIncludeNoCertThumbprintsTest extends AbstractCBAdESTestSignature {
+class CBAdESLevelBCoseSign1IncludeNoCertThumbprintsTest extends AbstractCBAdESTestSignature {
 
     private CBAdESService service;
     private DSSDocument documentToSign;
@@ -46,6 +46,7 @@ class CBAdESLevelBIncludeNoCertThumbprintsTest extends AbstractCBAdESTestSignatu
         signatureParameters.setSignatureLevel(SignatureLevel.CB_AdES_BASELINE_B);
         signatureParameters.setCoseStructureType(COSEStructureType.COSE_SIGN1);
         signatureParameters.setCertificateThumbprints(CertificateThumbprints.NONE);
+        signatureParameters.setIncludeKeyIdentifier(false);
     }
 
     @Override
@@ -70,6 +71,9 @@ class CBAdESLevelBIncludeNoCertThumbprintsTest extends AbstractCBAdESTestSignatu
         assertNotNull(x5chain);
         assertTrue(x5chain.isArray());
         assertEquals(2, x5chain.size());
+
+        CBORValue kid = protectedHeader.getHeader(COSEHeaderParameter.KID.cbor());
+        assertNull(kid);
     }
 
     @Override
