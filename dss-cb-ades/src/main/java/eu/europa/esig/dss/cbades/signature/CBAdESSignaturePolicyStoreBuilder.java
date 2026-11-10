@@ -202,8 +202,6 @@ public class CBAdESSignaturePolicyStoreBuilder extends CBAdESExtensionBuilder {
 
     private void assertConfigurationValid(SignaturePolicyStore signaturePolicyStore) {
         Objects.requireNonNull(signaturePolicyStore, "SignaturePolicyStore must be provided");
-        Objects.requireNonNull(signaturePolicyStore.getSpDocSpecification(), "SpDocSpecification must be provided");
-        Objects.requireNonNull(signaturePolicyStore.getSpDocSpecification().getId(), "ID (OID or URI) for SpDocSpecification must be provided");
 
         boolean signaturePolicyContentPresent = signaturePolicyStore.getSignaturePolicyContent() != null;
         boolean sigPolDocLocalURIPresent = signaturePolicyStore.getSigPolDocLocalURI() != null;
