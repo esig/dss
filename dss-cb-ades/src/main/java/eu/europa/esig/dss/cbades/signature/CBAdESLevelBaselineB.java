@@ -519,7 +519,7 @@ public class CBAdESLevelBaselineB {
         CBORValue.CBORMapEditor srAtsParamsMap = CBOR.map();
 
         // TODO : certified are not supported
-        // srAtsParams.put(COSEConstraints.CERTIFIED, certifiedList);
+        // srAtsParamsMap.put(COSEHeaderParameter.SR_ATS_CERTIFIED_ATTRS.cbor(), x509AttrCerts, otherAttrCerts);
 
         List<String> signedAssertions = parameters.bLevel().getSignedAssertions();
         if (Utils.isCollectionNotEmpty(signedAssertions)) {
@@ -535,6 +535,25 @@ public class CBAdESLevelBaselineB {
         if (srAtsParams.size() != 0) {
             addHeader(COSEHeaderParameter.SR_ATS.cbor(), srAtsParams);
         }
+    }
+
+    private CBORValue getCertifiedAttrs(List<byte[]> x509AttrCerts, List<byte[]> otherAttrCerts) {
+        CBORValue.CBORArrayEditor certifiedAttrs = CBOR.array();
+        if (Utils.isCollectionNotEmpty(x509AttrCerts)) {
+            for (byte[] attrCert : x509AttrCerts) {
+                certifiedAttrs.add(CBOR.map()
+                        .put(COSEHeaderParameter.CERTIFIED_ATTR_X509_ATTR_CERT.cbor(), CBAdESUtils.getPKIObject(attrCert))
+                        .value());
+            }
+        }
+        if (Utils.isCollectionNotEmpty(otherAttrCerts)) {
+            for (byte[] attrCert : otherAttrCerts) {
+                certifiedAttrs.add(CBOR.map()
+                        .put(COSEHeaderParameter.CERTIFIED_ATTR_OTHER_ATTR_CERT.cbor(), CBAdESUtils.getPKIObject(attrCert))
+                        .value());
+            }
+        }
+        return certifiedAttrs.value();
     }
 
     private CBORValue getAttrArrays(List<String> values) {

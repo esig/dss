@@ -665,4 +665,36 @@ public class CBAdESUtils {
         return CBAdESSchemaUtils.getInstance().validateAgainstSchema(coseStructure.toCBORValue(), CBAdESSchemaUtils.COSE_MESSAGES);
     }
 
+    /**
+     * Builds the "5.4.2 The pkiOb data type" for the given token binaries.
+     * When used, encoding and specRef properties are absent in the generated CBOR value.
+     *
+     * @param encoded byte array containing an encoded token binaries
+     * @return {@link CBORValue} representing a 'pkiOb'
+     */
+    public static CBORValue getPKIObject(byte[] encoded) {
+        return getPKIObject(encoded, null, null);
+    }
+
+    /**
+     * Builds the "5.4.2 The pkiOb data type" for the given token binaries, encoding and specRef
+     *
+     * @param encoded byte array containing an encoded token binaries
+     * @param encoding {@link String} an URI identifying the encoding
+     * @param specRef {@link String} an URI identifying the specification of the encapsulated PKI object
+     * @return {@link CBORValue} representing a 'pkiOb'
+     */
+    public static CBORValue getPKIObject(byte[] encoded, String encoding, String specRef) {
+        Objects.requireNonNull(encoded, "Encoded token cannot be null!");
+        CBORValue.CBORMapEditor pkiOb = CBOR.map()
+                .put(COSEHeaderParameter.PKI_OB_VAL.cbor(), CBOR.bytes(encoded));
+        if (Utils.isStringNotEmpty(encoding)) {
+            pkiOb.put(COSEHeaderParameter.PKI_OB_ENCODING, CBORTags.uri(encoding));
+        }
+        if (Utils.isStringNotEmpty(specRef)) {
+            pkiOb.put(COSEHeaderParameter.PKI_OB_SPEC_REF, CBORTags.uri(specRef));
+        }
+        return pkiOb.value();
+    }
+
 }

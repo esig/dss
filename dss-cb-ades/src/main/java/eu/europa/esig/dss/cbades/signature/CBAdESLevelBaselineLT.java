@@ -22,6 +22,7 @@ package eu.europa.esig.dss.cbades.signature;
 
 import eu.europa.ec.digit.cddl4j.cbor.CBOR;
 import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
+import eu.europa.esig.dss.cbades.CBAdESUtils;
 import eu.europa.esig.dss.cbades.COSEHeaderParameter;
 import eu.europa.esig.dss.cbades.validation.CBAdESSignature;
 import eu.europa.esig.dss.cbades.validation.CBAdESUHeaders;
@@ -164,9 +165,7 @@ public class CBAdESLevelBaselineLT extends CBAdESLevelBaselineT {
     }
 
     private CBORValue getPkiOb(Token token) {
-        return CBOR.map()
-                .put(COSEHeaderParameter.PKI_OB_VAL.cbor(), CBOR.bytes(token.getEncoded()))
-                .value();
+        return CBAdESUtils.getPKIObject(token.getEncoded());
     }
 
     /**
