@@ -169,6 +169,8 @@ ETSI_Signed_Headers = (
     ? sigD_l ^=> sigD ;Detached COSE Payload reference data
 )
 
+x5chain = bstr / [ 2*certs: bstr ]
+
 x5ts = [2*x5t: COSE_CertHash]
 
 srCms = [+SrCm]
@@ -223,7 +225,7 @@ SigPQual = {
      ? 2 ^=> SpUserNotice//  ;spUserNotice: Info displayed when signature is validated
      ? 3 ^=> SpDSpec //   ;spDSpec: identifier of the technical specification that defines
                         ;the syntax used for producing the signature policy document
-    *label => value   ;otherQuals: extension point for qualifiers not specified in
+    *label => values   ;otherQuals: extension point for qualifiers not specified in
                       ;the present document. Reminder: label is defined in clause 5.2.5
                       ; either as an uint or a tstr, and value is defined as any.
 }
@@ -436,13 +438,6 @@ COSE_Countersignature = COSE_Signature
 
 COSE_Countersignature0 = bstr
 
-
-; RFC 8392 CWT
-
-iat_header = (
-  ? 6 => COSE_Countersignature0
-)
-
 ; RFC 9597 CWT : Claims in COSE Headers
 
 CWT-Claims = {
@@ -452,7 +447,7 @@ CWT-Claims = {
  ? 4 ^=> int / float, ; exp
  ? 5 ^=> int / float, ; nbf
  ? 6 ^=> int / float, ; iat
- ? 7 ^=> bstr, ; jti
+ ? 7 ^=> bstr, ; cti
  * Claim-Label => any
 }
 
