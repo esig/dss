@@ -578,6 +578,19 @@ public final class Utils {
 	}
 
 	/**
+	 * Creates an InputStream which limits the amount of bytes which may be read.
+	 * Use negative value to provide no limit (e.g. -1)
+	 *
+	 * @param is {@link InputStream} to read
+	 * @param limit the maximum number of bytes to be read
+	 * @return {@link InputStream} which limits the maximum number of bytes which can be read
+	 * @throws IOException if an error occurs on InputStream reading or the stream reached the defined limit.
+	 */
+	public static InputStream limitInputStream(InputStream is, long limit) throws IOException {
+		return impl.limitInputStream(is, limit);
+	}
+
+	/**
 	 * Cleans the directory
 	 *
 	 * @param directory {@link File}

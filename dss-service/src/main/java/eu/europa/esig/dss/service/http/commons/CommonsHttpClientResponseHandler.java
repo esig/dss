@@ -42,11 +42,20 @@ import java.util.List;
  */
 public class CommonsHttpClientResponseHandler implements HttpClientResponseHandler<byte[]> {
 
+    /** Default maximum input size value */
+    private static final long DEFAULT_MAX_INPUT_SIZE = 10 * 1024 * 1024; // 10 MB
+
     /** The list of accepted statuses for a successful connection */
     private static final List<Integer> ACCEPTED_HTTP_STATUS = Collections.singletonList(HttpStatus.SC_OK);
 
     /** Defines the accepted HTTP statuses */
     private List<Integer> acceptedHttpStatuses = ACCEPTED_HTTP_STATUS;
+
+    /**
+     * Max inputStream size
+     * Default : 10 MB
+     */
+    private long maxInputSize = DEFAULT_MAX_INPUT_SIZE;
 
     /**
      * Default constructor to instantiate the {@code CommonsHttpClientResponseHandler}
@@ -73,6 +82,26 @@ public class CommonsHttpClientResponseHandler implements HttpClientResponseHandl
      */
     public void setAcceptedHttpStatuses(List<Integer> acceptedHttpStatuses) {
         this.acceptedHttpStatuses = acceptedHttpStatuses;
+    }
+
+    /**
+     * Gets the maximum InputStream size
+     *
+     * @return maximum InputStream size
+     */
+    public long getMaxInputSize() {
+        return maxInputSize;
+    }
+
+    /**
+     * Sets the maximum InputStream size
+     * Negative value may be used to define no limit (e.g. -1)
+     * Default : 10 MB
+     *
+     * @param maxInputSize maximum InputStream size
+     */
+    public void setMaxInputSize(long maxInputSize) {
+        this.maxInputSize = maxInputSize;
     }
 
     @Override
@@ -107,8 +136,8 @@ public class CommonsHttpClientResponseHandler implements HttpClientResponseHandl
      * @throws IOException if an exception occurs
      */
     protected byte[] getContent(final HttpEntity responseEntity) throws IOException {
-        try (InputStream content = responseEntity.getContent()) {
-            return DSSUtils.toByteArray(content);
+        try (InputStream is = responseEntity.getContent(); InputStream lis = Utils.limitInputStream(is, maxInputSize)) {
+            return DSSUtils.toByteArray(lis);
         }
     }
 

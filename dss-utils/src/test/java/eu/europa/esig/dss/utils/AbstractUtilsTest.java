@@ -689,6 +689,70 @@ public abstract class AbstractUtilsTest {
 	}
 
 	@Test
+	void limitInputStreamTest() throws IOException {
+		String content = "Nowina";
+		try (InputStream is = new ByteArrayInputStream(content.getBytes()); InputStream lis = Utils.limitInputStream(is, 2)) {
+			lis.mark(2);
+			assertEquals(2, lis.available());
+			int read = lis.read();
+			assertEquals(content.getBytes()[0], read);
+			assertEquals(1, lis.available());
+			read = lis.read();
+			assertEquals(content.getBytes()[1], read);
+			assertEquals(0, lis.available());
+			read = lis.read();
+			assertEquals(-1, read);
+
+			lis.reset();
+			byte[] small = new byte[5];
+			read = lis.read(small);
+			assertEquals(2, read);
+			assertEquals(content.getBytes()[0], small[0]);
+			assertEquals(content.getBytes()[1], small[1]);
+
+			lis.reset();
+			read = lis.read(small, 2, 3);
+			assertEquals(2, read);
+			assertEquals(content.getBytes()[0], small[2]);
+			assertEquals(content.getBytes()[1], small[3]);
+		}
+
+		// negative test
+		try (InputStream is = new ByteArrayInputStream(content.getBytes()); InputStream lis = Utils.limitInputStream(is, -1)) {
+			lis.mark(2);
+			assertEquals(6, lis.available());
+			int read = lis.read();
+			assertEquals(content.getBytes()[0], read);
+			assertEquals(5, lis.available());
+			read = lis.read();
+			assertEquals(content.getBytes()[1], read);
+			assertEquals(4, lis.available());
+			read = lis.read();
+			assertEquals(content.getBytes()[2], read);
+			assertEquals(3, lis.available());
+			read = lis.read();
+			assertEquals(content.getBytes()[3], read);
+			assertEquals(2, lis.available());
+			read = lis.read();
+			assertEquals(content.getBytes()[4], read);
+			assertEquals(1, lis.available());
+			read = lis.read();
+			assertEquals(content.getBytes()[5], read);
+			assertEquals(0, lis.available());
+			read = lis.read();
+			assertEquals(-1, read);
+		}
+
+		// zero test
+		try (InputStream is = new ByteArrayInputStream(content.getBytes()); InputStream lis = Utils.limitInputStream(is, 0)) {
+			lis.mark(2);
+			assertEquals(0, lis.available());
+			int read = lis.read();
+			assertEquals(-1, read);
+		}
+	}
+
+	@Test
 	void startsWithByteArrayTest() {
 		assertTrue(Utils.startsWith(new byte[] {'H','e','l','l','o',' ','W','o','r','l','d'}, new byte[] {'H'}));
 		assertTrue(Utils.startsWith(new byte[] {'H','e','l','l','o',' ','W','o','r','l','d'}, new byte[] {'H','e','l','l','o'}));

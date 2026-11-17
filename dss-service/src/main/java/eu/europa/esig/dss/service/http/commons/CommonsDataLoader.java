@@ -94,6 +94,7 @@ import java.net.URL;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -165,6 +166,9 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/** The finite connection total time to live (TTL) */
 	private TimeValue connectionTimeToLive = CONNECTION_TIME_TO_LIVE;
+
+	/** Collection of protocols to be accepted and used by the data loader */
+	private Collection<Protocol> acceptedProtocols = Arrays.asList(Protocol.HTTP, Protocol.HTTPS);
 
 	/** Defines if the redirection is enabled */
 	private boolean redirectsEnabled = true;
@@ -288,7 +292,7 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the connection timeout in milliseconds.
-	 *
+	 * <p>
 	 * A negative value is interpreted as undefined (use system default).
 	 *
 	 * @param timeoutConnection
@@ -309,7 +313,7 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the connection request in milliseconds.
-	 *
+	 * <p>
 	 * A negative value is interpreted as undefined (use system default).
 	 *
 	 * @param timeoutConnectionRequest
@@ -330,7 +334,7 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the server response timeout in milliseconds.
-	 *
+	 * <p>
 	 * A negative value is interpreted as undefined (use system default).
 	 *
 	 * @param timeoutResponse
@@ -351,7 +355,7 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the socket timeout in milliseconds.
-	 *
+	 * <p>
 	 * A negative value is interpreted as undefined (use system default).
 	 *
 	 * @param timeoutSocket
@@ -438,6 +442,26 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	}
 
 	/**
+	 * Gets a list of protocols accepted by the data loader
+	 *
+	 * @return a collection of accepted protocols
+	 */
+    public Collection<Protocol> getAcceptedProtocols() {
+        return acceptedProtocols;
+    }
+
+	/**
+	 * Sets a list of accepted protocols.
+	 * Default : HTTP and HTTPS
+	 * Use this method to allow FTP, FILE or LDAP connections.
+	 *
+	 * @param acceptedProtocols a collection of accepted protocols
+	 */
+    public void setAcceptedProtocols(Collection<Protocol> acceptedProtocols) {
+        this.acceptedProtocols = acceptedProtocols;
+    }
+
+    /**
 	 * Gets if redirect is enabled.
 	 *
 	 * @return true if http redirects are allowed
@@ -467,9 +491,9 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets if the default system network properties shall be used
-	 *
+	 * <p>
 	 * Default: FALSE (system properties are not used)
-	 *
+	 * <p>
 	 * NOTE: all other configured property may override the default behavior!
 	 *
 	 * @param useSystemProperties if the default system network properties shall be used
@@ -601,7 +625,7 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the authentication map
-	 *
+	 * <p>
 	 * NOTE: this method overrides the current instance of {@code authenticationMap}
 	 *
 	 * @param authenticationMap a map between {@link HostConnection} and {@link UserCredentials}
@@ -796,7 +820,11 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	@Override
 	public byte[] get(final String urlString) {
-		if (Protocol.isFileUrl(urlString)) {
+		if (!isUrlAccepted(urlString)) {
+			throw new DSSExternalResourceException(String.format(
+					"The protocol used in URL '%s' is not supported by the configuration! " +
+							"Please configure the #acceptedProtocols parameter.", urlString));
+		} else if (Protocol.isFileUrl(urlString)) {
 			return fileGet(urlString);
 		} else if (Protocol.isHttpUrl(urlString)) {
 			return httpGet(urlString);
@@ -805,9 +833,19 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 		} else if (Protocol.isLdapUrl(urlString)) {
 			return ldapGet(urlString);
 		} else {
-			LOG.warn("DSS framework only supports FILE, HTTP, HTTPS, FTP and LDAP Urls.");
+			throw new IllegalStateException("DSS framework only supports FILE, HTTP, HTTPS, FTP and LDAP Urls.");
 		}
-		return httpGet(urlString);
+	}
+
+	private boolean isUrlAccepted(String url) {
+		if (Utils.isCollectionNotEmpty(acceptedProtocols)) {
+			for (Protocol protocol : acceptedProtocols) {
+				if (protocol.isTheSame(url)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	@Override
