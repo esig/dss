@@ -22,9 +22,12 @@ package eu.europa.esig.dss.spi.client.http;
 
 import eu.europa.esig.dss.model.http.ResponseEnvelope;
 import eu.europa.esig.dss.spi.exception.DSSExternalResourceException;
+import eu.europa.esig.dss.utils.Utils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.Callable;
 
@@ -38,18 +41,34 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 
 	private static final Logger LOG = LoggerFactory.getLogger(NativeHTTPDataLoader.class);
 
-	/** Max inputStream size */
-	private int maxInputSize;
+	/**
+	 * Default maximum input size value
+	 */
+	private static final int DEFAULT_MAX_INPUT_SIZE = 10 * 1024 * 1024; // 10 MB
 
 	/**
-	 * Timeout on the connection establishment with a remote resource.
+	 * Max inputStream size
+	 * Default : 10 MB
 	 */
-	private int connectTimeout = 0;
+	private int maxInputSize = DEFAULT_MAX_INPUT_SIZE;
 
 	/**
-	 * Timeout on the response reading from a remote resource.
+	 * Timeout on the connection establishment with a remote resource in millis.
+	 * Default : 60 seconds
 	 */
-	private int readTimeout = 0;
+	private int connectTimeout = 60000;
+
+	/**
+	 * Timeout on the response reading from a remote resource in millis.
+	 * Default : 60 seconds
+	 */
+	private int readTimeout = 60000;
+
+	/**
+	 * Collection of protocols to be accepted and used by the data loader
+	 * Default : HTTP and HTTPS
+	 */
+	private Collection<Protocol> acceptedProtocols = Arrays.asList(Protocol.HTTP, Protocol.HTTPS);
 
 	/**
 	 * Default constructor instantiating object with null values
@@ -74,6 +93,7 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the maximum InputStream size
+	 * Default: 10 MB
 	 *
 	 * @param maxInputSize maximum InputStream size
 	 */
@@ -93,7 +113,7 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	/**
 	 * Sets the timeout to establish a connection with a remote resource (in milliseconds).
 	 * Zero (0) value is used for no timeout.
-	 * Default: 0 (no timeout)
+	 * Default: 60000 (60 seconds)
 	 *
 	 * @param connectTimeout connection timeout value (in milliseconds)
 	 */
@@ -113,12 +133,32 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	/**
 	 * Sets the timeout to read a response from a remote resource (in milliseconds).
 	 * Zero (0) value is used for no timeout.
-	 * Default: 0 (no timeout)
+	 * Default: 60000 (60 seconds)
 	 *
 	 * @param readTimeout read timeout value (in milliseconds)
 	 */
 	public void setReadTimeout(int readTimeout) {
 		this.readTimeout = readTimeout;
+	}
+
+	/**
+	 * Gets a list of protocols accepted by the data loader
+	 *
+	 * @return a collection of accepted protocols
+	 */
+	public Collection<Protocol> getAcceptedProtocols() {
+		return acceptedProtocols;
+	}
+
+	/**
+	 * Sets a list of accepted protocols.
+	 * Default : HTTP and HTTPS
+	 * Use this method to allow FTP, FILE or LDAP connections.
+	 *
+	 * @param acceptedProtocols a collection of accepted protocols
+	 */
+	public void setAcceptedProtocols(Collection<Protocol> acceptedProtocols) {
+		this.acceptedProtocols = acceptedProtocols;
 	}
 
 	/**
@@ -157,6 +197,11 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	 */
 	protected ResponseEnvelope request(String url, HttpMethod method, byte[] content, boolean refresh,
 									   boolean includeResponseDetails, boolean includeResponseBody) {
+		if (!isUrlAccepted(url)) {
+			throw new DSSExternalResourceException(String.format(
+					"The protocol used in URL '%s' is not supported by the configuration! " +
+							"Please configure the #acceptedProtocols parameter.", url));
+		}
 		try {
 			Callable<ResponseEnvelope> task = createNativeHTTPDataLoaderCall(
 					url, method, content, refresh, includeResponseDetails, includeResponseBody);
@@ -234,6 +279,17 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	@Override
 	public ResponseEnvelope requestPost(String url, byte[] content, boolean includeResponseDetails, boolean includeResponseBody) {
 		return request(url, HttpMethod.POST, content, false, includeResponseDetails, includeResponseBody);
+	}
+
+	private boolean isUrlAccepted(String url) {
+		if (Utils.isCollectionNotEmpty(acceptedProtocols)) {
+			for (Protocol protocol : acceptedProtocols) {
+				if (protocol.isTheSame(url)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/**

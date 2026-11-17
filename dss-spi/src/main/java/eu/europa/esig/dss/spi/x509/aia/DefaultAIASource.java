@@ -58,7 +58,9 @@ public class DefaultAIASource implements AIASource {
     /**
      * Collection of protocols to be accepted and used by the source
      * Default: all protocols are accepted (FILE, HTTP, HTTPS, LDAP, FTP).
+     * @deprecated since DSS 6.5.2. Please provide the configuration in the {@link DataLoader}.
      */
+    @Deprecated
     private Collection<Protocol> acceptedProtocols = Arrays.asList(Protocol.values());
 
     /**
@@ -95,7 +97,9 @@ public class DefaultAIASource implements AIASource {
      * Default: all protocols are accepted (FILE, HTTP, HTTPS, LDAP, FTP).
      *
      * @param acceptedProtocols a collection of accepted {@link Protocol}s
+     * @deprecated since DSS 6.5.2. Please provide the configuration in the {@link DataLoader}.
      */
+    @Deprecated
     public void setAcceptedProtocols(Collection<Protocol> acceptedProtocols) {
         this.acceptedProtocols = acceptedProtocols;
     }
@@ -106,29 +110,32 @@ public class DefaultAIASource implements AIASource {
         Objects.requireNonNull(dataLoader, "DataLoader is not provided!");
 
         final List<String> caIssuersUrls = getCAIssuersUrls(certificateToken);
+        try {
+            DataLoader.DataAndUrl dataAndUrl = dataLoader.get(caIssuersUrls);
+            List<CertificateToken> loadedCertificates = loadCertificates(dataAndUrl.getData(), dataAndUrl.getUrlString());
+            return new LinkedHashSet<>(loadedCertificates);
 
-        for (String caIssuersUrl : caIssuersUrls) {
-            if (LOG.isDebugEnabled()) {
-                LOG.debug("Trying to retrieve CA issuers from URL '{}'...", caIssuersUrl);
-            }
-
-            try {
-                byte[] bytes = executeCAIssuersRequest(caIssuersUrl);
-                List<CertificateToken> loadedCertificates = DSSUtils.loadCertificateFromP7c(bytes);
-                if (LOG.isDebugEnabled()) {
-                    LOG.debug("{} certificate(s) loaded from '{}'", loadedCertificates.size(), caIssuersUrl);
-                }
-                for (CertificateToken certificate : loadedCertificates) {
-                    certificate.setSourceURL(caIssuersUrl);
-                }
-                return new LinkedHashSet<>(loadedCertificates);
-
-            } catch (Exception e) {
-                LOG.warn("Unable to retrieve AIA certificates with URL '{}' : {}", caIssuersUrl, e.getMessage());
-            }
+        } catch (Exception e) {
+            LOG.warn("Unable to retrieve AIA certificates : {}", e.getMessage());
         }
-
         return Collections.emptySet();
+    }
+
+    private List<CertificateToken> loadCertificates(byte[] data, String url) {
+        try {
+            List<CertificateToken> loadedCertificates = DSSUtils.loadCertificateFromP7c(data);
+            if (LOG.isDebugEnabled()) {
+                LOG.debug("{} certificate(s) loaded from '{}'", loadedCertificates.size(), url);
+            }
+            for (CertificateToken certificate : loadedCertificates) {
+                certificate.setSourceURL(url);
+            }
+            return loadedCertificates;
+
+        } catch (Exception e) {
+            LOG.warn("Unable to retrieve AIA certificates with URL '{}' : {}", url, e.getMessage());
+            return Collections.emptyList();
+        }
     }
 
     /**
@@ -147,6 +154,7 @@ public class DefaultAIASource implements AIASource {
     }
 
     private List<String> filterURLs(List<String> urls) {
+        // TODO : to be removed after 6.6
         return urls.stream().filter(this::isUrlAccepted).collect(Collectors.toList());
     }
 
@@ -155,7 +163,9 @@ public class DefaultAIASource implements AIASource {
      *
      * @param caIssuersUrl {@link String} to get certificates from
      * @return byte array
+     * @deprecated since DSS 6.5.2. To be removed.
      */
+    @Deprecated
     protected byte[] executeCAIssuersRequest(String caIssuersUrl) {
         byte[] bytes = dataLoader.get(caIssuersUrl);
         if (Utils.isArrayNotEmpty(bytes)) {

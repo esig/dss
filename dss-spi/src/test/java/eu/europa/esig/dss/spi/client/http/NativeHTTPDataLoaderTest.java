@@ -24,6 +24,7 @@ import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.http.ResponseEnvelope;
 import eu.europa.esig.dss.model.x509.CertificateToken;
 import eu.europa.esig.dss.spi.DSSUtils;
+import eu.europa.esig.dss.spi.exception.DSSExternalResourceException;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -31,8 +32,11 @@ import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.URLConnection;
 import java.time.Duration;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.concurrent.Callable;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
@@ -56,15 +60,32 @@ class NativeHTTPDataLoaderTest {
 	@Test
 	void testFileGet() {
 		NativeHTTPDataLoader dataLoader = new NativeHTTPDataLoader();
-		byte[] bytesArray = dataLoader.get(FILE_URL_TO_LOAD);
 
+		// default
+		Exception exception = assertThrows(DSSExternalResourceException.class, () -> dataLoader.get(FILE_URL_TO_LOAD));
+		assertEquals(String.format("The protocol used in URL '%s' is not supported by the configuration! " +
+				"Please configure the #acceptedProtocols parameter.", FILE_URL_TO_LOAD), exception.getMessage());
+
+		dataLoader.setAcceptedProtocols(Collections.singletonList(Protocol.FILE));
+		byte[] bytesArray = dataLoader.get(FILE_URL_TO_LOAD);
 		CertificateToken certificate = DSSUtils.loadCertificate(bytesArray);
 		assertNotNull(certificate);
+
+		dataLoader.setAcceptedProtocols(Arrays.asList(Protocol.FILE, Protocol.HTTP, Protocol.HTTPS));
+		bytesArray = dataLoader.get(FILE_URL_TO_LOAD);
+		certificate = DSSUtils.loadCertificate(bytesArray);
+		assertNotNull(certificate);
+
+		dataLoader.setAcceptedProtocols(Arrays.asList(Protocol.LDAP, Protocol.HTTP, Protocol.HTTPS));
+		exception = assertThrows(DSSExternalResourceException.class, () -> dataLoader.get(FILE_URL_TO_LOAD));
+		assertEquals(String.format("The protocol used in URL '%s' is not supported by the configuration! " +
+				"Please configure the #acceptedProtocols parameter.", FILE_URL_TO_LOAD), exception.getMessage());
 	}
 
 	@Test
 	void testGetSmallerThanMaxSize() {
 		NativeHTTPDataLoader dataLoader = new NativeHTTPDataLoader();
+		dataLoader.setAcceptedProtocols(Collections.singletonList(Protocol.FILE));
 		dataLoader.setMaxInputSize(1000000);
 		byte[] bytesArray = dataLoader.get(FILE_URL_TO_LOAD);
 
@@ -75,6 +96,7 @@ class NativeHTTPDataLoaderTest {
 	@Test
 	void testGetBiggerThanMaxSize() {
 		NativeHTTPDataLoader dataLoader = new NativeHTTPDataLoader();
+		dataLoader.setAcceptedProtocols(Collections.singletonList(Protocol.FILE));
 		dataLoader.setMaxInputSize(1);
 		assertThrows(DSSException.class, () -> dataLoader.get(FILE_URL_TO_LOAD));
 	}

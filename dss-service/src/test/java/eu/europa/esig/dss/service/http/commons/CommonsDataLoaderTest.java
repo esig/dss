@@ -26,6 +26,7 @@ import eu.europa.esig.dss.service.http.proxy.ProxyProperties;
 import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.spi.client.http.DataLoader.DataAndUrl;
 import eu.europa.esig.dss.spi.client.http.NativeHTTPDataLoader;
+import eu.europa.esig.dss.spi.client.http.Protocol;
 import eu.europa.esig.dss.spi.exception.DSSDataLoaderMultipleException;
 import eu.europa.esig.dss.spi.exception.DSSExternalResourceException;
 import eu.europa.esig.dss.utils.Utils;
@@ -54,6 +55,7 @@ class CommonsDataLoaderTest {
 	@BeforeEach
 	void init() {
 		dataLoader = new CommonsDataLoader();
+		dataLoader.setAcceptedProtocols(Arrays.asList(Protocol.values()));
 	}
 
 	@Test
@@ -84,14 +86,20 @@ class CommonsDataLoaderTest {
 	@Test
 	void ldapWithTrustedHostNamesTest() {
 		CommonsDataLoader commonsDataLoader = new CommonsDataLoader();
+
 		String url = "ldap://directory.d-trust.net/CN=D-TRUST%20CA%203-1%202016,O=D-Trust%20GmbH,C=DE?cACertificate?base?";
+		Exception exception = assertThrows(DSSExternalResourceException.class, () -> commonsDataLoader.get(url));
+		assertEquals(String.format("The protocol used in URL '%s' is not supported by the configuration! " +
+				"Please configure the #acceptedProtocols parameter.", url), exception.getMessage());
+
+		commonsDataLoader.setAcceptedProtocols(Collections.singleton(Protocol.LDAP));
 		assertTrue(Utils.isArrayNotEmpty(commonsDataLoader.get(url)));
 
 		commonsDataLoader.setLdapTrustedHostnames(null);
 		assertTrue(Utils.isArrayNotEmpty(commonsDataLoader.get(url)));
 
 		commonsDataLoader.setLdapTrustedHostnames(Collections.emptyList());
-		Exception exception = assertThrows(DSSExternalResourceException.class, () -> commonsDataLoader.get(url));
+		exception = assertThrows(DSSExternalResourceException.class, () -> commonsDataLoader.get(url));
 		assertEquals(String.format("Cannot get data from URL [%s]. " +
 				"Reason : [Untrusted host name 'directory.d-trust.net']", url), exception.getMessage());
 
@@ -309,6 +317,40 @@ class CommonsDataLoaderTest {
 		Exception exception = assertThrows(DSSExternalResourceException.class, () -> dataLoader.get(URL_TO_LOAD));
 		assertEquals("Unable to process GET call for url [http://certs.eid.belgium.be/belgiumrs2.crt]. " +
 				"Reason : [Not acceptable HTTP Status (HTTP status code : 200 / reason : OK)]", exception.getMessage());
+	}
+
+	@Test
+	void maxInputSizeTest() {
+		CommonsHttpClientResponseHandler httpClientResponseHandler = new CommonsHttpClientResponseHandler();
+		dataLoader.setHttpClientResponseHandler(httpClientResponseHandler);
+
+		// default size
+		byte[] byteArray = dataLoader.get(URL_TO_LOAD);
+		assertNotNull(byteArray);
+		assertTrue(byteArray.length > 10);
+
+		CertificateToken certificate = DSSUtils.loadCertificate(byteArray);
+		assertNotNull(certificate);
+
+		httpClientResponseHandler.setMaxInputSize(1000000);
+		byteArray = dataLoader.get(URL_TO_LOAD);
+		assertNotNull(byteArray);
+		assertTrue(byteArray.length > 10);
+
+		certificate = DSSUtils.loadCertificate(byteArray);
+		assertNotNull(certificate);
+
+		httpClientResponseHandler.setMaxInputSize(-1); // no limit
+		byteArray = dataLoader.get(URL_TO_LOAD);
+		assertNotNull(byteArray);
+		assertTrue(byteArray.length > 10);
+
+		certificate = DSSUtils.loadCertificate(byteArray);
+		assertNotNull(certificate);
+
+		httpClientResponseHandler.setMaxInputSize(10);
+		byteArray = dataLoader.get(URL_TO_LOAD);
+		assertEquals(10, byteArray.length);
 	}
 
 }
