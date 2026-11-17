@@ -430,7 +430,6 @@ public interface IUtils {
 	 */
 	boolean compareInputStreams(InputStream stream1, InputStream stream2) throws IOException;
 
-
 	/**
 	 * Checks if the {@code byteArray} starts with {@code prefixArray}
 	 *
@@ -449,6 +448,16 @@ public interface IUtils {
 	 * @throws IOException if an exception occurs
 	 */
 	boolean startsWith(InputStream inputStream, byte[] prefixArray) throws IOException;
+
+	/**
+	 * Creates an InputStream which limits the amount of bytes which may be read.
+	 *
+	 * @param is {@link InputStream} to read
+	 * @param limit the maximum number of bytes to be read
+	 * @return {@link InputStream} which limits the maximum number of bytes which can be read
+	 * @throws IOException if an error occurs on InputStream reading
+	 */
+	InputStream limitInputStream(InputStream is, long limit) throws IOException;
 
 	/**
 	 * Cleans the directory
