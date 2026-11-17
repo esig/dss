@@ -20,11 +20,6 @@
  */
 package eu.europa.esig.dss.attestation.sd.jwt.validation;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.Indication;
@@ -35,6 +30,11 @@ import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.simplereport.SimpleReport;
 import eu.europa.esig.dss.simplereport.jaxb.XmlSignature;
 import eu.europa.esig.validationreport.jaxb.SignersDocumentType;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SDJWTJsonSerializationAttestationInvalidKBSignatureTest extends AbstractSDJWTTestValidation {
 
@@ -66,9 +66,9 @@ class SDJWTJsonSerializationAttestationInvalidKBSignatureTest extends AbstractSD
         XmlSignature keyBindingSignature = simpleReport.getAttestationKeyBindingSignature(simpleReport.getFirstAttestationId());
         assertNotNull(keyBindingSignature);
         assertEquals(Indication.TOTAL_FAILED, keyBindingSignature.getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, keyBindingSignature.getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, keyBindingSignature.getSubIndication());
 
-        assertTrue(keyBindingSignature.getAdESValidationDetails().getError().stream().anyMatch(m -> MessageTag.BBB_CV_IRDOI_ANS.getId().equals(m.getKey())));
+        assertTrue(keyBindingSignature.getAdESValidationDetails().getError().stream().anyMatch(m -> MessageTag.BBB_CV_ISI_ANS.getId().equals(m.getKey())));
     }
 
     @Override

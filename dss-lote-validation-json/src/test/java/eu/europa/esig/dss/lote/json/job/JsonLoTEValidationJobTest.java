@@ -401,7 +401,7 @@ class JsonLoTEValidationJobTest {
         assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
         assertEquals(Indication.TOTAL_FAILED, pidLoTE.getValidationCacheInfo().getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
         assertNotNull(pidLoTE.getValidationCacheInfo().getSigningTime());
         assertNotNull(pidLoTE.getValidationCacheInfo().getSigningCertificate());
         assertEquals(pidProvidersSigner, pidLoTE.getValidationCacheInfo().getSigningCertificate());
@@ -448,7 +448,7 @@ class JsonLoTEValidationJobTest {
         assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
         assertEquals(Indication.TOTAL_FAILED, pidLoTE.getValidationCacheInfo().getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
         assertNotNull(pidLoTE.getValidationCacheInfo().getSigningTime());
         assertNotNull(pidLoTE.getValidationCacheInfo().getSigningCertificate());
         assertEquals(pidProvidersSigner, pidLoTE.getValidationCacheInfo().getSigningCertificate());

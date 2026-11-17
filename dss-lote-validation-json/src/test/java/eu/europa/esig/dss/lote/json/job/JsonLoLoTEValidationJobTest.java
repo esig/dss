@@ -327,7 +327,7 @@ class JsonLoLoTEValidationJobTest {
         assertNull(loloteInfo.getValidationCacheInfo().getExceptionStackTrace());
 
         assertEquals(Indication.TOTAL_FAILED, loloteInfo.getValidationCacheInfo().getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, loloteInfo.getValidationCacheInfo().getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, loloteInfo.getValidationCacheInfo().getSubIndication());
         assertNotNull(loloteInfo.getValidationCacheInfo().getSigningTime());
         assertNotNull(loloteInfo.getValidationCacheInfo().getSigningCertificate());
 
@@ -390,7 +390,7 @@ class JsonLoLoTEValidationJobTest {
         assertNull(loloteInfo.getValidationCacheInfo().getExceptionStackTrace());
 
         assertEquals(Indication.TOTAL_FAILED, loloteInfo.getValidationCacheInfo().getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, loloteInfo.getValidationCacheInfo().getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, loloteInfo.getValidationCacheInfo().getSubIndication());
         assertNotNull(loloteInfo.getValidationCacheInfo().getSigningTime());
         assertNotNull(loloteInfo.getValidationCacheInfo().getSigningCertificate());
 

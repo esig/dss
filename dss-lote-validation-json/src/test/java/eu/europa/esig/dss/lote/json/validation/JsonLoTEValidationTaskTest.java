@@ -119,7 +119,7 @@ class JsonLoTEValidationTaskTest {
         LoTEValidationResult result = task.get();
         assertNotNull(result);
         assertEquals(Indication.TOTAL_FAILED, result.getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, result.getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, result.getSubIndication());
         assertNotNull(result.getSigningTime());
         assertNotNull(result.getSigningCertificate());
         assertEquals(potentialSigner, result.getSigningCertificate());
