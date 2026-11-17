@@ -319,8 +319,8 @@ class CRLParser {
 					tagNo = DERUtil.readTagNumber(is, tag);
 					length = DERUtil.readLength(is);
 				}
-			} else {
 
+			} else {
 				LOG.debug("TBSCertList -> revokedCertificates : Empty sequence");
 				
 				// even if the sequence is empty we must prepare for the next sequence to be read
@@ -379,11 +379,7 @@ class CRLParser {
 	}
 
 	private byte[] readNbBytes(InputStream s, int length) throws IOException {
-		byte[] array = new byte[length];
-		if (Streams.readFully(s, array) != length) {
-			LOG.warn("Cannot read expected length!");
-		}
-		return array;
+		return Streams.readLenBytesFully(s, length);
 	}
 
 	/**
@@ -405,7 +401,7 @@ class CRLParser {
 		}
 	}
 
-	private void extractExtensions(ASN1Sequence seq, CRLInfo info) throws IOException {
+	private void extractExtensions(ASN1Sequence seq, CRLInfo info) {
 		@SuppressWarnings("rawtypes")
 		Enumeration enumSeq = seq.getObjects();
 		while (enumSeq.hasMoreElements()) {
