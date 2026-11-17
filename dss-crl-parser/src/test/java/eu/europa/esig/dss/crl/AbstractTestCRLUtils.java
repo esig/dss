@@ -553,6 +553,14 @@ public abstract class AbstractTestCRLUtils extends AbstractCRLParserTestUtils {
 		}
 	}
 
+	@Test
+	public void dss4015Test() throws Exception {
+		try (InputStream is = AbstractTestCRLUtils.class.getResourceAsStream("/crl-length-31bit.crl")) {
+			CRLBinary crlBinary = CRLUtils.buildCRLBinary(toByteArray(is));
+			assertNotNull(crlBinary);
+		}
+	}
+
 	protected CertificateToken loadCert(InputStream is) throws CertificateException {
 		X509Certificate certificate = (X509Certificate) certificateFactory.generateCertificate(is);
 		return new CertificateToken(certificate);

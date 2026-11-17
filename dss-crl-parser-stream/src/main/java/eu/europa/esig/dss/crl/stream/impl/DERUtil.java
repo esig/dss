@@ -94,7 +94,7 @@ final class DERUtil {
 	 * @param is {@link InputStream}
 	 * @param tag the tag number to read
 	 * @return tag number
-	 * @throws IOException if an excsption occurs
+	 * @throws IOException if an exception occurs
 	 */
 	public static int readTagNumber(InputStream is, int tag) throws IOException {
 		int tagNo = tag & 0x1f;
