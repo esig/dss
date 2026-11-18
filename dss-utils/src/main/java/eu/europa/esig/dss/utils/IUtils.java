@@ -441,16 +441,6 @@ public interface IUtils {
 	boolean startsWith(InputStream inputStream, byte[] prefixArray) throws IOException;
 
 	/**
-	 * Creates an InputStream which limits the amount of bytes which may be read.
-	 *
-	 * @param is {@link InputStream} to read
-	 * @param limit the maximum number of bytes to be read
-	 * @return {@link InputStream} which limits the maximum number of bytes which can be read
-	 * @throws IOException if an error occurs on InputStream reading
-	 */
-	InputStream limitInputStream(InputStream is, long limit) throws IOException;
-
-	/**
 	 * Cleans the directory
 	 *
 	 * @param directory {@link File}

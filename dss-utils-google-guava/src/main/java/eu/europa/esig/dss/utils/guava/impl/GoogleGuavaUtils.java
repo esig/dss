@@ -404,14 +404,6 @@ public class GoogleGuavaUtils implements IUtils {
 	}
 
 	@Override
-	public InputStream limitInputStream(InputStream is, long limit) throws IOException {
-		if (limit > -1) {
-			return ByteStreams.limit(is, limit);
-		}
-		return is;
-	}
-
-	@Override
 	public void cleanDirectory(File directory) throws IOException {
 		Objects.requireNonNull(directory, "Directory cannot be null");
 		if (!directory.exists() || !directory.isDirectory()) {

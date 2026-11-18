@@ -20,14 +20,15 @@
  */
 package eu.europa.esig.dss.service.http.commons;
 
-import eu.europa.esig.dss.spi.DSSUtils;
+import eu.europa.esig.dss.spi.client.http.MaxSizeInputStream;
 import eu.europa.esig.dss.utils.Utils;
 import org.apache.hc.core5.http.ClassicHttpResponse;
 import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.HttpStatus;
 import org.apache.hc.core5.http.io.HttpClientResponseHandler;
-import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.apache.hc.core5.http.message.StatusLine;
+import org.apache.hc.core5.io.CloseMode;
+import org.apache.hc.core5.io.ModalCloseable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -136,8 +137,19 @@ public class CommonsHttpClientResponseHandler implements HttpClientResponseHandl
      * @throws IOException if an exception occurs
      */
     protected byte[] getContent(final HttpEntity responseEntity) throws IOException {
-        try (InputStream is = responseEntity.getContent(); InputStream lis = Utils.limitInputStream(is, maxInputSize)) {
-            return DSSUtils.toByteArray(lis);
+        final InputStream is = responseEntity.getContent();
+        final MaxSizeInputStream msis = new MaxSizeInputStream(is, maxInputSize);
+        boolean completed = false;
+        try {
+            byte[] result = Utils.toByteArray(msis);
+            completed = true;
+            return result;
+
+        } finally {
+            if (completed) {
+                Utils.closeQuietly(msis);
+                Utils.closeQuietly(is);
+            }
         }
     }
 
@@ -148,8 +160,14 @@ public class CommonsHttpClientResponseHandler implements HttpClientResponseHandl
      */
     protected void closeQuietly(ClassicHttpResponse classicHttpResponse) {
         if (classicHttpResponse != null) {
-            EntityUtils.consumeQuietly(classicHttpResponse.getEntity());
-            Utils.closeQuietly(classicHttpResponse);
+            // Prevent Apache HttpClient from consuming the remaining entity.
+            classicHttpResponse.setEntity(null);
+            if (classicHttpResponse instanceof ModalCloseable) {
+                // abort connection immediately, when possible
+                ((ModalCloseable) classicHttpResponse).close(CloseMode.IMMEDIATE);
+            } else {
+                Utils.closeQuietly(classicHttpResponse);
+            }
         }
     }
 

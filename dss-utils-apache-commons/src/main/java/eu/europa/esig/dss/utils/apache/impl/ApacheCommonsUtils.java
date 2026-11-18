@@ -29,7 +29,6 @@ import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.io.input.BoundedInputStream;
 import org.apache.commons.io.output.NullOutputStream;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.BooleanUtils;
@@ -342,11 +341,6 @@ public class ApacheCommonsUtils implements IUtils {
 		byte[] temp = new byte[prefixArray.length];
 		IOUtils.read(inputStream, temp);
 		return Arrays.equals(prefixArray, temp);
-	}
-
-	@Override
-	public InputStream limitInputStream(InputStream is, long limit) throws IOException {
-		return BoundedInputStream.builder().setInputStream(is).setMaxCount(limit).get();
 	}
 
 	@Override
