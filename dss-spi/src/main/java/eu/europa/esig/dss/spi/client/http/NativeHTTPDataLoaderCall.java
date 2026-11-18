@@ -28,6 +28,7 @@ import javax.net.ssl.HttpsURLConnection;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URLConnection;
 import java.security.cert.Certificate;
@@ -55,7 +56,7 @@ public class NativeHTTPDataLoaderCall implements Callable<ResponseEnvelope> {
     private boolean useCaches;
 
     /** Max input size */
-    private int maxInputSize;
+    private int maxInputSize = 10 * 1024 * 1024; // 10 MB
 
     /** Timeout on opening a connection with remote resource */
     private int connectTimeout;
@@ -101,7 +102,8 @@ public class NativeHTTPDataLoaderCall implements Callable<ResponseEnvelope> {
     /**
      * Sets the limit size of the HTTP response body.
      * If the HTTP response exceeds the given value, an exception will be thrown.
-     * For 0 or negative value, no limit will be exposed.
+     * For negative value, no limit will be exposed.
+     * Default : 10 MB
      *
      * @param maxInputSize limit size of the HTTP response body
      */
@@ -153,10 +155,11 @@ public class NativeHTTPDataLoaderCall implements Callable<ResponseEnvelope> {
         OutputStream os = null;
         InputStream is = null;
 
+        URLConnection connection = null;
         try {
             final ResponseEnvelope result = new ResponseEnvelope();
 
-            URLConnection connection = createConnection();
+            connection = createConnection();
             connection.setUseCaches(useCaches);
             if (connectTimeout > 0) {
                 connection.setConnectTimeout(connectTimeout);
@@ -172,8 +175,8 @@ public class NativeHTTPDataLoaderCall implements Callable<ResponseEnvelope> {
 
             is = connection.getInputStream();
             if (includeResponseBody) {
-                if (maxInputSize > 0) {
-                    is = new MaxSizeInputStream(is, maxInputSize, url);
+                if (maxInputSize > -1) {
+                    is = new MaxSizeInputStream(is, maxInputSize);
                 }
                 result.setResponseBody(Utils.toByteArray(is));
             }
@@ -195,6 +198,7 @@ public class NativeHTTPDataLoaderCall implements Callable<ResponseEnvelope> {
             throw new DSSExternalResourceException(String.format(ERROR_MESSAGE, url, e.getMessage()), e);
 
         } finally {
+            closeQuietly(connection);
             Utils.closeQuietly(os);
             Utils.closeQuietly(is);
         }
@@ -208,6 +212,17 @@ public class NativeHTTPDataLoaderCall implements Callable<ResponseEnvelope> {
      */
     protected URLConnection createConnection() throws IOException {
         return URI.create(url).toURL().openConnection();
+    }
+
+    /**
+     * This method closes the {@code URLConnection}
+     *
+     * @param connection {@link URLConnection} to close
+     */
+    protected void closeQuietly(URLConnection connection) {
+        if (connection instanceof HttpURLConnection) {
+            ((HttpURLConnection) connection).disconnect();
+        }
     }
 
 }
