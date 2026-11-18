@@ -30,6 +30,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 
 /**
  * Implementation of native java DataLoader using the java.net.URL class.
@@ -65,10 +66,21 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	private int readTimeout = 60000;
 
 	/**
+	 * The maximum duration of an HTTP request
+	 * Default : 120 seconds
+	 */
+	private int requestTimeout = 120000;
+
+	/**
 	 * Collection of protocols to be accepted and used by the data loader
 	 * Default : HTTP and HTTPS
 	 */
 	private Collection<Protocol> acceptedProtocols = Arrays.asList(Protocol.HTTP, Protocol.HTTPS);
+
+	/**
+	 * Creates schedules tasks for auto-completion of the initiated requests
+	 */
+	private ScheduledThreadPoolExecutor requestTimeoutExecutor;
 
 	/**
 	 * Default constructor instantiating object with null values
@@ -142,6 +154,27 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	}
 
 	/**
+	 * Gets the request timeout.
+	 *
+	 * @return the value (millis)
+	 */
+	public int getRequestTimeout() {
+		return requestTimeout;
+	}
+
+	/**
+	 * Sets the maximum duration of an HTTP request execution in milliseconds.
+	 * This is an absolute timeout covering the entire HTTP request/response
+	 * exchange, regardless of ongoing network activity.
+	 * A zero or negative value disables the timeout.
+	 *
+	 * @param requestTimeout timeout in milliseconds
+	 */
+	public void setRequestTimeout(final int requestTimeout) {
+		this.requestTimeout = requestTimeout;
+	}
+
+	/**
 	 * Gets a list of protocols accepted by the data loader
 	 *
 	 * @return a collection of accepted protocols
@@ -162,6 +195,35 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	}
 
 	/**
+	 * Gets the executor used to schedule request timeout tasks.
+	 *
+	 * @return scheduled thread pool executor used for request timeouts
+	 */
+	public ScheduledThreadPoolExecutor getRequestTimeoutExecutor() {
+		if (requestTimeoutExecutor == null) {
+			requestTimeoutExecutor = new ScheduledThreadPoolExecutor(2);
+			requestTimeoutExecutor.setRemoveOnCancelPolicy(true);
+		}
+		return requestTimeoutExecutor;
+	}
+
+	/**
+	 * Sets an application-provided executor for scheduling request timeout tasks.
+	 * The supplied executor is not managed or shut down by this class.
+	 * The caller is responsible for its lifecycle.
+	 * <p>
+	 * Default : ScheduledThreadPoolExecutor with two threads.
+	 * The remove-on-cancel policy is enabled on the supplied executor to
+	 * prevent canceled timeout tasks from remaining in its queue.
+	 *
+	 * @param requestTimeoutExecutor executor to use, or {@code null} to use
+	 *                                the shared default executor
+	 */
+	public void setRequestTimeoutExecutor(ScheduledThreadPoolExecutor requestTimeoutExecutor) {
+		this.requestTimeoutExecutor = requestTimeoutExecutor;
+	}
+
+	/**
 	 * This method creates a task call to be executed by NativeHTTPDataLoader
 	 *
 	 * @param url {@link String} URL to call
@@ -179,8 +241,10 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 		httpDataLoaderCall.setMaxInputSize(maxInputSize);
 		httpDataLoaderCall.setConnectTimeout(connectTimeout);
 		httpDataLoaderCall.setReadTimeout(readTimeout);
+		httpDataLoaderCall.setRequestTimeout(requestTimeout);
 		httpDataLoaderCall.setIncludeResponseDetails(includeResponseDetails);
 		httpDataLoaderCall.setIncludeResponseBody(includeResponseBody);
+		httpDataLoaderCall.setRequestTimeoutExecutor(getRequestTimeoutExecutor());
 		return httpDataLoaderCall;
 	}
 
