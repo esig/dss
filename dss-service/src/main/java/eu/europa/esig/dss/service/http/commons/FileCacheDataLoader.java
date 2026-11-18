@@ -217,9 +217,19 @@ public class FileCacheDataLoader implements DataLoader, DSSCacheFileLoader {
 			toIgnored = new ArrayList<>();
 		}
 		if (Utils.isStringNotBlank(urlString)) {
-			final String normalizedFileName = DSSUtils.getNormalizedString(urlString);
+			final String normalizedFileName = getNormalizedFilename(urlString);
 			toIgnored.add(normalizedFileName);
 		}
+	}
+
+	/**
+	 * Creates a collision protected filename for storing the document in filesystem
+	 *
+	 * @param urlString {@link String}
+	 * @return {@link String}
+	 */
+	protected String getNormalizedFilename(String urlString) {
+		return DSSUtils.getNormalizedString(urlString) + "_" + DSSUtils.getSHA1Digest(urlString);
 	}
 
 	/**
@@ -267,7 +277,7 @@ public class FileCacheDataLoader implements DataLoader, DSSCacheFileLoader {
 		if (toBeLoaded != null && !toBeLoaded.contains(url)) {
 			throw new DSSExternalResourceException(String.format("The toBeLoaded list does not contain URL [%s]!", url));
 		}
-		final String fileName = DSSUtils.getNormalizedString(url);
+		final String fileName = getNormalizedFilename(url);
 		final File file = getCacheFile(fileName);
 		final boolean fileExists = file.exists();
 		final boolean isCacheExpired = isCacheExpired(file);
@@ -293,7 +303,7 @@ public class FileCacheDataLoader implements DataLoader, DSSCacheFileLoader {
 		if (Utils.isArrayEmpty(bytes)) {
 			LOG.warn("Empty array obtained for url [{}].", url);
 		} else if (toBeCached(bytes)) {
-			final File out = createFile(fileName, bytes);
+			final File out = createFile(url, bytes);
 			LOG.debug("The retrieved data from url [{}] was added to the cache.", url);
 			return new FileDocument(out);
 		} else {
@@ -327,7 +337,7 @@ public class FileCacheDataLoader implements DataLoader, DSSCacheFileLoader {
 	
 	@Override
 	public boolean remove(String url) {
-		final String fileName = DSSUtils.getNormalizedString(url);
+		final String fileName = getNormalizedFilename(url);
 		final File file = getCacheFile(fileName);
 		if (file.exists()) {
 			if (LOG.isTraceEnabled()) {
@@ -395,7 +405,7 @@ public class FileCacheDataLoader implements DataLoader, DSSCacheFileLoader {
 	 * @return {@link File}
      */
 	public File createFile(final String urlString, final byte[] bytes) {
-		final String fileName = DSSUtils.getNormalizedString(urlString);
+		final String fileName = getNormalizedFilename(urlString);
 		final File file = getCacheFile(fileName);
 		DSSUtils.saveToFile(bytes, file);
 		return file;
@@ -403,7 +413,7 @@ public class FileCacheDataLoader implements DataLoader, DSSCacheFileLoader {
 
 	@Override
 	public DSSDocument getDocumentFromCache(String url) {
-		final String fileName = DSSUtils.getNormalizedString(url);
+		final String fileName = getNormalizedFilename(url);
 		final File file = getCacheFile(fileName);
 		if (file.exists()) {
 			return new FileDocument(file);
@@ -415,7 +425,7 @@ public class FileCacheDataLoader implements DataLoader, DSSCacheFileLoader {
 	public byte[] post(final String urlString, final byte[] content) throws DSSException {
 		Objects.requireNonNull(dataLoader, DATA_LOADER_NOT_CONFIGURED);
 
-		final String fileName = DSSUtils.getNormalizedString(urlString);
+		final String fileName = getNormalizedFilename(urlString);
 
 		// The length for the InputStreamEntity is needed, because some receivers (on the other side) need this
 		// information.

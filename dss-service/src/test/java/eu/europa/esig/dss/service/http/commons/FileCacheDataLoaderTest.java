@@ -239,6 +239,35 @@ class FileCacheDataLoaderTest {
 		assertNull(getCachedFile(cacheDirectory));
 	}
 
+	@Test
+	void nameCollisionTest() throws IOException {
+		File cacheDirectory = new File("target/cache");
+		cacheDirectory.mkdirs();
+		Files.walk(cacheDirectory.toPath()).map(Path::toFile).forEach(File::delete);
+
+		Map<String, byte[]> dataMap = new HashMap<>();
+		dataMap.put("http://example.invalid/a?b", "Hello".getBytes());
+		dataMap.put("http://example.invalid/a_b", "Bye".getBytes());
+		MemoryDataLoader memoryDataLoader = new MemoryDataLoader(dataMap);
+
+		FileCacheDataLoader fileCacheDataLoader = new FileCacheDataLoader(memoryDataLoader);
+		fileCacheDataLoader.setCacheExpirationTime(Long.MAX_VALUE);
+		fileCacheDataLoader.setFileCacheDirectory(cacheDirectory);
+
+		assertNull(fileCacheDataLoader.getDocumentFromCache("http://example.invalid/a?b"));
+		assertArrayEquals("Hello".getBytes(), fileCacheDataLoader.get("http://example.invalid/a?b"));
+		assertNull(fileCacheDataLoader.getDocumentFromCache("http://example.invalid/a_b"));
+		assertArrayEquals("Bye".getBytes(), fileCacheDataLoader.get("http://example.invalid/a_b"));
+
+		assertArrayEquals("Hello".getBytes(), DSSUtils.toByteArray(fileCacheDataLoader.getDocumentFromCache("http://example.invalid/a?b")));
+		assertArrayEquals("Bye".getBytes(), DSSUtils.toByteArray(fileCacheDataLoader.getDocumentFromCache("http://example.invalid/a_b")));
+
+		fileCacheDataLoader.remove("http://example.invalid/a?b");
+		assertNull(fileCacheDataLoader.getDocumentFromCache("http://example.invalid/a?b"));
+		fileCacheDataLoader.remove("http://example.invalid/a_b");
+		assertNull(fileCacheDataLoader.getDocumentFromCache("http://example.invalid/a_b"));
+	}
+
 	private long getUrlAndReturnCacheCreationTime() {
 		byte[] bytesArray = dataLoader.get(URL_TO_LOAD);
 		assertTrue(bytesArray.length > 0);
