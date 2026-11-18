@@ -34,12 +34,14 @@ import org.apache.hc.core5.http.HttpStatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -349,8 +351,12 @@ class CommonsDataLoaderTest {
 		assertNotNull(certificate);
 
 		httpClientResponseHandler.setMaxInputSize(10);
-		byteArray = dataLoader.get(URL_TO_LOAD);
-		assertEquals(10, byteArray.length);
+		Exception exception = assertThrows(DSSExternalResourceException.class, () -> dataLoader.get(URL_TO_LOAD));
+		assertTrue(exception.getMessage().contains("Unable to process GET call for url"));
+
+		Throwable cause = exception.getCause();
+		IOException ioException = assertInstanceOf(IOException.class, cause);
+		assertEquals("InputStream exceeded the maximum allowed size of '10' bytes!", ioException.getMessage());
 	}
 
 }

@@ -33,13 +33,32 @@ import java.util.Objects;
 public class MaxSizeInputStream extends FilterInputStream {
 
 	/** The maximum InputStream size */
-	private final int maxSize;
-
-	/** The requested URL */
-	private final String url;
+	private final long maxSize;
 
 	/** The counter */
 	private int count = 0;
+
+	/**
+	 * The requested URL
+	 *
+	 * @deprecated since DSS 6.6. To be removed.
+	 */
+	@Deprecated
+	private String url;
+
+	/**
+	 * The default constructor for NativeHTTPDataLoader.MaxSizeInputStream.
+	 *
+	 * @param wrappedStream
+	 *            the wrapped stream
+	 * @param maxSize
+	 *            the maximum size to read
+	 */
+	public MaxSizeInputStream(InputStream wrappedStream, long maxSize) {
+		super(wrappedStream);
+		Objects.requireNonNull(wrappedStream, "InputStream shall be provided!");
+		this.maxSize = maxSize;
+	}
 
 	/**
 	 * The default constructor for NativeHTTPDataLoader.MaxSizeInputStream.
@@ -50,8 +69,10 @@ public class MaxSizeInputStream extends FilterInputStream {
 	 *            the maximum size to read
 	 * @param url
 	 *            the url source
+	 * @deprecated since DSS 6.6. Please use {@link MaxSizeInputStream(InputStream, long)} instead.
 	 */
-	public MaxSizeInputStream(InputStream wrappedStream, int maxSize, String url) {
+	@Deprecated
+	public MaxSizeInputStream(InputStream wrappedStream, long maxSize, String url) {
 		super(wrappedStream);
 		Objects.requireNonNull(wrappedStream, "InputStream shall be provided!");
 		this.url = url;
@@ -79,8 +100,13 @@ public class MaxSizeInputStream extends FilterInputStream {
 	}
 
 	private void checkSize() throws IOException {
-		if (maxSize != 0 && count > maxSize) {
-			throw new IOException("Cannot fetch data limit=" + maxSize + ", url=" + url);
+		if (maxSize > -1 && count > maxSize) {
+			if (url != null) {
+				// TODO : url condition is to be removed after DSS 6.6
+				throw new IOException("Cannot fetch data limit=" + maxSize + ", url=" + url);
+			} else {
+				throw new IOException(String.format("InputStream exceeded the maximum allowed size of '%s' bytes!", maxSize));
+			}
 		}
 	}
 
