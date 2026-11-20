@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><TrustServiceStatusList xmlns="http://uri.etsi.org/02231/v2#" xmlns:ns2="http://www.w3.org/2000/09/xmldsig#" xmlns:ns3="http://uri.etsi.org/02231/v2/additionaltypes#" xmlns:ns4="http://uri.etsi.org/01903/v1.3.2#" xmlns:ns5="http://uri.etsi.org/TrstSvc/SvcInfoExt/eSigDir-1999-93-EC-TrustedList/#" xmlns:ns6="http://uri.etsi.org/01903/v1.4.1#" Id="BE-TL-ID" TSLTag="http://uri.etsi.org/19612/TSLTag">
     <SchemeInformation>
         <TSLVersionIdentifier>6</TSLVersionIdentifier>
-        <TSLSequenceNumber>82</TSLSequenceNumber>
+        <TSLSequenceNumber>84</TSLSequenceNumber>
         <TSLType>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric</TSLType>
         <SchemeOperatorName>
             <Name xml:lang="en">FPS Economy, SMEs, Self-employed and Energy</Name>
@@ -113,9 +113,9 @@
                 </AdditionalInformation>
             </OtherTSLPointer>
         </PointersToOtherTSL>
-        <ListIssueDateTime>2026-08-21T14:00:00Z</ListIssueDateTime>
+        <ListIssueDateTime>2026-10-20T15:00:00Z</ListIssueDateTime>
         <NextUpdate>
-            <dateTime>2027-02-21T15:00:00Z</dateTime>
+            <dateTime>2027-04-20T15:00:00Z</dateTime>
         </NextUpdate>
         <DistributionPoints>
             <URI>https://tsl.belgium.be/tsl-be-v6.xml</URI>
@@ -3264,8 +3264,8 @@
 <X509SKI>4nbtsIJw4obng6JtR593fEDNCCs=</X509SKI>
                             </DigitalId>
                         </ServiceDigitalIdentity>
-                        <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
-                        <StatusStartingTime>2018-09-12T00:00:00Z</StatusStartingTime>
+                        <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/withdrawn</ServiceStatus>
+                        <StatusStartingTime>2026-09-25T15:00:00Z</StatusStartingTime>
                         <ServiceInformationExtensions>
                             <Extension Critical="true">
 <AdditionalServiceInformation>
@@ -3279,6 +3279,36 @@
                             </Extension>
                         </ServiceInformationExtensions>
                     </ServiceInformation>
+                    <ServiceHistory>
+                        <ServiceHistoryInstance>
+                            <ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/QESValidation/Q</ServiceTypeIdentifier>
+                            <ServiceName>
+<Name xml:lang="en">itsme Sign Validation</Name>
+                            </ServiceName>
+                            <ServiceDigitalIdentity>
+<DigitalId>
+    <X509SubjectName>CN=itsme Sign Validation Service, O=Belgian Mobile ID, OID.2.5.4.97=NTRBE-0541659084, C=BE</X509SubjectName>
+</DigitalId>
+<DigitalId>
+    <X509SKI>4nbtsIJw4obng6JtR593fEDNCCs=</X509SKI>
+</DigitalId>
+                            </ServiceDigitalIdentity>
+                            <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
+                            <StatusStartingTime>2018-09-12T00:00:00Z</StatusStartingTime>
+                            <ServiceInformationExtensions>
+<Extension Critical="true">
+    <AdditionalServiceInformation>
+        <URI xml:lang="en">http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSignatures</URI>
+    </AdditionalServiceInformation>
+</Extension>
+<Extension Critical="true">
+    <AdditionalServiceInformation>
+        <URI xml:lang="en">http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSeals</URI>
+    </AdditionalServiceInformation>
+</Extension>
+                            </ServiceInformationExtensions>
+                        </ServiceHistoryInstance>
+                    </ServiceHistory>
                 </TSPService>
                 <TSPService>
                     <ServiceInformation>
@@ -3299,6 +3329,69 @@
                         </ServiceDigitalIdentity>
                         <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
                         <StatusStartingTime>2024-04-13T00:00:12Z</StatusStartingTime>
+                        <ServiceInformationExtensions>
+                            <Extension Critical="false">
+<AdditionalServiceInformation>
+    <URI xml:lang="en">http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSignatures</URI>
+</AdditionalServiceInformation>
+                            </Extension>
+                            <Extension Critical="false">
+<AdditionalServiceInformation>
+    <URI xml:lang="en">http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSeals</URI>
+</AdditionalServiceInformation>
+                            </Extension>
+                        </ServiceInformationExtensions>
+                    </ServiceInformation>
+                </TSPService>
+                <TSPService>
+                    <ServiceInformation>
+                        <ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/RemoteQSealCDManagement/Q</ServiceTypeIdentifier>
+                        <ServiceName>
+                            <Name xml:lang="en">QSCD Management (Seal)</Name>
+                        </ServiceName>
+                        <ServiceDigitalIdentity>
+                            <DigitalId>
+<Other>https://www.itsme-id.com/business/legal/sign-document-repository-latest</Other>
+                            </DigitalId>
+                        </ServiceDigitalIdentity>
+                        <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
+                        <StatusStartingTime>2026-09-25T15:00:00Z</StatusStartingTime>
+                    </ServiceInformation>
+                </TSPService>
+                <TSPService>
+                    <ServiceInformation>
+                        <ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/RemoteQSigCDManagement/Q</ServiceTypeIdentifier>
+                        <ServiceName>
+                            <Name xml:lang="en">QSCD Management (Signature)</Name>
+                        </ServiceName>
+                        <ServiceDigitalIdentity>
+                            <DigitalId>
+<Other>https://www.itsme-id.com/business/legal/sign-document-repository-latest</Other>
+                            </DigitalId>
+                        </ServiceDigitalIdentity>
+                        <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
+                        <StatusStartingTime>2026-09-25T15:00:00Z</StatusStartingTime>
+                    </ServiceInformation>
+                </TSPService>
+                <TSPService>
+                    <ServiceInformation>
+                        <ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/QESValidation/Q</ServiceTypeIdentifier>
+                        <ServiceName>
+                            <Name xml:lang="en"> itsme Sign Validation</Name>
+                        </ServiceName>
+                        <ServiceDigitalIdentity>
+                            <DigitalId>
+<X509Certificate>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</X509Certificate>
+                            </DigitalId>
+                            <DigitalId>
+<X509SubjectName>CN=itsme Sign Validation Service, O=Belgian Mobile ID, OID.2.5.4.97=NTRBE-0541.659.084, C=BE</X509SubjectName>
+                            </DigitalId>
+                            <DigitalId>
+<X509SKI>0NvdEvJp1IMN046eFvM5/0xiDtI=</X509SKI>
+                            </DigitalId>
+                        </ServiceDigitalIdentity>
+                        <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
+                        <StatusStartingTime>2026-09-25T15:00:00Z</StatusStartingTime>
                         <ServiceInformationExtensions>
                             <Extension Critical="false">
 <AdditionalServiceInformation>
@@ -6886,8 +6979,40 @@
                             </DigitalId>
                         </ServiceDigitalIdentity>
                         <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
-                        <StatusStartingTime>2020-07-31T00:00:00Z</StatusStartingTime>
+                        <StatusStartingTime>2026-10-20T22:00:00Z</StatusStartingTime>
+                        <ServiceInformationExtensions>
+                            <Extension Critical="false">
+<ns3:TakenOverBy>
+    <ns3:URI xml:lang="en">https://investors.banqup.com/news-releases/news-release-details/unifiedpost-group-rebrands-banqup-group-reinforcing-its-position</ns3:URI>
+    <ns3:TSPName>
+        <Name xml:lang="en">Banqup SA</Name>
+    </ns3:TSPName>
+    <SchemeOperatorName>
+        <Name xml:lang="en">FPS Economy, SMEs, Self-employed and Energy</Name>
+    </SchemeOperatorName>
+    <SchemeTerritory>BE</SchemeTerritory>
+</ns3:TakenOverBy>
+                            </Extension>
+                        </ServiceInformationExtensions>
                     </ServiceInformation>
+                    <ServiceHistory>
+                        <ServiceHistoryInstance>
+                            <ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/EDS/Q</ServiceTypeIdentifier>
+                            <ServiceName>
+<Name xml:lang="en">Digitally.Registered</Name>
+                            </ServiceName>
+                            <ServiceDigitalIdentity>
+<DigitalId>
+    <X509SubjectName>C=BE, OID.2.5.4.97=VATBE-0471730202, O=SA UNIFIEDPOST, CN=UNIFIEDPOST</X509SubjectName>
+</DigitalId>
+<DigitalId>
+    <X509SKI>6b5vltpYxK5nFRdjhNS1cwJzsJs=</X509SKI>
+</DigitalId>
+                            </ServiceDigitalIdentity>
+                            <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
+                            <StatusStartingTime>2020-07-31T00:00:00Z</StatusStartingTime>
+                        </ServiceHistoryInstance>
+                    </ServiceHistory>
                 </TSPService>
             </TSPServices>
         </TrustServiceProvider>
@@ -7201,6 +7326,48 @@
                         </ServiceDigitalIdentity>
                         <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
                         <StatusStartingTime>2026-05-19T13:00:00Z</StatusStartingTime>
+                    </ServiceInformation>
+                </TSPService>
+                <TSPService>
+                    <ServiceInformation>
+                        <ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/RemoteQSigCDManagement/Q</ServiceTypeIdentifier>
+                        <ServiceName>
+                            <Name xml:lang="en">eSign CA DIW 2025 01</Name>
+                        </ServiceName>
+                        <ServiceDigitalIdentity>
+                            <DigitalId>
+<X509Certificate>MIIEiTCCBBCgAwIBAgIURUaPWGXE0k6yO2uN/w9RVa/IBT0wCgYIKoZIzj0EAwMwgeAxCzAJBgNVBAYTAkJFMREwDwYDVQQHDAhCcnVzc2VsczEwMC4GA1UECgwnS2luZ2RvbSBvZiBCZWxnaXVtIC0gRmVkZXJhbCBHb3Zlcm5tZW50MTYwNAYDVQQLDC1GUFMgSG9tZSBBZmZhaXJzIC0gQklLLUdDSSAoTlRSQkUtMDM2MjQ3NTUzOCkxOTA3BgNVBAsMMEZQUyBQb2xpY3kgYW5kIFN1cHBvcnQgLSBCT1NBIChOVFJCRS0wNjcxNTE2NjQ3KTEZMBcGA1UEAwwQQmVsZ2l1bSBSb290IENBNjAeFw0yNTA5MTEwODU4MDRaFw0zMTA5MTEwODU4MDRaMIH6MQswCQYDVQQGEwJCRTERMA8GA1UEBwwIQnJ1c3NlbHMxMDAuBgNVBAoMJ0tpbmdkb20gb2YgQmVsZ2l1bSAtIEZlZGVyYWwgR292ZXJubWVudDE9MDsGA1UECww0Q0EvUkE6IEZQUyBIb21lIEFmZmFpcnMgLSBCSUstR0NJIChOVFJCRS0wMzYyNDc1NTM4KTE/MD0GA1UECww2UVRTUDogRlBTIFBvbGljeSBhbmQgU3VwcG9ydCAtIEJPU0EgKE5UUkJFLTA2NzE1MTY2NDcpMQ8wDQYDVQQFEwYyMDI1MDExFTATBgNVBAMMDGVTaWduIENBIERJVzB2MBAGByqGSM49AgEGBSuBBAAiA2IABPZXiQPkjXViDE2roKS2GMVzB7CTZ9oK6dNy1+ndweBiWn+R1lgpFbFRoXCj+RfNlSS/HwH3+d5iUkDxpiiWgB+ZwpzEkSuQhyInZDUfIYr1wN7DFTYox6R4qVP8oB63ZqOCAW0wggFpMBIGA1UdEwEB/wQIMAYBAf8CAQAwHwYDVR0jBBgwFoAULqCIsAsNYonsHT/Un8ySRI5IaUYwewYIKwYBBQUHAQEEbzBtMDYGCCsGAQUFBzAChipodHRwOi8vY3J0LmVpZHBraS5iZWxnaXVtLmJlL2VpZC9icmNhNi5jcnQwMwYIKwYBBQUHMAGGJ2h0dHA6Ly9vY3NwLmVpZHBraS5iZWxnaXVtLmJlL2VpZC9icmNhNjBJBgNVHSAEQjBAMD4GBFUdIAAwNjA0BggrBgEFBQcCARYoaHR0cHM6Ly9yZXBvc2l0b3J5LmVpZHBraS5iZWxnaXVtLmJlL2VpZDA7BgNVHR8ENDAyMDCgLqAshipodHRwOi8vY3JsLmVpZHBraS5iZWxnaXVtLmJlL2VpZC9icmNhNi5jcmwwHQYDVR0OBBYEFLOP+ohgHkBMYHhV7RtEAb+m9ZhJMA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAwNnADBkAjBQT1e1dSnZrXSQBxD6esCm12497nRq44cOI6e08v6gISvgx13Ocdc+UxV5se5SnOQCMBFy8LzgzxRFJj8WPvH+WvcPaiCkVajSlkifuLSKsTe7GQRHi3pVOy6P8GqbyCJjDw==</X509Certificate>
+                            </DigitalId>
+                            <DigitalId>
+<X509SubjectName>CN=eSign CA DIW, SERIALNUMBER=202501, OU=QTSP: FPS Policy and Support - BOSA (NTRBE-0671516647), OU=CA/RA: FPS Home Affairs - BIK-GCI (NTRBE-0362475538), O=Kingdom of Belgium - Federal Government, L=Brussels, C=BE</X509SubjectName>
+                            </DigitalId>
+                            <DigitalId>
+<X509SKI>s4/6iGAeQExgeFXtG0QBv6b1mEk=</X509SKI>
+                            </DigitalId>
+                        </ServiceDigitalIdentity>
+                        <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
+                        <StatusStartingTime>2026-09-25T15:00:00Z</StatusStartingTime>
+                    </ServiceInformation>
+                </TSPService>
+                <TSPService>
+                    <ServiceInformation>
+                        <ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/RemoteQSigCDManagement/Q</ServiceTypeIdentifier>
+                        <ServiceName>
+                            <Name xml:lang="en">eSign CA DIW 2025 02</Name>
+                        </ServiceName>
+                        <ServiceDigitalIdentity>
+                            <DigitalId>
+<X509Certificate>MIIEijCCBBCgAwIBAgIUIddgKqmFr3HIXfFHZGxQShqHFzYwCgYIKoZIzj0EAwMwgeAxCzAJBgNVBAYTAkJFMREwDwYDVQQHDAhCcnVzc2VsczEwMC4GA1UECgwnS2luZ2RvbSBvZiBCZWxnaXVtIC0gRmVkZXJhbCBHb3Zlcm5tZW50MTYwNAYDVQQLDC1GUFMgSG9tZSBBZmZhaXJzIC0gQklLLUdDSSAoTlRSQkUtMDM2MjQ3NTUzOCkxOTA3BgNVBAsMMEZQUyBQb2xpY3kgYW5kIFN1cHBvcnQgLSBCT1NBIChOVFJCRS0wNjcxNTE2NjQ3KTEZMBcGA1UEAwwQQmVsZ2l1bSBSb290IENBNjAeFw0yNTA5MTEwOTAzMDRaFw0zMTA5MTEwOTAzMDRaMIH6MQswCQYDVQQGEwJCRTERMA8GA1UEBwwIQnJ1c3NlbHMxMDAuBgNVBAoMJ0tpbmdkb20gb2YgQmVsZ2l1bSAtIEZlZGVyYWwgR292ZXJubWVudDE9MDsGA1UECww0Q0EvUkE6IEZQUyBIb21lIEFmZmFpcnMgLSBCSUstR0NJIChOVFJCRS0wMzYyNDc1NTM4KTE/MD0GA1UECww2UVRTUDogRlBTIFBvbGljeSBhbmQgU3VwcG9ydCAtIEJPU0EgKE5UUkJFLTA2NzE1MTY2NDcpMQ8wDQYDVQQFEwYyMDI1MDIxFTATBgNVBAMMDGVTaWduIENBIERJVzB2MBAGByqGSM49AgEGBSuBBAAiA2IABDvZbkFRIiRF4hxrfNm8iw3HcQRLFMsGx+WRCSmlP/mVMgZyJxZkbI9cy3Arou+v6ORYVOMSbrmUkF97Lx9bqqjn3pt+Dmke4HvHSseg9kvR5rfG3tMpVa8xIA+So1cmqqOCAW0wggFpMBIGA1UdEwEB/wQIMAYBAf8CAQAwHwYDVR0jBBgwFoAULqCIsAsNYonsHT/Un8ySRI5IaUYwewYIKwYBBQUHAQEEbzBtMDYGCCsGAQUFBzAChipodHRwOi8vY3J0LmVpZHBraS5iZWxnaXVtLmJlL2VpZC9icmNhNi5jcnQwMwYIKwYBBQUHMAGGJ2h0dHA6Ly9vY3NwLmVpZHBraS5iZWxnaXVtLmJlL2VpZC9icmNhNjBJBgNVHSAEQjBAMD4GBFUdIAAwNjA0BggrBgEFBQcCARYoaHR0cHM6Ly9yZXBvc2l0b3J5LmVpZHBraS5iZWxnaXVtLmJlL2VpZDA7BgNVHR8ENDAyMDCgLqAshipodHRwOi8vY3JsLmVpZHBraS5iZWxnaXVtLmJlL2VpZC9icmNhNi5jcmwwHQYDVR0OBBYEFIrWzZCHn9i5ECsKAVXEyRjFMu0IMA4GA1UdDwEB/wQEAwIBBjAKBggqhkjOPQQDAwNoADBlAjAl4aal1xofjTfylY2pi6+eEQXK6kVYHFfcQn4wxXPwYwD3Qlymu1ZA00Kc4QUANGkCMQCeOv7E3zVMVDSurlTwQMAbjSFVGjn7drDU92ZWeEds9dhXLEay3inRlhMadXaIcAE=</X509Certificate>
+                            </DigitalId>
+                            <DigitalId>
+<X509SubjectName>CN=eSign CA DIW, SERIALNUMBER=202502, OU=QTSP: FPS Policy and Support - BOSA (NTRBE-0671516647), OU=CA/RA: FPS Home Affairs - BIK-GCI (NTRBE-0362475538), O=Kingdom of Belgium - Federal Government, L=Brussels, C=BE</X509SubjectName>
+                            </DigitalId>
+                            <DigitalId>
+<X509SKI>itbNkIef2LkQKwoBVcTJGMUy7Qg=</X509SKI>
+                            </DigitalId>
+                        </ServiceDigitalIdentity>
+                        <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
+                        <StatusStartingTime>2026-09-25T15:00:00Z</StatusStartingTime>
                     </ServiceInformation>
                 </TSPService>
             </TSPServices>
@@ -7968,7 +8135,28 @@
                         <StatusStartingTime>2026-06-15T15:00:00Z</StatusStartingTime>
                     </ServiceInformation>
                 </TSPService>
+                <TSPService>
+                    <ServiceInformation>
+                        <ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/EDS/REM/Q</ServiceTypeIdentifier>
+                        <ServiceName>
+                            <Name xml:lang="en">Digitally.Registered</Name>
+                        </ServiceName>
+                        <ServiceDigitalIdentity>
+                            <DigitalId>
+<X509Certificate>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</X509Certificate>
+                            </DigitalId>
+                            <DigitalId>
+<X509SubjectName>C=BE, OID.2.5.4.97=VATBE-be0649806804, O=BANQUP SA, CN=BANQUP SA</X509SubjectName>
+                            </DigitalId>
+                            <DigitalId>
+<X509SKI>9dM5sSRuiyX95pfwrA9OaTx9RJs=</X509SKI>
+                            </DigitalId>
+                        </ServiceDigitalIdentity>
+                        <ServiceStatus>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</ServiceStatus>
+                        <StatusStartingTime>2026-10-20T22:00:00Z</StatusStartingTime>
+                    </ServiceInformation>
+                </TSPService>
             </TSPServices>
         </TrustServiceProvider>
     </TrustServiceProviderList>
-<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="id-9a612e2d067da63ae912b0c90e7d1edd"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><ds:Reference Id="tl_signing_tool" URI=""><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><ds:DigestValue>eWPzb/hxyBHJwk1wuucjH9zcHZcnv97ZJ0Gj+QDXxcK8NJ11fN2IlGRZjliShYtOW5PiPzsOe8iurZe5XzX+lw==</ds:DigestValue></ds:Reference><ds:Reference Type="http://uri.etsi.org/01903#SignedProperties" URI="#xades-id-9a612e2d067da63ae912b0c90e7d1edd"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><ds:DigestValue>FNgePUlIaeCE8VvoQ3cvLm+3MnH48jtHm5ftUPIwdlFHOlK+PR8uVi07Yyc6oX7ICL86c7RW2Q8TSo0dql/YPA==</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue Id="value-id-9a612e2d067da63ae912b0c90e7d1edd">kITVvAOvZc+1A19omhvau7jkmdWPRAYQ3Bon+ou7CsNTcWJUqmVt92QoW6wpyN0i/iwOT4e3mouJUlGvijQ7Tt93s5O01MKH0u1SaRf3X81OJTWBAG+ymg4kBB00U2bqplWnSA9JIhuL5FOn0gXFDhh/q6JDcP9ZzKTtE6OGXM+LZpjw3BhtUpvgD20djQ9xnCs9RFvvL0a/oJA1VYkZHGLCzprMV1bIgR3raNfYQ7Cd9upYy4pyicJh5oCieByF4J1qo3dC6OTe0A+1q2EsxSi/lxz4sUjlgrsBW2LHtd0jJ8TCWJpryF/5ebCvd49RMVbjFzFXMyJvPcNsI8op2nc0H9AHqACwkkL4q1knfjCuiLh9+ERsTbzda6JxRWtbiuiutO6fHDCcI+JyyL69qj35jHROxQ/bRtW1UvO3sJhyGgY5RPdPOQ9N+ZP1rxKTyZM0CCo+5zlgGS4fxsApw55I4kHDY1tHxg+2nDL2b7N6uCcH75bnTGdbtHGgbQeqRtDO+hG6em2qnjecvtLoc9wtZwD9uXwJG41hS3rvbMbbSUOCZIxtCEWyXp11g6dXPzUJEkW/sDZsX1sE7gk96PLUkN/gfBTtNHnRb1R63mXx8nyxj3l4ddesZiAf7cLgLy4JsGP4yxZZtj9VhHLAsKsmt7uQu2SUxYwO8TCJ3pw=</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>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</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Target="#id-9a612e2d067da63ae912b0c90e7d1edd"><xades:SignedProperties Id="xades-id-9a612e2d067da63ae912b0c90e7d1edd"><xades:SignedSignatureProperties><xades:SigningTime>2026-08-21T09:08:43Z</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><ds:DigestValue>NCBplGhswzQ+geLSUG36pt8dXQ0qpbj5MtBjo5YEmNJyjBSPcff8wxJLx70T+210XKSV6kX0CwC9x0rgy68lrQ==</ds:DigestValue></xades:CertDigest><xades:IssuerSerialV2>MIGVMIGEpIGBMH8xCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMTowOAYDVQQDEzFHbG9iYWxTaWduIEdDQyBFNDUgUXVhbGlmaWVkIFFTQ0QgU2lnbmluZyBDQSAyMDIwMRkwFwYDVQRhExBOVFJCRS0wNDU5MTM0MjU2AgxGhkHrACXf1jBBUwM=</xades:IssuerSerialV2></xades:Cert></xades:SigningCertificateV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#tl_signing_tool"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></TrustServiceStatusList>
+<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#" Id="id-38c279c46c530db98c5ae70dcecbcfa6"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"/><ds:Reference Id="tl_signing_tool" URI=""><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><ds:DigestValue>ioKjdAUnwX0F/VUWYK7wq8L4kc5bYazydNA/v/IkuGiMS85ERVybafg+xXD3p4tzf4JqwXfQZbmbDN5Edazvng==</ds:DigestValue></ds:Reference><ds:Reference Type="http://uri.etsi.org/01903#SignedProperties" URI="#xades-id-38c279c46c530db98c5ae70dcecbcfa6"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><ds:DigestValue>LykyodJEf6QVbthJXGDxuFmv0FXeDoxuP+M2dREE9sdlESA5QGaakWANsyMd3uPZLpcRJaqEq7u3tg9unpDWdg==</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue Id="value-id-38c279c46c530db98c5ae70dcecbcfa6">QpQ/O8hJQnejnaXxR0j9qh3OCdX3qC7WQn2nSFgVgbqzq1IjeYmyJ8VikkkmYLrFriYYk4zOdXoOMaW6Tvz7Obv9SbnEW751AFSVwm1eBcmqhZLKTAheBixtqpxNXR1Z0IJ3YpkDaaW7F0gJ5ev68GSOFWmcpN58pmgLOfxxaAg8BUjGCS6zw4oBQ9PFdKPtX9gfLFA8hVJJE7GDozs7Ly3k5HRVgNUgyY1hZsrAvxxQsxdvKpcqAWes6tZ//bbLA8a5W/s1E3uwGQn8WZ/CTUFN5CYPSF54V0kjVXlCiLkrLE9FBNZqVRG+N9tJjg7T1Vjxj21jg8ZiIFFn2DVTkEalzhxfWboJHeGDYCv12T5i8UG2Gjp8A3tOI/t2XU/iYWjNCIp7H0TkwKG1ENQ4U8KNnoBGnKbKPQmz+YU6qYTG9plw9Yqn9rA8I2B7IILZPDxlPgFabCHJBulbpi91gLeOSAl9hi0n26+DN7ecdAPQF2PGMvsBWRP1DWRdr5AFyC6yniUA64TQxxs97zEvIIC0FuD3iZUBIVz4nrfKRHp7F7Zr3aPjr2ZhrtvfilpvNwp0W88toFm5vX2UBeGBIiwIueoqHMyyiWLNazXS77bxUL5L7RslM1w2fd88ieM4MoPAUq8OKd7MM7zZ6+BM5XmK628gpI8yiPrU5DV/2/M=</ds:SignatureValue><ds:KeyInfo><ds:X509Data><ds:X509Certificate>MIIGeDCCBf6gAwIBAgIMdNrLDOCOmWqueXcIMAoGCCqGSM49BAMDMH8xCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMTowOAYDVQQDEzFHbG9iYWxTaWduIEdDQyBFNDUgUXVhbGlmaWVkIFFTQ0QgU2lnbmluZyBDQSAyMDIwMRkwFwYDVQRhExBOVFJCRS0wNDU5MTM0MjU2MB4XDTI2MDIxMDE2MjIzNloXDTI3MDcyMzE1MzUxOFowggEHMQswCQYDVQQGEwJCRTEnMCUGA1UECBMeQnJ1c3NlbHMgSG9vZmRzdGVkZWxpamsgR2V3ZXN0MRwwGgYDVQQHExNTaW50LUpvb3N0LXRlbi1Ob2RlMUkwRwYDVQQKE0BGZWRlcmFsZSBPdmVyaGVpZHNkaWVuc3QgRWNvbm9taWUsIEsuTS5PLCBNaWRkZW5zdGFuZCBlbiBFbmVyZ2llMUkwRwYDVQQDE0BGZWRlcmFsZSBPdmVyaGVpZHNkaWVuc3QgRWNvbm9taWUsIEsuTS5PLCBNaWRkZW5zdGFuZCBlbiBFbmVyZ2llMRswGQYDVQRhExJOVFJCRS0wMzE0LjU5NS4zNDgwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQDOq2bTig1R2enJsKia8AdwH/dLlVMYeQBCB2V6S0KRY7zZualyFr7KmarHrlS68bK3DI7tzvKl2hR1R469JRXB5ZMpL/1HFaziaEI3SkB/grFt5OSLWM142nVI42rPqCMB537wI4eWLx5DexdyHwMQ/Li3jpg/ACgUKVrruD+zQYjzjvy/pU1vK3QsCPB5sFpZB/1GJXW9iGpeygJroM/piMmLVr8NIYsAMPBjy+ufoawgDgpUvPBT0POuTWecrnL5/gAU8jGwpg0Zwui3ViQ8MueZ+tUPAzBu6TVOkAcyBhJoRGVoPsIMgtAnZLzkSPwY+8OKavSIdIST78RI+n04yO9kXtLrsKvIQoYIZuNJgEgXXCeyxHIeAa5EfG/O00BZ4GL6NNKCNwdED4dZSCJ0ub+n9zx81BzZCM0uN4vE/gBa1MZ7+pmalUndq5rXsHCjRy6f1DPjIUwXMDMGYsx2D4Hjv3+Tj1eYP/v9/tk0Yf8LYUcZOX058hDD2iYi0RQtM/D3bgfXteUKp+oOKcIptK5yU6fT9YFoL/eRyCS69J8vCZhT6lQQmSEbO58/07eIxQhHzBXbMICOHPscPafQ3ICr/kLnf5ejP3e5oyznxt2XY/p2KkZhw+D3QgyQH+NbIkCatPnNbHMDOw9wrki/kZelUpF76npOUJppB+L9MwIDAQABo4ICCTCCAgUwDgYDVR0PAQH/BAQDAgZAMIGjBggrBgEFBQcBAQSBljCBkzBOBggrBgEFBQcwAoZCaHR0cDovL3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NlNDVxdWFscXNjZHNpZ25jYTIwMjAuY3J0MEEGCCsGAQUFBzABhjVodHRwOi8vb2NzcC5nbG9iYWxzaWduLmNvbS9nc2djY2U0NXF1YWxxc2Nkc2lnbmNhMjAyMDBZBgNVHSAEUjBQMEMGCysGAQQBoDIBKCQCMDQwMgYIKwYBBQUHAgEWJmh0dHBzOi8vd3d3Lmdsb2JhbHNpZ24uY29tL3JlcG9zaXRvcnkvMAkGBwQAi+xAAQMwSQYDVR0fBEIwQDA+oDygOoY4aHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9nc2djY2U0NXF1YWxxc2Nkc2lnbmNhMjAyMC5jcmwwNwYIKwYBBQUHAQMEKzApMAgGBgQAjkYBATAIBgYEAI5GAQQwEwYGBACORgEGMAkGBwQAjkYBBgIwIAYDVR0lBBkwFwYJKoZIhvcvAQEFBgorBgEEAYI3CgMMMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUtYsQvaqPb73jSE7YXyiDFxYXPTswHQYDVR0OBBYEFGk0uAiPu3FkJKScL2pIovYlJ30sMAoGCCqGSM49BAMDA2gAMGUCMQCuvrA88ojGwDVo6xewt5IedIliTY5MIg0DAqOb8LV7K42HDDc8MP68zIabKS0BDl8CMA7VcnJPG3OXLt3J2pv0E5N8oyh97uLNZ51XGiVlw26huJCQIOEDaER4YwI+X5PzeA==</ds:X509Certificate></ds:X509Data></ds:KeyInfo><ds:Object><xades:QualifyingProperties xmlns:xades="http://uri.etsi.org/01903/v1.3.2#" Target="#id-38c279c46c530db98c5ae70dcecbcfa6"><xades:SignedProperties Id="xades-id-38c279c46c530db98c5ae70dcecbcfa6"><xades:SignedSignatureProperties><xades:SigningTime>2026-10-20T12:29:16Z</xades:SigningTime><xades:SigningCertificateV2><xades:Cert><xades:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"/><ds:DigestValue>mtg0alh9/IWYR/bkOynzuXS+pwy4z+CCzOM8tiWVOFJKtrB7oDsfkZNXqkj66JRw2FUPp3nlXjppywf4Sw6ybA==</ds:DigestValue></xades:CertDigest><xades:IssuerSerialV2>MIGVMIGEpIGBMH8xCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMTowOAYDVQQDEzFHbG9iYWxTaWduIEdDQyBFNDUgUXVhbGlmaWVkIFFTQ0QgU2lnbmluZyBDQSAyMDIwMRkwFwYDVQRhExBOVFJCRS0wNDU5MTM0MjU2Agx02ssM4I6Zaq55dwg=</xades:IssuerSerialV2></xades:Cert></xades:SigningCertificateV2></xades:SignedSignatureProperties><xades:SignedDataObjectProperties><xades:DataObjectFormat ObjectReference="#tl_signing_tool"><xades:MimeType>text/xml</xades:MimeType></xades:DataObjectFormat></xades:SignedDataObjectProperties></xades:SignedProperties></xades:QualifyingProperties></ds:Object></ds:Signature></TrustServiceStatusList>
