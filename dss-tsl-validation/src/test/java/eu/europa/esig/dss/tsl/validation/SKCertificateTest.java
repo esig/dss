@@ -44,6 +44,7 @@ import eu.europa.esig.dss.tsl.job.TLValidationJob;
 import eu.europa.esig.dss.tsl.source.TLSource;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.validation.CertificateValidator;
+import eu.europa.esig.dss.validation.job.sync.AcceptAllStrategy;
 import eu.europa.esig.dss.validation.policy.ValidationPolicyLoader;
 import eu.europa.esig.dss.validation.reports.CertificateReports;
 import org.junit.jupiter.api.Test;
@@ -87,6 +88,7 @@ class SKCertificateTest {
 
         TLValidationJob tlValidationJob = new TLValidationJob();
         tlValidationJob.setValidationPolicy(validationPolicy());
+        tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 
         TLSource tlSource = new TLSource();
         tlSource.setUrl(SK_TL_URL);
@@ -175,6 +177,7 @@ class SKCertificateTest {
 
         TLValidationJob tlValidationJob = new TLValidationJob();
         tlValidationJob.setValidationPolicy(validationPolicy());
+        tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 
         TLSource tlSource = new TLSource();
         tlSource.setUrl(SK_TL_URL);
@@ -263,6 +266,7 @@ class SKCertificateTest {
 
         TLValidationJob tlValidationJob = new TLValidationJob();
         tlValidationJob.setValidationPolicy(validationPolicy());
+        tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 
         TLSource tlSource = new TLSource();
         tlSource.setUrl(SK_TL_URL);
@@ -350,6 +354,7 @@ class SKCertificateTest {
 
         TLValidationJob tlValidationJob = new TLValidationJob();
         tlValidationJob.setValidationPolicy(validationPolicy());
+        tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 
         TLSource tlSource = new TLSource();
         tlSource.setUrl(SK_TL_URL);
@@ -418,6 +423,7 @@ class SKCertificateTest {
 
         TLValidationJob tlValidationJob = new TLValidationJob();
         tlValidationJob.setValidationPolicy(validationPolicy());
+        tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 
         TLSource tlSource = new TLSource();
         tlSource.setUrl(SK_TL_URL);

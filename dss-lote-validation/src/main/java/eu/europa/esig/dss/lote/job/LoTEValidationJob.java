@@ -29,6 +29,7 @@ import eu.europa.esig.dss.lote.source.LoLoTESource;
 import eu.europa.esig.dss.lote.source.LoTESource;
 import eu.europa.esig.dss.lote.summary.LoTEValidationJobSummaryBuilder;
 import eu.europa.esig.dss.lote.sync.LoTECertificateSourceSynchronizer;
+import eu.europa.esig.dss.lote.sync.LoTEExpirationAndSignatureCheckStrategy;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.job.ParsingInfoRecord;
 import eu.europa.esig.dss.model.lote.LoLoTEInfo;
@@ -41,6 +42,7 @@ import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.validation.job.ValidationJob;
 import eu.europa.esig.dss.validation.job.cache.CacheKey;
 import eu.europa.esig.dss.validation.job.source.DocumentSource;
+import eu.europa.esig.dss.validation.job.sync.SynchronizationStrategy;
 import eu.europa.esig.dss.validation.policy.ValidationPolicyLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -113,6 +115,17 @@ public class LoTEValidationJob extends ValidationJob<LoTEInfo, LoLoTEInfo, LoTEC
      */
     public void setTrustedEntitiesCertificateSource(TrustedEntitiesCertificateSource trustPropertiesCertificateSource) {
         this.trustedEntitiesCertificateSource = trustPropertiesCertificateSource;
+    }
+
+    @Override
+    protected SynchronizationStrategy<LoTEInfo, LoLoTEInfo> getSynchronizationStrategy() {
+        SynchronizationStrategy<LoTEInfo, LoLoTEInfo> synchronizationStrategy = super.getSynchronizationStrategy();
+        if (synchronizationStrategy == null) {
+            LoTEExpirationAndSignatureCheckStrategy rejectInvalidStrategy = new LoTEExpirationAndSignatureCheckStrategy();
+            setSynchronizationStrategy(rejectInvalidStrategy);
+            return rejectInvalidStrategy;
+        }
+        return synchronizationStrategy;
     }
 
     @Override

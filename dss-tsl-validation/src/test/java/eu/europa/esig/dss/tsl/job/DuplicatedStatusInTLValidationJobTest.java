@@ -36,6 +36,7 @@ import eu.europa.esig.dss.tsl.source.TLSource;
 import eu.europa.esig.dss.validation.CertificateValidator;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.spi.validation.CommonCertificateVerifier;
+import eu.europa.esig.dss.validation.job.sync.AcceptAllStrategy;
 import eu.europa.esig.dss.validation.reports.CertificateReports;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -118,6 +119,7 @@ class DuplicatedStatusInTLValidationJobTest {
 		tlValidationJob.setOfflineDataLoader(getOfflineFileLoader());
 		tlValidationJob.setTrustedListSources(getFrenchSource());
 		tlValidationJob.setTrustedListCertificateSource(trustedListCertificateSource);
+		tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 		tlValidationJob.offlineRefresh();
 		return trustedListCertificateSource;
 	}

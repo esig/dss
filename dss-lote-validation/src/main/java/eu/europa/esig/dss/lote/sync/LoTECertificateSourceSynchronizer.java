@@ -49,6 +49,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.WeakHashMap;
 import java.util.function.Predicate;
 
@@ -102,6 +103,11 @@ public class LoTECertificateSourceSynchronizer {
 	public LoTECertificateSourceSynchronizer(LoTESource[] loteSources, LoLoTESource[] loloteSources, TrustedEntitiesCertificateSource certificateSource,
 											 SynchronizationStrategy<LoTEInfo, LoLoTEInfo> synchronizationStrategy,
 	                                         SynchronizerCacheAccess syncCacheAccess, LoTEReadOnlyCacheAccess readOnlyCacheAccess) {
+		Objects.requireNonNull(certificateSource, "CertificateSource shall be defined!");
+		Objects.requireNonNull(synchronizationStrategy, "SynchronizationStrategy shall be defined!");
+		Objects.requireNonNull(syncCacheAccess, "SynchronizerCacheAccess shall be defined!");
+		Objects.requireNonNull(readOnlyCacheAccess, "TLReadOnlyCacheAccess shall be defined!");
+
 		this.loteSources = loteSources;
 		this.loloteSources = loloteSources;
 		this.synchronizationStrategy = synchronizationStrategy;
@@ -273,16 +279,18 @@ public class LoTECertificateSourceSynchronizer {
 	}
 
 	private LoTESource getRelatedLoTESource(LoTEInfo loteInfo, LoLoTEInfo relatedLoLoTEInfo) {
-		if (relatedLoLoTEInfo != null) {
+		if (relatedLoLoTEInfo != null && Utils.isArrayNotEmpty(loloteSources)) {
 			for (LoLoTESource loloteSource : loloteSources) {
 				if (loloteSource.getUrl().equals(relatedLoLoTEInfo.getUrl())) {
 					return loloteSource;
 				}
 			}
 		}
-		for (LoTESource loTESource : loteSources) {
-			if (loTESource.getUrl().equals(loteInfo.getUrl())) {
-				return loTESource;
+		if (Utils.isArrayNotEmpty(loteSources)) {
+			for (LoTESource loTESource : loteSources) {
+				if (loTESource.getUrl().equals(loteInfo.getUrl())) {
+					return loTESource;
+				}
 			}
 		}
 		return null;

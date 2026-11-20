@@ -44,6 +44,7 @@ import eu.europa.esig.dss.spi.validation.CommonCertificateVerifier;
 import eu.europa.esig.dss.spi.x509.CommonCertificateSource;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.validation.CertificateValidator;
+import eu.europa.esig.dss.validation.job.sync.AcceptAllStrategy;
 import eu.europa.esig.dss.validation.reports.CertificateReports;
 import org.junit.jupiter.api.Test;
 
@@ -75,6 +76,7 @@ class PIDProviderTest {
         certificateSource.addCertificate(LOTE_ISSUER);
 
         LoTEValidationJob validationJob = new LoTEValidationJob();
+        validationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 
         LoTESource loteSource = new LoTESource();
         loteSource.setUrl(PID_LOTE_URL);
