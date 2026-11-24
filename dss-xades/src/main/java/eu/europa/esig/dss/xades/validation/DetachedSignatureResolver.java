@@ -96,6 +96,7 @@ public class DetachedSignatureResolver extends ResourceResolverSpi {
 			if (bestCandidate == null) {
 				bestCandidate = getBestCandidateByName(uriValue);
 			}
+			bestCandidate = ensureNoDuplicate(bestCandidate);
 			if (bestCandidate != null) {
 				return bestCandidate;
 			}
@@ -135,11 +136,23 @@ public class DetachedSignatureResolver extends ResourceResolverSpi {
 		DSSDocument bestCandidate = null;
 		for (DSSDocument dssDocument : documents) {
 			if (uriValue.equals(dssDocument.getName())) {
-				if (bestCandidate != null) {
-					LOG.warn("Multiple documents match the same reference name with URI '{}'!", uriValue);
-					break;
-				}
 				bestCandidate = dssDocument;
+				break;
+			}
+		}
+		return bestCandidate;
+	}
+
+	private DSSDocument ensureNoDuplicate(DSSDocument bestCandidate) {
+		if (bestCandidate == null) {
+			return null;
+		}
+		if (bestCandidate.getName() != null && documents.size() > 1) {
+			for (DSSDocument dssDocument : documents) {
+				if (bestCandidate != dssDocument && bestCandidate.getName().equals(dssDocument.getName())) {
+					LOG.warn("Multiple documents match the same reference name with URI '{}'!", bestCandidate.getName());
+					return null;
+				}
 			}
 		}
 		return bestCandidate;

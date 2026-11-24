@@ -21,7 +21,9 @@
 package eu.europa.esig.dss.validation.executor.process;
 
 import eu.europa.esig.dss.detailedreport.DetailedReport;
+import eu.europa.esig.dss.detailedreport.jaxb.XmlBasicBuildingBlocks;
 import eu.europa.esig.dss.detailedreport.jaxb.XmlConstraint;
+import eu.europa.esig.dss.detailedreport.jaxb.XmlFC;
 import eu.europa.esig.dss.detailedreport.jaxb.XmlStatus;
 import eu.europa.esig.dss.detailedreport.jaxb.XmlValidationProcessArchivalData;
 import eu.europa.esig.dss.detailedreport.jaxb.XmlValidationProcessBasicSignature;
@@ -44,6 +46,7 @@ import eu.europa.esig.dss.validation.reports.Reports;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -450,6 +453,108 @@ class ASICValidationExecutorTest extends AbstractProcessExecutorTest {
         assertEquals(SubIndication.FORMAT_FAILURE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
         assertTrue(checkMessageValuePresence(simpleReport.getAdESValidationErrors(simpleReport.getFirstSignatureId()),
                 i18nProvider.getMessage(MessageTag.BBB_FC_ITEZCF_ANS)));
+
+        checkReports(reports);
+    }
+
+    @Test
+    void testDuplicateOriginalFileFail() throws Exception {
+        XmlDiagnosticData diagnosticData = DiagnosticDataFacade.newFacade().unmarshall(new File("src/test/resources/diag-data/asic-e-xades-diag-data.xml"));
+        assertNotNull(diagnosticData);
+
+        // add duplicate
+        diagnosticData.getContainerInfo().getContentFiles().add("old-simple-report.pdf");
+
+        EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
+        LevelConstraint constraint = new LevelConstraint();
+        constraint.setLevel(Level.FAIL);
+        validationPolicy.getContainerConstraints().setFilenameNoDuplicate(constraint);
+
+        DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
+        executor.setDiagnosticData(diagnosticData);
+        executor.setValidationPolicy(validationPolicy);
+        executor.setCurrentTime(diagnosticData.getValidationDate());
+
+        Reports reports = executor.execute();
+
+        SimpleReport simpleReport = reports.getSimpleReport();
+        assertEquals(Indication.TOTAL_FAILED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+        assertEquals(SubIndication.FORMAT_FAILURE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
+        assertTrue(checkMessageValuePresence(simpleReport.getAdESValidationErrors(
+                simpleReport.getFirstSignatureId()), i18nProvider.getMessage(MessageTag.BBB_FC_ISDIA_ANS)));
+
+        DetailedReport detailedReport = reports.getDetailedReport();
+        XmlBasicBuildingBlocks sigBBB = detailedReport.getBasicBuildingBlockById(detailedReport.getFirstSignatureId());
+        assertNotNull(sigBBB);
+
+        XmlFC fc = sigBBB.getFC();
+        assertNotNull(fc);
+
+        boolean filenameDuplicateCheckFound = false;
+        for (XmlConstraint xmlConstraint : fc.getConstraint()) {
+            if (MessageTag.BBB_FC_ISDIA.getId().equals(xmlConstraint.getName().getKey())) {
+                assertEquals(XmlStatus.NOT_OK, xmlConstraint.getStatus());
+                assertEquals(MessageTag.BBB_FC_ISDIA_ANS.getId(), xmlConstraint.getError().getKey());
+                assertEquals(i18nProvider.getMessage(MessageTag.REFERENCES_WITH_NAMES,
+                        Collections.singleton("old-simple-report.pdf")), xmlConstraint.getAdditionalInfo());
+                filenameDuplicateCheckFound = true;
+
+            } else {
+                assertEquals(XmlStatus.OK, xmlConstraint.getStatus());
+            }
+        }
+        assertTrue(filenameDuplicateCheckFound);
+
+        checkReports(reports);
+    }
+
+    @Test
+    void testDuplicateOriginalFileWarn() throws Exception {
+        XmlDiagnosticData diagnosticData = DiagnosticDataFacade.newFacade().unmarshall(new File("src/test/resources/diag-data/asic-e-xades-diag-data.xml"));
+        assertNotNull(diagnosticData);
+
+        // add duplicate
+        diagnosticData.getContainerInfo().getContentFiles().add("old-simple-report.pdf");
+        diagnosticData.getContainerInfo().getContentFiles().add("old-detailed-report.pdf");
+
+        EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
+        LevelConstraint constraint = new LevelConstraint();
+        constraint.setLevel(Level.WARN);
+        validationPolicy.getContainerConstraints().setFilenameNoDuplicate(constraint);
+
+        DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
+        executor.setDiagnosticData(diagnosticData);
+        executor.setValidationPolicy(validationPolicy);
+        executor.setCurrentTime(diagnosticData.getValidationDate());
+
+        Reports reports = executor.execute();
+
+        SimpleReport simpleReport = reports.getSimpleReport();
+        assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+        assertTrue(checkMessageValuePresence(simpleReport.getAdESValidationWarnings(
+                simpleReport.getFirstSignatureId()), i18nProvider.getMessage(MessageTag.BBB_FC_ISDIA_ANS)));
+
+        DetailedReport detailedReport = reports.getDetailedReport();
+        XmlBasicBuildingBlocks sigBBB = detailedReport.getBasicBuildingBlockById(detailedReport.getFirstSignatureId());
+        assertNotNull(sigBBB);
+
+        XmlFC fc = sigBBB.getFC();
+        assertNotNull(fc);
+
+        boolean filenameDuplicateCheckFound = false;
+        for (XmlConstraint xmlConstraint : fc.getConstraint()) {
+            if (MessageTag.BBB_FC_ISDIA.getId().equals(xmlConstraint.getName().getKey())) {
+                assertEquals(XmlStatus.WARNING, xmlConstraint.getStatus());
+                assertEquals(MessageTag.BBB_FC_ISDIA_ANS.getId(), xmlConstraint.getWarning().getKey());
+                assertTrue(xmlConstraint.getAdditionalInfo().contains("old-simple-report.pdf"));
+                assertTrue(xmlConstraint.getAdditionalInfo().contains("old-detailed-report.pdf"));
+                filenameDuplicateCheckFound = true;
+
+            } else {
+                assertEquals(XmlStatus.OK, xmlConstraint.getStatus());
+            }
+        }
+        assertTrue(filenameDuplicateCheckFound);
 
         checkReports(reports);
     }

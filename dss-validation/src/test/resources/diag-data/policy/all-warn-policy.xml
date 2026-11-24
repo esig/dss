@@ -21,6 +21,7 @@
 		<ManifestFilePresent Level="WARN" />
 		<SignedFilesPresent Level="WARN" />
 		<FilenameAdherence Level="WARN" />
+		<FilenameNoDuplicate Level="WARN" />
 		<AllFilesSigned Level="WARN" />
 	</ContainerConstraints>
 	<PDFAConstraints>

@@ -40,6 +40,7 @@ import eu.europa.esig.dss.validation.process.bbb.fc.checks.ByteRangeCollisionChe
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.ContainerTypeCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.DocMDPCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.FieldMDPCheck;
+import eu.europa.esig.dss.validation.process.bbb.fc.checks.FilenameNoDuplicateCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.FormFillChangesCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.ManifestFilePresentCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.MimeTypeFilePresentCheck;
@@ -199,6 +200,8 @@ public abstract class AbstractSignatureFormatChecking<S extends AbstractSignatur
 
             }
 
+            item = item.setNextItem(filenameNoDuplicateCheck());
+
         }
 
         return item;
@@ -298,7 +301,6 @@ public abstract class AbstractSignatureFormatChecking<S extends AbstractSignatur
      * @return {@link ChainItem}
      */
     protected abstract ChainItem<XmlFC> manifestFilenameAdherenceCheck();
-
     private ChainItem<XmlFC> zipCommentPresentCheck() {
         LevelRule constraint = policy.getZipCommentPresentConstraint();
         return new ZipCommentPresentCheck(i18nProvider, result, diagnosticData.getZipComment(), constraint);
@@ -328,6 +330,12 @@ public abstract class AbstractSignatureFormatChecking<S extends AbstractSignatur
         LevelRule constraint = policy.getSignedFilesPresentConstraint();
         return new SignedFilesPresentCheck(i18nProvider, result, diagnosticData.getContainerInfo(), constraint);
     }
+
+    private ChainItem<XmlFC> filenameNoDuplicateCheck() {
+        LevelRule constraint = policy.getFilenameNoDuplicateConstraint();
+        return new FilenameNoDuplicateCheck(i18nProvider, result, diagnosticData.getContainerInfo(), constraint);
+    }
+
 
     private boolean manifestExistsForToken() {
         return diagnosticData.getManifestFileForFilename(token.getFilename()) != null;

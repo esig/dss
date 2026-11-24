@@ -970,6 +970,7 @@ public class CBAdESSignature extends DefaultAdvancedSignature {
                     detachedDocument = getDetachedDocumentByName(signedDataName, detachedDocuments);
                 }
             }
+            detachedDocument = ensureNoDuplicate(detachedDocument, detachedDocuments);
 
             if (detachedDocument != null) {
                 referenceValidation.setFound(true);
@@ -1008,6 +1009,21 @@ public class CBAdESSignature extends DefaultAdvancedSignature {
 
     private boolean isDocumentDigestMatch(DSSDocument detachedDocument, DigestAlgorithm digestAlgorithm, byte[] expectedDigest) {
         return Arrays.equals(expectedDigest, detachedDocument.getDigestValue(digestAlgorithm));
+    }
+
+    private DSSDocument ensureNoDuplicate(DSSDocument bestCandidate, List<DSSDocument> detachedContent) {
+        if (bestCandidate == null) {
+            return null;
+        }
+        if (bestCandidate.getName() != null && detachedContent.size() > 1) {
+            for (DSSDocument dssDocument : detachedContent) {
+                if (bestCandidate != dssDocument && bestCandidate.getName().equals(dssDocument.getName())) {
+                    LOG.warn("Multiple documents match the same reference name with URI '{}'!", bestCandidate.getName());
+                    return null;
+                }
+            }
+        }
+        return bestCandidate;
     }
 
     private Map<String, byte[]> getSignedDataUriHashMap() {
