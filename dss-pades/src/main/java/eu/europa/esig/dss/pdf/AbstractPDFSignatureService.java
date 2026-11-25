@@ -36,6 +36,7 @@ import eu.europa.esig.dss.pades.validation.ByteRange;
 import eu.europa.esig.dss.pades.validation.PAdESSignature;
 import eu.europa.esig.dss.pades.validation.PdfByteRangeDocument;
 import eu.europa.esig.dss.pades.validation.PdfRevision;
+import eu.europa.esig.dss.pades.validation.PdfRevisionStructure;
 import eu.europa.esig.dss.pades.validation.PdfSignatureDictionary;
 import eu.europa.esig.dss.pades.validation.PdfSignatureField;
 import eu.europa.esig.dss.pades.validation.PdfValidationDataContainer;
@@ -64,6 +65,7 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -589,17 +591,20 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 						}
 					}
 
-					final DSSDocument previousRevision = PAdESUtils.getPreviousRevision(byteRange, revisionDocuments);
+					PdfByteRangeDocument currentRevision = PAdESUtils.getCurrentRevision(byteRange, revisionDocuments);
+					final DSSDocument previousRevision = getPreviousRevision(currentRevision, revisionDocuments);
+
+					PdfRevisionStructure pdfRevisionStructure = getPdfRevisionStructure(currentRevision, revisionDocuments);
 					PdfCMSRevision newRevision = null;
 					if (isDocTimestamp(signatureDictionary)) {
 						newRevision = new PdfDocTimestampRevision(signatureDictionary, fields, signedContent,
-								previousRevision, signatureCoversWholeDocument);
+								previousRevision, signatureCoversWholeDocument, pdfRevisionStructure);
 
 					} else if (isSignature(signatureDictionary)) {
 						// signature contains all dss dictionaries present after
 						newRevision = new PdfSignatureRevision(signatureDictionary, compositeDssDictionary,
 								containsDSSRevisions(revisions) ? dssDictionary : null, fields, signedContent,
-								previousRevision, signatureCoversWholeDocument);
+								previousRevision, signatureCoversWholeDocument, pdfRevisionStructure);
 
 					} else {
 						LOG.warn("The entry {} is skipped. A signature dictionary entry with a type '{}' " +
@@ -823,6 +828,38 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 		/* Support historical TS 102 778-4 and new EN 319 142-1 */
 		return (type == null || PAdESConstants.SIGNATURE_TYPE.equals(type))
 				&& !PAdESConstants.TIMESTAMP_DEFAULT_SUBFILTER.equals(subFilter);
+	}
+
+	private DSSDocument getPreviousRevision(PdfByteRangeDocument currentRevision, List<PdfByteRangeDocument> revisionDocuments) {
+		if (currentRevision == null) {
+			return InMemoryDocument.createEmptyDocument();
+		}
+		int index = revisionDocuments.indexOf(currentRevision);
+		if (index == 0) {
+			return InMemoryDocument.createEmptyDocument();
+		}
+		return revisionDocuments.get(index - 1);
+	}
+
+	/**
+	 * Verifies validity of the signature revision and returns {@code PdfRevisionStructure}
+	 *
+	 * @param signatureRevision {@link DSSDocument} representing current revision for the applicable signature
+	 * @param revisionDocuments a list of {@link PdfByteRangeDocument} from the processing PDF document
+	 * @return {@link PdfRevisionStructure}
+	 */
+	protected PdfRevisionStructure getPdfRevisionStructure(DSSDocument signatureRevision,
+														   List<PdfByteRangeDocument> revisionDocuments) {
+		final PdfRevisionStructure revisionStructure = new PdfRevisionStructure();
+		if (!(signatureRevision instanceof PdfByteRangeDocument) || !((PdfByteRangeDocument) signatureRevision).isConsistent()) {
+			revisionStructure.setErrorMessages(Collections.singletonList("The signature revision is not consistent!"));
+		} else if (!revisionDocuments.stream().allMatch(PdfByteRangeDocument::isConsistent)) {
+			revisionStructure.setErrorMessages(Collections.singletonList("The document contains a broken or not consistent revision!"));
+		}
+		if (Utils.isCollectionNotEmpty(revisionStructure.getErrorMessages())) {
+			LOG.warn("PDF revision verification concluded with the errors : {}", revisionStructure.getErrorMessages());
+		}
+		return revisionStructure;
 	}
 
 	/**

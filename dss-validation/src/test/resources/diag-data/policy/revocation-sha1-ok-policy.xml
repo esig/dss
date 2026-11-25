@@ -50,6 +50,7 @@
 			<ByteRange Level="FAIL" />
 			<ByteRangeCollision Level="WARN" />
 			<PdfSignatureDictionary Level="FAIL" />
+			<PdfRevision Level="FAIL" />
 <!-- 			<TrustServiceTypeIdentifier Level="WARN"> -->
 <!-- 				<Id>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</Id> -->
 <!-- 			</TrustServiceTypeIdentifier> -->

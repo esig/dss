@@ -59,6 +59,7 @@
 			<ByteRange Level="FAIL" />
 			<ByteRangeCollision Level="FAIL" />
 			<PdfSignatureDictionary Level="FAIL" />
+			<PdfRevision Level="FAIL" />
 			<PdfPageDifference Level="FAIL" />
 			<PdfAnnotationOverlap Level="FAIL" />
 			<PdfVisualDifference Level="FAIL" />
@@ -361,6 +362,7 @@
 			<ByteRange Level="FAIL" />
 			<ByteRangeCollision Level="FAIL" />
 			<PdfSignatureDictionary Level="FAIL" />
+			<PdfRevision Level="FAIL" />
 			<PdfPageDifference Level="FAIL" />
 			<PdfAnnotationOverlap Level="FAIL" />
 			<PdfVisualDifference Level="FAIL" />

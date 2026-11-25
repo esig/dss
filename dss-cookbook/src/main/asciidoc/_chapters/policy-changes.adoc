@@ -26,6 +26,19 @@ a|[source,xml]
 </ContainerConstraints>
 ----
 
+|PDF revision structure check          |
+----
+Not present
+----
+a|[source,xml]
+----
+<BasicSignatureConstraints>
+    ...
+    <PdfRevision Level="FAIL" />
+    ...
+</BasicSignatureConstraints>
+----
+
 |===
 
 [cols="2,5,5"]

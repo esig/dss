@@ -20,6 +20,7 @@
  */
 package eu.europa.esig.dss.pdf;
 
+import eu.europa.esig.dss.pades.validation.PdfRevisionStructure;
 import eu.europa.esig.dss.pades.validation.dss.PdfCompositeDssDictionary;
 import eu.europa.esig.dss.pades.validation.dss.PdfDssDictCRLSource;
 import eu.europa.esig.dss.pades.validation.dss.PdfDssDictCertificateSource;
@@ -88,6 +89,12 @@ public class PdfDocDssRevision implements PdfRevision {
     public List<PdfSignatureField> getFields() {
         // not applicable for DSS revision
         return Collections.emptyList();
+    }
+
+    @Override
+    public PdfRevisionStructure getRevisionStructure() {
+        // not applicable for DSS revision
+        return null;
     }
 
     @Override

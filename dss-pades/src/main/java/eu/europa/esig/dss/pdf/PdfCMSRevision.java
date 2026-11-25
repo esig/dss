@@ -24,6 +24,7 @@ import eu.europa.esig.dss.cms.CMS;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.pades.validation.ByteRange;
 import eu.europa.esig.dss.pades.validation.PdfRevision;
+import eu.europa.esig.dss.pades.validation.PdfRevisionStructure;
 import eu.europa.esig.dss.pades.validation.PdfSignatureDictionary;
 import eu.europa.esig.dss.pades.validation.PdfSignatureField;
 import eu.europa.esig.dss.pdf.modifications.PdfModificationDetection;
@@ -65,6 +66,11 @@ public abstract class PdfCMSRevision implements PdfRevision {
 	private final List<PdfSignatureField> signatureFields;
 
 	/**
+	 * Contains information about the PDF revision compliance
+	 */
+	private final PdfRevisionStructure revisionStructure;
+
+	/**
 	 * Detects the modification in the PDF content
 	 */
 	private PdfModificationDetection modificationDetection;
@@ -82,18 +88,23 @@ public abstract class PdfCMSRevision implements PdfRevision {
 	 *                              {@link DSSDocument} the originally signed PDF revision (before signature)
 	 * @param coverAllOriginalBytes
 	 *                              true if the signature covers all original bytes
+	 * @param revisionStructure
+	 *                              {@link PdfRevisionStructure}
 	 */
-	protected PdfCMSRevision(PdfSignatureDictionary signatureDictionary, List<PdfSignatureField> signatureFields,
-							 DSSDocument signedContent, DSSDocument previousRevision, boolean coverAllOriginalBytes) {
+	protected PdfCMSRevision(final PdfSignatureDictionary signatureDictionary, final List<PdfSignatureField> signatureFields,
+							 final DSSDocument signedContent, final DSSDocument previousRevision, final boolean coverAllOriginalBytes,
+							 final PdfRevisionStructure revisionStructure) {
 		Objects.requireNonNull(signatureDictionary, "The signature dictionary cannot be null!");
 		Objects.requireNonNull(signatureFields, "The signature fields must be defined!");
 		Objects.requireNonNull(signedContent, "The signed content cannot be null!");
 		Objects.requireNonNull(previousRevision, "The previous revision cannot be null!");
+		Objects.requireNonNull(revisionStructure, "The revision structure cannot be null!");
 		this.signatureDictionary = signatureDictionary;
 		this.signatureFields = signatureFields;
 		this.signedContent = signedContent;
 		this.previousRevision = previousRevision;
 		this.coverAllOriginalBytes = coverAllOriginalBytes;
+		this.revisionStructure = revisionStructure;
 	}
 
 	/**
@@ -158,6 +169,11 @@ public abstract class PdfCMSRevision implements PdfRevision {
 	 */
 	public CMS getCMS() {
 		return signatureDictionary.getCMS();
+	}
+
+	@Override
+	public PdfRevisionStructure getRevisionStructure() {
+		return revisionStructure;
 	}
 
 	@Override

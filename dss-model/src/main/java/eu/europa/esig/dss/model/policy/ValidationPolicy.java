@@ -1082,6 +1082,16 @@ public interface ValidationPolicy {
 	 *         the constraint file, null otherwise.
 	 */
 	LevelRule getPdfSignatureDictionaryConstraint(Context context);
+
+	/**
+	 * This constraint checks whether the PDF revision is consistent and has a valid structure.
+	 * NOTE: applicable only for PAdES
+	 *
+	 * @param context {@link Context}
+	 * @return {@code LevelRule} if PdfRevision element for a given context element is present in
+	 *         the constraint file, null otherwise.
+	 */
+	LevelRule getPdfRevisionConstraint(Context context);
 	
 	/**
 	 * Indicates if a PDF page difference check should be proceeded. If PdfPageDifference element is absent within

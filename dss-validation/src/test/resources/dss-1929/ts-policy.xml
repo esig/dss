@@ -43,6 +43,7 @@
 			<ByteRange Level="FAIL" />
 			<ByteRangeCollision Level="WARN" />
 			<PdfSignatureDictionary Level="FAIL" />
+			<PdfRevision Level="FAIL" />
 			<SigningCertificate>
 				<Recognition Level="FAIL"/>
 				<Signature Level="FAIL"/>

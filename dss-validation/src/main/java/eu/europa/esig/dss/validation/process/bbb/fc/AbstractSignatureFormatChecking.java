@@ -48,6 +48,7 @@ import eu.europa.esig.dss.validation.process.bbb.fc.checks.PDFAComplianceCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.PDFAProfileCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.PdfAnnotationOverlapCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.PdfPageDifferenceCheck;
+import eu.europa.esig.dss.validation.process.bbb.fc.checks.PdfRevisionCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.PdfSignatureDictionaryCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.PdfVisualDifferenceCheck;
 import eu.europa.esig.dss.validation.process.bbb.fc.checks.SigFieldLockCheck;
@@ -99,6 +100,8 @@ public abstract class AbstractSignatureFormatChecking<S extends AbstractSignatur
             item = item.setNextItem(byteRangeAllDocumentCheck());
 
             item = item.setNextItem(pdfSignatureDictionaryCheck());
+
+            item = item.setNextItem(pdfRevisionCheck());
 
             item = item.setNextItem(pdfPageDifferenceCheck());
 
@@ -226,6 +229,11 @@ public abstract class AbstractSignatureFormatChecking<S extends AbstractSignatur
     private ChainItem<XmlFC> pdfSignatureDictionaryCheck() {
         LevelRule constraint = policy.getPdfSignatureDictionaryConstraint(context);
         return new PdfSignatureDictionaryCheck(i18nProvider, result, token.getPDFRevision(), constraint);
+    }
+
+    private ChainItem<XmlFC> pdfRevisionCheck() {
+        LevelRule constraint = policy.getPdfRevisionConstraint(context);
+        return new PdfRevisionCheck(i18nProvider, result, token.getPDFRevision(), constraint);
     }
 
     private ChainItem<XmlFC> pdfPageDifferenceCheck() {

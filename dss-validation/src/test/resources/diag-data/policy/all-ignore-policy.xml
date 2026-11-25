@@ -59,6 +59,7 @@
 			<ByteRange Level="IGNORE" />
 			<ByteRangeCollision Level="IGNORE" />
 			<PdfSignatureDictionary Level="IGNORE" />
+			<PdfRevision Level="IGNORE" />
 			<PdfPageDifference Level="IGNORE" />
 			<PdfAnnotationOverlap Level="IGNORE" />
 			<PdfVisualDifference Level="IGNORE" />
@@ -361,6 +362,7 @@
 			<ByteRange Level="IGNORE" />
 			<ByteRangeCollision Level="IGNORE" />
 			<PdfSignatureDictionary Level="IGNORE" />
+			<PdfRevision Level="IGNORE" />
 			<PdfPageDifference Level="IGNORE" />
 			<PdfAnnotationOverlap Level="IGNORE" />
 			<PdfVisualDifference Level="IGNORE" />

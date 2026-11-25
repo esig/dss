@@ -363,6 +363,30 @@ public class PDFRevisionWrapper {
         return null;
     }
 
+    /**
+     * Gets whether the PDF revision is consistent and has a valid structure.
+     * NOTE: the result of the method does not claim a complete compliance to the PDF specification.
+     * Only selected checks are performed.
+     *
+     * @return whether the structure of PDF revision is valid
+     */
+    public boolean isPdfRevisionStructureValid() {
+        List<String> structureErrors = getPdfRevisionStructureErrors();
+        return structureErrors == null || structureErrors.isEmpty();
+    }
+
+    /**
+     * Gets a list of errors identified during the PDF revision processing
+     *
+     * @return a list of {@link String}s
+     */
+    public List<String> getPdfRevisionStructureErrors() {
+        if (pdfRevision.getStructure() != null) {
+            return pdfRevision.getStructure().getMessages();
+        }
+        return Collections.emptyList();
+    }
+
     private List<BigInteger> getConcernedPages(List<XmlModification> xmlModifications) {
         List<BigInteger> pages = new ArrayList<>();
         for (XmlModification modification : xmlModifications) {

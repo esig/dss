@@ -704,6 +704,11 @@ public class ValidationPolicyWithCryptographicSuite implements ValidationPolicy 
     }
 
     @Override
+    public LevelRule getPdfRevisionConstraint(Context context) {
+        return validationPolicy.getPdfRevisionConstraint(context);
+    }
+
+    @Override
     public LevelRule getPdfPageDifferenceConstraint(Context context) {
         return validationPolicy.getPdfPageDifferenceConstraint(context);
     }

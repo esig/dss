@@ -36,6 +36,7 @@ import eu.europa.esig.dss.diagnostic.jaxb.XmlPDFLockDictionary;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlPDFRevision;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlPDFSignatureDictionary;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlSignature;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlStructuralValidation;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlTimestamp;
 import eu.europa.esig.dss.enumerations.CertificationPermission;
 import eu.europa.esig.dss.enumerations.Indication;
@@ -1107,6 +1108,114 @@ class PDFValidationExecutorTest extends AbstractProcessExecutorTest {
             }
         }
         assertTrue(signDictCheckFound);
+    }
+
+    @Test
+    void pdfRevisionInvalidTest() throws Exception {
+        XmlDiagnosticData xmlDiagnosticData = DiagnosticDataFacade.newFacade().unmarshall(
+                new File("src/test/resources/diag-data/diag_data_pdfa.xml"));
+        assertNotNull(xmlDiagnosticData);
+
+        XmlSignature xmlSignature = xmlDiagnosticData.getSignatures().get(0);
+        XmlStructuralValidation structuralValidation = new XmlStructuralValidation();
+        structuralValidation.setValid(false);
+        structuralValidation.getMessages().add("Error");
+        xmlSignature.getPDFRevision().setStructure(structuralValidation);
+
+        EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
+
+        LevelConstraint levelConstraint = new LevelConstraint();
+        levelConstraint.setLevel(Level.FAIL);
+        validationPolicy.getSignatureConstraints().getBasicSignatureConstraints().setPdfRevision(levelConstraint);
+
+        DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
+        executor.setDiagnosticData(xmlDiagnosticData);
+        executor.setValidationPolicy(validationPolicy);
+        executor.setCurrentTime(xmlDiagnosticData.getValidationDate());
+
+        Reports reports = executor.execute();
+        assertNotNull(reports);
+
+        SimpleReport simpleReport = reports.getSimpleReport();
+        assertEquals(Indication.TOTAL_FAILED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+        assertEquals(SubIndication.FORMAT_FAILURE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
+        assertTrue(checkMessageValuePresence(simpleReport.getAdESValidationErrors(simpleReport.getFirstSignatureId()),
+                i18nProvider.getMessage(MessageTag.BBB_FC_IPDFRC_ANS)));
+
+        DetailedReport detailedReport = reports.getDetailedReport();
+        assertEquals(Indication.FAILED, detailedReport.getBasicValidationIndication(detailedReport.getFirstSignatureId()));
+        assertEquals(SubIndication.FORMAT_FAILURE, detailedReport.getBasicValidationSubIndication(detailedReport.getFirstSignatureId()));
+
+        XmlBasicBuildingBlocks signatureBBB = detailedReport.getBasicBuildingBlockById(detailedReport.getFirstSignatureId());
+        assertNotNull(signatureBBB);
+        assertEquals(Indication.FAILED, signatureBBB.getConclusion().getIndication());
+        assertEquals(SubIndication.FORMAT_FAILURE, signatureBBB.getConclusion().getSubIndication());
+
+        XmlFC fc = signatureBBB.getFC();
+        assertEquals(Indication.FAILED, fc.getConclusion().getIndication());
+        assertEquals(SubIndication.FORMAT_FAILURE, fc.getConclusion().getSubIndication());
+
+        boolean revisionCheckFound = false;
+        for (XmlConstraint constraint : fc.getConstraint()) {
+            if (MessageTag.BBB_FC_IPDFRC.getId().equals(constraint.getName().getKey())) {
+                assertEquals(XmlStatus.NOT_OK, constraint.getStatus());
+                assertEquals(MessageTag.BBB_FC_IPDFRC_ANS.getId(), constraint.getError().getKey());
+                revisionCheckFound = true;
+            }
+        }
+        assertTrue(revisionCheckFound);
+    }
+
+    @Test
+    void pdfRevisionWarnTest() throws Exception {
+        XmlDiagnosticData xmlDiagnosticData = DiagnosticDataFacade.newFacade().unmarshall(
+                new File("src/test/resources/diag-data/diag_data_pdfa.xml"));
+        assertNotNull(xmlDiagnosticData);
+
+        XmlSignature xmlSignature = xmlDiagnosticData.getSignatures().get(0);
+        XmlStructuralValidation structuralValidation = new XmlStructuralValidation();
+        structuralValidation.setValid(false);
+        structuralValidation.getMessages().add("Error");
+        xmlSignature.getPDFRevision().setStructure(structuralValidation);
+
+        EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
+
+        LevelConstraint levelConstraint = new LevelConstraint();
+        levelConstraint.setLevel(Level.WARN);
+        validationPolicy.getSignatureConstraints().getBasicSignatureConstraints().setPdfRevision(levelConstraint);
+
+        DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
+        executor.setDiagnosticData(xmlDiagnosticData);
+        executor.setValidationPolicy(validationPolicy);
+        executor.setCurrentTime(xmlDiagnosticData.getValidationDate());
+
+        Reports reports = executor.execute();
+        assertNotNull(reports);
+
+        SimpleReport simpleReport = reports.getSimpleReport();
+        assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+        assertTrue(checkMessageValuePresence(simpleReport.getAdESValidationWarnings(simpleReport.getFirstSignatureId()),
+                i18nProvider.getMessage(MessageTag.BBB_FC_IPDFRC_ANS)));
+
+        DetailedReport detailedReport = reports.getDetailedReport();
+        assertEquals(Indication.PASSED, detailedReport.getBasicValidationIndication(detailedReport.getFirstSignatureId()));
+
+        XmlBasicBuildingBlocks signatureBBB = detailedReport.getBasicBuildingBlockById(detailedReport.getFirstSignatureId());
+        assertNotNull(signatureBBB);
+        assertEquals(Indication.PASSED, signatureBBB.getConclusion().getIndication());
+
+        XmlFC fc = signatureBBB.getFC();
+        assertEquals(Indication.PASSED, fc.getConclusion().getIndication());
+
+        boolean revisionCheckFound = false;
+        for (XmlConstraint constraint : fc.getConstraint()) {
+            if (MessageTag.BBB_FC_IPDFRC.getId().equals(constraint.getName().getKey())) {
+                assertEquals(XmlStatus.WARNING, constraint.getStatus());
+                assertEquals(MessageTag.BBB_FC_IPDFRC_ANS.getId(), constraint.getWarning().getKey());
+                revisionCheckFound = true;
+            }
+        }
+        assertTrue(revisionCheckFound);
     }
 
 }

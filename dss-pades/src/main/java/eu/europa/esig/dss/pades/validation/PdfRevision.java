@@ -43,6 +43,13 @@ public interface PdfRevision extends Serializable {
 	 * @return list of {@link PdfSignatureField}s
 	 */
 	List<PdfSignatureField> getFields();
+
+	/**
+	 * Gets information about validity of the PDF revision structure
+	 *
+	 * @return {@link PdfRevisionStructure}
+	 */
+	PdfRevisionStructure getRevisionStructure();
 	
 	/**
 	 * Returns an information about changes made in the document

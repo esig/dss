@@ -59,6 +59,7 @@
 			<ByteRange Level="INFORM" />
 			<ByteRangeCollision Level="INFORM" />
 			<PdfSignatureDictionary Level="INFORM" />
+			<PdfRevision Level="INFORM" />
 			<PdfPageDifference Level="INFORM" />
 			<PdfAnnotationOverlap Level="INFORM" />
 			<PdfVisualDifference Level="INFORM" />
@@ -361,6 +362,7 @@
 			<ByteRange Level="INFORM" />
 			<ByteRangeCollision Level="INFORM" />
 			<PdfSignatureDictionary Level="INFORM" />
+			<PdfRevision Level="INFORM" />
 			<PdfPageDifference Level="INFORM" />
 			<PdfAnnotationOverlap Level="INFORM" />
 			<PdfVisualDifference Level="INFORM" />
