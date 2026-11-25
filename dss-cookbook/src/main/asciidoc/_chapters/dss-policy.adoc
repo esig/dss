@@ -3570,46 +3570,44 @@ NOTE: If one of the `UpdateDate` or `LevelAfterUpdate` attributes is not defined
 ----
 <Cryptographic Level="FAIL">
     ...
-    <AlgoExpirationDate Level="FAIL" Format="yyyy" UpdateDate="2022" LevelAfterUpdate="WARN">
-			<!-- Digest algorithms -->
-			<Algo Date="2005">MD5</Algo>
-			<Algo Date="2009">SHA1</Algo>
-			<Algo Date="2026">SHA224</Algo>
-			<Algo Date="2029">SHA256</Algo>
-			<Algo Date="2029">SHA384</Algo>
-			<Algo Date="2029">SHA512</Algo>
-			<Algo Date="2029">SHA3-256</Algo>
-			<Algo Date="2029">SHA3-384</Algo>
-			<Algo Date="2029">SHA3-512</Algo>
-			<Algo Date="2011">RIPEMD160</Algo>
-			<Algo Date="2015">WHIRLPOOL</Algo>
-			<!-- end Digest algorithms -->
-			<!-- Encryption algorithms -->
-			<Algo Date="2013" Size="1024">DSA</Algo>
-			<Algo Date="2026" Size="2048">DSA</Algo>
-			<Algo Date="2029" Size="3072">DSA</Algo>
-			<Algo Date="2009" Size="1024">RSA</Algo>
-			<Algo Date="2016" Size="1536">RSA</Algo>
-			<Algo Date="2026" Size="1900">RSA</Algo>
-			<Algo Date="2029" Size="3000">RSA</Algo>
-			<Algo Date="2009" Size="1024">RSASSA-PSS</Algo>
-			<Algo Date="2016" Size="1536">RSASSA-PSS</Algo>
-			<Algo Date="2026" Size="1900">RSASSA-PSS</Algo>
-			<Algo Date="2029" Size="3000">RSASSA-PSS</Algo>
-			<Algo Date="2013" Size="160">ECDSA</Algo>
-			<Algo Date="2013" Size="192">ECDSA</Algo>
-			<Algo Date="2016" Size="224">ECDSA</Algo>
-			<Algo Date="2029" Size="256">ECDSA</Algo>
-			<Algo Date="2029" Size="384">ECDSA</Algo>
-			<Algo Date="2029" Size="512">ECDSA</Algo>
-			<Algo Date="2013" Size="160">PLAIN-ECDSA</Algo>
-			<Algo Date="2013" Size="192">PLAIN-ECDSA</Algo>
-			<Algo Date="2016" Size="224">PLAIN-ECDSA</Algo>
-			<Algo Date="2029" Size="256">PLAIN-ECDSA</Algo>
-			<Algo Date="2029" Size="384">PLAIN-ECDSA</Algo>
-			<Algo Date="2029" Size="512">PLAIN-ECDSA</Algo>
-			<!-- end Encryption algorithms -->
-		</AlgoExpirationDate>
+    <AlgoExpirationDate Level="FAIL" Format="yyyy-MM-dd" UpdateDate="2026-11-01" LevelAfterUpdate="WARN">
+        <!-- Digest algorithms -->
+        <Algo Date="2004-08-01">MD5</Algo>
+        <Algo Date="2012-08-01">SHA1</Algo>
+        <Algo Date="2029-01-01">SHA224</Algo>
+        <Algo>SHA256</Algo>
+        <Algo>SHA384</Algo>
+        <Algo>SHA512</Algo>
+        <Algo>SHA3-256</Algo>
+        <Algo>SHA3-384</Algo>
+        <Algo>SHA3-512</Algo>
+        <Algo Date="2014-08-01">RIPEMD160</Algo>
+        <Algo Date="2020-12-01">WHIRLPOOL</Algo>
+        <!-- end Digest algorithms -->
+        <!-- Encryption algorithms -->
+        <Algo Date="2015-12-01" Size="1024">DSA</Algo>
+        <Algo Date="2029-01-01" Size="1900">DSA</Algo>
+        <Algo Size="3000">DSA</Algo>
+        <Algo Date="2010-08-01" Size="786">RSA</Algo>
+        <Algo Date="2019-10-01" Size="1024">RSA</Algo>
+        <Algo Date="2019-10-01" Size="1536">RSA</Algo>
+        <Algo Date="2029-01-01" Size="1900">RSA</Algo>
+        <Algo Date="2035-01-01" Size="3000">RSA</Algo>
+        <Algo Date="2010-08-01" Size="786">RSASSA-PSS</Algo>
+        <Algo Date="2019-10-01" Size="1024">RSASSA-PSS</Algo>
+        <Algo Date="2019-10-01" Size="1536">RSASSA-PSS</Algo>
+        <Algo Date="2029-01-01" Size="1900">RSASSA-PSS</Algo>
+        <Algo Size="3000">RSASSA-PSS</Algo>
+        <Algo Date="2012-08-01" Size="160">ECDSA</Algo>
+        <Algo Date="2012-08-01" Size="163">ECDSA</Algo>
+        <Algo Date="2021-10-01" Size="224">ECDSA</Algo>
+        <Algo Size="256">ECDSA</Algo>
+        <Algo Date="2012-08-01" Size="160">PLAIN-ECDSA</Algo>
+        <Algo Date="2012-08-01" Size="163">PLAIN-ECDSA</Algo>
+        <Algo Date="2021-10-01" Size="224">PLAIN-ECDSA</Algo>
+        <Algo Size="256">PLAIN-ECDSA</Algo>
+        <!-- end Encryption algorithms -->
+    </AlgoExpirationDate>
     ...
 </Cryptographic>
 ----
