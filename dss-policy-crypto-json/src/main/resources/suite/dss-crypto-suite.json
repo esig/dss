@@ -8,7 +8,7 @@
          "Name":"European Telecommunications Standards Institute",
          "Address":"06921 Sophia Antipolis CEDEX"
       },
-      "PolicyIssueDate":"2026-02-01T00:00:00.000+00:00",
+      "PolicyIssueDate":"2026-11-01T00:00:00.000+00:00",
       "Usage":"Signature-related assessment of suitability of cryptographic mechanisms and suites",
       "Algorithm":[
          {
@@ -353,7 +353,7 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[
@@ -422,7 +422,7 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[
@@ -491,7 +491,7 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[
@@ -560,7 +560,7 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[
@@ -628,7 +628,7 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[
@@ -696,7 +696,7 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[
@@ -764,7 +764,7 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[
@@ -902,7 +902,415 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"moduluslength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "rsa-pss with mgf1SHA2 (SHA-256)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": "http://www.w3.org/2007/05/xmldsig-more#sha256-rsa-MGF1"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2010-08-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":786,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1536,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"moduluslength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "rsa-pss with mgf1SHA2 (SHA-384)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": "http://www.w3.org/2007/05/xmldsig-more#sha384-rsa-MGF1"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2010-08-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":786,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1536,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"moduluslength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "rsa-pss with mgf1SHA2 (SHA-512)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": "http://www.w3.org/2007/05/xmldsig-more#sha512-rsa-MGF1"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2010-08-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":786,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1536,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"moduluslength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "rsa-pss with mgf1SHA3 (SHA3-256)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": "http://www.w3.org/2007/05/xmldsig-more#sha3-256-rsa-MGF1"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2010-08-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":786,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1536,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"moduluslength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "rsa-pss with mgf1SHA3 (SHA3-384)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": "http://www.w3.org/2007/05/xmldsig-more#sha3-384-rsa-MGF1"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2010-08-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":786,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1536,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"moduluslength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "rsa-pss with mgf1SHA3 (SHA3-512)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": "http://www.w3.org/2007/05/xmldsig-more#sha3-512-rsa-MGF1"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2010-08-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":786,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2019-10-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1536,
+                        "name":"moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[
@@ -949,7 +1357,344 @@
                },
                {
                   "Validity":{
-                     "End":"2027-01-01"
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":200,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":250,
+                        "name":"qlength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "sha2-with-dsa (SHA-256)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.2",
+               "URI": "http://www.w3.org/2009/xmldsig11#dsa-sha256"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2015-12-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":160,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":200,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":250,
+                        "name":"qlength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "sha2-with-dsa (SHA-384)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.3"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2015-12-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":160,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":200,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":250,
+                        "name":"qlength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "sha2-with-dsa (SHA-512)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.4"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2015-12-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":160,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":200,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":250,
+                        "name":"qlength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "sha3-with-dsa (SHA3-256)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.6"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2015-12-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":160,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":200,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":250,
+                        "name":"qlength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "sha3-with-dsa (SHA3-384)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.7"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2015-12-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":160,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1900,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":200,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+
+                  },
+                  "Recommendation":"R",
+                  "Parameter":[
+                     {
+                        "Min":3000,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":250,
+                        "name":"qlength"
+                     }
+                  ]
+               }
+            ]
+         },
+         {
+            "AlgorithmIdentifier":{
+               "Name": "sha3-with-dsa (SHA3-512)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.8"
+            },
+            "Evaluation":[
+               {
+                  "Validity":{
+                     "End":"2015-12-01"
+                  },
+                  "Recommendation":"L",
+                  "Parameter":[
+                     {
+                        "Min":1024,
+                        "name":"plength"
+                     },
+                     {
+                        "Min":160,
+                        "name":"qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity":{
+                     "End":"2029-01-01"
                   },
                   "Recommendation":"L",
                   "Parameter":[

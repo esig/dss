@@ -10,7 +10,7 @@
     <dssc:Address>06921 Sophia Antipolis CEDEX</dssc:Address>
     <dssc:URI/>
   </dssc:Publisher>
-  <dssc:PolicyIssueDate>2026-02-01T00:00:00.000+00:00</dssc:PolicyIssueDate>
+  <dssc:PolicyIssueDate>2026-11-01T00:00:00.000+00:00</dssc:PolicyIssueDate>
   <dssc:Usage>Signature-related assessment of suitability of cryptographic mechanisms and suites</dssc:Usage>
 
 
@@ -373,7 +373,7 @@
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
       	<etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -440,7 +440,7 @@
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
       	<etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -507,7 +507,7 @@
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -574,7 +574,7 @@
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -641,7 +641,7 @@
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -708,7 +708,7 @@
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -775,7 +775,7 @@
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -862,6 +862,7 @@
     </dssc:Evaluation>
   </dssc:Algorithm>
 
+  <!--  Signature suites RSA-PSS (id-RSASSA-PSS, hash function as AlgorithmIdentifier parameter)  -->
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>rsassa-pss</dssc:Name>
@@ -909,7 +910,391 @@
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>rsa-pss with mgf1SHA2 (SHA-256)</dssc:Name>
+      <dssc:ObjectIdentifier>1.2.840.113549.1.1.10</dssc:ObjectIdentifier>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha256-rsa-MGF1</dssc:URI>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>786</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2010-08-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1536</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>rsa-pss with mgf1SHA2 (SHA-384)</dssc:Name>
+      <dssc:ObjectIdentifier>1.2.840.113549.1.1.10</dssc:ObjectIdentifier>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha384-rsa-MGF1</dssc:URI>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>786</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2010-08-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1536</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>rsa-pss with mgf1SHA2 (SHA-512)</dssc:Name>
+      <dssc:ObjectIdentifier>1.2.840.113549.1.1.10</dssc:ObjectIdentifier>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha512-rsa-MGF1</dssc:URI>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>786</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2010-08-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1536</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>rsa-pss with mgf1SHA3 (SHA3-256)</dssc:Name>
+      <dssc:ObjectIdentifier>1.2.840.113549.1.1.10</dssc:ObjectIdentifier>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-256-rsa-MGF1</dssc:URI>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>786</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2010-08-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1536</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>rsa-pss with mgf1SHA3 (SHA3-384)</dssc:Name>
+      <dssc:ObjectIdentifier>1.2.840.113549.1.1.10</dssc:ObjectIdentifier>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-384-rsa-MGF1</dssc:URI>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>786</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2010-08-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1536</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>rsa-pss with mgf1SHA3 (SHA3-512)</dssc:Name>
+      <dssc:ObjectIdentifier>1.2.840.113549.1.1.10</dssc:ObjectIdentifier>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-512-rsa-MGF1</dssc:URI>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>786</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2010-08-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1536</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2019-10-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="moduluslength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -958,7 +1343,7 @@
         <dssc:Min>200</dssc:Min>
       </dssc:Parameter>
       <dssc:Validity>
-        <dssc:End>2027-01-01+00:00</dssc:End>
+        <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
       	<etsi19322:Recommendation>L</etsi19322:Recommendation>
@@ -975,6 +1360,301 @@
       <dssc:Validity/>
       <etsi19322:MoreDetails>
       	<etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>sha2-with-dsa (SHA-256)</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.2</dssc:ObjectIdentifier>
+      <dssc:URI>http://www.w3.org/2009/xmldsig11#dsa-sha256</dssc:URI>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>160</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2015-12-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>200</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>250</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>sha2-with-dsa (SHA-384)</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.3</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>160</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2015-12-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>200</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>250</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>sha2-with-dsa (SHA-512)</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.4</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>160</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2015-12-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>200</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>250</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>sha3-with-dsa (SHA3-256)</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.6</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>160</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2015-12-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>200</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>250</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>sha3-with-dsa (SHA3-384)</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.7</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>160</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2015-12-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>200</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>250</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+  </dssc:Algorithm>
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>sha3-with-dsa (SHA3-512)</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.8</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- historical -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1024</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>160</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2015-12-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>1900</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>200</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity>
+        <dssc:End>2029-01-01+00:00</dssc:End>
+      </dssc:Validity>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
+      <dssc:Parameter name="plength">
+        <dssc:Min>3000</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Parameter name="qlength">
+        <dssc:Min>250</dssc:Min>
+      </dssc:Parameter>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
   </dssc:Algorithm>
@@ -1653,8 +2333,6 @@
     </dssc:Evaluation>
   </dssc:Algorithm>
 
-  
-  
   <!-- EC-SDSA-opt -->
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
