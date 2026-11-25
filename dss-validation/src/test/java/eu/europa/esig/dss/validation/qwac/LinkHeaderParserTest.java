@@ -74,6 +74,15 @@ class LinkHeaderParserTest {
     }
 
     @Test
+    void uppercaseTest() {
+        List<LinkHeaderParser.LinkHeader> linkHeader = parser.parse("<http://example.com/TheBook/chapter2>; REL=\"previous\"; TITLE=\"previous chapter\"");
+        assertEquals(1, Utils.collectionSize(linkHeader));
+        assertEquals("http://example.com/TheBook/chapter2", linkHeader.get(0).getUrl());
+        assertEquals("previous", linkHeader.get(0).getAttributes().get("rel"));
+        assertEquals("previous chapter", linkHeader.get(0).getAttributes().get("title"));
+    }
+
+    @Test
     void nullTest() {
         Exception exception = assertThrows(IllegalArgumentException.class, () -> parser.parse(null));
         assertEquals("Link header cannot be null or empty", exception.getMessage());

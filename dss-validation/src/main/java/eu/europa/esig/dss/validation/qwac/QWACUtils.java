@@ -29,7 +29,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -41,7 +43,7 @@ public class QWACUtils {
     private static final Logger LOG = LoggerFactory.getLogger(QWACUtils.class);
 
     /** Represents a "Link" response header */
-    private static final String HEADER_LINK = "Link";
+    private static final String HEADER_LINK = "link";
 
     /** Represents a "rel" (relation type) attribute of the "Link" response header */
     private static final String RELATION_TYPE = "rel";
@@ -68,6 +70,7 @@ public class QWACUtils {
             return null;
         }
 
+        headers = toLowerCaseHeadersMap(headers);
         List<String> headerValues = headers.get(HEADER_LINK);
         if (headerValues == null) {
             LOG.debug("No Link header found in the obtained map of headers.");
@@ -95,6 +98,23 @@ public class QWACUtils {
         return null;
     }
 
+    private static Map<String, List<String>> toLowerCaseHeadersMap(Map<String, List<String>> headers) {
+        /*
+         * RFC 8288 "Web Linking"
+         *
+         * B.1. Parsing a Header Set for Links
+         * Let field_values be a list containing the members of header_set whose field_name is
+         * a case-insensitive match for "link".
+         */
+        final Map<String, List<String>> result = new HashMap<>();
+        for (Map.Entry<String, List<String>> entry : headers.entrySet()) {
+            if (entry.getKey() != null) {
+                result.put(entry.getKey().toLowerCase(Locale.ROOT), entry.getValue());
+            }
+        }
+        return result;
+    }
+
     /**
      * Checks whether the "Link" header attributes contain a rel value of tls-certificate-binding
      *
@@ -102,6 +122,7 @@ public class QWACUtils {
      * @return TRUE if the "Link" attributes is for TLS Certificate Binding, FALSE otherwise
      */
     private static boolean isTLSCertificateBindingRel(LinkHeaderParser.LinkHeader linkHeader) {
+        // NOTE: lowercase attributes are expected. See {@code LinkHeaderParser}
         return TLS_CERTIFICATE_BINDING.equals(linkHeader.getAttributes().get(RELATION_TYPE));
     }
 
