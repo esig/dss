@@ -41,7 +41,6 @@ import eu.europa.esig.dss.diagnostic.jaxb.XmlSignature;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlTimestamp;
 import eu.europa.esig.dss.enumerations.CertificateRefOrigin;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
-import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.Indication;
 import eu.europa.esig.dss.enumerations.Level;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
@@ -1026,7 +1025,7 @@ class CryptographicValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.MD2);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_MD2);
 
         xmlSignature.getFoundTimestamps().clear();
         diagnosticData.getUsedTimestamps().clear();
@@ -1102,7 +1101,7 @@ class CryptographicValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.MD2);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_MD2);
 
         DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
         executor.setDiagnosticData(diagnosticData);
@@ -1178,10 +1177,10 @@ class CryptographicValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.MD2);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_MD2);
 
         XmlTimestamp xmlTimestamp = xmlSignature.getFoundTimestamps().get(0).getTimestamp();
-        xmlTimestamp.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA3_224);
+        xmlTimestamp.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SHA3_224);
 
         DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
         executor.setDiagnosticData(diagnosticData);
@@ -1298,7 +1297,7 @@ class CryptographicValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.RSASSA_PSS);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SSA_PSS_SHA256_MGF1);
         xmlSignature.getBasicSignature().setKeyLengthUsedToSignThisToken("1872");
 
         DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
@@ -1327,7 +1326,7 @@ class CryptographicValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.RSASSA_PSS);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SSA_PSS_SHA256_MGF1);
         xmlSignature.getBasicSignature().setKeyLengthUsedToSignThisToken("2048");
 
         DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
@@ -1354,7 +1353,7 @@ class CryptographicValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.RSASSA_PSS);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SSA_PSS_SHA256_MGF1);
         xmlSignature.getBasicSignature().setKeyLengthUsedToSignThisToken("3072");
 
         DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
@@ -1381,8 +1380,7 @@ class CryptographicValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA512);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA512);
         xmlSignature.getBasicSignature().setKeyLengthUsedToSignThisToken("256");
 
         EtsiValidationPolicy validationPolicy = loadDefaultPolicy();

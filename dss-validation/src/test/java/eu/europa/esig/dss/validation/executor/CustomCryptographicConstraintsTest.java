@@ -703,7 +703,7 @@ class CustomCryptographicConstraintsTest extends AbstractCryptographicConstraint
 	void signatureWithContentTstsNoExpirationDateTest() throws Exception {
 		XmlDiagnosticData xmlDiagnosticData = initializeExecutor("src/test/resources/diag-data/diag_data_pastSigValidation.xml");
 		XmlSignature xmlSignature = xmlDiagnosticData.getSignatures().get(0);
-		xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA1);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SHA1);
 
 		validationPolicyFile = new File("src/test/resources/diag-data/policy/all-constraint-specified-policy.xml");
 		assertEquals(Indication.TOTAL_PASSED, signatureConstraintAlgorithmExpirationDateIsNotDefined("SHA1", 0));

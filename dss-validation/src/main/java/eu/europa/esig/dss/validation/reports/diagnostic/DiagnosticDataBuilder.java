@@ -1744,11 +1744,7 @@ public abstract class DiagnosticDataBuilder {
 	protected XmlBasicSignature getXmlBasicSignature(final Token token) {
 		final XmlBasicSignature xmlBasicSignatureType = new XmlBasicSignature();
 
-		SignatureAlgorithm signatureAlgorithm = token.getSignatureAlgorithm();
-		if (signatureAlgorithm != null) {
-			xmlBasicSignatureType.setEncryptionAlgoUsedToSignThisToken(signatureAlgorithm.getEncryptionAlgorithm());
-			xmlBasicSignatureType.setDigestAlgoUsedToSignThisToken(signatureAlgorithm.getDigestAlgorithm());
-		}
+        xmlBasicSignatureType.setSignatureAlgoUsedToSignThisToken(token.getSignatureAlgorithm());
 		xmlBasicSignatureType.setKeyLengthUsedToSignThisToken(DSSPKUtils.getStringPublicKeySize(token));
 
 		SignatureValidity signatureValidity = token.getSignatureValidity();

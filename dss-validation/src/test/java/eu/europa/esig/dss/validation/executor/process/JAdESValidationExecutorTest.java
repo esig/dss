@@ -38,7 +38,6 @@ import eu.europa.esig.dss.diagnostic.jaxb.XmlSignature;
 import eu.europa.esig.dss.enumerations.CertificateRefOrigin;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.DigestMatcherType;
-import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.Indication;
 import eu.europa.esig.dss.enumerations.Level;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
@@ -217,8 +216,7 @@ class JAdESValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA256);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA256);
         xmlSignature.getBasicSignature().setKeyLengthUsedToSignThisToken("256");
 
         EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
@@ -267,8 +265,7 @@ class JAdESValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA512);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA512);
         xmlSignature.getBasicSignature().setKeyLengthUsedToSignThisToken("256");
 
         EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
@@ -327,8 +324,7 @@ class JAdESValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA224);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA224);
         xmlSignature.getBasicSignature().setKeyLengthUsedToSignThisToken("256");
 
         EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
@@ -387,8 +383,7 @@ class JAdESValidationExecutorTest extends AbstractProcessExecutorTest {
         assertNotNull(diagnosticData);
 
         XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
-        xmlSignature.getBasicSignature().setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.RSA);
-        xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA512);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SHA512);
         xmlSignature.getBasicSignature().setKeyLengthUsedToSignThisToken("2048");
 
         EtsiValidationPolicy validationPolicy = loadDefaultPolicy();

@@ -26,9 +26,8 @@ import eu.europa.esig.dss.detailedreport.jaxb.XmlStatus;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlBasicSignature;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlSignature;
-import eu.europa.esig.dss.enumerations.DigestAlgorithm;
-import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.Level;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.policy.LevelConstraintWrapper;
 import eu.europa.esig.dss.policy.jaxb.LevelConstraint;
@@ -47,8 +46,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         XmlSignature xmlSignature = new XmlSignature();
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA256);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA256);
         basicSignature.setKeyLengthUsedToSignThisToken("256");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -70,8 +68,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         XmlSignature xmlSignature = new XmlSignature();
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA256);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA256);
         basicSignature.setKeyLengthUsedToSignThisToken("384");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -93,8 +90,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         XmlSignature xmlSignature = new XmlSignature();
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.RSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA256);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SHA256);
         basicSignature.setKeyLengthUsedToSignThisToken("384");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -112,33 +108,10 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
     }
 
     @Test
-    void notIdentifiedEncryptionAlgoTest() {
+    void notIdentifiedSignatureAlgoTest() {
         XmlSignature xmlSignature = new XmlSignature();
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA256);
-        basicSignature.setKeyLengthUsedToSignThisToken("384");
-
-        xmlSignature.setBasicSignature(basicSignature);
-
-        LevelConstraint constraint = new LevelConstraint();
-        constraint.setLevel(Level.FAIL);
-
-        XmlFC result = new XmlFC();
-        EllipticCurveKeySizeCheck ecksc = new EllipticCurveKeySizeCheck(i18nProvider, result, new SignatureWrapper(xmlSignature), new LevelConstraintWrapper(constraint));
-        ecksc.execute();
-
-        List<XmlConstraint> constraints = result.getConstraint();
-        assertEquals(1, constraints.size());
-        assertEquals(XmlStatus.NOT_OK, constraints.get(0).getStatus());
-    }
-
-    @Test
-    void notIdentifiedDigestAlgoTest() {
-        XmlSignature xmlSignature = new XmlSignature();
-
-        XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.RSA);
         basicSignature.setKeyLengthUsedToSignThisToken("384");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -160,8 +133,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         XmlSignature xmlSignature = new XmlSignature();
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.RSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA256);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SHA256);
 
         xmlSignature.setBasicSignature(basicSignature);
 
@@ -182,8 +154,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         XmlSignature xmlSignature = new XmlSignature();
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA1);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA1);
         basicSignature.setKeyLengthUsedToSignThisToken("256");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -206,8 +177,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.CB_AdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA256);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA256);
         basicSignature.setKeyLengthUsedToSignThisToken("256");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -230,8 +200,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.CB_AdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA384);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA384);
         basicSignature.setKeyLengthUsedToSignThisToken("256");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -254,8 +223,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.CB_AdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA384);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA384);
         basicSignature.setKeyLengthUsedToSignThisToken("320");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -278,8 +246,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.JAdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA384);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA384);
         basicSignature.setKeyLengthUsedToSignThisToken("320");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -302,8 +269,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.CB_AdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA384);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA384);
         basicSignature.setKeyLengthUsedToSignThisToken("384");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -326,8 +292,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.CB_AdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA384);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA384);
         basicSignature.setKeyLengthUsedToSignThisToken("384");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -350,8 +315,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.JAdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA384);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA384);
         basicSignature.setKeyLengthUsedToSignThisToken("384");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -374,8 +338,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.CB_AdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA512);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA512);
         basicSignature.setKeyLengthUsedToSignThisToken("512");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -398,8 +361,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.JAdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA512);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA512);
         basicSignature.setKeyLengthUsedToSignThisToken("512");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -422,8 +384,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.CB_AdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA512);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA512);
         basicSignature.setKeyLengthUsedToSignThisToken("521");
 
         xmlSignature.setBasicSignature(basicSignature);
@@ -446,8 +407,7 @@ class EllipticCurveKeySizeCheckTest extends AbstractTestCheck {
         xmlSignature.setSignatureFormat(SignatureLevel.JAdES_BASELINE_B);
 
         XmlBasicSignature basicSignature = new XmlBasicSignature();
-        basicSignature.setEncryptionAlgoUsedToSignThisToken(EncryptionAlgorithm.ECDSA);
-        basicSignature.setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA512);
+        basicSignature.setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.ECDSA_SHA512);
         basicSignature.setKeyLengthUsedToSignThisToken("521");
 
         xmlSignature.setBasicSignature(basicSignature);
