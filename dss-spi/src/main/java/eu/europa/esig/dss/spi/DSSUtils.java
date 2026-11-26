@@ -1251,12 +1251,20 @@ public final class DSSUtils {
 	 * @return {@link DSSDocument} when found, NULL otherwise
 	 */
 	public static DSSDocument getDocumentWithName(List<DSSDocument> documents, String fileName) {
+		if (fileName == null) {
+			return null;
+		}
+		DSSDocument bestCandidate = null;
 		for (DSSDocument document : documents) {
 			if (fileName.equals(document.getName())) {
-				return document;
+				if (bestCandidate != null) {
+                    LOG.warn("Multiple documents match the same reference name with URI '{}'!", bestCandidate.getName());
+                    return null;
+				}
+				bestCandidate = document;
 			}
 		}
-		return null;
+		return bestCandidate;
 	}
 
 	/**

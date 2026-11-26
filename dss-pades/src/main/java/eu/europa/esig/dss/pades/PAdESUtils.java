@@ -81,6 +81,9 @@ public final class PAdESUtils {
 	/** The string used to end a PDF revision */
 	private static final byte[] PDF_EOF_STRING = new byte[] { '%', '%', 'E', 'O', 'F' };
 
+	/** The bytes of a PDF trailer */
+	private static final byte[] PDF_TRAILER = new byte[]{ 't', 'r', 'a', 'i', 'l', 'e', 'r' };
+
 	/**
 	 * Empty constructor (singleton)
 	 */
@@ -134,8 +137,35 @@ public final class PAdESUtils {
 	 *
 	 * @param byteRange {@link ByteRange} of a signature to get previous revision for
 	 * @param revisions a collection of {@link PdfByteRangeDocument} revisions
-	 * @return {@link DSSDocument} previous revision content if found, empty document otherwise
+	 * @return {@link PdfByteRangeDocument} previous revision content if found, empty document otherwise
 	 */
+	public static PdfByteRangeDocument getCurrentRevision(ByteRange byteRange, Collection<PdfByteRangeDocument> revisions) {
+		Objects.requireNonNull(byteRange, "ByteRange cannot be null!");
+		Objects.requireNonNull(revisions, "Revisions cannot be null!");
+
+		PdfByteRangeDocument bestCandidate = null;
+		int lastCoveredByte = byteRange.getSecondPartStart() + byteRange.getSecondPartEnd();
+		for (PdfByteRangeDocument byteRangeDocument : revisions) {
+			ByteRange currentByteRange = byteRangeDocument.getByteRange();
+			int byteRangeLength = currentByteRange.getLength();
+			if (lastCoveredByte >= byteRangeLength &&
+					(bestCandidate == null || byteRangeLength > bestCandidate.getByteRange().getLength())) {
+				bestCandidate = byteRangeDocument;
+			}
+		}
+		return bestCandidate;
+	}
+
+	/**
+	 * This method returns the best previous revision from {@code revisions} collection
+	 * corresponding to the {@code byteRange}
+	 *
+	 * @param byteRange {@link ByteRange} of a signature to get previous revision for
+	 * @param revisions a collection of {@link PdfByteRangeDocument} revisions
+	 * @return {@link DSSDocument} previous revision content if found, empty document otherwise
+	 * @deprecated since DSS 6.6. Please use {@link #getCurrentRevision(ByteRange, Collection)} instead.
+	 */
+	@Deprecated
 	public static DSSDocument getPreviousRevision(ByteRange byteRange, Collection<PdfByteRangeDocument> revisions) {
 		Objects.requireNonNull(byteRange, "ByteRange cannot be null!");
 		Objects.requireNonNull(revisions, "Revisions cannot be null!");
@@ -274,6 +304,7 @@ public final class PAdESUtils {
 
 		int position = 0;
 		ByteArrayOutputStream tempLine = null;
+		boolean trailerRevision = false;
 		try (InputStream is = document.openStream();
 			 BufferedInputStream bis = new BufferedInputStream(is)) {
 			tempLine = new ByteArrayOutputStream();
@@ -285,8 +316,8 @@ public final class PAdESUtils {
 				byte[] stringBytes = tempLine.toByteArray();
 
 				if (Arrays.equals(PDF_EOF_STRING, stringBytes)) {
-					tempLine.close();
-					tempLine = new ByteArrayOutputStream();
+					trailerRevision = false;
+					tempLine.reset();
 
 					int eofPosition = position;
 					int c = bis.read();
@@ -313,17 +344,23 @@ public final class PAdESUtils {
 
 					revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, eofPosition)));
 
-				} else if (DSSUtils.isLineBreakByte((byte) b) || stringBytes.length > PDF_EOF_STRING.length) {
-					tempLine.close();
-					tempLine = new ByteArrayOutputStream();
+				} else if (DSSUtils.isLineBreakByte((byte) b) || stringBytes.length > PDF_TRAILER.length) {
+					tempLine.reset();
+
+				} else if (Arrays.equals(PDF_PREAMBLE, stringBytes) || Arrays.equals(PDF_TRAILER, stringBytes)) {
+                    trailerRevision = true;
 				}
 
+			}
+
+			if (trailerRevision) {
+				revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, position), false));
 			}
 
 			return revisions;
 
 		} catch (IOException e) {
-			throw new DSSException("Unable to retrieve the last revision", e);
+			throw new DSSException("Unable to retrieve the PDF revisions", e);
 
 		} finally {
 			if (tempLine != null) {

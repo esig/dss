@@ -727,6 +727,7 @@ class XmlLoLoTEValidationJobTest {
         loteValidationJob.setOnlineDataLoader(onlineFileLoader);
         loteValidationJob.setLoLoTESources(getLoLoTESource());
         loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
+        loteValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
         loteValidationJob.setCacheCleaner(cacheCleaner);
         return loteValidationJob;
     }

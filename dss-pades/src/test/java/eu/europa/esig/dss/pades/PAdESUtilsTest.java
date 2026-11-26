@@ -211,28 +211,28 @@ public abstract class PAdESUtilsTest {
     }
 
     @Test
-    void retrievePreviousPDFRevisionFirst() {
-        String expectedSHA256 = "IyA/kmQWFxTNuNL0dLm2QeanNfjOpAmMQKPKuHQ710k=";
+    void retrieveCurrentPDFRevisionFirst() {
+        String expectedSHA256 = "R9+xk+QnC2DhRhTv6OlJUEME/FY6/JaLJZhXywPoHOs=";
         DSSDocument document = new InMemoryDocument(getClass().getResourceAsStream("/validation/51sigs.pdf"));
         ByteRange byteRange = new ByteRange(new int[]{0, 4883, 23829, 70196});
 
         List<PdfByteRangeDocument> revisions = PAdESUtils.extractRevisions(document);
         assertEquals(54, revisions.size());
 
-        DSSDocument originalRevision = PAdESUtils.getPreviousRevision(byteRange, revisions);
+        DSSDocument originalRevision = PAdESUtils.getCurrentRevision(byteRange, revisions);
         assertEquals(expectedSHA256, Utils.toBase64(originalRevision.getDigestValue(DigestAlgorithm.SHA256)));
     }
 
     @Test
-    void retrievePreviousPDFRevisionLast() {
-        String expectedSHA256 = "kRdqr7p5115vX+2McvMb/f0X/Jah0qPzKFrYrlY4v8E=";
+    void retrieveCurrentPDFRevisionLast() {
+        String expectedSHA256 = "CS4arx6RTivGBUlFoCQ/VBXJJNz03r0/oTjmrpfhtng=";
         DSSDocument document = new InMemoryDocument(getClass().getResourceAsStream("/validation/51sigs.pdf"));
         ByteRange byteRange = new ByteRange(new int[]{0, 4533638, 4552584, 17463});
 
         List<PdfByteRangeDocument> revisions = PAdESUtils.extractRevisions(document);
         assertEquals(54, revisions.size());
 
-        DSSDocument originalRevision = PAdESUtils.getPreviousRevision(byteRange, revisions);
+        DSSDocument originalRevision = PAdESUtils.getCurrentRevision(byteRange, revisions);
         assertEquals(expectedSHA256, Utils.toBase64(originalRevision.getDigestValue(DigestAlgorithm.SHA256)));
     }
 

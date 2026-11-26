@@ -355,6 +355,7 @@
 		<xs:sequence>
 			<xs:element name="SignatureField" type="PDFSignatureField" maxOccurs="unbounded" />
 			<xs:element name="PDFSignatureDictionary" type="PDFSignatureDictionary" />
+			<xs:element name="Structure" type="StructuralValidation" minOccurs="0" />
 			<xs:element name="ModificationDetection" type="ModificationDetection" minOccurs="0" />
 		</xs:sequence>
 	</xs:complexType>

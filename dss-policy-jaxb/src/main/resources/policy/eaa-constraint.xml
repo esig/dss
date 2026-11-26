@@ -346,6 +346,7 @@
         <DisclosureIntact Level="FAIL" />
         <KeyBindingSignaturePresent Level="WARN" />
         <KeyBindingSignatureValid Level="FAIL" />
+        <StructuralValidation Level="WARN" />
         <ETSI194721Conformance Level="WARN" />
         <AttestationType Level="WARN">
             <Id>*</Id>
@@ -493,7 +494,7 @@
             <Algo>RIPEMD160</Algo>
             <Algo>WHIRLPOOL</Algo>
         </AcceptableDigestAlgo>
-        <AlgoExpirationDate Level="FAIL" Format="yyyy-MM-dd" UpdateDate="2026-02-01" LevelAfterUpdate="WARN">
+        <AlgoExpirationDate Level="FAIL" Format="yyyy-MM-dd" UpdateDate="2026-11-01" LevelAfterUpdate="WARN">
             <!-- Digest algorithms -->
             <Algo Date="2004-08-01">MD5</Algo> <!-- ETSI TS 102 176-1 (Historical) V2.1.1 -->
             <Algo Date="2012-08-01">SHA1</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
@@ -509,17 +510,17 @@
             <!-- end Digest algorithms -->
             <!-- Encryption algorithms -->
             <Algo Date="2015-12-01" Size="1024">DSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
-            <Algo Date="2027-01-01" Size="1900">DSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
+            <Algo Date="2029-01-01" Size="1900">DSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Size="3000">DSA</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->
             <Algo Date="2010-08-01" Size="786">RSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Date="2019-10-01" Size="1024">RSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Date="2019-10-01" Size="1536">RSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
-            <Algo Date="2027-01-01" Size="1900">RSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
+            <Algo Date="2029-01-01" Size="1900">RSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Date="2035-01-01" Size="3000">RSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Date="2010-08-01" Size="786">RSASSA-PSS</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Date="2019-10-01" Size="1024">RSASSA-PSS</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Date="2019-10-01" Size="1536">RSASSA-PSS</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
-            <Algo Date="2027-01-01" Size="1900">RSASSA-PSS</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
+            <Algo Date="2029-01-01" Size="1900">RSASSA-PSS</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Size="3000">RSASSA-PSS</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->
             <Algo Date="2012-08-01" Size="160">ECDSA</Algo> <!-- ETSI TS 102 176-1 (Historical) V2.1.1 -->
             <Algo Date="2012-08-01" Size="163">ECDSA</Algo> <!-- ETSI TS 119 312 v2.1.1 -->

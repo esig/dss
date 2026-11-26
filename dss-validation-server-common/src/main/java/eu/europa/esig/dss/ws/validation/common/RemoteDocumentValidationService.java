@@ -22,6 +22,7 @@ package eu.europa.esig.dss.ws.validation.common;
 
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.policy.ValidationPolicy;
+import eu.europa.esig.dss.spi.policy.SignaturePolicyProvider;
 import eu.europa.esig.dss.spi.signature.AdvancedSignature;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.utils.Utils;
@@ -51,6 +52,9 @@ public class RemoteDocumentValidationService {
 
 	/** The validation policy to be used by default */
 	private ValidationPolicy defaultValidationPolicy;
+
+	/** Loads a signature policy */
+	private SignaturePolicyProvider signaturePolicyProvider;
 
 	/**
 	 * Default construction instantiating object with null certificate verifier
@@ -128,6 +132,24 @@ public class RemoteDocumentValidationService {
 	}
 
 	/**
+	 * Gets a signature policy provider
+	 *
+	 * @return {@link SignaturePolicyProvider}
+	 */
+    public SignaturePolicyProvider getSignaturePolicyProvider() {
+        return signaturePolicyProvider;
+    }
+
+	/**
+	 * Sets a signature policy provider
+	 *
+	 * @param signaturePolicyProvider {@link SignaturePolicyProvider}
+	 */
+    public void setSignaturePolicyProvider(SignaturePolicyProvider signaturePolicyProvider) {
+        this.signaturePolicyProvider = signaturePolicyProvider;
+    }
+
+    /**
 	 * Validates the document
 	 *
 	 * @param dataToValidate {@link DataToValidateDTO} the request
@@ -208,6 +230,9 @@ public class RemoteDocumentValidationService {
 		// If null, uses default (NONE)
 		if (dataToValidate.getTokenExtractionStrategy() != null) {
 			signedDocValidator.setTokenExtractionStrategy(dataToValidate.getTokenExtractionStrategy());
+		}
+		if (signaturePolicyProvider != null) {
+			signedDocValidator.setSignaturePolicyProvider(signaturePolicyProvider);
 		}
 		return signedDocValidator;
 	}

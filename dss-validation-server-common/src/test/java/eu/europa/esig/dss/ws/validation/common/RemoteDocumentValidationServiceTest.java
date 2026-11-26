@@ -37,6 +37,8 @@ import eu.europa.esig.dss.policy.jaxb.ConstraintsParameters;
 import eu.europa.esig.dss.simplereport.SimpleReport;
 import eu.europa.esig.dss.simplereport.jaxb.XmlEvidenceRecord;
 import eu.europa.esig.dss.spi.DSSUtils;
+import eu.europa.esig.dss.spi.client.http.MemoryDataLoader;
+import eu.europa.esig.dss.spi.policy.SignaturePolicyProvider;
 import eu.europa.esig.dss.spi.validation.CommonCertificateVerifier;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.validation.reports.Reports;
@@ -49,10 +51,13 @@ import jakarta.xml.bind.Unmarshaller;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -386,6 +391,52 @@ class RemoteDocumentValidationServiceTest {
 
 		assertEquals(Indication.INDETERMINATE, signatureEvidenceRecords.get(0).getIndication());
 		assertEquals(SubIndication.NO_CERTIFICATE_CHAIN_FOUND, signatureEvidenceRecords.get(0).getSubIndication());
+	}
+
+	@Test
+	void testWithSignaturePolicyDefaultFile(){
+		RemoteDocument signedFile = RemoteDocumentConverter.toRemoteDocument(new FileDocument("src/test/resources/xades-with-policy.xml"));
+		DataToValidateDTO dto = new DataToValidateDTO(signedFile, (RemoteDocument) null, null);
+
+		WSReportsDTO result = validationService.validateDocument(dto);
+		assertNotNull(result.getDiagnosticData());
+		assertNotNull(result.getDetailedReport());
+		assertNotNull(result.getSimpleReport());
+		assertNotNull(result.getValidationReport());
+
+		Reports reports = new Reports(result.getDiagnosticData(), result.getDetailedReport(), result.getSimpleReport(), result.getValidationReport());
+		DiagnosticData diagnosticData = reports.getDiagnosticData();
+
+		SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+		assertTrue(signature.isPolicyPresent());
+		assertFalse(signature.isPolicyIdentified());
+		assertFalse(signature.isPolicyDigestValid());
+	}
+
+	@Test
+	void testWithSignaturePolicyLoaderFile(){
+		RemoteDocument signedFile = RemoteDocumentConverter.toRemoteDocument(new FileDocument("src/test/resources/xades-with-policy.xml"));
+		DataToValidateDTO dto = new DataToValidateDTO(signedFile, (RemoteDocument) null, null);
+
+		SignaturePolicyProvider signaturePolicyProvider = new SignaturePolicyProvider();
+        Map<String, byte[]> policyMap = new HashMap<>();
+		policyMap.put("http://spuri.test", DSSUtils.toByteArray(new File("src/test/resources/signature-policy.der")));
+		signaturePolicyProvider.setDataLoader(new MemoryDataLoader(policyMap));
+		validationService.setSignaturePolicyProvider(signaturePolicyProvider);
+
+		WSReportsDTO result = validationService.validateDocument(dto);
+		assertNotNull(result.getDiagnosticData());
+		assertNotNull(result.getDetailedReport());
+		assertNotNull(result.getSimpleReport());
+		assertNotNull(result.getValidationReport());
+
+		Reports reports = new Reports(result.getDiagnosticData(), result.getDetailedReport(), result.getSimpleReport(), result.getValidationReport());
+		DiagnosticData diagnosticData = reports.getDiagnosticData();
+
+		SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+		assertTrue(signature.isPolicyPresent());
+		assertTrue(signature.isPolicyIdentified());
+		assertTrue(signature.isPolicyDigestValid());
 	}
 
 	private void validateReports(WSReportsDTO result) {

@@ -40,18 +40,33 @@ public class PdfByteRangeDocument extends CommonDocument {
     /** The ByteRange to be read */
     private final ByteRange byteRange;
 
+    /** Whether the PDF revision is consistent */
+    private final boolean consistent;
+
     /**
-     * Default constructor
+     * Default constructor to create a consistent PDF revision
      *
      * @param pdfDocument {@link DSSDocument} input PDF document to read
      * @param byteRange {@link ByteRange} of the revision to be read
      */
     public PdfByteRangeDocument(final DSSDocument pdfDocument, final ByteRange byteRange) {
+        this(pdfDocument, byteRange, true);
+    }
+
+    /**
+     * Constructor allowing to select whether the PDF revision is consistent
+     *
+     * @param pdfDocument {@link DSSDocument} input PDF document to read
+     * @param byteRange {@link ByteRange} of the revision to be read
+     * @param consistent boolean value identifying whether the PDF revision is consistent
+     */
+    public PdfByteRangeDocument(final DSSDocument pdfDocument, final ByteRange byteRange, final boolean consistent) {
         Objects.requireNonNull(pdfDocument, "PdfDocument cannot be null!");
         Objects.requireNonNull(byteRange, "ByteRange cannot be null!");
 
         this.pdfDocument = pdfDocument;
         this.byteRange = byteRange;
+        this.consistent = consistent;
     }
 
     /**
@@ -68,22 +83,32 @@ public class PdfByteRangeDocument extends CommonDocument {
         return new ByteRangeInputStream(pdfDocument.openStream(), byteRange);
     }
 
-    @Override
-    public boolean equals(Object object) {
-        if (this == object) return true;
-        if (object == null || getClass() != object.getClass()) return false;
-        if (!super.equals(object)) return false;
+    /**
+     * Gets whether the PDF revision is consistent
+     *
+     * @return whether the PDF revision is consistent
+     */
+    public boolean isConsistent() {
+        return consistent;
+    }
 
-        PdfByteRangeDocument that = (PdfByteRangeDocument) object;
-        return pdfDocument.equals(that.pdfDocument)
-                && byteRange.equals(that.byteRange);
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+
+        PdfByteRangeDocument that = (PdfByteRangeDocument) o;
+        return consistent == that.consistent
+                && Objects.equals(pdfDocument, that.pdfDocument)
+                && Objects.equals(byteRange, that.byteRange);
     }
 
     @Override
     public int hashCode() {
         int result = super.hashCode();
-        result = 31 * result + pdfDocument.hashCode();
-        result = 31 * result + byteRange.hashCode();
+        result = 31 * result + Objects.hashCode(pdfDocument);
+        result = 31 * result + Objects.hashCode(byteRange);
+        result = 31 * result + Boolean.hashCode(consistent);
         return result;
     }
 

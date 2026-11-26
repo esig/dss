@@ -101,6 +101,7 @@ public abstract class AbstractPAdESTestValidation extends AbstractDocumentTestVa
 			assertNotNull(pdfRevision);
 			assertTrue(Utils.isCollectionNotEmpty(pdfRevision.getSignatureFieldNames()));
 			checkPdfSignatureDictionary(pdfRevision);
+			checkPdfRevisionStructure(pdfRevision);
 
 			assertFalse(signatureWrapper.arePdfModificationsDetected());
 			assertTrue(Utils.isCollectionEmpty(signatureWrapper.getPdfUndefinedChanges()));
@@ -112,6 +113,7 @@ public abstract class AbstractPAdESTestValidation extends AbstractDocumentTestVa
 				assertNotNull(pdfRevision);
 				assertTrue(Utils.isCollectionNotEmpty(pdfRevision.getSignatureFieldNames()));
 				checkPdfSignatureDictionary(pdfRevision);
+				checkPdfRevisionStructure(pdfRevision);
 
 				assertFalse(timestampWrapper.arePdfModificationsDetected());
 				assertTrue(Utils.isCollectionEmpty(timestampWrapper.getPdfUndefinedChanges()));
@@ -131,6 +133,11 @@ public abstract class AbstractPAdESTestValidation extends AbstractDocumentTestVa
 		assertNotNull(pdfRevision.getSignatureByteRange());
 		assertEquals(4, pdfRevision.getSignatureByteRange().size());
 		assertTrue(pdfRevision.isSignatureByteRangeValid());
+	}
+
+	protected void checkPdfRevisionStructure(PDFRevisionWrapper pdfRevision) {
+		assertTrue(pdfRevision.isPdfRevisionStructureValid());
+		assertTrue(Utils.isCollectionEmpty(pdfRevision.getPdfRevisionStructureErrors()));
 	}
 	
 	@Override

@@ -49,6 +49,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.WeakHashMap;
 import java.util.function.Predicate;
 
@@ -102,6 +103,11 @@ public class TrustedListCertificateSourceSynchronizer {
 	public TrustedListCertificateSourceSynchronizer(TLSource[] tlSources, LOTLSource[] lotlSources,
 			TrustPropertiesCertificateSource certificateSource, SynchronizationStrategy<TLInfo, LOTLInfo> synchronizationStrategy,
 			SynchronizerCacheAccess syncCacheAccess, TLReadOnlyCacheAccess readOnlyCacheAccess) {
+		Objects.requireNonNull(certificateSource, "CertificateSource shall be defined!");
+		Objects.requireNonNull(synchronizationStrategy, "SynchronizationStrategy shall be defined!");
+		Objects.requireNonNull(syncCacheAccess, "SynchronizerCacheAccess shall be defined!");
+		Objects.requireNonNull(readOnlyCacheAccess, "TLReadOnlyCacheAccess shall be defined!");
+
 		this.tlSources = tlSources;
 		this.lotlSources = lotlSources;
 		this.synchronizationStrategy = synchronizationStrategy;
@@ -279,16 +285,18 @@ public class TrustedListCertificateSourceSynchronizer {
 	}
 
 	private TLSource getRelatedTLSource(TLInfo tlInfo, LOTLInfo relatedLOTLInfo) {
-		if (relatedLOTLInfo != null) {
+		if (relatedLOTLInfo != null && Utils.isArrayNotEmpty(lotlSources)) {
 			for (LOTLSource lotlSource : lotlSources) {
 				if (lotlSource.getUrl().equals(relatedLOTLInfo.getUrl())) {
 					return lotlSource;
 				}
 			}
 		}
-		for (TLSource tlSource : tlSources) {
-			if (tlSource.getUrl().equals(tlInfo.getUrl())) {
-				return tlSource;
+		if (Utils.isArrayNotEmpty(tlSources)) {
+			for (TLSource tlSource : tlSources) {
+				if (tlSource.getUrl().equals(tlInfo.getUrl())) {
+					return tlSource;
+				}
 			}
 		}
 		return null;

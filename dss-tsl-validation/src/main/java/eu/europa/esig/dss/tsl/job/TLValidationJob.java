@@ -38,12 +38,14 @@ import eu.europa.esig.dss.tsl.runnable.TLAnalysis;
 import eu.europa.esig.dss.tsl.source.LOTLSource;
 import eu.europa.esig.dss.tsl.source.TLSource;
 import eu.europa.esig.dss.tsl.summary.TLValidationJobSummaryBuilder;
+import eu.europa.esig.dss.tsl.sync.ExpirationAndSignatureCheckStrategy;
 import eu.europa.esig.dss.tsl.sync.TrustedListCertificateSourceSynchronizer;
 import eu.europa.esig.dss.tsl.validation.TLValidatorTask;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.validation.job.ValidationJob;
 import eu.europa.esig.dss.validation.job.cache.CacheKey;
 import eu.europa.esig.dss.validation.job.source.DocumentSource;
+import eu.europa.esig.dss.validation.job.sync.SynchronizationStrategy;
 import eu.europa.esig.dss.validation.policy.ValidationPolicyLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -117,6 +119,17 @@ public class TLValidationJob extends ValidationJob<TLInfo, LOTLInfo, TLCacheAcce
 	 */
 	public void setTrustedListCertificateSource(TrustPropertiesCertificateSource trustPropertiesCertificateSource) {
 		this.trustPropertiesCertificateSource = trustPropertiesCertificateSource;
+	}
+
+	@Override
+	protected SynchronizationStrategy<TLInfo, LOTLInfo> getSynchronizationStrategy() {
+		SynchronizationStrategy<TLInfo, LOTLInfo> synchronizationStrategy = super.getSynchronizationStrategy();
+		if (synchronizationStrategy == null) {
+			ExpirationAndSignatureCheckStrategy rejectInvalidStrategy = new ExpirationAndSignatureCheckStrategy();
+			setSynchronizationStrategy(rejectInvalidStrategy);
+			return rejectInvalidStrategy;
+		}
+		return synchronizationStrategy;
 	}
 	
 	/**

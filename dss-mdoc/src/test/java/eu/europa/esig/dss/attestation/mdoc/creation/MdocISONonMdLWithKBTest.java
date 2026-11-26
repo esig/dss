@@ -20,12 +20,12 @@
  */
 package eu.europa.esig.dss.attestation.mdoc.creation;
 
+import eu.europa.esig.dss.attestation.mdoc.MdocConstants;
 import eu.europa.esig.dss.cbades.signature.CBAdESSignatureParameters;
-import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.AttestationWrapper;
+import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.claim.ClaimWrapper;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
-import eu.europa.esig.dss.attestation.mdoc.MdocConstants;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.spi.DSSUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -71,7 +71,7 @@ class MdocISONonMdLWithKBTest extends AbstractMdocDeviceResponseTestCreation {
 
         keyBindingParameters = new MdocKeyBindingParameters();
         keyBindingParameters.setDocType(MdocConstants.ISO23220_1_MID_DOC_TYPE);
-        keyBindingParameters.setSessionTranscript(buildSessionTranscript());
+        keyBindingParameters.setSessionTranscript(getSessionTranscript());
     }
 
     @Override

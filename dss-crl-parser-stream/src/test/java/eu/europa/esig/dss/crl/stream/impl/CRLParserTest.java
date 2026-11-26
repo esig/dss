@@ -20,6 +20,17 @@
  */
 package eu.europa.esig.dss.crl.stream.impl;
 
+import eu.europa.esig.dss.utils.Utils;
+import org.junit.jupiter.api.Test;
+
+import java.io.BufferedInputStream;
+import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigInteger;
+import java.security.cert.X509CRLEntry;
+
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -27,17 +38,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.io.BufferedInputStream;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.math.BigInteger;
-import java.security.cert.X509CRLEntry;
-
-import org.junit.jupiter.api.Test;
-
-import eu.europa.esig.dss.utils.Utils;
 
 class CRLParserTest {
 
@@ -236,6 +236,15 @@ class CRLParserTest {
 
 			byte[] signatureValue = handler.getSignatureValue();
 			assertTrue(Utils.isArrayNotEmpty(signatureValue));
+		}
+	}
+
+	@Test
+	void dss4015Test() throws IOException {
+		try (InputStream fis = CRLParserTest.class.getResourceAsStream("/crl-length-31bit.crl");
+			 BufferedInputStream is = new BufferedInputStream(fis)) {
+			Exception exception = assertThrows(EOFException.class, () -> parser.retrieveInfo(is));
+			assertEquals("premature end of stream", exception.getMessage());
 		}
 	}
 

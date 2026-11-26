@@ -102,8 +102,8 @@ class CacheCleanerTest extends AbstractTestValidationJob {
 		cacheCleaner.setDSSFileLoader(fileLoader);
 		cacheCleaner.setCleanFileSystem(true);
 		
-		File sampleFile = new File(cacheDirectory, DSSUtils.getNormalizedString(SAMPLE_FILE_NAME));
-		File lotlFile = new File(cacheDirectory, DSSUtils.getNormalizedString(LOTL_FILE_NAME));
+		File sampleFile = new File(cacheDirectory, DSSUtils.getNormalizedString(SAMPLE_FILE_NAME) + "_" + DSSUtils.getSHA1Digest(SAMPLE_FILE_NAME));
+		File lotlFile = new File(cacheDirectory, DSSUtils.getNormalizedString(LOTL_FILE_NAME) + "_" + DSSUtils.getSHA1Digest(LOTL_FILE_NAME));
 		
 		assertTrue(sampleFile.exists());
 		assertTrue(lotlFile.exists());
@@ -188,8 +188,8 @@ class CacheCleanerTest extends AbstractTestValidationJob {
 		cacheCleaner.setCleanMemory(false);
 		cacheCleaner.setCleanFileSystem(false);
 		
-		File sampleFile = new File(cacheDirectory, DSSUtils.getNormalizedString(SAMPLE_FILE_NAME));
-		File lotlFile = new File(cacheDirectory, DSSUtils.getNormalizedString(LOTL_FILE_NAME));
+		File sampleFile = new File(cacheDirectory, DSSUtils.getNormalizedString(SAMPLE_FILE_NAME) + "_" + DSSUtils.getSHA1Digest(SAMPLE_FILE_NAME));
+		File lotlFile = new File(cacheDirectory, DSSUtils.getNormalizedString(LOTL_FILE_NAME) + "_" + DSSUtils.getSHA1Digest(LOTL_FILE_NAME));
 		
 		assertTrue(sampleFile.exists());
 		assertTrue(lotlFile.exists());

@@ -20,11 +20,12 @@
  */
 package eu.europa.esig.dss.cbades.signature;
 
+import eu.europa.ec.digit.cddl4j.cbor.CBOR;
+import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 import eu.europa.esig.dss.cbades.CBAdESUtils;
 import eu.europa.esig.dss.cbades.COSEParser;
 import eu.europa.esig.dss.cbades.COSESign;
 import eu.europa.esig.dss.cbades.COSESignStructure;
-import eu.europa.esig.dss.cbades.cbor.CBORByteString;
 import eu.europa.esig.dss.cbades.cbor.CBORUtils;
 import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
@@ -38,6 +39,7 @@ import eu.europa.esig.dss.enumerations.TimestampType;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.DigestDocument;
+import eu.europa.esig.dss.model.SignaturePolicyStore;
 import eu.europa.esig.dss.model.SignatureValue;
 import eu.europa.esig.dss.model.TimestampBinary;
 import eu.europa.esig.dss.model.ToBeSigned;
@@ -66,6 +68,8 @@ import java.util.Objects;
 public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParameters, CBAdESTimestampParameters> implements
         MultipleDocumentsSignatureService<CBAdESSignatureParameters, CBAdESTimestampParameters>,
         CounterSignatureService<CBAdESCounterSignatureParameters> {
+
+    private static final long serialVersionUID = 3240600838386158252L;
 
     private static final Logger LOG = LoggerFactory.getLogger(CBAdESService.class);
 
@@ -178,8 +182,8 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
          *   if the COSE Payload is detached (the payload field is absent).
          */
         if (SignaturePackaging.DETACHED != parameters.getSignaturePackaging() || SigDMechanism.NO_SIG_D == parameters.getSigDMechanism()) {
-            CBORByteString cborByteString = new CBORByteString(messageImprint);
-            messageImprint = CBORUtils.serializeCborObject(cborByteString);
+            CBORValue cborByteString = CBOR.bytes(messageImprint);
+            messageImprint = CBORUtils.serializeCbor(cborByteString);
         }
 
         DigestAlgorithm digestAlgorithm = parameters.getContentTimestampParameters().getDigestAlgorithm();
@@ -206,6 +210,24 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
     @Override
     public DSSDocument timestamp(List<DSSDocument> toTimestampDocuments, CBAdESTimestampParameters parameters) {
         throw new UnsupportedOperationException("Unsupported operation for this file format");
+    }
+
+    /**
+     * Incorporates a Signature Policy Store as a byte string encoded unsigned property into the CB-AdES Signature
+     *
+     * @param document             {@link DSSDocument} containing a CB-AdES Signature to add a SignaturePolicyStore to
+     * @param signaturePolicyStore {@link SignaturePolicyStore} to add
+     * @return {@link DSSDocument} CBAdESSignature with an incorporates SignaturePolicyStore
+     */
+    public DSSDocument addSignaturePolicyStore(DSSDocument document, SignaturePolicyStore signaturePolicyStore) {
+        Objects.requireNonNull(document, "The document cannot be null");
+        Objects.requireNonNull(signaturePolicyStore, "The signaturePolicyStore cannot be null");
+
+        CBAdESSignaturePolicyStoreBuilder builder = new CBAdESSignaturePolicyStoreBuilder();
+        DSSDocument signatureWithPolicyStore = builder.addSignaturePolicyStore(document, signaturePolicyStore);
+        signatureWithPolicyStore.setName(getFinalFileName(document, SigningOperation.ADD_SIG_POLICY_STORE));
+        signatureWithPolicyStore.setMimeType(document.getMimeType());
+        return signatureWithPolicyStore;
     }
 
     @Override
@@ -313,6 +335,11 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
             throw new IllegalArgumentException(String.format("The SigDMechanism '%s' is not supported by CBAdES Counter Signature!",
                     parameters.getSigDMechanism()));
         }
+
+        if (Utils.isTrue(parameters.isTagged())) {
+            throw new IllegalArgumentException("Counter Signature cannot be tagged inside a CBAdES signature!");
+        }
+        parameters.setTagged(false);
 
         assertSignatureParameters(parameters);
     }

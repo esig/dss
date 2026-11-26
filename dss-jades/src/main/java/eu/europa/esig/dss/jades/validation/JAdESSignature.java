@@ -979,6 +979,7 @@ public class JAdESSignature extends DefaultAdvancedSignature {
 					detachedDocument = getDetachedDocumentByName(signedDataName, detachedDocuments);
 				}
 			}
+			detachedDocument = ensureNoDuplicate(detachedDocument, detachedDocuments);
 
 			if (detachedDocument != null) {
 				referenceValidation.setFound(true);
@@ -1039,6 +1040,21 @@ public class JAdESSignature extends DefaultAdvancedSignature {
 	private DSSDocument getDetachedDocumentByName(String documentName, List<DSSDocument> detachedContent) {
 		documentName = DSSUtils.decodeURI(documentName);
 		return DSSUtils.getDocumentWithName(detachedContent, documentName);
+	}
+
+	private DSSDocument ensureNoDuplicate(DSSDocument bestCandidate, List<DSSDocument> detachedContent) {
+		if (bestCandidate == null) {
+			return null;
+		}
+		if (bestCandidate.getName() != null && detachedContent.size() > 1) {
+			for (DSSDocument dssDocument : detachedContent) {
+				if (bestCandidate != dssDocument && bestCandidate.getName().equals(dssDocument.getName())) {
+					LOG.warn("Multiple documents match the same reference name with URI '{}'!", bestCandidate.getName());
+					return null;
+				}
+			}
+		}
+		return bestCandidate;
 	}
 
 	private Map<String, String> getSignedDataUriHashMap() {

@@ -73,9 +73,9 @@ class SDJWTCompactWithKBSignatureNoCNFTest extends AbstractSDJWTTestValidation {
         XmlSignature keyBindingSignature = simpleReport.getAttestationKeyBindingSignature(simpleReport.getFirstAttestationId());
         assertNotNull(keyBindingSignature);
         assertEquals(Indication.TOTAL_FAILED, keyBindingSignature.getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, keyBindingSignature.getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, keyBindingSignature.getSubIndication());
 
-        assertTrue(keyBindingSignature.getAdESValidationDetails().getError().stream().anyMatch(m -> MessageTag.BBB_CV_IRDOI_ANS.getId().equals(m.getKey())));
+        assertTrue(keyBindingSignature.getAdESValidationDetails().getError().stream().anyMatch(m -> MessageTag.BBB_CV_ISI_ANS.getId().equals(m.getKey())));
     }
 
     @Override

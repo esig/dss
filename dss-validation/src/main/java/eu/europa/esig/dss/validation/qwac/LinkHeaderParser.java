@@ -24,10 +24,13 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
  * This class is used to parse the "Link" HTTP response header value, according to RFC 8288 requirements.
+ * NOTE: The class implements only the requirements relevant to the applicable use cases.
+ * It does not claim complete compliance to IETF RFC 8288.
  *
  */
 public class LinkHeaderParser {
@@ -123,13 +126,18 @@ public class LinkHeaderParser {
 
                 String[] keyValue = part.split("=", 2);
                 if (keyValue.length == 2) {
+                    /*
+                     * RFC 8288 "B.3.  Parsing Parameters"
+                     * 9. Case-normalise parameter_name to lowercase.
+                     */
                     String key = keyValue[0].trim();
+                    key = key.toLowerCase(Locale.ROOT); // required as per RFC 8288
                     String value = keyValue[1].trim();
                     value = stripQuotes(value);
                     attributes.put(key, value);
                 } else {
                     // attribute without "=", allowed by RFC 8288 (flags)
-                    attributes.put(part, null);
+                    attributes.put(part.toLowerCase(Locale.ROOT), null);
                 }
             }
         }

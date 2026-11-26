@@ -45,6 +45,7 @@ import eu.europa.esig.dss.spi.x509.CertificateSource;
 import eu.europa.esig.dss.spi.x509.CommonTrustedCertificateSource;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.validation.job.cache.CacheCleaner;
+import eu.europa.esig.dss.validation.job.sync.AcceptAllStrategy;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -242,6 +243,7 @@ class JsonLoTEValidationJobTest {
         loteValidationJob.setLoTESources(pidProvidersLoTESource);
         loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
         loteValidationJob.setCacheCleaner(cacheCleaner);
+        loteValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
         loteValidationJob.offlineRefresh();
 
         assertEquals(17, trustedEntitiesCertificateSource.getCertificates().size());
@@ -301,6 +303,7 @@ class JsonLoTEValidationJobTest {
         loteValidationJob.setOfflineDataLoader(offlineFileLoader);
         loteValidationJob.setLoTESources(pidProvidersLoTESource);
         loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
+        loteValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
         loteValidationJob.offlineRefresh();
 
         assertEquals(17, trustedEntitiesCertificateSource.getCertificates().size());
@@ -401,7 +404,7 @@ class JsonLoTEValidationJobTest {
         assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
         assertEquals(Indication.TOTAL_FAILED, pidLoTE.getValidationCacheInfo().getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
         assertNotNull(pidLoTE.getValidationCacheInfo().getSigningTime());
         assertNotNull(pidLoTE.getValidationCacheInfo().getSigningCertificate());
         assertEquals(pidProvidersSigner, pidLoTE.getValidationCacheInfo().getSigningCertificate());
@@ -448,7 +451,7 @@ class JsonLoTEValidationJobTest {
         assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
         assertEquals(Indication.TOTAL_FAILED, pidLoTE.getValidationCacheInfo().getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
         assertNotNull(pidLoTE.getValidationCacheInfo().getSigningTime());
         assertNotNull(pidLoTE.getValidationCacheInfo().getSigningCertificate());
         assertEquals(pidProvidersSigner, pidLoTE.getValidationCacheInfo().getSigningCertificate());
@@ -478,6 +481,74 @@ class JsonLoTEValidationJobTest {
         assertEquals(Indication.TOTAL_PASSED, pidLoTE.getValidationCacheInfo().getIndication());
 
         assertTrue(Utils.isCollectionNotEmpty(trustedEntitiesCertificateSource.getCertificates()));
+    }
+
+    @Test
+    void loteDefaultStrategyShallRejectInvalidSigTest() {
+        updateLoTELocation("src/test/resources/pid-providers-broken-sig.json");
+
+        TrustedEntitiesCertificateSource trustedEntitiesCertificateSource = new TrustedEntitiesCertificateSource();
+
+        FileCacheDataLoader fileCacheDataLoader = new FileCacheDataLoader();
+        fileCacheDataLoader.setCacheExpirationTime(0);
+        fileCacheDataLoader.setDataLoader(new MockDataLoader(urlMap));
+        fileCacheDataLoader.setFileCacheDirectory(cacheDirectory);
+
+        loteValidationJob = new LoTEValidationJob();
+        loteValidationJob.setOfflineDataLoader(offlineFileLoader);
+        loteValidationJob.setOnlineDataLoader(fileCacheDataLoader);
+        loteValidationJob.setLoTESources(getPIDProviderListSource());
+        loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
+        loteValidationJob.offlineRefresh();
+
+        LoTEValidationJobSummary summary = loteValidationJob.getSummary();
+
+        assertEquals(0, summary.getNumberOfProcessedLoLoTEs());
+        assertEquals(1, summary.getNumberOfProcessedLoTEs());
+
+        List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
+        assertEquals(1, loteInfos.size());
+
+        LoTEInfo pidLoTE = loteInfos.get(0);
+
+        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+
+        assertEquals(Indication.TOTAL_FAILED, pidLoTE.getValidationCacheInfo().getIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertNotNull(pidLoTE.getValidationCacheInfo().getSigningTime());
+        assertNotNull(pidLoTE.getValidationCacheInfo().getSigningCertificate());
+        assertEquals(pidProvidersSigner, pidLoTE.getValidationCacheInfo().getSigningCertificate());
+
+        assertFalse(Utils.isCollectionNotEmpty(trustedEntitiesCertificateSource.getCertificates()));
+
+        updateLoTELocation("src/test/resources/pid-providers.json");
+
+        loteValidationJob.onlineRefresh();
+        summary = loteValidationJob.getSummary();
+
+        assertEquals(0, summary.getNumberOfProcessedLoLoTEs());
+        assertEquals(1, summary.getNumberOfProcessedLoTEs());
+
+        loteInfos = summary.getOtherLoTEInfos();
+        assertEquals(1, loteInfos.size());
+
+        pidLoTE = loteInfos.get(0);
+
+        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+
+        assertEquals(Indication.TOTAL_PASSED, pidLoTE.getValidationCacheInfo().getIndication());
+
+        assertFalse(Utils.isCollectionNotEmpty(trustedEntitiesCertificateSource.getCertificates()));
     }
 
     @Test
@@ -688,6 +759,7 @@ class JsonLoTEValidationJobTest {
         loteValidationJob.setOfflineDataLoader(offlineFileLoader);
         loteValidationJob.setLoTESources(getPIDProviderListSource());
         loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
+        loteValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
         loteValidationJob.setCacheCleaner(cacheCleaner);
         return loteValidationJob;
     }

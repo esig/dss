@@ -20,18 +20,18 @@
  */
 package eu.europa.esig.dss.cbades.signature;
 
+import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 import eu.europa.esig.dss.cbades.CBAdESUtils;
 import eu.europa.esig.dss.cbades.COSECounterSignStructure;
 import eu.europa.esig.dss.cbades.COSECounterSignature;
 import eu.europa.esig.dss.cbades.COSEHeaderParameter;
-import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.cbades.COSEStructure;
-import eu.europa.esig.dss.cbades.cbor.CBORObject;
 import eu.europa.esig.dss.cbades.validation.CBAdESSignature;
 import eu.europa.esig.dss.cbades.validation.CBAdESUHeaders;
 import eu.europa.esig.dss.cbades.validation.CBAdESUHeadersComponent;
 import eu.europa.esig.dss.cbades.validation.CBORSignature;
 import eu.europa.esig.dss.cbades.validation.COSEDocumentAnalyzer;
+import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.enumerations.SigningOperation;
 import eu.europa.esig.dss.enumerations.TimestampedObjectType;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -155,7 +155,7 @@ public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
     }
 
     @Override
-    protected CBORObject getPayload(boolean dataToSign) {
+    protected CBORValue getPayload(boolean dataToSign) {
         throw new UnsupportedOperationException("The method #getPayload(boolean dataToSign) is not supported " +
                 "for CBAdESCounterSignatureBuilder class!");
     }
@@ -180,7 +180,7 @@ public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
             coseCounterSignature = (COSECounterSignature) counterSignature.getCoseSignature().getSignerSignature();
         }
 
-        uHeaders.addComponent(COSEHeaderParameter.COUNTER_SIGNATURE_V2.cbor(), coseCounterSignature.toCBORObject());
+        uHeaders.addComponent(COSEHeaderParameter.COUNTER_SIGNATURE_RFC_9338.cbor(), coseCounterSignature.toCBORValue());
 
         CBAdESSignature upperSignature = updateMasterSignatureRecursively(masterSignature);
         COSEStructure coseSignStructure = upperSignature.getCoseSignature().getCoseSignStructure();
@@ -189,15 +189,16 @@ public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
     }
 
     private CBAdESSignature getCounterSignatureToExtend(COSECounterSignature coseCounterSignature) {
-        CBAdESSignature counterSignature = CBAdESUtils.buildCounterSignatures(masterSignature, COSEHeaderParameter.COUNTER_SIGNATURE_V2.cbor(),
-                coseCounterSignature.toCBORObject(), false).iterator().next();
+        CBAdESSignature counterSignature = CBAdESUtils.buildCounterSignatures(masterSignature,
+                COSEHeaderParameter.COUNTER_SIGNATURE_RFC_9338.cbor(),
+                coseCounterSignature.toCBORValue(), false).iterator().next();
         counterSignature.initBaselineRequirementsChecker(certificateVerifier);
         return counterSignature;
     }
 
     private CBAdESSignature updateMasterSignatureRecursively(CBAdESSignature signature) {
         CBAdESSignature currentMasterSignature = (CBAdESSignature) signature.getMasterSignature();
-        if (signature.getMasterSignature() == null) {
+        if (currentMasterSignature == null) {
             return signature;
         }
 
@@ -208,7 +209,7 @@ public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
                     coseSignature.getCoseSignStructure() : coseSignature.getSignerSignature());
 
             CBAdESUHeadersComponent updatedCSigAttribute = CBAdESUHeadersComponent.build(masterCSigComponent.getHeaderId(),
-                    coseSignStructure.toCBORObject(), masterCSigComponent.getIdentifier());
+                    coseSignStructure.toCBORValue(), masterCSigComponent.getIdentifier());
 
             replaceCSigComponent(currentMasterSignature, updatedCSigAttribute);
         }
@@ -224,12 +225,18 @@ public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
     @Override
     protected COSEStructure createCOSESignStructure(SignatureValue signatureValue) {
         final COSECounterSignature coseCounterSignature = new COSECounterSignature();
-        coseCounterSignature.setContext(COSESignatureType.COSE_COUNTER_SIGNATURE_V2); // the only supported counter signature type
+        coseCounterSignature.setContext(getCounterSignatureContext()); // the only supported counter signature type
         coseCounterSignature.setMasterSignature(getMasterSignatureStructure());
         coseCounterSignature.setTagged(Utils.isTrue(parameters.isTagged()));
         coseCounterSignature.setProtectedHeader(getProtectedHeader());
         coseCounterSignature.setSignature(getSignature(signatureValue));
         return coseCounterSignature;
+    }
+
+    private COSESignatureType getCounterSignatureContext() {
+        CBORSignature cose = masterSignature.getCoseSignature();
+        return COSESignatureType.COSE_SIGN1 == cose.getContext() ?
+                COSESignatureType.COSE_COUNTER_SIGNATURE_V2 : COSESignatureType.COSE_COUNTER_SIGNATURE;
     }
 
     private COSEStructure getMasterSignatureStructure() {

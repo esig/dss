@@ -430,6 +430,7 @@ class TLValidationJobTest {
 		tlValidationJob.setCacheCleaner(cacheCleaner);
 		tlValidationJob.setTrustedListSources(czSource);
 		tlValidationJob.setTrustedListCertificateSource(trustedListsCertificateSource);
+		tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 		tlValidationJob.setValidationPolicy(validationPolicy());
 		tlValidationJob.offlineRefresh();
 
@@ -488,6 +489,7 @@ class TLValidationJobTest {
 		tlValidationJob.setCacheCleaner(cacheCleaner);
 		tlValidationJob.setTrustedListSources(czSource);
 		tlValidationJob.setTrustedListCertificateSource(trustedListsCertificateSource);
+		tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 		tlValidationJob.setValidationPolicy(validationPolicy());
 		tlValidationJob.offlineRefresh();
 
@@ -548,6 +550,7 @@ class TLValidationJobTest {
 		tlValidationJob.setCacheCleaner(cacheCleaner);
 		tlValidationJob.setTrustedListSources(czSource);
 		tlValidationJob.setTrustedListCertificateSource(trustedListsCertificateSource);
+		tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 		tlValidationJob.setValidationPolicy(validationPolicy());
 		tlValidationJob.offlineRefresh();
 
@@ -1174,6 +1177,52 @@ class TLValidationJobTest {
 		tlValidationJob.setTrustedListSources(czSource);
 		tlValidationJob.setTrustedListCertificateSource(trustedListsCertificateSource);
 		tlValidationJob.setSynchronizationStrategy(synchronizationStrategy);
+		tlValidationJob.setValidationPolicy(validationPolicy());
+		tlValidationJob.onlineRefresh();
+
+		TLValidationJobSummary summary = tlValidationJob.getSummary();
+
+		assertEquals(0, summary.getNumberOfProcessedLOTLs());
+		assertEquals(1, summary.getNumberOfProcessedTLs());
+
+		List<TLInfo> tlInfos = summary.getOtherTLInfos();
+		assertEquals(1, tlInfos.size());
+
+		TLInfo czTL = tlInfos.get(0);
+
+		assertTrue(czTL.getDownloadCacheInfo().isResultExist());
+		assertNull(czTL.getDownloadCacheInfo().getExceptionMessage());
+		assertNull(czTL.getDownloadCacheInfo().getExceptionStackTrace());
+		assertTrue(czTL.getParsingCacheInfo().isResultExist());
+		assertNull(czTL.getParsingCacheInfo().getExceptionMessage());
+		assertNull(czTL.getParsingCacheInfo().getExceptionStackTrace());
+		assertFalse(czTL.getValidationCacheInfo().isResultExist());
+		assertNotNull(czTL.getValidationCacheInfo().getExceptionMessage());
+		assertEquals("Number of signatures must be equal to 1 (currently : 0)", czTL.getValidationCacheInfo().getExceptionMessage());
+		assertNotNull(czTL.getValidationCacheInfo().getExceptionStackTrace());
+
+		assertNull(czTL.getValidationCacheInfo().getIndication());
+		assertNull(czTL.getValidationCacheInfo().getSubIndication());
+
+		assertFalse(Utils.isCollectionNotEmpty(trustedListsCertificateSource.getCertificates()));
+	}
+
+	@Test
+	void tlDefaultSyncStrategyShallRejectInvalidTLTest() {
+		updateTLUrl("src/test/resources/lotlCache/CZ_no-sig.xml");
+
+		TrustedListsCertificateSource trustedListsCertificateSource = new TrustedListsCertificateSource();
+
+		FileCacheDataLoader fileCacheDataLoader = new FileCacheDataLoader();
+		fileCacheDataLoader.setCacheExpirationTime(0);
+		fileCacheDataLoader.setDataLoader(new MockDataLoader(urlMap));
+		fileCacheDataLoader.setFileCacheDirectory(cacheDirectory);
+
+		TLValidationJob tlValidationJob = new TLValidationJob();
+		tlValidationJob.setOnlineDataLoader(fileCacheDataLoader);
+		tlValidationJob.setCacheCleaner(cacheCleaner);
+		tlValidationJob.setTrustedListSources(czSource);
+		tlValidationJob.setTrustedListCertificateSource(trustedListsCertificateSource);
 		tlValidationJob.setValidationPolicy(validationPolicy());
 		tlValidationJob.onlineRefresh();
 

@@ -23,25 +23,22 @@ package eu.europa.esig.dss.jades.signature;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
-import eu.europa.esig.dss.diagnostic.jaxb.XmlSignatureScope;
-import eu.europa.esig.dss.diagnostic.jaxb.XmlSignerData;
 import eu.europa.esig.dss.enumerations.DigestMatcherType;
 import eu.europa.esig.dss.enumerations.SigDMechanism;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
-import eu.europa.esig.dss.enumerations.SignatureScopeType;
 import eu.europa.esig.dss.jades.JAdESSignatureParameters;
 import eu.europa.esig.dss.jades.JAdESTimestampParameters;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.signature.MultipleDocumentsSignatureService;
 import eu.europa.esig.dss.utils.Utils;
+import eu.europa.esig.dss.validation.SignedDocumentValidator;
+import eu.europa.esig.validationreport.jaxb.SignersDocumentType;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -86,17 +83,20 @@ class JAdESLevelBDetachedByUriByHashHttpParsDuplicateNameTest extends AbstractJA
     }
 
     @Override
-    protected void checkDigestMatchers(DiagnosticData diagnosticData) {
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
         SignatureWrapper signatureWrapper = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertTrue(signatureWrapper.isSignatureIntact());
+        assertFalse(signatureWrapper.isSignatureValid());
+        assertFalse(signatureWrapper.isBLevelTechnicallyValid());
+
         int matchingNameSigDCounter = 0;
         int misMatchingNameSigDCounter = 0;
         for (XmlDigestMatcher digestMatcher : signatureWrapper.getDigestMatchers()) {
             if (DigestMatcherType.SIG_D_ENTRY == digestMatcher.getType()) {
-                assertTrue(digestMatcher.isDataFound());
-                assertTrue(digestMatcher.isDataIntact());
+                assertFalse(digestMatcher.isDataFound());
+                assertFalse(digestMatcher.isDataIntact());
                 assertNull(digestMatcher.getId());
                 assertNotNull(digestMatcher.getUri());
-                assertNotNull(digestMatcher.getDocumentName());
                 if (Utils.areStringsEqual(digestMatcher.getUri(), digestMatcher.getDocumentName())) {
                     ++matchingNameSigDCounter;
                 } else {
@@ -104,29 +104,24 @@ class JAdESLevelBDetachedByUriByHashHttpParsDuplicateNameTest extends AbstractJA
                 }
             }
         }
-        assertEquals(1, matchingNameSigDCounter);
-        assertEquals(1, misMatchingNameSigDCounter);
+        assertEquals(0, matchingNameSigDCounter);
+        assertEquals(2, misMatchingNameSigDCounter);
     }
 
     @Override
     protected void checkSignatureScopes(DiagnosticData diagnosticData) {
-        super.checkSignatureScopes(diagnosticData);
+        SignatureWrapper signatureWrapper = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertFalse(Utils.isCollectionNotEmpty(signatureWrapper.getSignatureScopes()));
+    }
 
-        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
-        List<XmlSignatureScope> signatureScopes = signature.getSignatureScopes();
-        assertEquals(2, signatureScopes.size());
+    @Override
+    protected void validateETSISignersDocument(SignersDocumentType signersDocument) {
+        assertNull(signersDocument);
+    }
 
-        Set<String> signerDataIds = new HashSet<>();
-        for (XmlSignatureScope signatureScope : signatureScopes) {
-            assertNotNull(signatureScope.getName());
-            assertEquals(SignatureScopeType.FULL, signatureScope.getScope());
-
-            XmlSignerData signerData = signatureScope.getSignerData();
-            assertNotNull(signerData);
-            assertNotNull(signerData.getId());
-            assertFalse(signerDataIds.contains(signerData.getId()));
-            signerDataIds.add(signerData.getId());
-        }
+    @Override
+    protected void verifyOriginalDocuments(SignedDocumentValidator validator, DiagnosticData diagnosticData) {
+        // skip
     }
 
     @Override

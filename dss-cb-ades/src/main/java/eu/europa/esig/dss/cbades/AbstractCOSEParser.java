@@ -20,14 +20,13 @@
  */
 package eu.europa.esig.dss.cbades;
 
-import co.nstant.in.cbor.CborException;
-import co.nstant.in.cbor.decoder.ArrayDecoder;
+import eu.europa.ec.digit.cddl4j.cbor.CBORDecodeException;
+import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 import eu.europa.esig.dss.cbades.cbor.CBORObject;
 import eu.europa.esig.dss.cbades.cbor.CBORUtils;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
 
-import java.io.InputStream;
 import java.util.Objects;
 
 /**
@@ -37,51 +36,42 @@ import java.util.Objects;
 public abstract class AbstractCOSEParser {
 
     /** The object to be parsed */
-    protected final CBORObject cborObject;
+    protected final CBORValue cborValue;
 
     /**
      * The constructor to parse a CBORObject
      *
      * @param cborObject {@link CBORObject} to parse
+     * @deprecated since DSS 6.6. Use {@link AbstractCOSEParser(CBORValue)}.
      */
+    @Deprecated
     protected AbstractCOSEParser(CBORObject cborObject) {
         Objects.requireNonNull(cborObject, "CBORObject cannot be null!");
-        this.cborObject = cborObject;
+        this.cborValue = cborObject.toCBORValue();
+    }
+
+    /**
+     * The constructor to parse a CBORValue
+     *
+     * @param cborValue {@link CBORValue} to parse
+     */
+    protected AbstractCOSEParser(CBORValue cborValue) {
+        Objects.requireNonNull(cborValue, "CBORValue cannot be null!");
+        this.cborValue = cborValue;
     }
 
     /**
      * Parses CBOR {@code DSSDocument}
      *
      * @param document {@link DSSDocument}
-     * @return {@link CBORObject}
+     * @return {@link CBORValue}
      */
-    protected static CBORObject parseCbor(DSSDocument document) {
+    protected static CBORValue parseCbor(DSSDocument document) {
         try {
             return CBORUtils.parseCbor(document);
-        } catch (CborException e) {
+        } catch (CBORDecodeException e) {
             throw new DSSException(String.format("A parsing error of CBOR content occurred : %s", e.getMessage()), e);
         }
-    }
-
-    /**
-     * Extended implementation of {@code ArrayDecoder}
-     */
-    protected static class DSSArrayDecoder extends ArrayDecoder {
-
-        /**
-         * Default constructor
-         *
-         * @param inputStream {@link InputStream}
-         */
-        public DSSArrayDecoder(InputStream inputStream) {
-            super(null, inputStream);
-        }
-
-        @Override
-        protected long getLength(int initialByte) throws CborException {
-            return super.getLength(initialByte);
-        }
-
     }
 
 }

@@ -20,6 +20,7 @@
  */
 package eu.europa.esig.dss.attestation.mdoc.creation;
 
+import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 import eu.europa.esig.dss.attestation.common.creation.AttestationPresentationService;
 import eu.europa.esig.dss.attestation.common.creation.TokenStatusList;
 import eu.europa.esig.dss.attestation.common.validation.AbstractAttestationPresentationTestCreation;
@@ -31,9 +32,6 @@ import eu.europa.esig.dss.cbades.COSEProtectedHeader;
 import eu.europa.esig.dss.cbades.COSESign;
 import eu.europa.esig.dss.cbades.COSESign1;
 import eu.europa.esig.dss.cbades.COSEUnprotectedHeader;
-import eu.europa.esig.dss.cbades.cbor.CBORArray;
-import eu.europa.esig.dss.cbades.cbor.CBORObject;
-import eu.europa.esig.dss.cbades.cbor.CBORSimpleObject;
 import eu.europa.esig.dss.cbades.cbor.CBORUtils;
 import eu.europa.esig.dss.cbades.signature.CBAdESSignatureParameters;
 import eu.europa.esig.dss.cbades.validation.CBAdESSignature;
@@ -56,20 +54,20 @@ import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.enumerations.COSEStructureType;
 import eu.europa.esig.dss.enumerations.CertificateOrigin;
 import eu.europa.esig.dss.enumerations.CertificateRefOrigin;
+import eu.europa.esig.dss.enumerations.CertificateThumbprints;
 import eu.europa.esig.dss.enumerations.DigestMatcherType;
 import eu.europa.esig.dss.enumerations.EllipticCurve;
 import eu.europa.esig.dss.enumerations.MimeType;
 import eu.europa.esig.dss.enumerations.MimeTypeEnum;
 import eu.europa.esig.dss.model.DSSDocument;
-import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.spi.signature.AdvancedSignature;
 import eu.europa.esig.dss.spi.x509.BaselineBCertificateSelector;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.validation.SignedDocumentValidator;
 
+import java.math.BigInteger;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -108,22 +106,16 @@ public abstract class AbstractMdocDeviceResponseTestCreation extends AbstractAtt
     }
 
     @Override
-    protected boolean keyBindingPresent() {
-        return true;
-    }
-
-    @Override
     protected SignedDocumentValidator getValidator(DSSDocument signedDocument) {
         SignedDocumentValidator validator = super.getValidator(signedDocument);
         MdocDeviceResponseDocumentValidator mdocValidator = assertInstanceOf(MdocDeviceResponseDocumentValidator.class, validator);
         MdocValidationParameters mdocValidationParameters = new MdocValidationParameters();
-        mdocValidationParameters.setSessionTranscript(buildSessionTranscript());
+        mdocValidationParameters.setSessionTranscript(getSessionTranscript());
         mdocValidator.setAttestationValidationParameters(mdocValidationParameters);
         return validator;
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     protected void checkAdvancedSignatures(List<AdvancedSignature> signatures) {
         super.checkAdvancedSignatures(signatures);
 
@@ -164,24 +156,21 @@ public abstract class AbstractMdocDeviceResponseTestCreation extends AbstractAtt
             }
             assertNull(signerUnprotectedHeader);
 
-            Set<CBORObject> keySet = bodyProtectedHeader.getKeys();
+            List<CBORValue> keySet = bodyProtectedHeader.getValue().getKeys();
             assertTrue(Utils.isCollectionNotEmpty(keySet));
-            for (CBORObject signedPropertyKey : keySet) {
+            for (CBORValue signedPropertyKey : keySet) {
                 assertTrue(CBORUtils.getSupportedProtectedCriticalHeaders().contains(signedPropertyKey));
             }
 
-            CBORObject crit = bodyProtectedHeader.getHeader(COSEHeaderParameter.CRIT.cbor());
+            CBORValue crit = bodyProtectedHeader.getHeader(COSEHeaderParameter.CRIT.cbor());
             if (crit != null) {
                 assertTrue(crit.isArray());
-                assertInstanceOf(CBORArray.class, crit);
 
-                CBORArray critArray = (CBORArray) crit;
-                assertFalse(critArray.isEmpty());
-                for (CBORObject critItem : critArray.getValueAsList()) {
+                assertTrue(crit.size() > 0);
+                for (CBORValue critItem : crit.getElements()) {
                     assertTrue(critItem.isUnsignedInteger() || critItem.isNegativeInteger());
-                    assertInstanceOf(CBORSimpleObject.class, critItem);
 
-                    Long labelId = critItem.getValueAsLong();
+                    BigInteger labelId = critItem.asInteger();
                     assertNotNull(labelId);
 
                     assertTrue(CBORUtils.getSupportedProtectedCriticalHeaders().contains(critItem));
@@ -243,10 +232,10 @@ public abstract class AbstractMdocDeviceResponseTestCreation extends AbstractAtt
             } else {
                 assertFalse(Utils.isMapNotEmpty(attestation.getDeviceKeyAuthorizedDataElements()));
             }
-            assertEquals(DSSUtils.formatDateToRFC(getPayloadParameters().getSigned()), DSSUtils.formatDateToRFC(attestation.getIssuedAt()));
-            assertEquals(DSSUtils.formatDateToRFC(getPayloadParameters().getValidFrom()), DSSUtils.formatDateToRFC(attestation.getNotBefore()));
-            assertEquals(DSSUtils.formatDateToRFC(getPayloadParameters().getValidUntil()), DSSUtils.formatDateToRFC(attestation.getExpiration()));
-            assertEquals(DSSUtils.formatDateToRFC(getPayloadParameters().getExpectedUpdate()), DSSUtils.formatDateToRFC(attestation.getNextUpdate()));
+            assertEquals(CBORUtils.formatToTDate(getPayloadParameters().getSigned()), CBORUtils.formatToTDate(attestation.getIssuedAt()));
+            assertEquals(CBORUtils.formatToTDate(getPayloadParameters().getValidFrom()), CBORUtils.formatToTDate(attestation.getNotBefore()));
+            assertEquals(CBORUtils.formatToTDate(getPayloadParameters().getValidUntil()), CBORUtils.formatToTDate(attestation.getExpiration()));
+            assertEquals(CBORUtils.formatToTDate(getPayloadParameters().getExpectedUpdate()), CBORUtils.formatToTDate(attestation.getNextUpdate()));
 
             assertStatusListEqual(getPayloadParameters().getStatusList(), attestation);
             assertIdentifierListEqual(getPayloadParameters().getIdentifierList(), attestation);
@@ -259,7 +248,7 @@ public abstract class AbstractMdocDeviceResponseTestCreation extends AbstractAtt
             assertEquals(getPayloadParameters().selectivelyDisclosable().getFamilyName(), attestation.getFamilyName());
             assertEquals(getPayloadParameters().selectivelyDisclosable().getEmail(), attestation.getEmail());
             assertEquals(getPayloadParameters().selectivelyDisclosable().getSex(), attestation.getGender());
-            assertEquals(DSSUtils.formatDateToRFC(getPayloadParameters().selectivelyDisclosable().getBirthdate()), DSSUtils.formatDateToRFC(attestation.getBirthdate()));
+            assertEquals(CBORUtils.formatToTDate(getPayloadParameters().selectivelyDisclosable().getBirthdate()), CBORUtils.formatToTDate(attestation.getBirthdate()));
             assertEquals(getPayloadParameters().selectivelyDisclosable().getPhoneNumber(), attestation.getPhoneNumber());
             assertEquals(getPayloadParameters().selectivelyDisclosable().getPlaceOfBirth(), attestation.getPlaceOfBirth());
             assertEquals(getPayloadParameters().selectivelyDisclosable().getPlaceOfBirthCountry(), attestation.getPlaceOfBirthCountry());
@@ -334,8 +323,8 @@ public abstract class AbstractMdocDeviceResponseTestCreation extends AbstractAtt
             assertEquals(getPayloadParameters().selectivelyDisclosable().getRelationshipParentalAuthority(), attestation.getRelationshipParentalAuthority());
             assertEquals(getPayloadParameters().selectivelyDisclosable().getRelationshipLegalRepresentative(), attestation.getRelationshipLegalRepresentative());
             assertEquals(getPayloadParameters().selectivelyDisclosable().getRelationshipAgent(), attestation.getRelationshipAgent());
-            assertEquals(DSSUtils.formatDateToRFC(getPayloadParameters().selectivelyDisclosable().getAdministrativeIssuanceDate()), DSSUtils.formatDateToRFC(attestation.getAdministrativeIssuanceDate()));
-            assertEquals(DSSUtils.formatDateToRFC(getPayloadParameters().selectivelyDisclosable().getAdministrativeExpirationDate()), DSSUtils.formatDateToRFC(attestation.getAdministrativeExpirationDate()));
+            assertEquals(CBORUtils.formatToTDate(getPayloadParameters().selectivelyDisclosable().getAdministrativeIssuanceDate()), CBORUtils.formatToTDate(attestation.getAdministrativeIssuanceDate()));
+            assertEquals(CBORUtils.formatToTDate(getPayloadParameters().selectivelyDisclosable().getAdministrativeExpirationDate()), CBORUtils.formatToTDate(attestation.getAdministrativeExpirationDate()));
             assertEquals(getPayloadParameters().selectivelyDisclosable().getAddressStreet(), attestation.getResidentAddressStreet());
             assertEquals(getPayloadParameters().selectivelyDisclosable().getAddressHouseNumber(), attestation.getResidentAddressHouseNumber());
             assertEquals(getPayloadParameters().selectivelyDisclosable().getTrustAnchor(), attestation.getTrustAnchor());
@@ -472,7 +461,7 @@ public abstract class AbstractMdocDeviceResponseTestCreation extends AbstractAtt
             List<RelatedCertificateWrapper> signingCertificates = foundCertificates.getRelatedCertificatesByRefOrigin(CertificateRefOrigin.SIGNING_CERTIFICATE);
 
             CBAdESSignatureParameters signatureParameters = signatureWrapper.isKeyBindingSignature() ? getKeyBindingSignatureParameters() : getSignatureParameters();
-            if (signatureParameters.isIncludeCertificateChainThumbprints()) {
+            if (CertificateThumbprints.CERTIFICATE_CHAIN == getSignatureParameters().getCertificateThumbprints()) {
                 BaselineBCertificateSelector certificateSelector = new BaselineBCertificateSelector(
                         signatureParameters.getSigningCertificate(), signatureParameters.getCertificateChain())
                         .setTrustAnchorBPPolicy(signatureParameters.bLevel().isTrustAnchorBPPolicy())
@@ -544,7 +533,7 @@ public abstract class AbstractMdocDeviceResponseTestCreation extends AbstractAtt
         }
     }
 
-    protected DSSDocument buildSessionTranscript() {
+    protected DSSDocument getSessionTranscript() {
         byte[] select = new byte[]{0x01, 0x02};
         byte[] request = new byte[]{0x03, 0x04};
         SessionTranscriptBuilder builder =

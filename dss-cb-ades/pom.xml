@@ -28,8 +28,8 @@
         </dependency>
 
         <dependency>
-            <groupId>co.nstant.in</groupId>
-            <artifactId>cbor</artifactId>
+            <groupId>eu.europa.ec.joinup.sd-dss</groupId>
+            <artifactId>specs-cb-ades</artifactId>
         </dependency>
 
         <dependency>

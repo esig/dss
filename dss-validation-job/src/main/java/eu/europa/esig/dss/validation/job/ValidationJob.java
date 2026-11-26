@@ -37,7 +37,6 @@ import eu.europa.esig.dss.validation.job.cache.access.CacheAccessFactory;
 import eu.europa.esig.dss.validation.job.cache.access.ReadOnlyCacheAccess;
 import eu.europa.esig.dss.validation.job.source.DocumentSource;
 import eu.europa.esig.dss.validation.job.summary.ValidationJobSummaryBuilder;
-import eu.europa.esig.dss.validation.job.sync.AcceptAllStrategy;
 import eu.europa.esig.dss.validation.job.sync.SynchronizationStrategy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -107,7 +106,7 @@ public abstract class ValidationJob<D extends DocumentInfo, L extends DocumentLi
 	 * <p>
 	 * Default : all documents and document lists are synchronized
 	 */
-	private SynchronizationStrategy<D, L> synchronizationStrategy = new AcceptAllStrategy<D, L>();
+	private SynchronizationStrategy<D, L> synchronizationStrategy;
 
 	/**
 	 * This property allows printing the cache content before and after the

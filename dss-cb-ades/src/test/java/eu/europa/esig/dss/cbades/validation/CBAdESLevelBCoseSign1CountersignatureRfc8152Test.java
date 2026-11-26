@@ -20,14 +20,17 @@
  */
 package eu.europa.esig.dss.cbades.validation;
 
-import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlCommitmentTypeIndication;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
+import eu.europa.esig.dss.enumerations.COSESignatureType;
+import eu.europa.esig.dss.enumerations.CommitmentTypeEnum;
 import eu.europa.esig.dss.enumerations.DigestMatcherType;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
+import eu.europa.esig.dss.utils.Utils;
 
 import java.util.List;
 
@@ -35,6 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+// NOTE: legacy counter signature based on ETSI TS 119 152-1 draft version
 class CBAdESLevelBCoseSign1CountersignatureRfc8152Test extends AbstractCBAdESTestValidation {
 
     @Override
@@ -57,11 +61,14 @@ class CBAdESLevelBCoseSign1CountersignatureRfc8152Test extends AbstractCBAdESTes
         boolean counterSigFound = false;
         for (SignatureWrapper signatureWrapper : signatures) {
             if (!signatureWrapper.isCounterSignature()) {
+                assertTrue(signatureWrapper.isCOSETagged());
                 assertTrue(signatureWrapper.isSignatureIntact());
                 assertTrue(signatureWrapper.isSignatureValid());
                 assertTrue(diagnosticData.isBLevelTechnicallyValid(signatureWrapper.getId()));
                 masterSigFound = true;
+
             } else {
+                assertFalse(signatureWrapper.isCOSETagged());
                 assertTrue(signatureWrapper.isSignatureIntact());
                 assertFalse(signatureWrapper.isSignatureValid());
                 assertFalse(diagnosticData.isBLevelTechnicallyValid(signatureWrapper.getId()));
@@ -94,8 +101,8 @@ class CBAdESLevelBCoseSign1CountersignatureRfc8152Test extends AbstractCBAdESTes
     }
 
     @Override
-    protected void checkStructureValidation(DiagnosticData diagnosticData) {
-        super.checkStructureValidation(diagnosticData);
+    protected void checkCommitmentTypeIndications(DiagnosticData diagnosticData) {
+        super.checkCommitmentTypeIndications(diagnosticData);
 
         List<SignatureWrapper> signatures = diagnosticData.getSignatures();
         assertEquals(2, signatures.size());
@@ -104,10 +111,48 @@ class CBAdESLevelBCoseSign1CountersignatureRfc8152Test extends AbstractCBAdESTes
         boolean counterSigFound = false;
         for (SignatureWrapper signatureWrapper : signatures) {
             if (!signatureWrapper.isCounterSignature()) {
-                assertEquals(COSESignatureType.COSE_SIGN1, signatureWrapper.getCOSESignatureType());
+                List<XmlCommitmentTypeIndication> commitmentTypeIndications = signatureWrapper.getCommitmentTypeIndications();
+                assertEquals(0, commitmentTypeIndications.size());
                 masterSigFound = true;
+
+            } else {
+                List<XmlCommitmentTypeIndication> commitmentTypeIndications = signatureWrapper.getCommitmentTypeIndications();
+                assertEquals(1, commitmentTypeIndications.size());
+
+                XmlCommitmentTypeIndication commitmentTypeIndication = commitmentTypeIndications.get(0);
+                assertEquals(CommitmentTypeEnum.ProofOfCreation.getUri(), commitmentTypeIndication.getIdentifier());
+                assertEquals(CommitmentTypeEnum.ProofOfCreation.getDescription(), commitmentTypeIndication.getDescription());
+                counterSigFound = true;
+            }
+        }
+        assertTrue(masterSigFound);
+        assertTrue(counterSigFound);
+    }
+
+    @Override
+    protected void checkStructureValidation(DiagnosticData diagnosticData) {
+        List<SignatureWrapper> signatures = diagnosticData.getSignatures();
+        assertEquals(2, signatures.size());
+
+        boolean masterSigFound = false;
+        boolean counterSigFound = false;
+        for (SignatureWrapper signatureWrapper : signatures) {
+            if (!signatureWrapper.isCounterSignature()) {
+                assertEquals(COSESignatureType.COSE_SIGN1, signatureWrapper.getCOSESignatureType());
+
+                assertFalse(signatureWrapper.isStructuralValidationValid());
+                assertEquals(1, signatureWrapper.getStructuralValidationMessages().size());
+                assertTrue(signatureWrapper.getStructuralValidationMessages().get(0).contains("/[1]/268[0]/.cbor"));
+                assertTrue(signatureWrapper.getStructuralValidationMessages().get(0).contains("7"));
+
+                masterSigFound = true;
+
             } else {
                 assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE, signatureWrapper.getCOSESignatureType());
+
+                assertTrue(signatureWrapper.isStructuralValidationValid());
+                assertTrue(Utils.isCollectionEmpty(signatureWrapper.getStructuralValidationMessages()));
+
                 counterSigFound = true;
             }
         }

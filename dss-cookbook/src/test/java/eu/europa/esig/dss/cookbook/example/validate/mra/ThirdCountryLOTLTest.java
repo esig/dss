@@ -42,6 +42,7 @@ import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.spi.validation.CommonCertificateVerifier;
 import eu.europa.esig.dss.validation.DocumentValidator;
 import eu.europa.esig.dss.validation.SignedDocumentValidator;
+import eu.europa.esig.dss.validation.job.sync.AcceptAllStrategy;
 import eu.europa.esig.dss.validation.reports.Reports;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -91,6 +92,8 @@ class ThirdCountryLOTLTest {
         tlValidationJob.setListOfTrustedListSources(euLOTL, mraEnactedLOTLSource);
 
         // end::demo[]
+
+        tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 
         tlValidationJob.setListOfTrustedListSources(mraEnactedLOTLSource);
 

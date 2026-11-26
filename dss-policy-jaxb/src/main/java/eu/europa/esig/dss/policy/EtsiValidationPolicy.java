@@ -172,6 +172,15 @@ public class EtsiValidationPolicy implements ValidationPolicy {
 	}
 
 	@Override
+	public LevelRule getPdfRevisionConstraint(Context context) {
+		BasicSignatureConstraints basicSignatureConstraints = getBasicSignatureConstraintsByContext(context);
+		if (basicSignatureConstraints != null) {
+			return toLevelRule(basicSignatureConstraints.getPdfRevision());
+		}
+		return null;
+	}
+
+	@Override
 	public LevelRule getPdfPageDifferenceConstraint(Context context) {
 		BasicSignatureConstraints basicSignatureConstraints = getBasicSignatureConstraintsByContext(context);
 		if (basicSignatureConstraints != null) {
@@ -1838,6 +1847,15 @@ public class EtsiValidationPolicy implements ValidationPolicy {
 	}
 	
 	@Override
+	public LevelRule getFilenameNoDuplicateConstraint() {
+		ContainerConstraints containerConstraints = getContainerConstraints();
+		if (containerConstraints != null) {
+			return toLevelRule(containerConstraints.getFilenameNoDuplicate());
+		}
+		return null;
+	}
+
+	@Override
 	public LevelRule getAllFilesSignedConstraint() {
 		ContainerConstraints containerConstraints = getContainerConstraints();
 		if (containerConstraints != null) {
@@ -2175,6 +2193,15 @@ public class EtsiValidationPolicy implements ValidationPolicy {
 		AttestationConstraints attestationConstraints = getAttestationConstraints();
 		if (attestationConstraints != null) {
 			return toLevelRule(attestationConstraints.getAdministrativePeriodNotExpired());
+		}
+		return null;
+	}
+
+	@Override
+	public LevelRule getAttestationStructuralValidationConstraint() {
+		AttestationConstraints attestationConstraints = getAttestationConstraints();
+		if (attestationConstraints != null) {
+			return toLevelRule(attestationConstraints.getStructuralValidation());
 		}
 		return null;
 	}

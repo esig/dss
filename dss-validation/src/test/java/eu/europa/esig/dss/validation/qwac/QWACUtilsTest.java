@@ -54,4 +54,27 @@ class QWACUtilsTest {
         assertEquals("https://example.org/", QWACUtils.getTLSCertificateBindingUrl(map));
     }
 
+    @Test
+    void caseInsensitiveUrlTest() {
+        Map<String, List<String>> map = new HashMap<>();
+        map.put("link", Collections.singletonList("<https://example.org/>; rel=\"tls-certificate-binding\""));
+        assertEquals("https://example.org/", QWACUtils.getTLSCertificateBindingUrl(map));
+
+        map = new HashMap<>();
+        map.put("LINK", Collections.singletonList("<https://example.org/>; rel=\"tls-certificate-binding\""));
+        assertEquals("https://example.org/", QWACUtils.getTLSCertificateBindingUrl(map));
+
+        map = new HashMap<>();
+        map.put("Link", Collections.singletonList("<https://example.org/>; Rel=\"tls-certificate-binding\""));
+        assertEquals("https://example.org/", QWACUtils.getTLSCertificateBindingUrl(map));
+
+        map = new HashMap<>();
+        map.put("lINK", Collections.singletonList("<https://example.org/>; rEL=\"tls-certificate-binding\""));
+        assertEquals("https://example.org/", QWACUtils.getTLSCertificateBindingUrl(map));
+
+        map = new HashMap<>();
+        map.put("LINK", Collections.singletonList("<https://example.org/>; REL=\"tls-certificate-binding\""));
+        assertEquals("https://example.org/", QWACUtils.getTLSCertificateBindingUrl(map));
+    }
+
 }

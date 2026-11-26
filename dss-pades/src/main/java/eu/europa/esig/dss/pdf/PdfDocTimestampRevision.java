@@ -22,6 +22,7 @@ package eu.europa.esig.dss.pdf;
 
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
+import eu.europa.esig.dss.pades.validation.PdfRevisionStructure;
 import eu.europa.esig.dss.pades.validation.PdfSignatureDictionary;
 import eu.europa.esig.dss.pades.validation.PdfSignatureField;
 import eu.europa.esig.dss.pades.validation.timestamp.PdfTimestampToken;
@@ -57,10 +58,13 @@ public class PdfDocTimestampRevision extends PdfCMSRevision {
 	 *                                 {@link DSSDocument} the originally signed PDF revision (before signature)
 	 * @param coverCompleteRevision
 	 *                                 true if the signature covers all bytes
+	 * @param revisionStructure
+	 *            {@link PdfRevisionStructure}
 	 */
-	public PdfDocTimestampRevision(PdfSignatureDictionary signatureDictionary, List<PdfSignatureField> timestampFields,
-								   DSSDocument signedContent, DSSDocument previousRevision, boolean coverCompleteRevision) {
-		super(signatureDictionary, timestampFields, signedContent, previousRevision, coverCompleteRevision);
+	public PdfDocTimestampRevision(final PdfSignatureDictionary signatureDictionary, final List<PdfSignatureField> timestampFields,
+								   final DSSDocument signedContent, final DSSDocument previousRevision, final boolean coverCompleteRevision,
+								   final PdfRevisionStructure revisionStructure) {
+		super(signatureDictionary, timestampFields, signedContent, previousRevision, coverCompleteRevision, revisionStructure);
 		try {
 			timestampToken = new PdfTimestampToken(this);
 			timestampToken.matchData(getSignedData());

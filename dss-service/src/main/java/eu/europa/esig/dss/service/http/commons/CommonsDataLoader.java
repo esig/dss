@@ -25,8 +25,8 @@ import eu.europa.esig.dss.model.http.ResponseEnvelope;
 import eu.europa.esig.dss.service.http.proxy.ProxyConfig;
 import eu.europa.esig.dss.service.http.proxy.ProxyProperties;
 import eu.europa.esig.dss.spi.DSSUtils;
-import eu.europa.esig.dss.spi.client.http.DataLoader;
 import eu.europa.esig.dss.spi.client.http.AdvancedDataLoader;
+import eu.europa.esig.dss.spi.client.http.DataLoader;
 import eu.europa.esig.dss.spi.client.http.Protocol;
 import eu.europa.esig.dss.spi.exception.DSSDataLoaderMultipleException;
 import eu.europa.esig.dss.spi.exception.DSSExternalResourceException;
@@ -94,6 +94,7 @@ import java.net.URL;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -103,6 +104,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringTokenizer;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Implementation of DataLoader for any protocol.
@@ -124,11 +128,17 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	/** The default socket timeout (1 minute) */
 	private static final Timeout TIMEOUT_SOCKET = toTimeoutMilliseconds(60000);
 
+	/** The default request timeout (2 minutes) */
+	private static final Timeout TIMEOUT_REQUEST = toTimeoutMilliseconds(120000);
+
 	/** The default value of maximum connections in time (20) */
 	private static final int CONNECTIONS_MAX_TOTAL = 20;
 
 	/** The default value of maximum connections per route (2) */
 	private static final int CONNECTIONS_MAX_PER_ROUTE = 2;
+
+	/** Default number of threads used for executing request timeout tasks (2) */
+	private static final int DEFAULT_REQUEST_TIMEOUT_EXECUTOR_POOL_SIZE = 2;
 
 	/** The default connection total time to live (TTL) (1 minute) */
 	private static final TimeValue CONNECTION_TIME_TO_LIVE = toTimeValueMilliseconds(60000);
@@ -154,6 +164,9 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	/** The timeout socket */
 	private Timeout timeoutSocket = TIMEOUT_SOCKET;
 
+	/** The maximum duration of a request */
+	private Timeout timeoutRequest = TIMEOUT_REQUEST;
+
 	/** Connection keep alive timeout */
 	private TimeValue connectionKeepAlive = CONNECTION_TIME_TO_LIVE;
 
@@ -165,6 +178,9 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/** The finite connection total time to live (TTL) */
 	private TimeValue connectionTimeToLive = CONNECTION_TIME_TO_LIVE;
+
+	/** Collection of protocols to be accepted and used by the data loader */
+	private Collection<Protocol> acceptedProtocols = Arrays.asList(Protocol.HTTP, Protocol.HTTPS);
 
 	/** Defines if the redirection is enabled */
 	private boolean redirectsEnabled = true;
@@ -261,6 +277,11 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	private Collection<String> ldapTrustedHostnames;
 
 	/**
+	 * Creates schedules tasks for auto-completion of the initiated requests
+	 */
+	private ScheduledThreadPoolExecutor requestTimeoutExecutor;
+
+	/**
 	 * The default constructor for CommonsDataLoader.
 	 */
 	public CommonsDataLoader() {
@@ -283,12 +304,12 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	 * @return the value (millis)
 	 */
 	public int getTimeoutConnection() {
-		return timeoutConnection.toMillisecondsIntBound();
+		return timeoutConnection != null ? timeoutConnection.toMillisecondsIntBound() : -1;
 	}
 
 	/**
 	 * Sets the connection timeout in milliseconds.
-	 *
+	 * <p>
 	 * A negative value is interpreted as undefined (use system default).
 	 *
 	 * @param timeoutConnection
@@ -304,12 +325,12 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	 * @return the value (millis)
 	 */
 	public int getTimeoutConnectionRequest() {
-		return timeoutConnectionRequest.toMillisecondsIntBound();
+		return timeoutConnectionRequest != null ? timeoutConnectionRequest.toMillisecondsIntBound() : -1;
 	}
 
 	/**
 	 * Sets the connection request in milliseconds.
-	 *
+	 * <p>
 	 * A negative value is interpreted as undefined (use system default).
 	 *
 	 * @param timeoutConnectionRequest
@@ -325,12 +346,12 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	 * @return the value (millis)
 	 */
 	public int getTimeoutResponse() {
-		return timeoutResponse.toMillisecondsIntBound();
+		return timeoutResponse != null ? timeoutResponse.toMillisecondsIntBound() : -1;
 	}
 
 	/**
 	 * Sets the server response timeout in milliseconds.
-	 *
+	 * <p>
 	 * A negative value is interpreted as undefined (use system default).
 	 *
 	 * @param timeoutResponse
@@ -346,12 +367,12 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	 * @return the value (millis)
 	 */
 	public int getTimeoutSocket() {
-		return timeoutSocket.toMillisecondsIntBound();
+		return timeoutSocket != null ? timeoutSocket.toMillisecondsIntBound() : -1;
 	}
 
 	/**
 	 * Sets the socket timeout in milliseconds.
-	 *
+	 * <p>
 	 * A negative value is interpreted as undefined (use system default).
 	 *
 	 * @param timeoutSocket
@@ -362,12 +383,35 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	}
 
 	/**
+	 * Gets the request timeout.
+	 *
+	 * @return the value (millis)
+	 */
+	public int getTimeoutRequest() {
+		return timeoutRequest != null ? timeoutRequest.toMillisecondsIntBound() : -1;
+	}
+
+	/**
+	 * Sets the maximum duration of an HTTP request execution in milliseconds.
+	 * <p>
+	 * This is an absolute timeout covering the entire HTTP request/response
+	 * exchange, regardless of ongoing network activity.
+	 * A zero or negative value disables the timeout.
+	 * Default : 2 minutes
+	 *
+	 * @param timeoutRequest timeout in milliseconds
+	 */
+	public void setTimeoutRequest(final int timeoutRequest) {
+		this.timeoutRequest = toTimeoutMilliseconds(timeoutRequest);
+	}
+
+	/**
 	 * Gets the connection keep alive timeout.
 	 *
 	 * @return the value (millis)
 	 */
 	public int getConnectionKeepAlive() {
-		return connectionKeepAlive.toMillisecondsIntBound();
+		return connectionKeepAlive != null ? connectionKeepAlive.toMillisecondsIntBound() : -1;
 	}
 
 	/**
@@ -438,6 +482,26 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	}
 
 	/**
+	 * Gets a list of protocols accepted by the data loader
+	 *
+	 * @return a collection of accepted protocols
+	 */
+    public Collection<Protocol> getAcceptedProtocols() {
+        return acceptedProtocols;
+    }
+
+	/**
+	 * Sets a list of accepted protocols.
+	 * Default : HTTP and HTTPS
+	 * Use this method to allow FTP, FILE or LDAP connections.
+	 *
+	 * @param acceptedProtocols a collection of accepted protocols
+	 */
+    public void setAcceptedProtocols(Collection<Protocol> acceptedProtocols) {
+        this.acceptedProtocols = acceptedProtocols;
+    }
+
+    /**
 	 * Gets if redirect is enabled.
 	 *
 	 * @return true if http redirects are allowed
@@ -467,9 +531,9 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets if the default system network properties shall be used
-	 *
+	 * <p>
 	 * Default: FALSE (system properties are not used)
-	 *
+	 * <p>
 	 * NOTE: all other configured property may override the default behavior!
 	 *
 	 * @param useSystemProperties if the default system network properties shall be used
@@ -601,7 +665,7 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the authentication map
-	 *
+	 * <p>
 	 * NOTE: this method overrides the current instance of {@code authenticationMap}
 	 *
 	 * @param authenticationMap a map between {@link HostConnection} and {@link UserCredentials}
@@ -794,9 +858,42 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 		this.ldapTrustedHostnames = ldapTrustedHostnames;
 	}
 
-	@Override
+	/**
+	 * Gets the executor used to schedule request timeout tasks.
+	 *
+	 * @return scheduled thread pool executor used for request timeouts
+	 */
+    public ScheduledThreadPoolExecutor getRequestTimeoutExecutor() {
+		if (requestTimeoutExecutor == null) {
+			requestTimeoutExecutor = new ScheduledThreadPoolExecutor(DEFAULT_REQUEST_TIMEOUT_EXECUTOR_POOL_SIZE);
+			requestTimeoutExecutor.setRemoveOnCancelPolicy(true);
+		}
+        return requestTimeoutExecutor;
+    }
+
+	/**
+	 * Sets an application-provided executor for scheduling request timeout tasks.
+	 * The supplied executor is not managed or shut down by this class.
+	 * The caller is responsible for its lifecycle.
+	 * <p>
+	 * Default : ScheduledThreadPoolExecutor with two threads.
+	 * The remove-on-cancel policy is enabled on the supplied executor to
+	 * prevent canceled timeout tasks from remaining in its queue.
+	 *
+	 * @param requestTimeoutExecutor executor to use, or {@code null} to use
+	 *                                the shared default executor
+	 */
+    public void setRequestTimeoutExecutor(ScheduledThreadPoolExecutor requestTimeoutExecutor) {
+        this.requestTimeoutExecutor = requestTimeoutExecutor;
+    }
+
+    @Override
 	public byte[] get(final String urlString) {
-		if (Protocol.isFileUrl(urlString)) {
+		if (!isUrlAccepted(urlString)) {
+			throw new DSSExternalResourceException(String.format(
+					"The protocol used in URL '%s' is not supported by the configuration! " +
+							"Please configure the #acceptedProtocols parameter.", urlString));
+		} else if (Protocol.isFileUrl(urlString)) {
 			return fileGet(urlString);
 		} else if (Protocol.isHttpUrl(urlString)) {
 			return httpGet(urlString);
@@ -805,9 +902,19 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 		} else if (Protocol.isLdapUrl(urlString)) {
 			return ldapGet(urlString);
 		} else {
-			LOG.warn("DSS framework only supports FILE, HTTP, HTTPS, FTP and LDAP Urls.");
+			throw new IllegalStateException("DSS framework only supports FILE, HTTP, HTTPS, FTP and LDAP Urls.");
 		}
-		return httpGet(urlString);
+	}
+
+	private boolean isUrlAccepted(String url) {
+		if (Utils.isCollectionNotEmpty(acceptedProtocols)) {
+			for (Protocol protocol : acceptedProtocols) {
+				if (protocol.isTheSame(url)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	@Override
@@ -1041,25 +1148,48 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 		}
 
 		final ResponseEnvelope responseEnvelope = new ResponseEnvelope();
+		final ScheduledFuture<?> downloadTimeoutTask = scheduleDownloadTimeout(httpRequest);
 
-		byte[] bytes = client.execute(targetHost, httpRequest, localContext, responseHandler);
-		responseEnvelope.setResponseBody(bytes);
+		try {
+			byte[] bytes = client.execute(targetHost, httpRequest, localContext, responseHandler);
+			responseEnvelope.setResponseBody(bytes);
 
-		if (includeResponseDetails) {
-			if (localContext instanceof HttpCoreContext) {
-				HttpCoreContext httpCoreContext = (HttpCoreContext) localContext;
-				HttpResponse response = httpCoreContext.getResponse();
-				if (response != null) {
-					responseEnvelope.setHeaders(toHeadersMap(response.getHeaders()));
-				}
-				SSLSession sslSession = httpCoreContext.getSSLSession();
-				if (sslSession != null) {
-					responseEnvelope.setTLSCertificates(sslSession.getPeerCertificates());
+			if (includeResponseDetails) {
+				if (localContext instanceof HttpCoreContext) {
+					HttpCoreContext httpCoreContext = (HttpCoreContext) localContext;
+					HttpResponse response = httpCoreContext.getResponse();
+					if (response != null) {
+						responseEnvelope.setHeaders(toHeadersMap(response.getHeaders()));
+					}
+					SSLSession sslSession = httpCoreContext.getSSLSession();
+					if (sslSession != null) {
+						responseEnvelope.setTLSCertificates(sslSession.getPeerCertificates());
+					}
 				}
 			}
-		}
 
-		return responseEnvelope;
+			return responseEnvelope;
+
+		} finally {
+			if (downloadTimeoutTask != null) {
+				downloadTimeoutTask.cancel(false);
+			}
+        }
+
+	}
+
+	/**
+	 * Schedules cancellation of an HTTP request when its download timeout expires.
+	 *
+	 * @param httpRequest the HTTP request to cancel
+	 * @return the scheduled timeout task, or null if the timeout is disabled
+	 */
+	protected ScheduledFuture<?> scheduleDownloadTimeout(final HttpUriRequest httpRequest) {
+		int timeout = getTimeoutRequest();
+		if (timeout <= 0) {
+			return null;
+		}
+		return getRequestTimeoutExecutor().schedule(httpRequest::abort, timeout, TimeUnit.MILLISECONDS);
 	}
 
 	/**
