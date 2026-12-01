@@ -21,6 +21,7 @@
 		<ManifestFilePresent Level="IGNORE" />
 		<SignedFilesPresent Level="IGNORE" />
 		<FilenameAdherence Level="IGNORE" />
+		<FilenameNoDuplicate Level="IGNORE" />
 		<AllFilesSigned Level="IGNORE" />
 	</ContainerConstraints>
 	<PDFAConstraints>

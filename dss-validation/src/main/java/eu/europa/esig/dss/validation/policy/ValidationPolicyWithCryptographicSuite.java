@@ -987,6 +987,11 @@ public class ValidationPolicyWithCryptographicSuite implements ValidationPolicy 
     }
 
     @Override
+    public LevelRule getFilenameNoDuplicateConstraint() {
+        return validationPolicy.getFilenameNoDuplicateConstraint();
+    }
+
+    @Override
     public LevelRule getAllFilesSignedConstraint() {
         return validationPolicy.getAllFilesSignedConstraint();
     }

@@ -124,6 +124,11 @@
 					<xsd:documentation>Verifies conformance of a document filename to the ASiC specification</xsd:documentation>
 				</xsd:annotation>
 			</xsd:element>
+			<xsd:element name="FilenameNoDuplicate" type="LevelConstraint" minOccurs="0">
+				<xsd:annotation>
+					<xsd:documentation>Verifies whether the ASiC archive does not contain any duplicate filenames</xsd:documentation>
+				</xsd:annotation>
+			</xsd:element>
 			<xsd:element name="AllFilesSigned" type="LevelConstraint" minOccurs="0">
 				<xsd:annotation>
 					<xsd:documentation>Checks in all present files in the container are covered by the signature</xsd:documentation>

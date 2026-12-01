@@ -97,6 +97,9 @@ public enum MessageTag {
 	BBB_FC_IMFCS,
 	BBB_FC_IMFCS_ANS,
 
+	BBB_FC_ISDIA,
+	BBB_FC_ISDIA_ANS,
+
 	BBB_FC_ITZCP,
 	BBB_FC_ITZCP_ANS,
 	

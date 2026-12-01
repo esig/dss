@@ -1752,6 +1752,15 @@ public class EtsiValidationPolicy implements ValidationPolicy {
 	}
 	
 	@Override
+	public LevelRule getFilenameNoDuplicateConstraint() {
+		ContainerConstraints containerConstraints = getContainerConstraints();
+		if (containerConstraints != null) {
+			return toLevelRule(containerConstraints.getFilenameNoDuplicate());
+		}
+		return null;
+	}
+
+	@Override
 	public LevelRule getAllFilesSignedConstraint() {
 		ContainerConstraints containerConstraints = getContainerConstraints();
 		if (containerConstraints != null) {
