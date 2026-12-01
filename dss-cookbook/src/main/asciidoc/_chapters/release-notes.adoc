@@ -11,6 +11,22 @@
 |===
 |Version           |Release date             |Features
 
+|v6.5.2            |December 2026           a|Main new features / improvements :
+
+                                            * Default `NativeHTTPDataLoader` and `CommonsDataLoader` use filesize limit of 20 MB;
+                                            * Default `NativeHTTPDataLoader` and `CommonsDataLoader` accept only the HTTP and HTTPS protocols;
+                                            * Default `NativeHTTPDataLoader` and `CommonsDataLoader` use a global request timeout of 2 minutes;
+                                            * Default validation policy to accept RSA and DSA with key sizes 1900-2999 up to `2029-01-01`;
+                                            * Dependencies update (BouncyCastle v1.87, OpenPdf, VeraPDF, json-sKema, etc.).
+
+Bug fixes :
+
+                                            * `OutOfMemoryError` for unchecked DER length on CRL parsing in `dss-crl-parser-stream` module;
+                                            * Enforce connection closing on invalid responses, abort connection on reaching the filesize limit;
+                                            * CB-AdES : fixed DTBS computation for RFC 9338 counter signatures applied on COSE_Sign structure;
+                                            * ASiC : containers containing documents with the same filename are rejected.
+
+
 |v6.5.1            |October 2026            a|Main new features / improvements :
 
                                             * Demos : Added a property to skip strict validation of ASN.1 UTCTime encoded fields;
