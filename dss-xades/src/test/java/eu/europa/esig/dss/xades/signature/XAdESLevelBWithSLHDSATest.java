@@ -1,5 +1,6 @@
 package eu.europa.esig.dss.xades.signature;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.util.stream.Stream;
@@ -76,11 +77,19 @@ class XAdESLevelBWithSLHDSATest extends AbstractXAdESTestSignature {
         // skip global test
     }
 
-    //TODO Override this method to make the test pass for SHAKE based algorithm. To remove once the Dignostic Data have been update to contain the signature algorithm directly
     @Override
     protected void checkDigestAlgorithm(DiagnosticData diagnosticData) {
         for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
             assertNotNull(signatureWrapper.getDigestAlgorithm());
+        }
+    }
+
+    @Override
+    protected void checkSignatureAlgorithm(final DiagnosticData diagnosticData) {
+        super.checkSignatureAlgorithm(diagnosticData);
+
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertEquals(getSignatureParameters().getSignatureAlgorithm(), signatureWrapper.getSignatureAlgorithm());
         }
     }
 

@@ -546,6 +546,7 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 		checkNumberOfSignatures(diagnosticData);
 		checkDigestAlgorithm(diagnosticData);
 		checkEncryptionAlgorithm(diagnosticData);
+        checkSignatureAlgorithm(diagnosticData);
 		checkSigningCertificateValue(diagnosticData);
 		checkIssuerSigningCertificateValue(diagnosticData);
 		checkCertificateChain(diagnosticData);
@@ -635,12 +636,18 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 		}
 	}
 
+    protected void checkSignatureAlgorithm(DiagnosticData diagnosticData) {
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertNotNull(signatureWrapper.getSignatureAlgorithm());
+        }
+    }
+
 	protected void checkSigningCertificateValue(DiagnosticData diagnosticData) {
 		for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
 			assertTrue(signatureWrapper.isSigningCertificateIdentified());
 			assertTrue(signatureWrapper.isSigningCertificateReferencePresent());
 			assertTrue(signatureWrapper.isSigningCertificateReferenceUnique());
-			
+
 			CertificateRefWrapper signingCertificateReference = signatureWrapper.getSigningCertificateReference();
 			assertNotNull(signingCertificateReference);
 			assertTrue(signingCertificateReference.isDigestValuePresent());

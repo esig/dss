@@ -98,8 +98,15 @@ class CAdESLevelLTAWithMLDSATest extends AbstractCAdESTestSignature {
     @Override
     protected void verifySimpleReport(SimpleReport simpleReport) {
         super.verifySimpleReport(simpleReport);
+        assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+    }
 
-        // Uncomment this after fixing the check of the message digest
-        //assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+    @Override
+    protected void checkSignatureAlgorithm(final DiagnosticData diagnosticData) {
+        super.checkSignatureAlgorithm(diagnosticData);
+
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertEquals(getSignatureParameters().getSignatureAlgorithm(), signatureWrapper.getSignatureAlgorithm());
+        }
     }
 }

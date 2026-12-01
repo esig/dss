@@ -868,7 +868,7 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         coseAlgorithms.put(-49L, ML_DSA_65);
         coseAlgorithms.put(-50L, ML_DSA_87);
 
-        // TODO add SLH-DSA when defined, not yet specified in last draft https://www.ietf.org/archive/id/draft-ietf-cose-sphincs-plus-10.html
+        // TODO add SLH-DSA when defined, not yet specified in last draft https://www.ietf.org/archive/id/draft-ietf-cose-sphincs-plus-11.html
 
         return coseAlgorithms;
     }

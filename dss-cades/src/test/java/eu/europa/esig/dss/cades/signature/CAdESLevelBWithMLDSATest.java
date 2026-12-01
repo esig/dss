@@ -71,6 +71,15 @@ class CAdESLevelBWithMLDSATest extends AbstractCAdESTestSignature {
 		assertEquals(EncryptionAlgorithm.ML_DSA, signature.getEncryptionAlgorithm());
 	}
 
+    @Override
+    protected void checkSignatureAlgorithm(final DiagnosticData diagnosticData) {
+        super.checkSignatureAlgorithm(diagnosticData);
+
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertEquals(getSignatureParameters().getSignatureAlgorithm(), signatureWrapper.getSignatureAlgorithm());
+        }
+    }
+
 	@Override
 	public void signAndVerify() {
 		// skip

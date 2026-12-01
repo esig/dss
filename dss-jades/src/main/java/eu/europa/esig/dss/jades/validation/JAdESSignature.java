@@ -761,6 +761,11 @@ public class JAdESSignature extends DefaultAdvancedSignature {
 				if (signatureAlgorithm != null) {
 					byte[] dataToSign = DSSJsonUtils.getSigningInputBytes(jws);
 					DigestAlgorithm digestAlgorithm = signatureAlgorithm.getDigestAlgorithm();
+                    if (DigestAlgorithm.SHAKE128.equals(digestAlgorithm)) {
+                        digestAlgorithm = DigestAlgorithm.SHAKE128_256;
+                    } else if (DigestAlgorithm.SHAKE256.equals(digestAlgorithm)) {
+                        digestAlgorithm = DigestAlgorithm.SHAKE256_512;
+                    }
 					Digest digest = new Digest(digestAlgorithm, DSSUtils.digest(digestAlgorithm, dataToSign));
 					signatureValueReferenceValidation.setDigest(digest);
 

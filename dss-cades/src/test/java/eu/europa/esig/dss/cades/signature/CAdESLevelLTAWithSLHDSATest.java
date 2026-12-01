@@ -113,7 +113,6 @@ class CAdESLevelLTAWithSLHDSATest extends AbstractCAdESTestSignature {
 		return signingAlias;
 	}
 
-    //TODO Override this method to make the test pass for SHAKE based algorithm. To remove once the Dignostic Data have been update to contain the signature algorithm directly
     @Override
     protected void checkDigestAlgorithm(DiagnosticData diagnosticData) {
         for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
@@ -121,20 +120,28 @@ class CAdESLevelLTAWithSLHDSATest extends AbstractCAdESTestSignature {
         }
     }
 
-    // TODO uncomment once the diagnostic data have been updated to contain signature algorithm directly instead of the pair digest/encryption
-//    @Override
-//    protected void verifySimpleReport(SimpleReport simpleReport) {
-//        super.verifySimpleReport(simpleReport);
-//
-//        if (Objects.equals(this.signingAlias, SLH_DSA_SHA2_128S_GOOD_USER)
-//            || Objects.equals(this.signingAlias, SLH_DSA_SHA2_128F_GOOD_USER)
-//            || Objects.equals(this.signingAlias, SLH_DSA_SHAKE_128S_GOOD_USER)
-//            || Objects.equals(this.signingAlias, SLH_DSA_SHAKE_128F_GOOD_USER)) {
-//            // These algorithms are not supported by the crypto suite
-//            assertEquals(Indication.INDETERMINATE, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
-//            assertEquals(SubIndication.CRYPTO_CONSTRAINTS_FAILURE_NO_POE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
-//        } else {
-//            assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
-//        }
-//    }
+    @Override
+    protected void checkSignatureAlgorithm(final DiagnosticData diagnosticData) {
+        super.checkSignatureAlgorithm(diagnosticData);
+
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertEquals(getSignatureParameters().getSignatureAlgorithm(), signatureWrapper.getSignatureAlgorithm());
+        }
+    }
+
+    @Override
+    protected void verifySimpleReport(SimpleReport simpleReport) {
+        super.verifySimpleReport(simpleReport);
+
+        if (Objects.equals(this.signingAlias, SLH_DSA_SHA2_128S_GOOD_USER)
+            || Objects.equals(this.signingAlias, SLH_DSA_SHA2_128F_GOOD_USER)
+            || Objects.equals(this.signingAlias, SLH_DSA_SHAKE_128S_GOOD_USER)
+            || Objects.equals(this.signingAlias, SLH_DSA_SHAKE_128F_GOOD_USER)) {
+            // These algorithms are not supported by the crypto suite
+            assertEquals(Indication.INDETERMINATE, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+            assertEquals(SubIndication.CRYPTO_CONSTRAINTS_FAILURE_NO_POE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
+        } else {
+            assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+        }
+    }
 }

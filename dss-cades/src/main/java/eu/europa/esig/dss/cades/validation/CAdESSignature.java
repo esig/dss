@@ -711,6 +711,10 @@ public class CAdESSignature extends DefaultAdvancedSignature {
 
 	@Override
 	public SignatureAlgorithm getSignatureAlgorithm() {
+        SignatureAlgorithm signatureAlgorithm = getEncryptedDigestAlgo();
+        if (signatureAlgorithm != null && signatureAlgorithm.isPQCAlgorithm()) {
+            return signatureAlgorithm;
+        }
 		return SignatureAlgorithm.getAlgorithm(getEncryptionAlgorithm(), getDigestAlgorithm());
 	}
 

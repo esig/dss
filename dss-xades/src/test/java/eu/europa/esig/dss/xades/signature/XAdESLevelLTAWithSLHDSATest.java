@@ -1,7 +1,9 @@
 package eu.europa.esig.dss.xades.signature;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+import java.util.Objects;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Tag;
@@ -12,11 +14,14 @@ import org.junit.jupiter.params.provider.MethodSource;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
+import eu.europa.esig.dss.enumerations.Indication;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
+import eu.europa.esig.dss.enumerations.SubIndication;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
+import eu.europa.esig.dss.simplereport.SimpleReport;
 import eu.europa.esig.dss.xades.XAdESSignatureParameters;
 import eu.europa.esig.dss.xades.XAdESTimestampParameters;
 
@@ -81,7 +86,6 @@ class XAdESLevelLTAWithSLHDSATest extends AbstractXAdESTestSignature {
         // skip global test
     }
 
-    //TODO Override this method to make the test pass for SHAKE based algorithm. To remove once the Dignostic Data have been update to contain the signature algorithm directly
     @Override
     protected void checkDigestAlgorithm(DiagnosticData diagnosticData) {
         for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
@@ -109,20 +113,28 @@ class XAdESLevelLTAWithSLHDSATest extends AbstractXAdESTestSignature {
         return signingAlias;
     }
 
-    // TODO uncomment once the diagnostic data have been updated to contain signature algorithm directly instead of the pair digest/encryption
-    //    @Override
-    //    protected void verifySimpleReport(SimpleReport simpleReport) {
-    //        super.verifySimpleReport(simpleReport);
-    //
-    //        if (Objects.equals(this.signingAlias, SLH_DSA_SHA2_128S_GOOD_USER)
-    //            || Objects.equals(this.signingAlias, SLH_DSA_SHA2_128F_GOOD_USER)
-    //            || Objects.equals(this.signingAlias, SLH_DSA_SHAKE_128S_GOOD_USER)
-    //            || Objects.equals(this.signingAlias, SLH_DSA_SHAKE_128F_GOOD_USER)) {
-    //            // These algorithms are not supported by the crypto suite
-    //            assertEquals(Indication.INDETERMINATE, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
-    //            assertEquals(SubIndication.CRYPTO_CONSTRAINTS_FAILURE_NO_POE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
-    //        } else {
-    //            assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
-    //        }
-    //    }
+    @Override
+    protected void checkSignatureAlgorithm(final DiagnosticData diagnosticData) {
+        super.checkSignatureAlgorithm(diagnosticData);
+
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertEquals(getSignatureParameters().getSignatureAlgorithm(), signatureWrapper.getSignatureAlgorithm());
+        }
+    }
+
+        @Override
+        protected void verifySimpleReport(SimpleReport simpleReport) {
+            super.verifySimpleReport(simpleReport);
+
+            if (Objects.equals(this.signingAlias, SLH_DSA_SHA2_128S_GOOD_USER)
+                || Objects.equals(this.signingAlias, SLH_DSA_SHA2_128F_GOOD_USER)
+                || Objects.equals(this.signingAlias, SLH_DSA_SHAKE_128S_GOOD_USER)
+                || Objects.equals(this.signingAlias, SLH_DSA_SHAKE_128F_GOOD_USER)) {
+                // These algorithms are not supported by the crypto suite
+                assertEquals(Indication.INDETERMINATE, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+                assertEquals(SubIndication.CRYPTO_CONSTRAINTS_FAILURE_NO_POE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
+            } else {
+                assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+            }
+        }
 }

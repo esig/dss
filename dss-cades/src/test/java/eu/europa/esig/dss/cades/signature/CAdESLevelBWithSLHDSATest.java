@@ -85,7 +85,6 @@ class CAdESLevelBWithSLHDSATest extends AbstractCAdESTestSignature {
 		// skip
 	}
 
-    //TODO Override this method to make the test pass for SHAKE based algorithm. To remove once the Dignostic Data have been update to contain the signature algorithm directly
     @Override
     protected void checkDigestAlgorithm(DiagnosticData diagnosticData) {
         for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
@@ -93,7 +92,16 @@ class CAdESLevelBWithSLHDSATest extends AbstractCAdESTestSignature {
         }
     }
 
-	@Override
+    @Override
+    protected void checkSignatureAlgorithm(final DiagnosticData diagnosticData) {
+        super.checkSignatureAlgorithm(diagnosticData);
+
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertEquals(getSignatureParameters().getSignatureAlgorithm(), signatureWrapper.getSignatureAlgorithm());
+        }
+    }
+
+    @Override
 	protected DocumentSignatureService<CAdESSignatureParameters, CAdESTimestampParameters> getService() {
 		return service;
 	}
