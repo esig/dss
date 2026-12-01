@@ -44,7 +44,7 @@ import java.util.List;
 public class CommonsHttpClientResponseHandler implements HttpClientResponseHandler<byte[]> {
 
     /** Default maximum input size value */
-    private static final long DEFAULT_MAX_INPUT_SIZE = 10 * 1024 * 1024; // 10 MB
+    private static final long DEFAULT_MAX_INPUT_SIZE = 20 * 1024 * 1024; // 20 MB
 
     /** The list of accepted statuses for a successful connection */
     private static final List<Integer> ACCEPTED_HTTP_STATUS = Collections.singletonList(HttpStatus.SC_OK);
@@ -54,7 +54,7 @@ public class CommonsHttpClientResponseHandler implements HttpClientResponseHandl
 
     /**
      * Max inputStream size
-     * Default : 10 MB
+     * Default : 20 MB
      */
     private long maxInputSize = DEFAULT_MAX_INPUT_SIZE;
 
@@ -97,7 +97,7 @@ public class CommonsHttpClientResponseHandler implements HttpClientResponseHandl
     /**
      * Sets the maximum InputStream size
      * Negative value may be used to define no limit (e.g. -1)
-     * Default : 10 MB
+     * Default : 20 MB
      *
      * @param maxInputSize maximum InputStream size
      */
