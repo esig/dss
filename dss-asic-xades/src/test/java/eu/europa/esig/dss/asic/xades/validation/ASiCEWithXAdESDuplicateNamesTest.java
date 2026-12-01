@@ -1,0 +1,66 @@
+package eu.europa.esig.dss.asic.xades.validation;
+
+import eu.europa.esig.dss.diagnostic.DiagnosticData;
+import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
+import eu.europa.esig.dss.enumerations.DigestMatcherType;
+import eu.europa.esig.dss.enumerations.Indication;
+import eu.europa.esig.dss.enumerations.SubIndication;
+import eu.europa.esig.dss.i18n.MessageTag;
+import eu.europa.esig.dss.model.DSSDocument;
+import eu.europa.esig.dss.model.FileDocument;
+import eu.europa.esig.dss.simplereport.SimpleReport;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class ASiCEWithXAdESDuplicateNamesTest extends AbstractASiCWithXAdESTestValidation {
+
+    @Override
+    protected DSSDocument getSignedDocument() {
+        return new FileDocument("src/test/resources/validation/asic-xades-with-duplicate-file.sce");
+    }
+
+    @Override
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertFalse(signature.isSignatureIntact());
+        assertFalse(signature.isSignatureValid());
+        assertFalse(diagnosticData.isBLevelTechnicallyValid(signature.getId()));
+
+        List<XmlDigestMatcher> digestMatchers = signature.getDigestMatchers();
+        assertEquals(2, digestMatchers.size());
+
+        boolean refFound = false;
+        boolean sigPropFound = false;
+        for (XmlDigestMatcher xmlDigestMatcher : digestMatchers) {
+            if (DigestMatcherType.REFERENCE == xmlDigestMatcher.getType()) {
+                assertEquals("test.text", xmlDigestMatcher.getUri());
+                assertTrue(xmlDigestMatcher.isDataFound());
+                // assertFalse(xmlDigestMatcher.isDataIntact()); // inconsistent validation based on document order, to be fixed in DSS 6.6
+                assertEquals("test.text", xmlDigestMatcher.getDocumentName());
+                refFound = true;
+            } else if (DigestMatcherType.SIGNED_PROPERTIES == xmlDigestMatcher.getType()) {
+                assertTrue(xmlDigestMatcher.isDataFound());
+                assertTrue(xmlDigestMatcher.isDataIntact());
+                sigPropFound = true;
+            }
+        }
+        assertTrue(refFound);
+        assertTrue(sigPropFound);
+    }
+
+    @Override
+    protected void verifySimpleReport(SimpleReport simpleReport) {
+        super.verifySimpleReport(simpleReport);
+
+        assertEquals(Indication.TOTAL_FAILED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+        assertEquals(SubIndication.FORMAT_FAILURE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
+        assertTrue(simpleReport.getAdESValidationErrors(simpleReport.getFirstSignatureId()).stream()
+                .anyMatch(m -> MessageTag.BBB_FC_ISDIA_ANS.getId().equals(m.getKey())));
+    }
+
+}

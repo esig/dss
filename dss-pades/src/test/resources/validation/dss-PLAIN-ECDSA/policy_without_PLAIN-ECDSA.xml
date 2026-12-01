@@ -21,6 +21,7 @@
 		<ManifestFilePresent Level="FAIL" />
 		<SignedFilesPresent Level="FAIL" />
 		<FilenameAdherence Level="WARN" />
+		<FilenameNoDuplicate Level="FAIL" />
 		<AllFilesSigned Level="WARN" />
 	</ContainerConstraints>
 	<SignatureConstraints>

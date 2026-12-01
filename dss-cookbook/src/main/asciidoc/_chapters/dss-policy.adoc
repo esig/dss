@@ -139,7 +139,7 @@ Default: `FAIL`
 
 * `FilenameAdherence` - this constraint is used to check whether filenames of the embedded documents (such as signature or timestamp documents) correspond to the ASiC specification. If a filename of document is not conformant to the specification, the check will fail.
 
-Default: `FAIL`
+Default: `WARN`
 
 [source,xml,indent=0]
 .Example of FilenameAdherence usage (with WARN validation level)
@@ -147,6 +147,20 @@ Default: `FAIL`
 <ContainerConstraints>
     ...
     <FilenameAdherence  Level="WARN" />
+    ...
+</ContainerConstraints>
+----
+
+* `FilenameNoDuplicate` - this constraint is used to check whether ASiC container does not contain original files with duplicate filenames. If the files with same filenames are present, the check will fail.
+
+Default: `FAIL`
+
+[source,xml,indent=0]
+.Example of FilenameNoDuplicate usage (with FAIL validation level)
+----
+<ContainerConstraints>
+    ...
+    <FilenameNoDuplicate  Level="FAIL" />
     ...
 </ContainerConstraints>
 ----
@@ -3795,7 +3809,7 @@ This table defines the correspondence between the enforced validation policy con
 [%header,cols="5*^.^1"]
 |===
    |Block                         |Constraint                      |Type                              |Indication            |SubIndication
-.9+|ContainerConstraints          |AcceptableContainerTypes        |MultiValuesConstraint             |FAILED                |FORMAT_FAILURE
+.10+|ContainerConstraints         |AcceptableContainerTypes        |MultiValuesConstraint             |FAILED                |FORMAT_FAILURE
                                   |ZipCommentPresent               |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |AcceptableZipComment            |MultiValuesConstraint             |FAILED                |FORMAT_FAILURE
                                   |MimeTypeFilePresent             |LevelConstraint                   |FAILED                |FORMAT_FAILURE
@@ -3803,6 +3817,7 @@ This table defines the correspondence between the enforced validation policy con
                                   |ManifestFilePresent             |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |SignedFilesPresent              |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |FilenameAdherence               |LevelConstraint                   |FAILED                |FORMAT_FAILURE
+                                  |FilenameNoDuplicate             |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |AllFilesSigned                  |LevelConstraint                   |FAILED                |FORMAT_FAILURE
 .2+|PDFAConstraints               |AcceptablePDFAProfiles          |MultiValuesConstraint             |FAILED                |FORMAT_FAILURE
                                   |PDFACompliant                   |LevelConstraint                   |FAILED                |FORMAT_FAILURE

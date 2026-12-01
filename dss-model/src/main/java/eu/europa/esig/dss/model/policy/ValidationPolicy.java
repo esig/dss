@@ -1633,6 +1633,13 @@ public interface ValidationPolicy {
 	LevelRule getFilenameAdherenceConstraint();
 
 	/**
+	 * Returns FilenameNoDuplicate constraint if present in the policy, null otherwise
+	 *
+	 * @return {@code LevelRule} if FilenameNoDuplicate element is present in the constraint file, null otherwise.
+	 */
+	LevelRule getFilenameNoDuplicateConstraint();
+
+	/**
 	 * Returns AllFilesSigned constraint if present in the policy, null otherwise
 	 *
 	 * @return {@code LevelRule} if AllFilesSigned element is present
