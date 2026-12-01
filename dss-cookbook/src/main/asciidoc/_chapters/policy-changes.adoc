@@ -10,9 +10,9 @@
 This chapter covers the changes occurred between different versions of DSS within <<validationPolicy>>.
 
 [cols="2,5,5"]
-.Policy changes from version 6.5 to 6.6
+.Policy changes from version 6.5 to 6.5.2
 |===
-|Title                                |v6.5                           |v6.6
+|Title                                |v6.5                           |v6.5.2
 |Duplicate filenames in ASiC          |
 ----
 Not present
