@@ -45,11 +45,11 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	/**
 	 * Default maximum input size value
 	 */
-	private static final int DEFAULT_MAX_INPUT_SIZE = 10 * 1024 * 1024; // 10 MB
+	private static final int DEFAULT_MAX_INPUT_SIZE = 20 * 1024 * 1024; // 20 MB
 
 	/**
 	 * Max inputStream size
-	 * Default : 10 MB
+	 * Default : 20 MB
 	 */
 	private int maxInputSize = DEFAULT_MAX_INPUT_SIZE;
 
@@ -105,7 +105,7 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the maximum InputStream size
-	 * Default: 10 MB
+	 * Default: 20 MB
 	 *
 	 * @param maxInputSize maximum InputStream size
 	 */
