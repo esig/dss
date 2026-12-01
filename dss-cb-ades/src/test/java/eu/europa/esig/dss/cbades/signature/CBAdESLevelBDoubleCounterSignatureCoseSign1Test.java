@@ -152,7 +152,7 @@ class CBAdESLevelBDoubleCounterSignatureCoseSign1Test extends AbstractCBAdESCoun
             CBORMap countersignatureMap = (CBORMap) countersignatureComponent;
             assertEquals(1, countersignatureMap.getSize());
 
-            CBORObject counterSignatureV2Object = countersignatureMap.getHeader(COSEHeaderParameter.COUNTER_SIGNATURE_V2.cbor());
+            CBORObject counterSignatureV2Object = countersignatureMap.getHeader(COSEHeaderParameter.COUNTER_SIGNATURE_RFC_9338.cbor());
             assertNotNull(counterSignatureV2Object);
             assertFalse(counterSignatureV2Object.isTagged());
             assertTrue(counterSignatureV2Object.isArray());

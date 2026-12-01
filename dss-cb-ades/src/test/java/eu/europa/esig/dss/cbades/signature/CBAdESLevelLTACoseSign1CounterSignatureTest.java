@@ -145,7 +145,7 @@ class CBAdESLevelLTACoseSign1CounterSignatureTest extends AbstractCBAdESCounterS
                 CBORArray tstTokens = tstContainer.getAsArray(COSEHeaderParameter.TST_CONTAINER_TST_TOKENS.cbor());
                 assertEquals(1, tstTokens.getSize());
             }
-            CBORObject counterSig  = uHeaderObjectMap.getHeader(COSEHeaderParameter.COUNTER_SIGNATURE_V2.cbor());
+            CBORObject counterSig  = uHeaderObjectMap.getHeader(COSEHeaderParameter.COUNTER_SIGNATURE_RFC_9338.cbor());
             if (counterSig != null) {
                 ++counterSigCounter;
 

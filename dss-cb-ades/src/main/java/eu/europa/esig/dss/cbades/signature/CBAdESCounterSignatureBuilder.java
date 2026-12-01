@@ -50,7 +50,7 @@ import java.util.Objects;
  * Creates a CB-AdES Counter signature.
  * This class creates only RFC 9338 Countersignature version 2 type,
  * as other counter signature types do not meet CB-AdES requirements.
- * 
+ *
  */
 public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
 
@@ -180,7 +180,7 @@ public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
             coseCounterSignature = (COSECounterSignature) counterSignature.getCoseSignature().getSignerSignature();
         }
 
-        uHeaders.addComponent(COSEHeaderParameter.COUNTER_SIGNATURE_V2.cbor(), coseCounterSignature.toCBORObject());
+        uHeaders.addComponent(COSEHeaderParameter.COUNTER_SIGNATURE_RFC_9338.cbor(), coseCounterSignature.toCBORObject());
 
         CBAdESSignature upperSignature = updateMasterSignatureRecursively(masterSignature);
         COSEStructure coseSignStructure = upperSignature.getCoseSignature().getCoseSignStructure();
@@ -189,7 +189,8 @@ public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
     }
 
     private CBAdESSignature getCounterSignatureToExtend(COSECounterSignature coseCounterSignature) {
-        CBAdESSignature counterSignature = CBAdESUtils.buildCounterSignatures(masterSignature, COSEHeaderParameter.COUNTER_SIGNATURE_V2.cbor(),
+        CBAdESSignature counterSignature = CBAdESUtils.buildCounterSignatures(masterSignature,
+                COSEHeaderParameter.COUNTER_SIGNATURE_RFC_9338.cbor(),
                 coseCounterSignature.toCBORObject(), false).iterator().next();
         counterSignature.initBaselineRequirementsChecker(certificateVerifier);
         return counterSignature;
@@ -224,12 +225,18 @@ public class CBAdESCounterSignatureBuilder extends CBAdESBuilder {
     @Override
     protected COSEStructure createCOSESignStructure(SignatureValue signatureValue) {
         final COSECounterSignature coseCounterSignature = new COSECounterSignature();
-        coseCounterSignature.setContext(COSESignatureType.COSE_COUNTER_SIGNATURE_V2); // the only supported counter signature type
+        coseCounterSignature.setContext(getCounterSignatureContext()); // the only supported counter signature type
         coseCounterSignature.setMasterSignature(getMasterSignatureStructure());
         coseCounterSignature.setTagged(Utils.isTrue(parameters.isTagged()));
         coseCounterSignature.setProtectedHeader(getProtectedHeader());
         coseCounterSignature.setSignature(getSignature(signatureValue));
         return coseCounterSignature;
+    }
+
+    private COSESignatureType getCounterSignatureContext() {
+        CBORSignature cose = masterSignature.getCoseSignature();
+        return COSESignatureType.COSE_SIGN1 == cose.getContext() ?
+                COSESignatureType.COSE_COUNTER_SIGNATURE_V2 : COSESignatureType.COSE_COUNTER_SIGNATURE;
     }
 
     private COSEStructure getMasterSignatureStructure() {

@@ -30,7 +30,6 @@ import eu.europa.esig.dss.cbades.cbor.CBORArray;
 import eu.europa.esig.dss.cbades.cbor.CBORByteString;
 import eu.europa.esig.dss.cbades.cbor.CBORMap;
 import eu.europa.esig.dss.cbades.cbor.CBORObject;
-import eu.europa.esig.dss.cbades.cbor.CBORObjectFactory;
 import eu.europa.esig.dss.cbades.cbor.CBORSimpleObject;
 import eu.europa.esig.dss.cbades.cbor.CBORUtils;
 import eu.europa.esig.dss.cbades.cwt.CWTClaims;
@@ -1175,8 +1174,7 @@ public class CBAdESSignature extends DefaultAdvancedSignature {
 
         COSEUnprotectedHeader bodyUnprotectedHeader = cose.getBodyUnprotectedHeader();
         COSEUnprotectedHeader signerUnprotectedHeader = cose.getSignerUnprotectedHeader();
-        for (COSESignatureType coseContext : COSESignatureType.values()) {
-            CBORObject headerKey = CBORObjectFactory.toCBORObject(coseContext.getCounterSignatureHeaderKey());
+        for (CBORObject headerKey : CBORUtils.getCoseCounterSignatureHeaders()) {
             if (headerKey != null) {
                 CBORObject headerValue = null;
                 boolean bodyStructure = false;

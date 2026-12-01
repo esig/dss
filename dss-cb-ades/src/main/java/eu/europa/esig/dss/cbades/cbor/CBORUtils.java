@@ -40,6 +40,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -49,7 +50,10 @@ import java.util.stream.Stream;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.ADO_TST;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.ALG;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.CONTENT_TYPE;
-import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE;
+import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE0_RFC_8152;
+import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE0_RFC_9338;
+import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE_RFC_8152;
+import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE_RFC_9338;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.CRIT;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.CWT_CLAIMS;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.IV;
@@ -96,6 +100,11 @@ public final class CBORUtils {
      */
     private static final Set<CBORObject> requiredCriticalHeaders;
 
+    /**
+     * Set of supported COSE counter signature headers
+     */
+    private static final Set<CBORObject> coseCounterSignatureHeaders;
+
     static {
         EMPTY_BYTE_STRING = new CBORByteString();
 
@@ -105,7 +114,7 @@ public final class CBORUtils {
                 /* RFC 9360 */
                 X5BAG.cbor(), X5CHAIN.cbor(), X5T.cbor(), X5U.cbor(),
                 /* RFC 8152 */
-                COUNTER_SIGNATURE.cbor(),
+                COUNTER_SIGNATURE_RFC_8152.cbor(),
                 /* RFC 9597 */
                 CWT_CLAIMS.cbor(),
                 /* CB-AdES TS 119 152-1 headers */
@@ -115,6 +124,11 @@ public final class CBORUtils {
         requiredCriticalHeaders = Stream.of(
                 /* CB-AdES TS 119 152-1 headers */
                 SIG_D.cbor()
+        ).collect(Collectors.toSet());
+
+        coseCounterSignatureHeaders = Stream.of(
+                COUNTER_SIGNATURE_RFC_8152.cbor(), COUNTER_SIGNATURE0_RFC_8152.cbor(),
+                COUNTER_SIGNATURE_RFC_9338.cbor(), COUNTER_SIGNATURE0_RFC_9338.cbor()
         ).collect(Collectors.toSet());
     }
 
@@ -294,7 +308,7 @@ public final class CBORUtils {
      * @return a set of supported protected critical header identifiers
      */
     public static Set<CBORObject> getSupportedProtectedCriticalHeaders() {
-        return supportedCriticalHeaders;
+        return Collections.unmodifiableSet(supportedCriticalHeaders);
     }
 
     /**
@@ -305,6 +319,15 @@ public final class CBORUtils {
      */
     public static boolean isRequiredCriticalHeader(CBORObject headerId) {
         return requiredCriticalHeaders.contains(headerId);
+    }
+
+    /**
+     * Gets a set of supported COSE counter signature header parameters
+     *
+     * @return a set of {@link CBORObject}s
+     */
+    public static Set<CBORObject> getCoseCounterSignatureHeaders() {
+        return Collections.unmodifiableSet(coseCounterSignatureHeaders);
     }
 
     /**

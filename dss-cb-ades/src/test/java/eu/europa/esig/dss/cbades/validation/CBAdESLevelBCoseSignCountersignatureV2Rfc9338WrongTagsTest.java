@@ -87,7 +87,7 @@ class CBAdESLevelBCoseSignCountersignatureV2Rfc9338WrongTagsTest extends Abstrac
                 masterSigFound = true;
 
             } else {
-                assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE_V2, signatureWrapper.getCOSESignatureType());
+                assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE, signatureWrapper.getCOSESignatureType());
                 assertTrue(signatureWrapper.isCOSETagged()); // legacy (6.5.1, 6.6) handling
                 counterSigFound = true;
             }
