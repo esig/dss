@@ -11,6 +11,19 @@
 |===
 |Version           |Release date             |Features
 
+|v6.4.1            |December 2026           a|Main new features / improvements :
+
+                                            * Default `NativeHTTPDataLoader` and `CommonsDataLoader` use filesize limit of 20 MB;
+                                            * Default `NativeHTTPDataLoader` and `CommonsDataLoader` accept only the HTTP and HTTPS protocols;
+                                            * Default `NativeHTTPDataLoader` and `CommonsDataLoader` use a global request timeout of 2 minutes;
+                                            * Dependencies update (BouncyCastle v1.87, HttpClient5, json-sKema, fop-core, etc.).
+
+                                            Bug fixes :
+
+                                            * `OutOfMemoryError` for unchecked DER length on CRL parsing in `dss-crl-parser-stream` module;
+                                            * Enforce connection closing on invalid responses, abort connection on reaching the filesize limit;
+                                            * ASiC : containers containing documents with the same filename are rejected.
+
 |v6.4              |March 2026             a|Main new features / improvements :
 
                                             * LoTE schemas aligned with TS 119 602 v1.1.1 <<R33>>;

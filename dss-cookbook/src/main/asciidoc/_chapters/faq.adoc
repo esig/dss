@@ -13,6 +13,11 @@ This chapter covers the most frequently asked questions and issues occurring in 
 |===
 |Version                    |Description                                   |Solution
 
+=======
+|v6.4.1                    a|Big file downloads are restricted            a|Since version `6.4.1`, DSS sets a limit on a maximum accepted filesize downloaded from externally provided end-points. This impacts AIA CA issuers, CRL, OCSP and signature policy access. The default configuration is set to 20 MB. Should you need to configure the limit, please use `NativeHTTPDataLoader#setMaxInputSize` or `CommonsHttpClientResponseHandler#setMaxInputSize` provided in `CommonsDataLoader#setHttpClientResponseHandler`, depending on the used `DataLoader`.
+
+|v6.4.1                    a|LDAP call is not performed on CRL loading    a|Since version `6.4.1`, DSS restricts a list of default protocols due to security concerns to be used in `CommonsDataLoader` and `NativeHTTPDataLoader` classes to HTTP(s) protocols. This may potentially impact certain CA's relying on the LDAP protocol for distribution of CRL revocation data. To enable the LDAP or other protocols, please use the corresponding setter `#setAcceptedProtocols` within the aforementioned classes.
+
 |v6.3                      a|"No ValidationPolicyFactory has been found!" exception is returned on a validation.    a|Since version `6.3` DSS separates the JAXB validation policy implementation from the validation algorithm, making it more configurable. In order to enable the support of XML validation policy, please add the following module within a `pom.xml` file of you project, as below:
 
 [source,xml]
