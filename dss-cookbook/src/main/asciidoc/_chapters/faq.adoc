@@ -18,6 +18,10 @@ This chapter covers the most frequently asked questions and issues occurring in 
 
 |v6.4.1                    a|LDAP call is not performed on CRL loading    a|Since version `6.4.1`, DSS restricts a list of default protocols due to security concerns to be used in `CommonsDataLoader` and `NativeHTTPDataLoader` classes to HTTP(s) protocols. This may potentially impact certain CA's relying on the LDAP protocol for distribution of CRL revocation data. To enable the LDAP or other protocols, please use the corresponding setter `#setAcceptedProtocols` within the aforementioned classes.
 
+|v6.4.1                    a|Timestamp token is ignored because of signing-time attribute     a|DSS version `6.4.1` upgrades BouncyCastle dependency to version `1.87` which implements stricter requirements on validation of timestamp tokens, by ensuring the conformance of the `TSTInfo.genTime` with the `signing-time` signed attribute. Not matching entries are ignored by default. Should you need to accept those timestamps, please set the system property `org.bouncycastle.tsp.allow_inconsistent_signing_time` to true.
+
+|v6.4.1                    a|A CMS file is expected : maximum nested construction level reached    a|Since version `1.84` BouncyCastle sets the maximum nesting for SETs/SEQUENCESs in ASN.1 with default being 32. Should you need to allow processing of bigger CMS signature structures, please set the system property `org.bouncycastle.asn1.max_cons_depth` to the desired value.
+
 |v6.3                      a|"No ValidationPolicyFactory has been found!" exception is returned on a validation.    a|Since version `6.3` DSS separates the JAXB validation policy implementation from the validation algorithm, making it more configurable. In order to enable the support of XML validation policy, please add the following module within a `pom.xml` file of you project, as below:
 
 [source,xml]
