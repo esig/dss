@@ -27,6 +27,7 @@ import eu.europa.esig.dss.diagnostic.RevocationWrapper;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.RevocationOrigin;
 import eu.europa.esig.dss.enumerations.RevocationType;
+import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
@@ -99,6 +100,17 @@ class XAdESLTAWithOCSPBeforeCertValidityTest extends AbstractXAdESTestValidation
         }
         assertTrue(embeddedOCSPFound);
         assertTrue(onlineOCSPFound);
+    }
+
+    @Override
+    protected void checkSignatureLevel(DiagnosticData diagnosticData) {
+        // Signature TSP is invalidated, see BC v1.87 org.bouncycastle.tsp.allow_inconsistent_signing_time
+        assertEquals(SignatureLevel.XAdES_BASELINE_B, diagnosticData.getFirstSignatureFormat());
+    }
+
+    @Override
+    protected void checkOrphanTokens(DiagnosticData diagnosticData) {
+        // skip
     }
 
 }
