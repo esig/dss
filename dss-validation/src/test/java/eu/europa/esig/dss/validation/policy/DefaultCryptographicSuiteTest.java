@@ -421,6 +421,15 @@ class DefaultCryptographicSuiteTest {
         expectedMap.put(SignatureAlgorithm.SLH_DSA_SHAKE_256S, createEvaluations(new EvaluationDTO(null, null)));
         expectedMap.put(SignatureAlgorithm.SLH_DSA_SHAKE_256F, createEvaluations(new EvaluationDTO(null, null)));
 
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192S_SHA512, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192F_SHA512, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256S_SHA512, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256F_SHA512, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192S_SHAKE256, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192F_SHAKE256, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256S_SHAKE256, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256F_SHAKE256, createEvaluations(new EvaluationDTO(null, null)));
+
         assertAlgorithmsEquals(expectedMap, acceptableSignatureAlgorithms);
     }
 

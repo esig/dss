@@ -139,6 +139,8 @@ public abstract class PKIFactoryAccess {
     protected static final String ML_DSA_GOOD_TSA = "ML-DSA-good-tsa";
     protected static final String SLH_DSA_SHA2_GOOD_TSA = "SLH-DSA-SHA2-good-tsa";
     protected static final String SLH_DSA_SHAKE_GOOD_TSA = "SLH-DSA-SHAKE-good-tsa";
+    protected static final String HASH_SLH_DSA_SHA2_GOOD_TSA = "HASH-SLH-DSA-SHA2-good-tsa";
+    protected static final String HASH_SLH_DSA_SHAKE_GOOD_TSA = "HASH-SLH-DSA-SHAKE-good-tsa";
 
     /* Produces timestamp with a fail status */
     private static final String FAIL_GOOD_TSA_ONLINE = "fail/good-tsa";
@@ -168,6 +170,18 @@ public abstract class PKIFactoryAccess {
     protected static final String SLH_DSA_SHAKE_192F_GOOD_USER = "SLH-DSA-SHAKE-192F-good-user";
     protected static final String SLH_DSA_SHAKE_256S_GOOD_USER = "SLH-DSA-SHAKE-256S-good-user";
     protected static final String SLH_DSA_SHAKE_256F_GOOD_USER = "SLH-DSA-SHAKE-256F-good-user";
+    protected static final String HASH_SLH_DSA_SHA2_128S_SHA256_GOOD_USER = "SLH-DSA-SHA2-128S-WITH-SHA256-good-user";
+    protected static final String HASH_SLH_DSA_SHA2_128F_SHA256_GOOD_USER = "SLH-DSA-SHA2-128F-WITH-SHA256-good-user";
+    protected static final String HASH_SLH_DSA_SHA2_192S_SHA512_GOOD_USER = "SLH-DSA-SHA2-192S-WITH-SHA512-good-user";
+    protected static final String HASH_SLH_DSA_SHA2_192F_SHA512_GOOD_USER = "SLH-DSA-SHA2-192F-WITH-SHA512-good-user";
+    protected static final String HASH_SLH_DSA_SHA2_256S_SHA512_GOOD_USER = "SLH-DSA-SHA2-256S-WITH-SHA512-good-user";
+    protected static final String HASH_SLH_DSA_SHA2_256F_SHA512_GOOD_USER = "SLH-DSA-SHA2-256F-WITH-SHA512-good-user";
+    protected static final String HASH_SLH_DSA_SHAKE_128S_SHAKE128_GOOD_USER = "SLH-DSA-SHAKE-128S-WITH-SHAKE128-good-user";
+    protected static final String HASH_SLH_DSA_SHAKE_128F_SHAKE128_GOOD_USER = "SLH-DSA-SHAKE-128F-WITH-SHAKE128-good-user";
+    protected static final String HASH_SLH_DSA_SHAKE_192S_SHAKE256_GOOD_USER = "SLH-DSA-SHAKE-192S-WITH-SHAKE256-good-user";
+    protected static final String HASH_SLH_DSA_SHAKE_192F_SHAKE256_GOOD_USER = "SLH-DSA-SHAKE-192F-WITH-SHAKE256-good-user";
+    protected static final String HASH_SLH_DSA_SHAKE_256S_SHAKE256_GOOD_USER = "SLH-DSA-SHAKE-256S-WITH-SHAKE256-good-user";
+    protected static final String HASH_SLH_DSA_SHAKE_256F_SHAKE256_GOOD_USER = "SLH-DSA-SHAKE-256F-WITH-SHAKE256-good-user";
     protected static final String UNTRUSTED_USER = "untrusted-user";
     protected static final String GOOD_USER_WRONG_AIA = "good-user-wrong-aia";
     protected static final String GOOD_USER_OCSP_ERROR_500 = "good-user-ocsp-error-500";
@@ -579,6 +593,14 @@ public abstract class PKIFactoryAccess {
 
     protected TSPSource getSLHDSASHAKEGoodTsa() {
         return getPKITSPSourceByName(SLH_DSA_SHAKE_GOOD_TSA);
+    }
+
+    protected TSPSource getHashSLHDSASHA2GoodTsa() {
+        return getPKITSPSourceByName(HASH_SLH_DSA_SHA2_GOOD_TSA);
+    }
+
+    protected TSPSource getHashSLHDSASHAKEGoodTsa() {
+        return getPKITSPSourceByName(HASH_SLH_DSA_SHAKE_GOOD_TSA);
     }
 
     protected TSPSource getGoodTsaByTime(Date date) {

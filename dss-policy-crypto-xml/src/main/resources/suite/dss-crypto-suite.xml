@@ -1658,7 +1658,7 @@
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
   </dssc:Algorithm>
-  
+
   <!-- ECDSA -->
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
@@ -2279,188 +2279,377 @@
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ML-DSA-44</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.17</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-44</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, hybrid use recommended (clause 6.2.2.5) -->
     <dssc:Evaluation>
       <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
+        <dssc:Start>2026-02-01+01:00</dssc:Start>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>ML-DSA-44 restricted, see clause 6.2.2.5 and Table 3.1</dssc:Text>
+      <dssc:Text>Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ML-DSA-65</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.18</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-65</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, hybrid use recommended (clause 6.2.2.5) -->
     <dssc:Evaluation>
       <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
+        <dssc:Start>2026-02-01+01:00</dssc:Start>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ML-DSA-87</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.19</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-87</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, hybrid use recommended (clause 6.2.2.5) -->
     <dssc:Evaluation>
       <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
+        <dssc:Start>2026-02-01+01:00</dssc:Start>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <!-- Post-Quantum Cryptography - SLH-DSA -->
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
-      <dssc:Name>SLH-DSA-SHA2-192S</dssc:Name>
+      <dssc:Name>SLH-DSA-SHA2-192s</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.22</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-192s</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, stand-alone or hybrid (clause 6.2.2.6) -->
     <dssc:Evaluation>
       <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
+        <dssc:Start>2026-02-01+01:00</dssc:Start>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
-      <dssc:Name>SLH-DSA-SHA2-192F</dssc:Name>
+      <dssc:Name>SLH-DSA-SHA2-192f</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.23</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-192f</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, stand-alone or hybrid (clause 6.2.2.6) -->
     <dssc:Evaluation>
-      <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
-      </dssc:Validity>
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
-      <dssc:Name>SLH-DSA-SHA2-256S</dssc:Name>
+      <dssc:Name>SLH-DSA-SHA2-256s</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.24</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-256s</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, stand-alone or hybrid (clause 6.2.2.6) -->
     <dssc:Evaluation>
       <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
+        <dssc:Start>2026-02-01+01:00</dssc:Start>
       </dssc:Validity>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
-      <dssc:Name>SLH-DSA-SHA2-256F</dssc:Name>
+      <dssc:Name>SLH-DSA-SHA2-256f</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.25</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-256f</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, stand-alone or hybrid (clause 6.2.2.6) -->
     <dssc:Evaluation>
-      <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
-      </dssc:Validity>
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
-      <dssc:Name>SLH-DSA-SHAKE-192S</dssc:Name>
+      <dssc:Name>SLH-DSA-SHAKE-192s</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.28</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-192s</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, stand-alone or hybrid (clause 6.2.2.6) -->
     <dssc:Evaluation>
-      <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
-      </dssc:Validity>
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
-      <dssc:Name>SLH-DSA-SHAKE-192F</dssc:Name>
+      <dssc:Name>SLH-DSA-SHAKE-192f</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.29</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-192f</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, stand-alone or hybrid (clause 6.2.2.6) -->
     <dssc:Evaluation>
-      <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
-      </dssc:Validity>
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
-      <dssc:Name>SLH-DSA-SHAKE-256S</dssc:Name>
+      <dssc:Name>SLH-DSA-SHAKE-256s</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.30</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-256s</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, stand-alone or hybrid (clause 6.2.2.6) -->
     <dssc:Evaluation>
-      <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
-      </dssc:Validity>
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
-      <dssc:Name>SLH-DSA-SHAKE-256F</dssc:Name>
+      <dssc:Name>SLH-DSA-SHAKE-256f</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.31</dssc:ObjectIdentifier>
-      <dssc:URI>http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f</dssc:URI>
+      <dssc:URI>urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-256f</dssc:URI>
     </dssc:AlgorithmIdentifier>
-    <!-- recommended -->
+    <!-- recommended, stand-alone or hybrid (clause 6.2.2.6) -->
     <dssc:Evaluation>
-      <dssc:Validity>
-        <dssc:Start>2026-02-01+00:00</dssc:Start>
-      </dssc:Validity>
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a</dssc:Text>
+      <dssc:Text>May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)</dssc:Text>
+      <dssc:Text>URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
+  <!-- Post-Quantum Cryptography - HashSLH-DSA -->
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>hash-slh-dsa-sha2-192s-with-sha512</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.37</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- recommended, restricted -->
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13</dssc:Text>
+      <dssc:Text>Restricted, see clause 6.2.2.6</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>hash-slh-dsa-sha2-192f-with-sha512</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.38</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- recommended, restricted -->
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13</dssc:Text>
+      <dssc:Text>Restricted, see clause 6.2.2.6</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>hash-slh-dsa-sha2-256s-with-sha512</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.39</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- recommended, restricted -->
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13</dssc:Text>
+      <dssc:Text>Restricted, see clause 6.2.2.6</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>hash-slh-dsa-sha2-256f-with-sha512</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.40</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- recommended, restricted -->
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13</dssc:Text>
+      <dssc:Text>Restricted, see clause 6.2.2.6</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>hash-slh-dsa-shake-192s-with-shake256</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.43</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- recommended, restricted -->
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13</dssc:Text>
+      <dssc:Text>Restricted, see clause 6.2.2.6</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>hash-slh-dsa-shake-192f-with-shake256</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.44</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- recommended, restricted -->
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13</dssc:Text>
+      <dssc:Text>Restricted, see clause 6.2.2.6</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>hash-slh-dsa-shake-256s-with-shake256</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.45</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- recommended, restricted -->
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13</dssc:Text>
+      <dssc:Text>Restricted, see clause 6.2.2.6</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>hash-slh-dsa-shake-256f-with-shake256</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.46</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <!-- recommended, restricted -->
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13</dssc:Text>
+      <dssc:Text>Restricted, see clause 6.2.2.6</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <!-- ECDSA-suitable curves - all parameters implicit -->

@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-import java.lang.reflect.Method;
 import java.security.KeyPair;
 import java.util.stream.Stream;
 
@@ -48,6 +47,21 @@ class PQCKeyPairBuilderTest {
                 arguments(SignatureAlgorithm.SLH_DSA_SHAKE_256F, 128, 64));
     }
 
+    private static Stream<Arguments> hashSlhDsaAlgorithms() {
+        return Stream.of(arguments(SignatureAlgorithm.HASH_SLH_DSA_SHA2_128S_SHA256, 64, 32),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHA2_128F_SHA256, 64, 32),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192S_SHA512, 96, 48),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192F_SHA512, 96, 48),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256S_SHA512, 128, 64),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256F_SHA512, 128, 64),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_128S_SHAKE128, 64, 32),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_128F_SHAKE128, 64, 32),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192S_SHAKE256, 96, 48),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192F_SHAKE256, 96, 48),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256S_SHAKE256, 128, 64),
+                arguments(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256F_SHAKE256, 128, 64));
+    }
+
     @Test
     void constructorNullAlgorithm() {
         assertThrows(NullPointerException.class, () -> new PQCKeyPairBuilder(null));
@@ -85,6 +99,18 @@ class PQCKeyPairBuilderTest {
     @MethodSource("slhDsaAlgorithms")
     void assertSlhDsaKeyPair(SignatureAlgorithm signatureAlgorithm, int expectedPrivateKeyLength,
                              int expectedPublicKeyLength) throws Exception {
+        this.checkSlhDsaOrHashSlhDsaKeyPair(signatureAlgorithm, expectedPrivateKeyLength, expectedPublicKeyLength);
+    }
+
+    @ParameterizedTest(name = "Assert HashSLH-DSA key pair : {0}")
+    @MethodSource("hashSlhDsaAlgorithms")
+    void assertHashSlhDsaKeyPair(SignatureAlgorithm signatureAlgorithm, int expectedPrivateKeyLength,
+                             int expectedPublicKeyLength) throws Exception {
+        this.checkSlhDsaOrHashSlhDsaKeyPair(signatureAlgorithm, expectedPrivateKeyLength, expectedPublicKeyLength);
+    }
+
+    private void checkSlhDsaOrHashSlhDsaKeyPair(SignatureAlgorithm signatureAlgorithm, int expectedPrivateKeyLength,
+                                                int expectedPublicKeyLength) throws Exception {
         PQCKeyPairBuilder builder = new PQCKeyPairBuilder(signatureAlgorithm);
         KeyPair kp = builder.build();
         assertNotNull(kp);

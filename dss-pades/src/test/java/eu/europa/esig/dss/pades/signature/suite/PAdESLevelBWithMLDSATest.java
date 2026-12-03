@@ -11,6 +11,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
+import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -69,6 +70,14 @@ class PAdESLevelBWithMLDSATest extends AbstractPAdESTestSignature {
         for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
             assertEquals(getSignatureParameters().getSignatureAlgorithm(), signatureWrapper.getSignatureAlgorithm());
         }
+    }
+
+    @Override
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
+        super.checkBLevelValid(diagnosticData);
+
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertEquals(EncryptionAlgorithm.ML_DSA, signature.getEncryptionAlgorithm());
     }
 
     @Override

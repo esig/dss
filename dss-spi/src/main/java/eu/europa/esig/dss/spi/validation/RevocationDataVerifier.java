@@ -110,6 +110,14 @@ public class RevocationDataVerifier {
         DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHAKE_192S, 0);
         DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHAKE_256F, 0);
         DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHAKE_256S, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192F_SHA512, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192S_SHA512, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256F_SHA512, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256S_SHA512, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192F_SHAKE256, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192S_SHAKE256, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256F_SHAKE256, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256S_SHAKE256, 0);
 
         DEFAULT_REVOCATION_SKIP_CERTIFICATE_EXTENSIONS = Arrays.asList(
                 OID.id_etsi_ext_valassured_ST_certs.getId(), OCSPObjectIdentifiers.id_pkix_ocsp_nocheck.getId(),

@@ -2404,169 +2404,379 @@
             ]
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"ML-DSA-44",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.17",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44"
+            "AlgorithmIdentifier": {
+               "Name": "ML-DSA-44",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.17",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-44"
             },
             "Evaluation": [
                {
-                  "Validity":{
+                  "Validity": {
                      "Start": "2026-02-01"
                   },
-                  "Recommendation":"R"
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a",
+                  "ML-DSA-44 restricted, see clause 6.2.2.5 and Table 3.1",
+                  "Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"ML-DSA-65",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.18",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65"
+            "AlgorithmIdentifier": {
+               "Name": "ML-DSA-65",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.18",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-65"
             },
             "Evaluation": [
                {
-                  "Validity":{
+                  "Validity": {
                      "Start": "2026-02-01"
                   },
-                  "Recommendation":"R"
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a",
+                  "Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"ML-DSA-87",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.19",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87"
+            "AlgorithmIdentifier": {
+               "Name": "ML-DSA-87",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.19",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-87"
             },
             "Evaluation": [
                {
-                  "Validity":{
+                  "Validity": {
                      "Start": "2026-02-01"
                   },
-                  "Recommendation":"R"
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a",
+                  "Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"SLH-DSA-SHA2-192S",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.22",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s"
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHA2-192s",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.22",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-192s"
             },
             "Evaluation": [
                {
-                  "Validity":{
+                  "Validity": {
                      "Start": "2026-02-01"
                   },
-                  "Recommendation":"R"
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"SLH-DSA-SHA2-192F",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.23",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f"
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHA2-192f",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.23",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-192f"
             },
             "Evaluation": [
                {
-                  "Validity":{
-                     "Start": "2026-02-01"
-                  },
-                  "Recommendation":"R"
+                  "Validity": {},
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"SLH-DSA-SHA2-256S",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.24",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s"
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHA2-256s",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.24",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-256s"
             },
             "Evaluation": [
                {
-                  "Validity":{
+                  "Validity": {
                      "Start": "2026-02-01"
                   },
-                  "Recommendation":"R"
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"SLH-DSA-SHA2-256F",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.25",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f"
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHA2-256f",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.25",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-256f"
             },
             "Evaluation": [
                {
-                  "Validity":{
-                     "Start": "2026-02-01"
-                  },
-                  "Recommendation":"R"
+                  "Validity": {},
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"SLH-DSA-SHAKE-192S",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.28",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s"
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHAKE-192s",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.28",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-192s"
             },
             "Evaluation": [
                {
-                  "Validity":{
-                     "Start": "2026-02-01"
-                  },
-                  "Recommendation":"R"
+                  "Validity": {},
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"SLH-DSA-SHAKE-192F",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.29",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f"
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHAKE-192f",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.29",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-192f"
             },
             "Evaluation": [
                {
-                  "Validity":{
-                     "Start": "2026-02-01"
-                  },
-                  "Recommendation":"R"
+                  "Validity": {},
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"SLH-DSA-SHAKE-256S",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.30",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s"
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHAKE-256s",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.30",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-256s"
             },
             "Evaluation": [
                {
-                  "Validity":{
-                     "Start": "2026-02-01"
-                  },
-                  "Recommendation":"R"
+                  "Validity": {},
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
          },
          {
-            "AlgorithmIdentifier":{
-               "Name":"SLH-DSA-SHAKE-256F",
-               "ObjectIdentifier":"2.16.840.1.101.3.4.3.31",
-               "URI":"http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f"
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHAKE-256f",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.31",
+               "URI": "urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-256f"
             },
             "Evaluation": [
                {
-                  "Validity":{
-                     "Start": "2026-02-01"
-                  },
-                  "Recommendation":"R"
+                  "Validity": {},
+                  "Recommendation": "R"
                }
-            ]
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-sha2-192s-with-sha512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.37"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-sha2-192f-with-sha512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.38"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-sha2-256s-with-sha512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.39"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-sha2-256f-with-sha512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.40"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-shake-192s-with-shake256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.43"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-shake-192f-with-shake256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.44"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-shake-256s-with-shake256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.45"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-shake-256f-with-shake256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.46"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
          },
           {
              "AlgorithmIdentifier":{
