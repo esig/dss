@@ -45,6 +45,7 @@ import eu.europa.esig.dss.validation.SignedDocumentValidator;
 import eu.europa.esig.dss.validation.reports.Reports;
 import org.junit.jupiter.api.Test;
 
+import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
 
@@ -103,6 +104,7 @@ class PAdESExternalCMSSignatureServiceTest extends PKIFactoryAccess {
         assertFalse(service.isValidPAdESBaselineCMSSignedData(messageDigest, digestDocument));
 
         CAdESSignatureParameters cadesParameters = new CAdESSignatureParameters();
+        cadesParameters.bLevel().setSigningDate(parameters.bLevel().getSigningDate());
         cadesParameters.setSigningCertificate(getSigningCert());
         cadesParameters.setCertificateChain(getCertificateChain());
         cadesParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_B);
@@ -117,8 +119,23 @@ class PAdESExternalCMSSignatureServiceTest extends PKIFactoryAccess {
         assertFalse(service.isValidCMSSignedData(new DSSMessageDigest(digestDocument.getExistingDigest()), cadesDetachedSignature));
         assertTrue(service.isValidCMSSignedData(messageDigest, cadesDetachedSignature));
 
-        assertFalse(service.isValidPAdESBaselineCMSSignedData(messageDigest, cadesDetachedSignature));
+        assertTrue(service.isValidPAdESBaselineCMSSignedData(messageDigest, cadesDetachedSignature));
+        assertTrue(service.isValidPAdESBaselineCMSSignedData(messageDigest, cadesDetachedSignature, parameters));
 
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(parameters.bLevel().getSigningDate());
+        calendar.add(Calendar.SECOND, 10);
+        cadesParameters.bLevel().setSigningDate(calendar.getTime());
+
+        dataToSign = cadesService.getDataToSign(digestDocumentToSign, cadesParameters);
+        signatureValue = getToken().sign(dataToSign, messageDigest.getAlgorithm(), getPrivateKeyEntry());
+        cadesDetachedSignature = cadesService.signDocument(digestDocumentToSign, cadesParameters, signatureValue);
+
+        assertFalse(service.isValidCMSSignedData(new DSSMessageDigest(digestDocument.getExistingDigest()), cadesDetachedSignature));
+        assertTrue(service.isValidCMSSignedData(messageDigest, cadesDetachedSignature));
+
+        assertTrue(service.isValidPAdESBaselineCMSSignedData(messageDigest, cadesDetachedSignature));
+        assertFalse(service.isValidPAdESBaselineCMSSignedData(messageDigest, cadesDetachedSignature, parameters));
 
         PAdESSignatureParameters cmsParameters = new PAdESSignatureParameters();
         cmsParameters.setSigningCertificate(getSigningCert());
@@ -136,6 +153,7 @@ class PAdESExternalCMSSignatureServiceTest extends PKIFactoryAccess {
         assertTrue(service.isValidPAdESBaselineCMSSignedData(messageDigest, cmsSignature));
 
         cadesParameters = new CAdESSignatureParameters();
+        cadesParameters.bLevel().setSigningDate(parameters.bLevel().getSigningDate());
         cadesParameters.setSigningCertificate(getSigningCert());
         cadesParameters.setCertificateChain(getCertificateChain());
         cadesParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_B);

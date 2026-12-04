@@ -26,6 +26,10 @@ import eu.europa.esig.dss.enumerations.SignatureForm;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
+import java.util.Objects;
+
 /**
  * This class is used to verify conformance of a CMSSignedData to be incorporated to a PDF as a PAdES signature
  *
@@ -68,6 +72,25 @@ public class CMSForPAdESBaselineRequirementsChecker extends CAdESBaselineRequire
             return false;
         }
         return cmsBaselineBRequirements();
+    }
+
+    /**
+     * This method verifies conformance of the CMS signed attribute "signing-time" against the PDF defined /M field
+     *
+     * @param pdfSigningTime {@link Date} representing the signing-time used in PDF document structure
+     * @return TRUE if the signing time check succeeds, FALSE otherwise
+     */
+    public boolean checkSigningTime(Date pdfSigningTime) {
+        Objects.requireNonNull(pdfSigningTime, "PDF signing time cannot be null!");
+        Date signingTime = signature.getSigningTime();
+        // milliseconds are not used in both time definitions
+        if (signingTime != null && !signingTime.toInstant().truncatedTo(ChronoUnit.SECONDS)
+                .equals(pdfSigningTime.toInstant().truncatedTo(ChronoUnit.SECONDS))) {
+            LOG.warn("CMS signing-time attribute, when present, shall specify the same date and time as the one used " +
+                    "in M entry of PDF for {}-BASELINE-B signature (requirement (g))!", getBaselineSignatureForm());
+            return false;
+        }
+        return true;
     }
 
     @Override

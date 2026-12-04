@@ -44,6 +44,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SignPdfWithExternalCmsTest extends CookbookTools {
 
+    private static final Date signingTime = new Date();
+
     @Test
     void test() throws Exception {
         preparePdfDoc();
@@ -60,6 +62,7 @@ class SignPdfWithExternalCmsTest extends CookbookTools {
 
         // Configure signature parameters
         PAdESSignatureParameters signatureParameters = new PAdESSignatureParameters();
+        signatureParameters.bLevel().setSigningDate(signingTime);
         signatureParameters.setSignatureLevel(SignatureLevel.PAdES_BASELINE_B);
         signatureParameters.setReason("DSS testing");
 
@@ -74,6 +77,10 @@ class SignPdfWithExternalCmsTest extends CookbookTools {
         // Optional : verify validity of the obtained CMS signature
         assertTrue(service.isValidCMSSignedData(messageDigest, cmsSignature));
         assertTrue(service.isValidPAdESBaselineCMSSignedData(messageDigest, cmsSignature));
+
+        // NOTE: since DSS 6.6, there is an option to enforce CMS consistency against
+        // original PAdES parameters
+        assertTrue(service.isValidPAdESBaselineCMSSignedData(messageDigest, cmsSignature, signatureParameters));
 
         // Embed the obtained CMS signature to a PDF document with prepared signature revision
         DSSDocument signedDocument = service.signDocument(toSignDocument, signatureParameters, cmsSignature);
@@ -103,7 +110,7 @@ class SignPdfWithExternalCmsTest extends CookbookTools {
         // NOTE: parameters concern only CMS signature creation, but the signature level shall correspond
         // to the target level of a PAdES signature
         PAdESSignatureParameters signatureParameters = new PAdESSignatureParameters();
-        signatureParameters.bLevel().setSigningDate(new Date());
+        signatureParameters.bLevel().setSigningDate(signingTime);
         signatureParameters.setSigningCertificate(getSigningCert());
         signatureParameters.setCertificateChain(getCertificateChain());
         signatureParameters.setSignatureLevel(SignatureLevel.PAdES_BASELINE_B);

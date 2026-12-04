@@ -28,6 +28,7 @@ import eu.europa.esig.dss.cms.CMSUtils;
 import eu.europa.esig.dss.enumerations.MimeTypeEnum;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
+import eu.europa.esig.dss.enumerations.SigningOperation;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSMessageDigest;
 import eu.europa.esig.dss.model.DigestDocument;
@@ -38,11 +39,10 @@ import eu.europa.esig.dss.pades.validation.CMSForPAdESBaselineRequirementsChecke
 import eu.europa.esig.dss.pdf.IPdfObjFactory;
 import eu.europa.esig.dss.pdf.PDFSignatureService;
 import eu.europa.esig.dss.pdf.ServiceLoaderPdfObjFactory;
-import eu.europa.esig.dss.spi.signature.FileNameBuilder;
-import eu.europa.esig.dss.enumerations.SigningOperation;
 import eu.europa.esig.dss.spi.DSSASN1Utils;
 import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.spi.exception.IllegalInputException;
+import eu.europa.esig.dss.spi.signature.FileNameBuilder;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.spi.x509.tsp.TSPSource;
 import org.bouncycastle.cms.CMSSignedData;
@@ -300,13 +300,32 @@ public class PAdESWithExternalCMSService implements Serializable {
     }
 
     /**
-     * This method verifies if the given {@code cms} signature is compliant for PAdES format
+     * This method verifies if the given {@code cms} signature is compliant for PAdES format.
+     * This method does not verify conformance of the obtained CMS document against the original signature parameters.
+     * Please use {@link #isValidPAdESBaselineCMSSignedData(DSSMessageDigest, DSSDocument, PAdESSignatureParameters)}
+     * for more in-detail check.
      *
      * @param messageDigest {@link DSSMessageDigest} computed on PDF's signature ByteRange
      * @param cmsDocument {@link DSSDocument} to be verified
      * @return TRUE if the CMS is compliant to PAdES specification, FALSE otherwise
      */
     public boolean isValidPAdESBaselineCMSSignedData(DSSMessageDigest messageDigest, DSSDocument cmsDocument) {
+        return isValidPAdESBaselineCMSSignedData(messageDigest, cmsDocument, null);
+    }
+
+    /**
+     * This method verifies if the given {@code cms} signature is compliant for PAdES format, which also verifies
+     * the conformance to the original PAdES parameters used on signature creation (within
+     * {@link #getMessageDigest(DSSDocument, PAdESSignatureParameters)} and
+     * {@link #signDocument(DSSDocument, PAdESSignatureParameters, DSSDocument)} methods).
+     *
+     * @param messageDigest {@link DSSMessageDigest} computed on PDF's signature ByteRange
+     * @param cmsDocument {@link DSSDocument} to be verified
+     * @param parameters {@link PAdESSignatureParameters} original parameters used on PAdES creation
+     * @return TRUE if the CMS is compliant to PAdES specification, FALSE otherwise
+     */
+    public boolean isValidPAdESBaselineCMSSignedData(DSSMessageDigest messageDigest, DSSDocument cmsDocument,
+                                                     PAdESSignatureParameters parameters) {
         Objects.requireNonNull(messageDigest, "messageDigest shall be provided!");
         Objects.requireNonNull(cmsDocument, "cmsDocument shall be provided!");
 
@@ -318,10 +337,19 @@ public class PAdESWithExternalCMSService implements Serializable {
             return false;
         }
 
-        final CAdESSignature cadeSSignature = toCAdESSignature(cms, messageDigest);
+        final CAdESSignature cadesSignature = toCAdESSignature(cms, messageDigest);
         final CMSForPAdESBaselineRequirementsChecker cmsRequirementsChecker =
-                new CMSForPAdESBaselineRequirementsChecker(cadeSSignature);
-        return cmsRequirementsChecker.isValidForPAdESBaselineBProfile();
+                new CMSForPAdESBaselineRequirementsChecker(cadesSignature);
+        if (!cmsRequirementsChecker.isValidForPAdESBaselineBProfile()) {
+            return false;
+        }
+
+        if (parameters != null) {
+            if (!cmsRequirementsChecker.checkSigningTime(parameters.bLevel().getSigningDate())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private CAdESSignature toCAdESSignature(CMS cms, DSSMessageDigest messageDigest) {

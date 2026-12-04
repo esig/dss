@@ -121,15 +121,11 @@ public class CAdESBaselineRequirementsChecker extends BaselineRequirementsChecke
             return false;
         }
         // signing-time (Cardinality == 1)
-        Attribute[] signingTimeAttrs = CAdESUtils.getSignedAttributes(signerInformation,PKCSObjectIdentifiers.pkcs_9_at_signingTime);
+        Attribute[] signingTimeAttrs = CAdESUtils.getSignedAttributes(signerInformation, PKCSObjectIdentifiers.pkcs_9_at_signingTime);
         boolean signingTimePresent = getAttributeValuesSize(signingTimeAttrs) == 1;
         boolean cades = SignatureForm.CAdES.equals(signatureForm);
-        if (signingTimePresent != cades) {
-            if (cades) {
-                LOG.warn("signing-time attribute shall be present for {}-BASELINE-B signature (cardinality == 1})!", signatureForm);
-            } else {
-                LOG.warn("signing-time attribute shall not be present for {}-BASELINE-B signature (cardinality == 0})!", signatureForm);
-            }
+        if (cades && !signingTimePresent) {
+            LOG.warn("signing-time attribute shall be present for {}-BASELINE-B signature (cardinality == 1})!", signatureForm);
             return false;
         }
         // signer-attributes (Cardinality == 0 or 1)
@@ -616,6 +612,27 @@ public class CAdESBaselineRequirementsChecker extends BaselineRequirementsChecke
             }
         }
         return counter;
+    }
+
+    /**
+     * Returns the value of the Attribute from the provided array.
+     * If multiple attributes found, returns null
+     *
+     * @param attributes array of {@link Attribute}s
+     * @return {@link ASN1Encodable} value
+     */
+    protected ASN1Encodable getAttributeValue(Attribute... attributes) {
+        ASN1Encodable result = null;
+        for (Attribute attribute : attributes) {
+            ASN1Encodable attrValue = DSSASN1Utils.getAsn1Encodable(attribute);
+            if (result == null) {
+                result = attrValue;
+            } else {
+                // break for a conflict
+                return null;
+            }
+        }
+        return result;
     }
 
 }

@@ -42,6 +42,7 @@ import eu.europa.esig.dss.spi.x509.revocation.ocsp.OCSPToken;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampToken;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampedReference;
 import eu.europa.esig.dss.utils.Utils;
+import org.bouncycastle.asn1.cms.Attribute;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.cms.SignerInformation;
 import org.slf4j.Logger;
@@ -49,6 +50,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -95,12 +97,6 @@ public class PAdESBaselineRequirementsChecker extends CAdESBaselineRequirementsC
         }
         PAdESSignature padesSignature = (PAdESSignature) signature;
         PdfSignatureDictionary pdfSignatureDictionary = padesSignature.getPdfSignatureDictionary();
-        // SPO: entry with the key M in the Signature Dictionary (Cardinality == 1)
-        if (pdfSignatureDictionary.getSigningDate() == null) {
-            LOG.warn("Entry with the key M in the Signature Dictionary shall be present " +
-                    "for PAdES-BASELINE-B signature (cardinality == 1)!");
-            return false;
-        }
         // SPO: entry with the key Contents in the Signature Dictionary (Cardinality == 1)
         if (Utils.isArrayEmpty(pdfSignatureDictionary.getContents())) {
             LOG.warn("Entry with the key Contents in the Signature Dictionary shall be present " +
@@ -136,6 +132,20 @@ public class PAdESBaselineRequirementsChecker extends CAdESBaselineRequirementsC
                 Utils.isCollectionNotEmpty(padesSignature.getCommitmentTypeIndications())) {
             LOG.warn("commitment-type-indication attribute shall not be incorporated in the CMS signature " +
                     "when entry with a key Reason is used for PAdES-BASELINE-B signature! (requirement (d))");
+            return false;
+        }
+        // Additional requirement (g)
+        if (padesSignature.getSigningTime() == null) {
+            LOG.warn("At least one of the M entry and the CMS signing-time attribute shall be present " +
+                    "for PAdES-BASELINE-B signature (requirement (g))!");
+            return false;
+        }
+        Date pdfSigningDate = pdfSignatureDictionary.getSigningDate();
+        Attribute[] signingTimeAttrs = CAdESUtils.getSignedAttributes(signature.getSignerInformation(), PKCSObjectIdentifiers.pkcs_9_at_signingTime);
+        Date signingTime = CAdESUtils.readSigningDate(getAttributeValue(signingTimeAttrs));
+        if (pdfSigningDate != null && signingTime != null && pdfSigningDate.compareTo(signingTime) != 0) {
+            LOG.warn("If both the M entry and the CMS signing-time attribute are present, " +
+                    "their values shall specify the same date and time for PAdES-BASELINE-B signature (requirement (g))!");
             return false;
         }
         // Additional requirement (l)
