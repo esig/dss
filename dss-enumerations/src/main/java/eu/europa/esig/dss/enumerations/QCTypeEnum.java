@@ -57,7 +57,13 @@ public enum QCTypeEnum implements QCType {
 	 * id-etsi-qct-wal OBJECT IDENTIFIER ::= { id-etsi-eidas2-qct-extensions 2 }
 	 * -- Certificate for Wallet provider sign/seal certificate
 	 */
-	QCT_WAL("qc-type-wal", "0.4.0.194126.1.2");
+	QCT_WAL("qc-type-wal", "0.4.0.194126.1.2"),
+
+	/**
+	 * -- PSB certificate mandatory data
+	 * id-etsi-qcs-QcPSB OBJECT IDENTIFIER ::= { id-etsi-eidas2-qct-extensions 3 }
+	 */
+	QCT_QC_PSB("qc-type-qcpsb", "0.4.0.194126.1.3");
 
 	/** The QCType description */
 	private final String description;
