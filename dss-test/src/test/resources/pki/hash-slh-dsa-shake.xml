@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<pki xmlns="http://pki-factory.nowina.lu/pki-factory" name="HASH-SLH-DSA-SHAKE-pki">
+
+    <certificate>
+        <serialNumber>17000</serialNumber>
+        <subject>HASH-SLH-DSA-SHAKE-root-ca</subject>
+        <issuer serialNumber="17000">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F-WITH-SHAKE256"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+        <trustAnchor/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>17001</serialNumber>
+        <subject>HASH-SLH-DSA-SHAKE-ocsp-responder</subject>
+        <issuer serialNumber="17000">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore year="-1"/>
+        <notAfter year="1"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F-WITH-SHAKE256"/>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.9</extendedKeyUsage> <!-- ocsp-signing -->
+        </extendedKeyUsages>
+        <ocspNoCheck/>
+    </certificate>
+
+    <certificate>
+        <serialNumber>17002</serialNumber>
+        <subject>HASH-SLH-DSA-SHAKE-good-ca</subject>
+        <issuer serialNumber="17000">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <ocspResponder serialNumber="17001">HASH-SLH-DSA-SHAKE-root-ca</ocspResponder>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F-WITH-SHAKE256"/>
+        <keyUsages>
+            <keyUsage>crlSign</keyUsage>
+            <keyUsage>keyCertSign</keyUsage>
+        </keyUsages>
+        <ca/>
+        <crl>HASH-SLH-DSA-SHAKE-root-ca</crl>
+        <caIssuers>HASH-SLH-DSA-SHAKE-root-ca</caIssuers>
+    </certificate>
+
+    <certificate>
+        <serialNumber>17100</serialNumber>
+        <subject>SLH-DSA-SHAKE-128S-WITH-SHAKE128-good-user</subject>
+        <issuer serialNumber="17002">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-128S-WITH-SHAKE128"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>HASH-SLH-DSA-SHAKE-good-ca</ocsp>
+        <caIssuers>HASH-SLH-DSA-SHAKE-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>17101</serialNumber>
+        <subject>SLH-DSA-SHAKE-128F-WITH-SHAKE128-good-user</subject>
+        <issuer serialNumber="17002">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-128F-WITH-SHAKE128"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>HASH-SLH-DSA-SHAKE-good-ca</ocsp>
+        <caIssuers>HASH-SLH-DSA-SHAKE-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>17102</serialNumber>
+        <subject>SLH-DSA-SHAKE-192S-WITH-SHAKE256-good-user</subject>
+        <issuer serialNumber="17002">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-192S-WITH-SHAKE256"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>HASH-SLH-DSA-SHAKE-good-ca</ocsp>
+        <caIssuers>HASH-SLH-DSA-SHAKE-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>17103</serialNumber>
+        <subject>SLH-DSA-SHAKE-192F-WITH-SHAKE256-good-user</subject>
+        <issuer serialNumber="17002">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-192F-WITH-SHAKE256"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>HASH-SLH-DSA-SHAKE-good-ca</ocsp>
+        <caIssuers>HASH-SLH-DSA-SHAKE-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>17104</serialNumber>
+        <subject>SLH-DSA-SHAKE-256S-WITH-SHAKE256-good-user</subject>
+        <issuer serialNumber="17002">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256S-WITH-SHAKE256"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>HASH-SLH-DSA-SHAKE-good-ca</ocsp>
+        <caIssuers>HASH-SLH-DSA-SHAKE-good-ca</caIssuers>
+    </certificate>
+    <certificate>
+        <serialNumber>17105</serialNumber>
+        <subject>SLH-DSA-SHAKE-256F-WITH-SHAKE256-good-user</subject>
+        <issuer serialNumber="17002">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F-WITH-SHAKE256"/>
+        <keyUsages>
+            <keyUsage>nonRepudiation</keyUsage>
+        </keyUsages>
+        <ocsp>HASH-SLH-DSA-SHAKE-good-ca</ocsp>
+        <caIssuers>HASH-SLH-DSA-SHAKE-good-ca</caIssuers>
+    </certificate>
+
+    <certificate>
+        <serialNumber>17200</serialNumber>
+        <subject>HASH-SLH-DSA-SHAKE-good-tsa</subject>
+        <issuer serialNumber="17000">HASH-SLH-DSA-SHAKE-root-ca</issuer>
+        <notBefore month="-11"/>
+        <notAfter month="11"/>
+        <pqcKeyAlgo algorithm="SLH-DSA-SHAKE-256F-WITH-SHAKE256"/>
+        <keyUsages>
+            <keyUsage>digitalSignature</keyUsage>
+        </keyUsages>
+        <extendedKeyUsages>
+            <extendedKeyUsage>1.3.6.1.5.5.7.3.8</extendedKeyUsage> <!-- time-stamping -->
+        </extendedKeyUsages>
+        <crl>HASH-SLH-DSA-SHAKE-root-ca</crl>
+        <caIssuers>HASH-SLH-DSA-SHAKE-root-ca</caIssuers>
+    </certificate>
+
+</pki>

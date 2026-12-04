@@ -66,6 +66,7 @@ import eu.europa.esig.dss.xades.definition.xades132.XAdES132Path;
 import eu.europa.esig.dss.xades.dom.XAdESDOMDocument;
 import eu.europa.esig.dss.xades.dom.XAdESDOMElement;
 import eu.europa.esig.dss.xades.reference.XAdESReferenceValidation;
+import eu.europa.esig.dss.xades.validation.pqc.SignatureBasePQC;
 import eu.europa.esig.dss.xades.validation.scope.XAdESSignatureScopeFinder;
 import eu.europa.esig.dss.xades.validation.timestamp.XAdESTimestampSource;
 import eu.europa.esig.dss.xml.common.definition.DSSNamespace;
@@ -77,6 +78,7 @@ import eu.europa.esig.dss.xml.utils.DomUtils;
 import eu.europa.esig.dss.xml.utils.SantuarioInitializer;
 import eu.europa.esig.dss.xml.utils.xpath.XPathUtils;
 import org.apache.xml.security.algorithms.JCEMapper;
+import org.apache.xml.security.algorithms.SignatureAlgorithmSpi;
 import org.apache.xml.security.exceptions.XMLSecurityException;
 import org.apache.xml.security.signature.Reference;
 import org.apache.xml.security.signature.SignedInfo;
@@ -94,7 +96,9 @@ import javax.xml.crypto.dsig.CanonicalizationMethod;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -164,8 +168,45 @@ public class XAdESSignature extends DefaultAdvancedSignature {
 			LOG.error("ECDSA_RIPEMD160AT algorithm initialisation failed.", e);
 		}
 
+        if (Boolean.getBoolean("eu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris")) {
+            registerPQCAlgorithms();
+        }
+
 		initDefaultResolvers();
 
+	}
+
+	/**
+	 * Registers the post-quantum signature algorithms (ML-DSA and SLH-DSA) within Apache Santuario
+	 */
+	private static void registerPQCAlgorithms() {
+		final Map<SignatureAlgorithm, Class<? extends SignatureAlgorithmSpi>> pqcAlgorithms = new LinkedHashMap<>();
+		pqcAlgorithms.put(SignatureAlgorithm.ML_DSA_44, SignatureBasePQC.SignatureMLDSA44.class);
+		pqcAlgorithms.put(SignatureAlgorithm.ML_DSA_65, SignatureBasePQC.SignatureMLDSA65.class);
+		pqcAlgorithms.put(SignatureAlgorithm.ML_DSA_87, SignatureBasePQC.SignatureMLDSA87.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHA2_128S, SignatureBasePQC.SignatureSLHDSASha2128S.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHA2_128F, SignatureBasePQC.SignatureSLHDSASha2128F.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHA2_192S, SignatureBasePQC.SignatureSLHDSASha2192S.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHA2_192F, SignatureBasePQC.SignatureSLHDSASha2192F.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHA2_256S, SignatureBasePQC.SignatureSLHDSASha2256S.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHA2_256F, SignatureBasePQC.SignatureSLHDSASha2256F.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHAKE_128S, SignatureBasePQC.SignatureSLHDSAShake128S.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHAKE_128F, SignatureBasePQC.SignatureSLHDSAShake128F.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHAKE_192S, SignatureBasePQC.SignatureSLHDSAShake192S.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHAKE_192F, SignatureBasePQC.SignatureSLHDSAShake192F.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHAKE_256S, SignatureBasePQC.SignatureSLHDSAShake256S.class);
+		pqcAlgorithms.put(SignatureAlgorithm.SLH_DSA_SHAKE_256F, SignatureBasePQC.SignatureSLHDSAShake256F.class);
+
+		for (Map.Entry<SignatureAlgorithm, Class<? extends SignatureAlgorithmSpi>> entry : pqcAlgorithms.entrySet()) {
+			final SignatureAlgorithm signatureAlgorithm = entry.getKey();
+			final String uri = signatureAlgorithm.getUri();
+			try {
+				JCEMapper.register(uri, new JCEMapper.Algorithm("", signatureAlgorithm.getJCEId(), "Signature"));
+				org.apache.xml.security.algorithms.SignatureAlgorithm.register(uri, entry.getValue());
+			} catch (Exception e) {
+				LOG.error("{} algorithm initialisation failed.", signatureAlgorithm.getName(), e);
+			}
+		}
 	}
 
 	/**
@@ -1038,7 +1079,7 @@ public class XAdESSignature extends DefaultAdvancedSignature {
 
 	@Override
 	public Digest getDataToBeSignedRepresentation() {
-		DigestAlgorithm digestAlgorithm = getDigestAlgorithm();
+		DigestAlgorithm digestAlgorithm = getDigestAlgorithmForDataToBeSignedRepresentation();
 		if (digestAlgorithm == null) {
 			LOG.warn("DigestAlgorithm is not found! Unable to compute DTBSR.");
 			return null;
@@ -1055,6 +1096,21 @@ public class XAdESSignature extends DefaultAdvancedSignature {
 		}
 		return DSSXMLUtils.getDigestOnCanonicalizedNode(signedInfo, digestAlgorithm, canonicalizationMethod);
 	}
+
+    private DigestAlgorithm getDigestAlgorithmForDataToBeSignedRepresentation() {
+        SignatureAlgorithm signatureAlgorithm = getSignatureAlgorithm();
+        if (SignatureAlgorithm.SLH_DSA_SHAKE_128S == signatureAlgorithm
+                || SignatureAlgorithm.SLH_DSA_SHAKE_128F == signatureAlgorithm
+                || SignatureAlgorithm.SLH_DSA_SHAKE_192S == signatureAlgorithm
+                || SignatureAlgorithm.SLH_DSA_SHAKE_192F == signatureAlgorithm
+                || SignatureAlgorithm.SLH_DSA_SHAKE_256S == signatureAlgorithm
+                || SignatureAlgorithm.SLH_DSA_SHAKE_256F == signatureAlgorithm) {
+            // Default to SHA-512 for SLH-DSA based on SHAKE signature algorithms
+            return DigestAlgorithm.SHA512;
+        } else {
+            return getDigestAlgorithm();
+        }
+    }
 
 	/**
 	 * Returns the ds:SignedInfo element

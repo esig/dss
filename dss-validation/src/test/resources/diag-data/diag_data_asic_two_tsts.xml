@@ -44,9 +44,8 @@
             <PublicKeyEncryptionAlgo>ECDSA</PublicKeyEncryptionAlgo>
             <EntityKey>PK-F98E39EF619D7EF8EC9090312FB14CF599E861F57BAF43FF00CEB80D5188E969</EntityKey>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>ECDSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA256withECDSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>384</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA256</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>
@@ -137,9 +136,8 @@
             <PublicKeyEncryptionAlgo>ECDSA</PublicKeyEncryptionAlgo>
             <EntityKey>PK-83E5399BACCD672EDE2B0F8365678989C87B5EF0103C83C4EAAE92B7A07205F5</EntityKey>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>ECDSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA512withECDSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>521</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA512</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>
@@ -183,9 +181,8 @@
             <PublicKeyEncryptionAlgo>ECDSA</PublicKeyEncryptionAlgo>
             <EntityKey>PK-78C71D7C8502EB111D1DAAB925A843F33BDB3064E1EC690D33FCA0222ABA5CF6</EntityKey>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>ECDSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA384withECDSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>521</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA384</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>
@@ -236,9 +233,8 @@
                 <DataIntact>true</DataIntact>
             </DigestMatcher>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>ECDSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA256withECDSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>256</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA256</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>
@@ -305,9 +301,8 @@
                 <DataIntact>true</DataIntact>
             </DigestMatcher>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>ECDSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA256withECDSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>256</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA256</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>

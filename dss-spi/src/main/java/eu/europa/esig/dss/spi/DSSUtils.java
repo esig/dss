@@ -598,6 +598,9 @@ public final class DSSUtils {
 	 * @return digest value
 	 */
 	public static byte[] digest(DigestAlgorithm digestAlgorithm, DSSDocument document) {
+		if (DigestAlgorithm.SHAKE128 == digestAlgorithm || DigestAlgorithm.SHAKE256 == digestAlgorithm) {
+			return digest(digestAlgorithm, toByteArray(document));
+		}
 		return document.getDigestValue(digestAlgorithm);
 	}
 

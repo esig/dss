@@ -404,12 +404,18 @@ public class PKIOCSPSource implements OCSPSource {
         if (currentEncryptionAlgorithm != null) {
             if (!currentEncryptionAlgorithm.isEquivalent(ocspResponder.getEncryptionAlgorithm())) {
                 throw new IllegalArgumentException(String.format(
-                        "Defined EncryptionAlgorithm '%s' is not equivalent to the one returned by OCSP Issuer '%s'", currentEncryptionAlgorithm, ocspResponder.getEncryptionAlgorithm()));
+                        "Defined EncryptionAlgorithm '%s' is not equivalent to the one returned by OCSP Issuer '%s'",
+                        currentEncryptionAlgorithm, ocspResponder.getEncryptionAlgorithm()));
 
             }
         } else {
             currentEncryptionAlgorithm = ocspResponder.getEncryptionAlgorithm();
         }
+
+        if (currentEncryptionAlgorithm.isPQCAlgorithm() || currentEncryptionAlgorithm.isEquivalent(EncryptionAlgorithm.EDDSA)) {
+            return ocspResponder.getCertificateToken().getSignatureAlgorithm();
+        }
+
         return SignatureAlgorithm.getAlgorithm(currentEncryptionAlgorithm, digestAlgorithm);
     }
 

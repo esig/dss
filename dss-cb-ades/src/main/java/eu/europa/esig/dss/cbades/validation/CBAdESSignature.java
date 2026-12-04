@@ -1008,7 +1008,7 @@ public class CBAdESSignature extends DefaultAdvancedSignature {
     }
 
     private boolean isDocumentDigestMatch(DSSDocument detachedDocument, DigestAlgorithm digestAlgorithm, byte[] expectedDigest) {
-        return Arrays.equals(expectedDigest, detachedDocument.getDigestValue(digestAlgorithm));
+        return Arrays.equals(expectedDigest, DSSUtils.digest(digestAlgorithm, detachedDocument));
     }
 
     private DSSDocument ensureNoDuplicate(DSSDocument bestCandidate, List<DSSDocument> detachedContent) {

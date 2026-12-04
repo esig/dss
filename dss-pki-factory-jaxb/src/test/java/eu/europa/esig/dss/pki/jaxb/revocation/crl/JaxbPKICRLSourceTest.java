@@ -57,6 +57,9 @@ class JaxbPKICRLSourceTest extends AbstractTestJaxbPKI {
     private static CertificateToken revokedCa;
     private static CertificateToken sha3GoodCa;
     private static CertificateToken sha3RootCa;
+    private static CertificateToken mlDsa44GoodUser;
+    private static CertificateToken mlDsa44GoodCa;
+    private static CertificateToken mlDsa44RootCa;
 
     @BeforeAll
     static void init() {
@@ -70,6 +73,10 @@ class JaxbPKICRLSourceTest extends AbstractTestJaxbPKI {
         ed25519goodUser = repository.getCertEntityBySubject("Ed25519-good-user").getCertificateToken();
         ed25519goodCa = repository.getCertEntityBySubject("Ed25519-good-ca").getCertificateToken();
         ed25519RootCa = repository.getCertEntityBySubject("Ed25519-root-ca").getCertificateToken();
+
+        mlDsa44GoodUser = repository.getCertEntityBySubject("ML-DSA-44-good-user").getCertificateToken();
+        mlDsa44GoodCa = repository.getCertEntityBySubject("ML-DSA-44-good-ca").getCertificateToken();
+        mlDsa44RootCa = repository.getCertEntityBySubject("ML-DSA-44-root-ca").getCertificateToken();
     }
 
     @Test
@@ -155,6 +162,25 @@ class JaxbPKICRLSourceTest extends AbstractTestJaxbPKI {
         assertTrue(revocationToken.isSignatureIntact());
         assertTrue(revocationToken.isValid());
         assertEquals(SignatureAlgorithm.ED25519, revocationToken.getSignatureAlgorithm());
+        assertEquals(SignatureValidity.VALID, revocationToken.getSignatureValidity());
+    }
+
+    @Test
+    void getRevocationTokenMdlDsa44Test() {
+        PKICRLSource pkiCRLSource = initPkiCRLSource();
+
+        CRLToken revocationToken = pkiCRLSource.getRevocationToken(mlDsa44GoodUser, mlDsa44GoodCa);
+
+        assertNull(revocationToken);
+
+        pkiCRLSource = initPkiCRLSource();
+
+        revocationToken = pkiCRLSource.getRevocationToken(mlDsa44GoodCa, mlDsa44RootCa);
+
+        assertNotNull(revocationToken);
+        assertTrue(revocationToken.isSignatureIntact());
+        assertTrue(revocationToken.isValid());
+        assertEquals(SignatureAlgorithm.ML_DSA_44, revocationToken.getSignatureAlgorithm());
         assertEquals(SignatureValidity.VALID, revocationToken.getSignatureValidity());
     }
 

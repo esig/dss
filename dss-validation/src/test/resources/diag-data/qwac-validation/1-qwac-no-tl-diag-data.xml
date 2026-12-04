@@ -28,9 +28,8 @@
             <EntityKey>EK-1C2FB633D012A59CBC2B60F99F2A6C0EA03C2E552447D35C35717A8C5A47CC45</EntityKey>
             <IssuerEntityKey key="true" subjectName="true">EK-4652BD095D668E7343D568A7A00F5678601DF8BFE5E9C11C6BAC2A021605339F</IssuerEntityKey>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>RSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA256withRSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>4096</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA256</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>
@@ -94,9 +93,8 @@
             <EntityKey>EK-4652BD095D668E7343D568A7A00F5678601DF8BFE5E9C11C6BAC2A021605339F</EntityKey>
             <IssuerEntityKey key="true" subjectName="true">EK-EE4D44BBFAA9A611217B8A860F478CAE2A9C8D3624706CA2BBCAF0A22FE2EE43</IssuerEntityKey>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>RSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA256withRSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>4096</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA256</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>
@@ -161,9 +159,8 @@
             <EntityKey>EK-C68156E831E3C689748927202269F7FD5977B89F0D9DC59B8E2294AF1408491F</EntityKey>
             <IssuerEntityKey key="true" subjectName="true">EK-1C2FB633D012A59CBC2B60F99F2A6C0EA03C2E552447D35C35717A8C5A47CC45</IssuerEntityKey>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>RSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA256withRSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>4096</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA256</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>
@@ -259,9 +256,8 @@
             <EntityKey>EK-EE4D44BBFAA9A611217B8A860F478CAE2A9C8D3624706CA2BBCAF0A22FE2EE43</EntityKey>
             <IssuerEntityKey key="true" subjectName="true">EK-EE4D44BBFAA9A611217B8A860F478CAE2A9C8D3624706CA2BBCAF0A22FE2EE43</IssuerEntityKey>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>RSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA256withRSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>4096</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA256</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>
@@ -296,9 +292,8 @@
             <CertHashExtensionPresent>false</CertHashExtensionPresent>
             <CertHashExtensionMatch>false</CertHashExtensionMatch>
             <BasicSignature>
-                <EncryptionAlgoUsedToSignThisToken>RSA</EncryptionAlgoUsedToSignThisToken>
+                <SignatureAlgoUsedToSignThisToken>SHA256withRSA</SignatureAlgoUsedToSignThisToken>
                 <KeyLengthUsedToSignThisToken>4096</KeyLengthUsedToSignThisToken>
-                <DigestAlgoUsedToSignThisToken>SHA256</DigestAlgoUsedToSignThisToken>
                 <SignatureIntact>true</SignatureIntact>
                 <SignatureValid>true</SignatureValid>
             </BasicSignature>

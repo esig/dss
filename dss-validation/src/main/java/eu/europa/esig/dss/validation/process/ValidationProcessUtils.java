@@ -955,7 +955,9 @@ public class ValidationProcessUtils {
      * @return {@link String}
      */
     public static String getSignatureAlgorithmName(SignatureAlgorithm signatureAlgorithm, I18nProvider i18nProvider) {
-        if (SignatureAlgorithm.ED448.equals(signatureAlgorithm)
+        if (signatureAlgorithm.isPQCAlgorithm()) {
+            return signatureAlgorithm.getJCEId();
+        } else if (SignatureAlgorithm.ED448.equals(signatureAlgorithm)
                 || SignatureAlgorithm.ED25519.equals(signatureAlgorithm)) {
             return signatureAlgorithm.toString();
         } else if (signatureAlgorithm.getDigestAlgorithm() == null) {

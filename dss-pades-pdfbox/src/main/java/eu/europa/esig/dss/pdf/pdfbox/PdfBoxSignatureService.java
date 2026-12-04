@@ -21,6 +21,7 @@
 package eu.europa.esig.dss.pdf.pdfbox;
 
 
+import eu.europa.esig.dss.cades.CAdESUtils;
 import eu.europa.esig.dss.enumerations.CertificationPermission;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.MimeTypeEnum;
@@ -196,7 +197,8 @@ public class PdfBoxSignatureService extends AbstractPDFSignatureService {
 			final OutputStream outputStream, final PdfBoxDocumentReader documentReader, boolean computeDigest) {
 		PDDocument pdDocument = documentReader.getPDDocument();
 
-		final DigestAlgorithm digestAlgorithm = parameters.getDigestAlgorithm();
+		final DigestAlgorithm digestAlgorithm = CAdESUtils.getReferenceDigestAlgorithmOrDefault(
+				parameters.getDigestAlgorithm(), parameters.getReferenceDigestAlgorithm());
 		final MessageDigest digest = DSSUtils.getMessageDigest(digestAlgorithm);
 		SignatureInterface signatureInterface = new SignatureInterface() {
 

@@ -119,28 +119,27 @@ public abstract class AbstractTokenProxy implements TokenProxy {
 
 	@Override
 	public SignatureAlgorithm getSignatureAlgorithm() {
-		EncryptionAlgorithm encryptionAlgorithm = getEncryptionAlgorithm();
-		DigestAlgorithm digestAlgorithm = getDigestAlgorithm();
-		if (encryptionAlgorithm != null && digestAlgorithm != null) {
-			return SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgorithm);
-		}
+        XmlBasicSignature basicSignature = getCurrentBasicSignature();
+        if (basicSignature != null) {
+            return basicSignature.getSignatureAlgoUsedToSignThisToken();
+        }
 		return null;
 	}
 
 	@Override
 	public EncryptionAlgorithm getEncryptionAlgorithm() {
-		XmlBasicSignature basicSignature = getCurrentBasicSignature();
-		if (basicSignature != null) {
-			return basicSignature.getEncryptionAlgoUsedToSignThisToken();
-		}
+        SignatureAlgorithm signatureAlgorithm = getSignatureAlgorithm();
+        if (signatureAlgorithm != null) {
+            return signatureAlgorithm.getEncryptionAlgorithm();
+        }
 		return null;
 	}
 
 	@Override
 	public DigestAlgorithm getDigestAlgorithm() {
-		XmlBasicSignature basicSignature = getCurrentBasicSignature();
-		if (basicSignature != null) {
-			return basicSignature.getDigestAlgoUsedToSignThisToken();
+        SignatureAlgorithm signatureAlgorithm = getSignatureAlgorithm();
+        if (signatureAlgorithm != null) {
+            return signatureAlgorithm.getDigestAlgorithm();
 		}
 		return null;
 	}

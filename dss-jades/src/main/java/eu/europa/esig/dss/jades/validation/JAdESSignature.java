@@ -32,6 +32,21 @@ import eu.europa.esig.dss.jades.DSSJsonUtils;
 import eu.europa.esig.dss.jades.JAdESHeaderParameterNames;
 import eu.europa.esig.dss.jades.jwt.JWTClaimNames;
 import eu.europa.esig.dss.jades.signature.HttpHeadersPayloadBuilder;
+import eu.europa.esig.dss.jades.validation.pqc.MLDSAAlgorithm.MLDSA44Algorithm;
+import eu.europa.esig.dss.jades.validation.pqc.MLDSAAlgorithm.MLDSA65Algorithm;
+import eu.europa.esig.dss.jades.validation.pqc.MLDSAAlgorithm.MLDSA87Algorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSASha2128FAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSASha2128SAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSASha2192FAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSASha2192SAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSASha2256FAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSASha2256SAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSAShake128FAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSAShake128SAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSAShake192FAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSAShake192SAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSAShake256FAlgorithm;
+import eu.europa.esig.dss.jades.validation.pqc.SLHDSAAlgorithm.SLHDSAShake256SAlgorithm;
 import eu.europa.esig.dss.jades.validation.scope.JAdESSignatureScopeFinder;
 import eu.europa.esig.dss.jades.validation.timestamp.JAdESTimestampSource;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -63,6 +78,8 @@ import eu.europa.esig.dss.spi.x509.revocation.crl.OfflineCRLSource;
 import eu.europa.esig.dss.spi.x509.revocation.ocsp.OfflineOCSPSource;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampToken;
 import eu.europa.esig.dss.utils.Utils;
+
+import org.jose4j.jwa.AlgorithmFactoryFactory;
 import org.jose4j.jwx.HeaderParameterNames;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -99,6 +116,29 @@ public class JAdESSignature extends DefaultAdvancedSignature {
 
 	/** The list of unsigned properties embedded into the 'etsiU' array */
 	private JAdESEtsiUHeader etsiUHeader;
+
+    static {
+        // jose4j does not support PQC algorithm at the moment so we register our own custom implementation
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MLDSA44Algorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MLDSA65Algorithm());
+		AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new MLDSA87Algorithm());
+
+        // SLH-DSA not supported by default
+        if (Boolean.getBoolean("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus")) {
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2128SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2128FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2192SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2192FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2256SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSASha2256FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake128SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake128FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake192SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake192FAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake256SAlgorithm());
+            AlgorithmFactoryFactory.getInstance().getJwsAlgorithmFactory().registerAlgorithm(new SLHDSAShake256FAlgorithm());
+        }
+    }
 
 	/**
 	 * Default constructor
@@ -721,6 +761,11 @@ public class JAdESSignature extends DefaultAdvancedSignature {
 				if (signatureAlgorithm != null) {
 					byte[] dataToSign = DSSJsonUtils.getSigningInputBytes(jws);
 					DigestAlgorithm digestAlgorithm = signatureAlgorithm.getDigestAlgorithm();
+                    if (DigestAlgorithm.SHAKE128.equals(digestAlgorithm)) {
+                        digestAlgorithm = DigestAlgorithm.SHAKE128_256;
+                    } else if (DigestAlgorithm.SHAKE256.equals(digestAlgorithm)) {
+                        digestAlgorithm = DigestAlgorithm.SHAKE256_512;
+                    }
 					Digest digest = new Digest(digestAlgorithm, DSSUtils.digest(digestAlgorithm, dataToSign));
 					signatureValueReferenceValidation.setDigest(digest);
 

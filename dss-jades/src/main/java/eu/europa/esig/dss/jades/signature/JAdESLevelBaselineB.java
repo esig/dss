@@ -887,8 +887,8 @@ public class JAdESLevelBaselineB {
 		
 		sigDParams.put(JAdESHeaderParameterNames.M_ID, SigDMechanism.OBJECT_ID_BY_URI_HASH.getJAdESUri());
 		sigDParams.put(JAdESHeaderParameterNames.PARS, getSignedDataReferences(detachedContents));
-		
-		DigestAlgorithm digestAlgorithm = getReferenceDigestAlgorithmOrDefault();
+
+		DigestAlgorithm digestAlgorithm = getReferenceDigestAlgorithmOrDefault(parameters);
 		sigDParams.put(JAdESHeaderParameterNames.HASH_M, digestAlgorithm.getJAdESId());
 		sigDParams.put(JAdESHeaderParameterNames.HASH_V, getSignedDataDigests(detachedContents, digestAlgorithm));
 		
@@ -904,11 +904,34 @@ public class JAdESLevelBaselineB {
 		}
 		return new JSONArray(references);
 	}
-	
-	private DigestAlgorithm getReferenceDigestAlgorithmOrDefault() {
-		return parameters.getReferenceDigestAlgorithm() != null ? parameters.getReferenceDigestAlgorithm() : parameters.getDigestAlgorithm();
+
+	/**
+	 * Returns params.referenceDigestAlgorithm if exists, params.digestAlgorithm otherwise
+	 *
+	 * @param params {@link JAdESSignatureParameters}
+	 * @return {@link DigestAlgorithm}
+	 */
+	private DigestAlgorithm getReferenceDigestAlgorithmOrDefault(JAdESSignatureParameters params) {
+		DigestAlgorithm digestAlgorithm;
+		if (params.getReferenceDigestAlgorithm() != null) {
+			digestAlgorithm = params.getReferenceDigestAlgorithm();
+
+			if (digestAlgorithm == null || digestAlgorithm.getJAdESId() == null) {
+				throw new IllegalArgumentException(String.format("The Reference DigestAlgorithm '%s' is not supported for JAdES creation! " +
+						"Define another algorithm within #setReferenceDigestAlgorithm method.", digestAlgorithm));
+			}
+
+		} else {
+			digestAlgorithm = params.getDigestAlgorithm();
+			if (digestAlgorithm == null || digestAlgorithm.getJAdESId() == null) {
+				LOG.debug("No reference digest algorithm detected and the signature digest algorithm is {} " +
+						"not supported for JAdES references! Defaulting to SHA-512.", digestAlgorithm);
+				digestAlgorithm = DigestAlgorithm.SHA512;
+			}
+		}
+		return digestAlgorithm;
 	}
-	
+
 	private JSONArray getSignedDataDigests(List<DSSDocument> detachedContents, DigestAlgorithm digestAlgorithm) {
 		/*
 		 * The hashV member shall be a non-empty array of strings. Each element of the

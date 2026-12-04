@@ -206,14 +206,14 @@ public abstract class AbstractSerializableSignatureParameters<TP extends Seriali
 
 	/**
 	 * Set the digest algorithm
-	 * 
+	 *
 	 * @param digestAlgorithm
 	 *            the digest algorithm to set
 	 */
 	public void setDigestAlgorithm(final DigestAlgorithm digestAlgorithm) {
 		Objects.requireNonNull(digestAlgorithm, "DigestAlgorithm cannot be null!");
 		this.digestAlgorithm = digestAlgorithm;
-		if (this.encryptionAlgorithm != null) {
+		if (this.encryptionAlgorithm != null && !this.encryptionAlgorithm.isPQCAlgorithm()) {
 			signatureAlgorithm = SignatureAlgorithm.getAlgorithm(this.encryptionAlgorithm, this.digestAlgorithm);
 		}
 	}
@@ -239,6 +239,16 @@ public abstract class AbstractSerializableSignatureParameters<TP extends Seriali
 			signatureAlgorithm = SignatureAlgorithm.getAlgorithm(this.encryptionAlgorithm, this.digestAlgorithm);
 		}
 	}
+
+    /**
+     * Sets the signature algorithm to be used for the signature creation.
+     * Note: If it is signed with a PQC algorithm, the signature algorithm is automatically extracted from the certificate.
+     *
+     * @param signatureAlgorithm {@link SignatureAlgorithm}
+     */
+    public void setSignatureAlgorithm(final SignatureAlgorithm signatureAlgorithm) {
+        this.signatureAlgorithm = signatureAlgorithm;
+    }
 
 	@Override
 	public SignatureAlgorithm getSignatureAlgorithm() {

@@ -25,6 +25,8 @@ import eu.europa.esig.dss.model.x509.Token;
 import eu.europa.esig.dss.utils.Utils;
 import org.bouncycastle.jcajce.interfaces.EdDSAPublicKey;
 import org.bouncycastle.jcajce.interfaces.XDHPublicKey;
+import org.bouncycastle.jcajce.provider.asymmetric.mldsa.BCMLDSAPublicKey;
+import org.bouncycastle.jcajce.provider.asymmetric.slhdsa.BCSLHDSAPublicKey;
 import org.bouncycastle.jce.provider.JCEECPublicKey;
 import org.bouncycastle.jce.spec.ECParameterSpec;
 import org.slf4j.Logger;
@@ -140,7 +142,13 @@ public final class DSSPKUtils {
 //			int prefixSize = Utils.fromHex("302a300506032b656e032100").length;
 			int prefixSize = Utils.fromHex("3042300506032b656f033900").length;
 			return xdhPK.getEncoded().length - prefixSize;
-		} else {
+		} else if (publicKey instanceof BCMLDSAPublicKey) {
+            BCMLDSAPublicKey mlDsaPublicKey = (BCMLDSAPublicKey) publicKey;
+            return mlDsaPublicKey.getPublicData().length;
+        } else if (publicKey instanceof BCSLHDSAPublicKey) {
+            BCSLHDSAPublicKey slhDsaPublicKey = (BCSLHDSAPublicKey) publicKey;
+            return slhDsaPublicKey.getPublicData().length;
+        } else {
 			LOG.warn("Unknown public key infrastructure: {}", publicKey.getClass().getName());
 		}
 		return publicKeySize;

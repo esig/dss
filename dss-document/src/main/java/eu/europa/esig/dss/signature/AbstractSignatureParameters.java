@@ -21,6 +21,7 @@
 package eu.europa.esig.dss.signature;
 
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.model.AbstractSerializableSignatureParameters;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.SerializableTimestampParameters;
@@ -156,12 +157,17 @@ public abstract class AbstractSignatureParameters<TP extends SerializableTimesta
 	 */
 	public void setSigningCertificate(final CertificateToken signingCertificate) {
 		this.signingCertificate = signingCertificate;
-		setEncryptionAlgorithm(EncryptionAlgorithm.forKey(signingCertificate.getPublicKey()));
+        setEncryptionAlgorithm(EncryptionAlgorithm.forKey(signingCertificate.getPublicKey()));
+
+        if (getEncryptionAlgorithm().isPQCAlgorithm()) {
+            SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.forKey(signingCertificate.getPublicKey());
+            setSignatureAlgorithm(signatureAlgorithm);
+        }
 	}
 
 	/**
 	 * Get signed data
-	 * 
+	 *
 	 * @return signed data binaries
 	 */
 	public byte[] getSignedData() {
@@ -170,7 +176,7 @@ public abstract class AbstractSignatureParameters<TP extends SerializableTimesta
 
 	/**
 	 * Set signed data
-	 * 
+	 *
 	 * @param signedData data that was used when creating the signature value.
 	 */
 	public void setSignedData(final byte[] signedData) {

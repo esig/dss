@@ -24,7 +24,9 @@ import eu.europa.esig.dss.asic.cades.ASiCWithCAdESCommonParameters;
 import eu.europa.esig.dss.asic.cades.ASiCWithCAdESFilenameFactory;
 import eu.europa.esig.dss.asic.cades.signature.manifest.ASiCEWithCAdESManifestBuilder;
 import eu.europa.esig.dss.asic.cades.signature.manifest.ASiCWithCAdESSignatureManifestBuilder;
+import eu.europa.esig.dss.asic.cades.validation.ASiCWithCAdESUtils;
 import eu.europa.esig.dss.asic.common.ASiCContent;
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 
 /**
  * Builds a {@code GetDataToSignASiCWithCAdESHelper} for a signature creation
@@ -45,7 +47,9 @@ public class ASiCWithCAdESSignatureDataToSignHelperBuilder extends ASiCWithCAdES
     protected ASiCEWithCAdESManifestBuilder getManifestBuilder(ASiCContent asicContent, ASiCWithCAdESCommonParameters parameters) {
         // Required as a part of the created manifest file
         String signatureFilename = asicFilenameFactory.getSignatureFilename(asicContent);
-        return new ASiCWithCAdESSignatureManifestBuilder(asicContent, parameters.getDigestAlgorithm(), signatureFilename, asicFilenameFactory);
+        DigestAlgorithm digestAlgorithm = ASiCWithCAdESUtils.getReferenceDigestAlgorithmOrDefault(
+                parameters.getDigestAlgorithm(), parameters.getReferenceDigestAlgorithm());
+        return new ASiCWithCAdESSignatureManifestBuilder(asicContent, digestAlgorithm, signatureFilename, asicFilenameFactory);
     }
 
 }

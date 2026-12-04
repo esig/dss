@@ -60,6 +60,8 @@ class JaxbPKIOCSPSourceTest extends AbstractTestJaxbPKI {
     private static CertificateToken ed25519goodCa;
     private static CertificateToken revokedCa;
     private static CertificateToken revokedUser;
+    private static CertificateToken mlDsa44GoodUser;
+    private static CertificateToken mlDsa44GoodCa;
 
     @BeforeAll
     static void init() {
@@ -72,6 +74,8 @@ class JaxbPKIOCSPSourceTest extends AbstractTestJaxbPKI {
         ed25519goodCa = repository.getCertEntityBySubject("Ed25519-good-ca").getCertificateToken();
         revokedCa = repository.getCertEntityBySubject("revoked-ca").getCertificateToken();
         revokedUser = repository.getCertEntityBySubject("revoked-user").getCertificateToken();
+        mlDsa44GoodUser = repository.getCertEntityBySubject("ML-DSA-44-good-user").getCertificateToken();
+        mlDsa44GoodCa = repository.getCertEntityBySubject("ML-DSA-44-good-ca").getCertificateToken();
     }
 
     @Test
@@ -203,6 +207,15 @@ class JaxbPKIOCSPSourceTest extends AbstractTestJaxbPKI {
         assertNotNull(ocspToken);
         assertNotNull(ocspToken.getBasicOCSPResp());
         assertEquals(SignatureAlgorithm.ED25519, ocspToken.getSignatureAlgorithm());
+    }
+
+    @Test
+    void testOCSPMlDsa44() {
+        PKIOCSPSource ocspSource = new PKIOCSPSource(repository);
+        OCSPToken ocspToken = ocspSource.getRevocationToken(mlDsa44GoodUser, mlDsa44GoodCa);
+        assertNotNull(ocspToken);
+        assertNotNull(ocspToken.getBasicOCSPResp());
+        assertEquals(SignatureAlgorithm.ML_DSA_44, ocspToken.getSignatureAlgorithm());
     }
 
     @Test

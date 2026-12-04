@@ -49,4 +49,15 @@ class PAdESWithUnsupportedSignatureAlgorithmTest extends AbstractPAdESTestValida
         assertNull(signature.getEncryptionAlgorithm());
     }
 
+    @Override
+    protected void checkDigestAlgorithm(final DiagnosticData diagnosticData) {
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertNull(signature.getDigestAlgorithm());
+    }
+
+    @Override
+    protected void checkSignatureAlgorithm(final DiagnosticData diagnosticData) {
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertNull(signature.getSignatureAlgorithm());
+    }
 }

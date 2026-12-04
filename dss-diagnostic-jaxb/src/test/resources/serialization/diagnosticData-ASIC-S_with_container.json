@@ -41,9 +41,8 @@
         }
       ],
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -315,9 +314,8 @@
       "PublicKeyEncryptionAlgo": "RSA",
       "EntityKey": "PK-9C7A1073D8EBA24D90F285DF55A451D24AA91513AEFB19D1BC52ED09683CFDB6",
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -637,9 +635,8 @@
       "PublicKeyEncryptionAlgo": "RSA",
       "EntityKey": "PK-1D390B077A682265E4523AA85F62629319D98BA08D5652CCB9CA32E540137442",
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -850,9 +847,8 @@
       "PublicKeyEncryptionAlgo": "RSA",
       "EntityKey": "PK-9D550873C02DE5D2E3BF33BAAD02B1DDF3CEF29F4FF9473094049557C2F23A18",
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -1171,9 +1167,8 @@
       "PublicKeyEncryptionAlgo": "RSA",
       "EntityKey": "PK-C122BBB9B95D6A05E03D9283C87F4D6BD7D3A3365C374C2DE6E572FBC703B208",
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -1474,9 +1469,8 @@
       "PublicKeyEncryptionAlgo": "RSA",
       "EntityKey": "PK-F048689F7D2A7104B3DC5590E8CF35C4A447D8F13DEA055EF3D92C19C1FD7E60",
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -1744,9 +1738,8 @@
       "PublicKeyEncryptionAlgo": "RSA",
       "EntityKey": "PK-202665E4C5C380B4490A81773DB5DBA62A90DB6F5BE6E0E54D11992FB1E655FD",
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -1882,9 +1875,8 @@
       "PublicKeyEncryptionAlgo": "RSA",
       "EntityKey": "PK-4E7F1EF3DA3AD46F5981B45792C16701F6BB7C502A1CDE0B1B1FC01A08E33B28",
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -2114,9 +2106,8 @@
       "CertHashExtensionPresent": false,
       "CertHashExtensionMatch": false,
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA512withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA512",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -2177,9 +2168,8 @@
       "CertHashExtensionPresent": false,
       "CertHashExtensionMatch": false,
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -2223,9 +2213,8 @@
         }
       ],
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },
@@ -2395,9 +2384,8 @@
         }
       ],
       "BasicSignature": {
-        "EncryptionAlgoUsedToSignThisToken": "RSA",
+        "SignatureAlgoUsedToSignThisToken": "SHA256withRSA",
         "KeyLengthUsedToSignThisToken": "2048",
-        "DigestAlgoUsedToSignThisToken": "SHA256",
         "SignatureIntact": true,
         "SignatureValid": true
       },

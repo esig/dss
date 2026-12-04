@@ -1,0 +1,88 @@
+package eu.europa.esig.dss.jades.signature;
+
+import java.io.File;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import eu.europa.esig.dss.enumerations.SigDMechanism;
+import eu.europa.esig.dss.enumerations.SignatureLevel;
+import eu.europa.esig.dss.enumerations.SignaturePackaging;
+import eu.europa.esig.dss.jades.JAdESSignatureParameters;
+import eu.europa.esig.dss.jades.JAdESTimestampParameters;
+import eu.europa.esig.dss.model.DSSDocument;
+import eu.europa.esig.dss.model.FileDocument;
+import eu.europa.esig.dss.signature.DocumentSignatureService;
+
+@Tag("slow")
+class JAdESLevelBDetachedWithMLDSATest extends AbstractJAdESTestSignature {
+
+	private DocumentSignatureService<JAdESSignatureParameters, JAdESTimestampParameters> service;
+	private JAdESSignatureParameters signatureParameters;
+	private DSSDocument documentToSign;
+
+	private String signingAlias;
+
+    private static Stream<Arguments> data() {
+        return Stream.of(
+                Arguments.of(SigDMechanism.OBJECT_ID_BY_URI),
+                Arguments.of(SigDMechanism.OBJECT_ID_BY_URI_HASH),
+                Arguments.of(SigDMechanism.NO_SIG_D)
+        );
+    }
+
+    @ParameterizedTest(name = "Sign detached with ML-DSA-44 certificate with SigDMechanism {0}")
+	@MethodSource("data")
+	void init(SigDMechanism sigDMechanism) {
+		this.signingAlias = ML_DSA_44_GOOD_USER;
+
+		documentToSign = new FileDocument(new File("src/test/resources/sample.json"));
+
+		signatureParameters = new JAdESSignatureParameters();
+		signatureParameters.setSigningCertificate(getSigningCert());
+		signatureParameters.setCertificateChain(getCertificateChain());
+		signatureParameters.setSignaturePackaging(SignaturePackaging.DETACHED);
+		signatureParameters.setSignatureLevel(SignatureLevel.JAdES_BASELINE_B);
+        signatureParameters.setSigDMechanism(sigDMechanism);
+
+		service = new JAdESService(getOfflineCertificateVerifier());
+
+		super.signAndVerify();
+	}
+
+	@Override
+	public void signAndVerify() {
+		// skip global test
+	}
+
+    @Override
+    protected List<DSSDocument> getDetachedContents() {
+        return Collections.singletonList(documentToSign);
+    }
+
+	@Override
+	protected DocumentSignatureService<JAdESSignatureParameters, JAdESTimestampParameters> getService() {
+		return service;
+	}
+
+	@Override
+	protected JAdESSignatureParameters getSignatureParameters() {
+		return signatureParameters;
+	}
+
+	@Override
+	protected DSSDocument getDocumentToSign() {
+		return documentToSign;
+	}
+
+	@Override
+	protected String getSigningAlias() {
+		return signingAlias;
+	}
+
+}

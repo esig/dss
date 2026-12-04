@@ -21,10 +21,12 @@
 package eu.europa.esig.dss.cades.signature;
 
 import eu.europa.esig.dss.cades.CAdESSignatureParameters;
+import eu.europa.esig.dss.cades.CAdESUtils;
 import eu.europa.esig.dss.cms.CMS;
 import eu.europa.esig.dss.cms.CMSBuilder;
 import eu.europa.esig.dss.cms.CMSSignerInfoGeneratorBuilder;
 import eu.europa.esig.dss.cms.operator.CustomContentSigner;
+import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.spi.x509.CertificateSource;
@@ -194,7 +196,8 @@ public class CMSForCAdESBuilderHelper {
                                                                                 AttributeTable unsignedAttributes) {
         return initCMSSignerInfoGeneratorBuilder()
                 .setSigningCertificate(signatureParameters.getSigningCertificate())
-                .setDigestAlgorithm(signatureParameters.getReferenceDigestAlgorithm())
+                .setDigestAlgorithm(CAdESUtils.getReferenceDigestAlgorithmOrDefault(
+                        signatureParameters.getDigestAlgorithm(), signatureParameters.getReferenceDigestAlgorithm()))
                 .setSignedAttributes(signedAttributes)
                 .setUnsignedAttributes(unsignedAttributes);
     }
@@ -215,6 +218,27 @@ public class CMSForCAdESBuilderHelper {
         if (signatureParameters.getSigningCertificate() == null && !signatureParameters.isGenerateTBSWithoutCertificate()) {
             throw new IllegalArgumentException("Signing-certificate is not provided! " +
                     "Use #setGenerateWithoutCertificates(true) method.");
+        }
+        if (EncryptionAlgorithm.RSA.isEquivalent(signatureParameters.getEncryptionAlgorithm())
+                && signatureParameters.getReferenceDigestAlgorithm() != null
+                && signatureParameters.getReferenceDigestAlgorithm() != signatureParameters.getDigestAlgorithm()) {
+            switch (signatureParameters.getDigestAlgorithm()) {
+                case SHA224:
+                case SHA256:
+                case SHA384:
+                case SHA512:
+                case SHA3_224:
+                case SHA3_256:
+                case SHA3_384:
+                case SHA3_512:
+                    // these algorithms are defined explicitly, thus allow different digest algorithm for message digest
+                    break;
+                default:
+                    throw new IllegalArgumentException(String.format(
+                            "The message digest algorithm shall be the same as the one used within " +
+                                    "the signature algorithm '%s'. Found reference digest algorithm : '%s'",
+                            signatureParameters.getSignatureAlgorithm().getName(), signatureParameters.getReferenceDigestAlgorithm().getName()));
+            }
         }
     }
 

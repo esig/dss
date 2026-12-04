@@ -62,6 +62,7 @@ class CryptographicSuiteUtilsTest {
         CryptographicConstraintWrapper wrapper = new CryptographicConstraintWrapper(cryptographicConstraint);
         assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.RSA_SHA256));
         assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.DSA_SHA256));
+        assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.ML_DSA_44));
 
         ListAlgo digestListAlgo = new ListAlgo();
         digestListAlgo.getAlgos().add(createAlgo(DigestAlgorithm.SHA256));
@@ -70,6 +71,7 @@ class CryptographicSuiteUtilsTest {
         wrapper = new CryptographicConstraintWrapper(cryptographicConstraint);
         assertTrue(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.RSA_SHA256));
         assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.DSA_SHA256));
+        assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.ML_DSA_44));
 
         // wrong definition
         cryptographicConstraint.setAcceptableEncryptionAlgo(digestListAlgo);
@@ -78,6 +80,17 @@ class CryptographicSuiteUtilsTest {
         wrapper = new CryptographicConstraintWrapper(cryptographicConstraint);
         assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.RSA_SHA256));
         assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.DSA_SHA256));
+        assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.ML_DSA_44));
+
+        ListAlgo pqcListAlgo = new ListAlgo();
+        pqcListAlgo.getAlgos().add(createAlgo(SignatureAlgorithm.ML_DSA_44));
+        cryptographicConstraint.setAcceptablePQCSignatureAlgo(pqcListAlgo);
+
+        wrapper = new CryptographicConstraintWrapper(cryptographicConstraint);
+        assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.RSA_SHA256));
+        assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.DSA_SHA256));
+        assertTrue(CryptographicSuiteUtils.isSignatureAlgorithmReliable(wrapper, SignatureAlgorithm.ML_DSA_44));
+
     }
 
     @Test
@@ -150,6 +163,14 @@ class CryptographicSuiteUtilsTest {
 
         assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmWithKeySizeReliable(wrapper, SignatureAlgorithm.DSA_SHA256, 3072));
         assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmWithKeySizeReliable(wrapper, SignatureAlgorithm.DSA_SHA256, 2048));
+        assertFalse(CryptographicSuiteUtils.isSignatureAlgorithmWithKeySizeReliable(wrapper, SignatureAlgorithm.ML_DSA_44, 1312));
+
+        ListAlgo pqcListAlgo = new ListAlgo();
+        pqcListAlgo.getAlgos().add(createAlgo(SignatureAlgorithm.ML_DSA_44));
+        cryptographicConstraint.setAcceptablePQCSignatureAlgo(pqcListAlgo);
+
+        wrapper = new CryptographicConstraintWrapper(cryptographicConstraint);
+        assertTrue(CryptographicSuiteUtils.isSignatureAlgorithmWithKeySizeReliable(wrapper, SignatureAlgorithm.ML_DSA_44, 1312));
     }
 
     @Test
@@ -356,6 +377,24 @@ class CryptographicSuiteUtilsTest {
     }
 
     @Test
+    void getExpirationPQCSignatureAlgoTest() {
+        CryptographicConstraint cryptographicConstraint = new CryptographicConstraint();
+        AlgoExpirationDate listAlgo = new AlgoExpirationDate();
+        listAlgo.setFormat("yyyy");
+        listAlgo.getAlgos().add(createAlgo(SignatureAlgorithm.ML_DSA_44, "2025"));
+        listAlgo.getAlgos().add(createAlgo(SignatureAlgorithm.SLH_DSA_SHA2_128F, "2028"));
+        cryptographicConstraint.setAcceptablePQCSignatureAlgo(listAlgo);
+        cryptographicConstraint.setAlgoExpirationDate(listAlgo);
+
+        CryptographicConstraintWrapper wrapper = new CryptographicConstraintWrapper(cryptographicConstraint);
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy");
+        simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+
+        assertEquals(getDate("2025", simpleDateFormat), CryptographicSuiteUtils.getExpirationDate(wrapper, SignatureAlgorithm.ML_DSA_44, 1312));
+        assertEquals(getDate("2028", simpleDateFormat), CryptographicSuiteUtils.getExpirationDate(wrapper, SignatureAlgorithm.SLH_DSA_SHA2_128F, 32));
+    }
+
+    @Test
     void getExpirationDateDigestAlgoTest() {
         CryptographicConstraint cryptographicConstraint = new CryptographicConstraint();
 
@@ -401,6 +440,17 @@ class CryptographicSuiteUtilsTest {
     private Algo createAlgo(DigestAlgorithm digestAlgorithm, String expirationDate) {
         Algo algo = new Algo();
         algo.setValue(digestAlgorithm.getName());
+        algo.setDate(expirationDate);
+        return algo;
+    }
+
+    private Algo createAlgo(SignatureAlgorithm signatureAlgorithm) {
+        return createAlgo(signatureAlgorithm, null);
+    }
+
+    private Algo createAlgo(SignatureAlgorithm signatureAlgorithm, String expirationDate) {
+        Algo algo = new Algo();
+        algo.setValue(signatureAlgorithm.getName());
         algo.setDate(expirationDate);
         return algo;
     }

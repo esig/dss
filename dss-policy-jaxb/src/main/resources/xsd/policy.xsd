@@ -1378,6 +1378,11 @@
   		<xsd:complexContent>
 			<xsd:extension base="LevelConstraint">
 				<xsd:sequence>
+                    <xsd:element name="AcceptablePQCSignatureAlgo" type="ListAlgo" minOccurs="0">
+                        <xsd:annotation>
+                            <xsd:documentation>Checks if the PQC signature algorithm is in the allowed values</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
 					<xsd:element name="AcceptableEncryptionAlgo" type="ListAlgo" minOccurs="0">
 						<xsd:annotation>
 							<xsd:documentation>Checks if the encryption algorithm is in the allowed values</xsd:documentation>

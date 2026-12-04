@@ -23,10 +23,12 @@ package eu.europa.esig.dss.pki.jaxb;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
+import eu.europa.esig.dss.jaxb.parsers.SignatureAlgorithmParser;
 import eu.europa.esig.dss.model.x509.CertificateToken;
 import eu.europa.esig.dss.pki.exception.PKIException;
 import eu.europa.esig.dss.pki.jaxb.builder.JAXBCertEntityBuilder;
 import eu.europa.esig.dss.pki.jaxb.builder.KeyPairBuilder;
+import eu.europa.esig.dss.pki.jaxb.builder.PQCKeyPairBuilder;
 import eu.europa.esig.dss.pki.jaxb.builder.X500NameBuilder;
 import eu.europa.esig.dss.pki.jaxb.builder.X509CertificateBuilder;
 import eu.europa.esig.dss.pki.jaxb.model.EntityId;
@@ -233,13 +235,18 @@ public class JAXBPKILoader {
                     .subject(subjectX500Name, BigInteger.valueOf(certificateType.getSerialNumber()), subjectKeyPair.getPublic());
 
             EncryptionAlgorithm encryptionAlgorithm = EncryptionAlgorithm.forKey(issuerKeyPair.getPrivate());
-            boolean pss = Utils.isTrue(issuerCertificateType.getKeyAlgo().isPss()); // TODO : deprecate ?
-            encryptionAlgorithm = pss && EncryptionAlgorithm.RSA == encryptionAlgorithm ? EncryptionAlgorithm.RSASSA_PSS : encryptionAlgorithm;
-            DigestAlgorithm digestAlgo = issuerCertificateType.getDigestAlgo();
-            final SignatureAlgorithm signatureAlgo = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgo);
-            if (signatureAlgo == null) {
-                throw new IllegalArgumentException(String.format("Unable to find a SignatureAlgorithm for combination of " +
-                        "[EncryptionAlgo: %s, DigestAlgo: %s, Pss: %s]", EncryptionAlgorithm.forKey(issuerKeyPair.getPrivate()), digestAlgo, pss));
+            final SignatureAlgorithm signatureAlgo;
+            if (issuerCertificateType.getPqcKeyAlgo() != null) {
+                signatureAlgo = issuerCertificateType.getPqcKeyAlgo().getAlgorithm();
+            } else {
+                boolean pss = Utils.isTrue(issuerCertificateType.getKeyAlgo().isPss()); // TODO : deprecate ?
+                encryptionAlgorithm = pss && EncryptionAlgorithm.RSA == encryptionAlgorithm ? EncryptionAlgorithm.RSASSA_PSS : encryptionAlgorithm;
+                DigestAlgorithm digestAlgo = issuerCertificateType.getDigestAlgo();
+                signatureAlgo = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgo);
+                if (signatureAlgo == null) {
+                    throw new IllegalArgumentException(String.format("Unable to find a SignatureAlgorithm for combination of " +
+                            "[EncryptionAlgo: %s, DigestAlgo: %s, Pss: %s]", EncryptionAlgorithm.forKey(issuerKeyPair.getPrivate()), digestAlgo, pss));
+                }
             }
 
             certBuilder.issuer(issuerX500Name, issuerKeyPair, signatureAlgo)
@@ -388,7 +395,11 @@ public class JAXBPKILoader {
             keyPair = keyPairs.get(new EntityId(certType.getCrossCertificate()));
         }
         if (keyPair == null) {
-            keyPair = build(certType.getKeyAlgo(), certType.getDigestAlgo());
+            if (certType.getPqcKeyAlgo() != null) {
+                keyPair = new PQCKeyPairBuilder(certType.getPqcKeyAlgo().getAlgorithm()).build();
+            } else {
+                keyPair = build(certType.getKeyAlgo(), certType.getDigestAlgo());
+            }
             if (certType.getCrossCertificate() != null) {
                 keyPairs.put(new EntityId(certType.getCrossCertificate()), keyPair);
             }
