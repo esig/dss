@@ -8,7 +8,7 @@
         <issuer serialNumber="100000">Test-National-RootCA-from-ZZ</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -24,7 +24,7 @@
         <issuer serialNumber="100000">Test-National-RootCA-from-ZZ</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -47,7 +47,7 @@
         <ocspResponder serialNumber="200000">Test-National-RootCA-from-ZZ</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -68,7 +68,7 @@
         <issuer serialNumber="100100">Test-National-RootCA-from-ZZ</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -90,7 +90,7 @@
         <ocspResponder serialNumber="200001">Test-QTSP-1-RootCA-from-ZZ</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -111,7 +111,7 @@
         <issuer serialNumber="100110">Test-QTSP-1-RootCA-from-ZZ</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -143,7 +143,7 @@
         <issuer serialNumber="100110">Test-QTSP-1-RootCA-from-ZZ</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -175,7 +175,7 @@
         <issuer serialNumber="100110">Test-QTSP-1-RootCA-from-ZZ</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -205,7 +205,7 @@
         <ocspResponder serialNumber="200001">Test-QTSP-1-RootCA-from-ZZ</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -226,7 +226,7 @@
         <issuer serialNumber="100130">Test-QTSP-1-RootCA-from-ZZ</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -254,7 +254,7 @@
         <issuer serialNumber="100110">Test-QTSP-1-RootCA-from-ZZ</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -290,7 +290,7 @@
         <ocspResponder serialNumber="200001">Test-QTSP-1-RootCA-from-ZZ</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -309,7 +309,7 @@
         <issuer serialNumber="500000">ZZ-LOTL-signer</issuer>
         <notBefore year="-3"/>
         <notAfter year="3"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -325,7 +325,7 @@
         <issuer serialNumber="500100">ZZ-TL-signer</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>

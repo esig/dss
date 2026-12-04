@@ -7,7 +7,7 @@
         <issuer serialNumber="1">root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -23,7 +23,7 @@
         <issuer serialNumber="1">root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -41,7 +41,7 @@
         <ocspResponder serialNumber="2">root-ca</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -59,7 +59,7 @@
         <ocspResponder serialNumber="2">root-ca</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="-1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -77,7 +77,7 @@
         <ocspResponder serialNumber="2">root-ca</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -96,7 +96,7 @@
         <ocspResponder serialNumber="2">root-ca</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -113,7 +113,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -128,7 +128,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="-1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -143,7 +143,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -159,7 +159,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="DSA" length="2048"/>
+        <keyAlgo encryption="DSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -189,7 +189,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -204,7 +204,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -218,7 +218,7 @@
         <issuer serialNumber="5">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -233,7 +233,7 @@
         <issuer serialNumber="6">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -248,7 +248,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -264,7 +264,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -279,7 +279,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -295,7 +295,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -310,7 +310,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -326,7 +326,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -342,7 +342,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -357,7 +357,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="11"/>
         <notAfter month="25"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -372,7 +372,7 @@
         <issuer serialNumber="4">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -417,7 +417,7 @@
         <issuer serialNumber="1">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -435,7 +435,7 @@
         <issuer serialNumber="1">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="-1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -453,7 +453,7 @@
         <issuer serialNumber="1">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -472,7 +472,7 @@
         <issuer serialNumber="7">root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>

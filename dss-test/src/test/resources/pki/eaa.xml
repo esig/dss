@@ -70,7 +70,7 @@
         <issuer serialNumber="100100">Test-CAQC</issuer>
         <notBefore year="-3"/>
         <notAfter year="3"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -118,7 +118,7 @@
         <issuer serialNumber="100200">Test-CAQC</issuer>
         <notBefore year="-3"/>
         <notAfter year="3"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -171,7 +171,7 @@
         <issuer serialNumber="100300">Test-CAQC</issuer>
         <notBefore year="-3"/>
         <notAfter year="3"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -235,7 +235,7 @@
         <issuer serialNumber="100120">Test-PKC</issuer>
         <notBefore year="-3"/>
         <notAfter year="3"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -304,7 +304,7 @@
         <issuer serialNumber="200100">Test-not-trusted</issuer>
         <notBefore year="-3"/>
         <notAfter year="3"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>

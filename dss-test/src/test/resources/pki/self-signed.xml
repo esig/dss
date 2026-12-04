@@ -7,7 +7,7 @@
         <issuer serialNumber="1">self-signed</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -20,7 +20,7 @@
         <issuer serialNumber="2">self-signed-trusted</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -34,7 +34,7 @@
         <issuer serialNumber="100">self-signed-tsa</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -50,7 +50,7 @@
         <issuer serialNumber="101">self-signed-trusted-tsa</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
