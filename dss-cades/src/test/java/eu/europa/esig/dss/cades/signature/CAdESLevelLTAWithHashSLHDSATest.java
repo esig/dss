@@ -2,7 +2,9 @@ package eu.europa.esig.dss.cades.signature;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
@@ -24,6 +26,8 @@ import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.simplereport.SimpleReport;
+import eu.europa.esig.dss.simplereport.jaxb.XmlTimestamp;
+import eu.europa.esig.dss.utils.Utils;
 
 @Tag("slow")
 class CAdESLevelLTAWithHashSLHDSATest extends AbstractCAdESTestSignature {
@@ -131,6 +135,12 @@ class CAdESLevelLTAWithHashSLHDSATest extends AbstractCAdESTestSignature {
     @Override
     protected void verifySimpleReport(SimpleReport simpleReport) {
         super.verifySimpleReport(simpleReport);
+
+        List<XmlTimestamp> signatureTimestamps = simpleReport.getSignatureTimestamps(simpleReport.getFirstSignatureId());
+        assertTrue(Utils.isCollectionNotEmpty(signatureTimestamps));
+        for (XmlTimestamp timestamp : signatureTimestamps) {
+            assertEquals(Indication.PASSED, simpleReport.getIndication(timestamp.getId()));
+        }
 
         if (Objects.equals(this.signingAlias, HASH_SLH_DSA_SHA2_128S_SHA256_GOOD_USER)
             || Objects.equals(this.signingAlias, HASH_SLH_DSA_SHA2_128F_SHA256_GOOD_USER)

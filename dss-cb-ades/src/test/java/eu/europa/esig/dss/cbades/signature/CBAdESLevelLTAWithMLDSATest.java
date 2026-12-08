@@ -1,7 +1,9 @@
 package eu.europa.esig.dss.cbades.signature;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.params.ParameterizedTest;
@@ -20,6 +22,8 @@ import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.simplereport.SimpleReport;
+import eu.europa.esig.dss.simplereport.jaxb.XmlTimestamp;
+import eu.europa.esig.dss.utils.Utils;
 
 class CBAdESLevelLTAWithMLDSATest extends AbstractCBAdESTestSignature {
 
@@ -89,6 +93,12 @@ class CBAdESLevelLTAWithMLDSATest extends AbstractCBAdESTestSignature {
         super.verifySimpleReport(simpleReport);
 
         assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+
+        List<XmlTimestamp> signatureTimestamps = simpleReport.getSignatureTimestamps(simpleReport.getFirstSignatureId());
+        assertTrue(Utils.isCollectionNotEmpty(signatureTimestamps));
+        for (XmlTimestamp timestamp : signatureTimestamps) {
+            assertEquals(Indication.PASSED, simpleReport.getIndication(timestamp.getId()));
+        }
     }
 
     @Override

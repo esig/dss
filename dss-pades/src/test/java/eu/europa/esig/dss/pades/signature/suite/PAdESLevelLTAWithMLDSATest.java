@@ -1,7 +1,9 @@
 package eu.europa.esig.dss.pades.signature.suite;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.params.ParameterizedTest;
@@ -22,6 +24,8 @@ import eu.europa.esig.dss.pades.PAdESTimestampParameters;
 import eu.europa.esig.dss.pades.signature.PAdESService;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.simplereport.SimpleReport;
+import eu.europa.esig.dss.simplereport.jaxb.XmlTimestamp;
+import eu.europa.esig.dss.utils.Utils;
 
 class PAdESLevelLTAWithMLDSATest extends AbstractPAdESTestSignature {
 
@@ -92,6 +96,12 @@ class PAdESLevelLTAWithMLDSATest extends AbstractPAdESTestSignature {
     protected void verifySimpleReport(SimpleReport simpleReport) {
         super.verifySimpleReport(simpleReport);
         assertEquals(Indication.TOTAL_PASSED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+
+        List<XmlTimestamp> signatureTimestamps = simpleReport.getSignatureTimestamps(simpleReport.getFirstSignatureId());
+        assertTrue(Utils.isCollectionNotEmpty(signatureTimestamps));
+        for (XmlTimestamp timestamp : signatureTimestamps) {
+            assertEquals(Indication.PASSED, simpleReport.getIndication(timestamp.getId()));
+        }
     }
 
     @Override

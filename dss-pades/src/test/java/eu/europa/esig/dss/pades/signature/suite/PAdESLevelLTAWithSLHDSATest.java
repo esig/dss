@@ -2,7 +2,9 @@ package eu.europa.esig.dss.pades.signature.suite;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
@@ -25,6 +27,8 @@ import eu.europa.esig.dss.pades.PAdESTimestampParameters;
 import eu.europa.esig.dss.pades.signature.PAdESService;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.simplereport.SimpleReport;
+import eu.europa.esig.dss.simplereport.jaxb.XmlTimestamp;
+import eu.europa.esig.dss.utils.Utils;
 
 class PAdESLevelLTAWithSLHDSATest extends AbstractPAdESTestSignature {
 
@@ -117,6 +121,12 @@ class PAdESLevelLTAWithSLHDSATest extends AbstractPAdESTestSignature {
     @Override
     protected void verifySimpleReport(SimpleReport simpleReport) {
         super.verifySimpleReport(simpleReport);
+
+        List<XmlTimestamp> signatureTimestamps = simpleReport.getSignatureTimestamps(simpleReport.getFirstSignatureId());
+        assertTrue(Utils.isCollectionNotEmpty(signatureTimestamps));
+        for (XmlTimestamp timestamp : signatureTimestamps) {
+            assertEquals(Indication.PASSED, simpleReport.getIndication(timestamp.getId()));
+        }
 
         if (Objects.equals(this.signingAlias, SLH_DSA_SHA2_128S_GOOD_USER)
                 || Objects.equals(this.signingAlias, SLH_DSA_SHA2_128F_GOOD_USER)

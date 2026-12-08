@@ -2,8 +2,10 @@ package eu.europa.esig.dss.jades.signature;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
+import java.util.List;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Tag;
@@ -25,6 +27,8 @@ import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.simplereport.SimpleReport;
+import eu.europa.esig.dss.simplereport.jaxb.XmlTimestamp;
+import eu.europa.esig.dss.utils.Utils;
 
 @Tag("slow")
 class JAdESLevelLTAWithSLHDSATest extends AbstractJAdESTestSignature {
@@ -101,6 +105,12 @@ class JAdESLevelLTAWithSLHDSATest extends AbstractJAdESTestSignature {
     @Override
     protected void verifySimpleReport(SimpleReport simpleReport) {
         super.verifySimpleReport(simpleReport);
+
+        List<XmlTimestamp> signatureTimestamps = simpleReport.getSignatureTimestamps(simpleReport.getFirstSignatureId());
+        assertTrue(Utils.isCollectionNotEmpty(signatureTimestamps));
+        for (XmlTimestamp timestamp : signatureTimestamps) {
+            assertEquals(Indication.PASSED, simpleReport.getIndication(timestamp.getId()));
+        }
 
         // These algorithms are not supported by the crypto suite
         assertEquals(Indication.INDETERMINATE, simpleReport.getIndication(simpleReport.getFirstSignatureId()));

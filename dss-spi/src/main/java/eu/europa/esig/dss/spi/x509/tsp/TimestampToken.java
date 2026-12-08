@@ -411,9 +411,13 @@ public class TimestampToken extends Token {
 							signerInformation.getEncryptionAlgParams());
 				} else {
 					EncryptionAlgorithm encryptionAlgorithm = EncryptionAlgorithm.forName(candidate.getPublicKey().getAlgorithm());
-					final AlgorithmIdentifier hashAlgorithm = signerInformation.getDigestAlgorithmID();
-					final DigestAlgorithm digestAlgorithm = DigestAlgorithm.forOID(hashAlgorithm.getAlgorithm().getId());
-					signatureAlgorithm = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgorithm);
+                    if (encryptionAlgorithm.isPQCAlgorithm()) {
+                        signatureAlgorithm = SignatureAlgorithm.forOID(signerInformation.getEncryptionAlgOID());
+                    } else {
+                        final AlgorithmIdentifier hashAlgorithm = signerInformation.getDigestAlgorithmID();
+                        final DigestAlgorithm digestAlgorithm = DigestAlgorithm.forOID(hashAlgorithm.getAlgorithm().getId());
+                        signatureAlgorithm = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgorithm);
+                    }
 				}
 			} else {
 				signatureValidity = SignatureValidity.INVALID;
