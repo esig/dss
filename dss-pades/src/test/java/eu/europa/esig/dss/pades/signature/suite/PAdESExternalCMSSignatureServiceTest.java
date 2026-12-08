@@ -101,7 +101,9 @@ class PAdESExternalCMSSignatureServiceTest extends PKIFactoryAccess {
         assertFalse(service.isValidCMSSignedData(messageDigest, documentToSign));
         assertFalse(service.isValidCMSSignedData(messageDigest, digestDocument));
         assertFalse(service.isValidPAdESBaselineCMSSignedData(messageDigest, documentToSign));
+        assertFalse(service.isValidPAdESBaselineCMSSignedData(messageDigest, documentToSign, parameters));
         assertFalse(service.isValidPAdESBaselineCMSSignedData(messageDigest, digestDocument));
+        assertFalse(service.isValidPAdESBaselineCMSSignedData(messageDigest, digestDocument, parameters));
 
         CAdESSignatureParameters cadesParameters = new CAdESSignatureParameters();
         cadesParameters.bLevel().setSigningDate(parameters.bLevel().getSigningDate());
@@ -151,6 +153,7 @@ class PAdESExternalCMSSignatureServiceTest extends PKIFactoryAccess {
         assertTrue(service.isValidCMSSignedData(messageDigest, cmsSignature));
 
         assertTrue(service.isValidPAdESBaselineCMSSignedData(messageDigest, cmsSignature));
+        assertTrue(service.isValidPAdESBaselineCMSSignedData(messageDigest, cmsSignature, parameters));
 
         cadesParameters = new CAdESSignatureParameters();
         cadesParameters.bLevel().setSigningDate(parameters.bLevel().getSigningDate());
