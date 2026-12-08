@@ -41,12 +41,21 @@ class CryptographicSuiteJsonUtilsTest {
     }
 
     @Test
-    void validv211Test() {
+    void validv221Test() {
+        JsonObjectWrapper jsonObject = new JSONParser().parse(
+                CryptographicSuiteJsonUtilsTest.class.getResourceAsStream("/19312MachineReadable-v2.2.1.json"));
+
+        List<String> errors = CryptographicSuiteJsonUtils.getInstance().validateAgainstSchema(jsonObject);
+        assertTrue(errors.isEmpty(), errors.toString());
+    }
+
+    @Test
+    void oldv211Test() {
         JsonObjectWrapper jsonObject = new JSONParser().parse(
                 CryptographicSuiteJsonUtilsTest.class.getResourceAsStream("/19312MachineReadable-v2.1.1.json"));
 
         List<String> errors = CryptographicSuiteJsonUtils.getInstance().validateAgainstSchema(jsonObject);
-        assertTrue(errors.isEmpty(), errors.toString());
+        assertFalse(errors.isEmpty(), errors.toString());
     }
 
     @Test

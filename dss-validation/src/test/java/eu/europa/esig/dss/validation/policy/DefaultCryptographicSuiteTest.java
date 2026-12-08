@@ -86,7 +86,7 @@ class DefaultCryptographicSuiteTest {
             args.add(Arguments.of(cryptographicSuiteCatalogue.getCryptographicSuite()));
         }
 
-        assertEquals(3, args.size()); // ensure number (default policy + xml and json crypto suites)
+        assertEquals(4, args.size()); // ensure number (default policy + xml and 2 json (211 and 221) crypto suites)
 
         return args.stream();
     }

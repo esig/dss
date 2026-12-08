@@ -406,6 +406,19 @@ NOTE: This behavior can be useful to provide a "lax" deprecation mechanism for s
 
 The default behavior can be configured with a custom validation level. Please see `ValidationPolicyLoader` with a cryptographic suite configuration provided in the <<ValidationPolicyLoader>> chapter.
 
+===== Version control
+
+The cryptographic suite schema definition is a subject to change, therefore it is always important to ensure the cryptographic suite used within the underlying implementation is up to date. Nevertheless, in DSS we try to add support for outdated definitions of cryptographic policies when feasible.
+
+As such, since version `6.6` DSS migrates to the ETSI TS 119 322 v1.3.1 (cf. <<R21>>) defining a new JSON schema that contains breaking changes for the previous cryptographic suite documents, e.g. conformant to ETSI TS 119 322 v1.2.1.
+
+To support one or another definition, the following implementations of the `CryptographicSuiteFactory` may be used:
+
+* `CryptographicSuiteJsonFactory` - for processing of JSON cryptographic suite conformant to the latest version of ETSI TS 119 322 (cf. <<R21>>);
+* `CryptographicSuiteJson121Factory` - for processing of JSON cryptographic suite conformant to the ETSI TS 119 322 v1.2.1.
+
+By default, the use of both policy versions is supported by the `dss-policy-crypto-json` module (i.e. when using the `eu.europa.esig.dss.validation.policy.ValidationPolicyLoader`.
+
 [[ValidationPolicyLoader]]
 ==== Validation Policy Loader
 

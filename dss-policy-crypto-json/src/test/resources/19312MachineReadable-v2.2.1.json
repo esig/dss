@@ -1,0 +1,1624 @@
+{
+   "SecuritySuitabilityPolicy": {
+      "PolicyName": {
+         "Name": "ETSI ESI Cryptographic Suites",
+         "ObjectIdentifier": "2.2.1"
+      },
+      "Publisher": {
+         "Name": "European Telecommunications Standards Institute",
+         "Address": "06921 Sophia Antipolis CEDEX"
+      },
+      "PolicyIssueDate": "2026-11-01T00:00:00.000+01:00",
+      "Usage": "Signature-related assessment of suitability of cryptographic mechanisms and suites",
+      "Algorithm": [
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SHA224",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.4",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#sha224"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SHA256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.1",
+               "URI": ["http://www.w3.org/2001/04/xmlenc#sha256"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SHA384",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.2",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#sha384"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SHA512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.3",
+               "URI": ["http://www.w3.org/2001/04/xmlenc#sha512"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SHA-512/256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.6"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 1, Table 11; no XML Security URI listed in Table 15"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SHA3-256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.8",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha3-256"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SHA3-384",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.9",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha3-384"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SHA3-512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.10",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha3-512"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha224WithRSAEncryption",
+               "ObjectIdentifier": "1.2.840.113549.1.1.14",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#rsa-sha224"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha256WithRSAEncryption",
+               "ObjectIdentifier": "1.2.840.113549.1.1.11",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {
+                     "End": "2035-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha384WithRSAEncryption",
+               "ObjectIdentifier": "1.2.840.113549.1.1.12",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#rsa-sha384"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {
+                     "End": "2035-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha512WithRSAEncryption",
+               "ObjectIdentifier": "1.2.840.113549.1.1.13",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {
+                     "End": "2035-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "rsa-pss with mgf1SHA2 (SHA-256)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha256-rsa-MGF1"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "rsa-pss with mgf1SHA2 (SHA-384)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha384-rsa-MGF1"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "rsa-pss with mgf1SHA2 (SHA-512)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha512-rsa-MGF1"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "rsa-pss with mgf1SHA3 (SHA3-256)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha3-256-rsa-MGF1"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "rsa-pss with mgf1SHA3 (SHA3-384)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha3-384-rsa-MGF1"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "rsa-pss with mgf1SHA3 (SHA3-512)",
+               "ObjectIdentifier": "1.2.840.113549.1.1.10",
+               "URI": ["http://www.w3.org/2007/05/xmldsig-more#sha3-512-rsa-MGF1"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "moduluslength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "moduluslength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16",
+                  "Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "DSA",
+               "ObjectIdentifier": "1.2.840.10040.4.1"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 200,
+                        "name": "qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 250,
+                        "name": "qlength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 7, Table 13 (id-dsa)",
+                  "Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha2-with-dsa (SHA-256)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.2",
+               "URI": ["http://www.w3.org/2009/xmldsig11#dsa-sha256"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 200,
+                        "name": "qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 250,
+                        "name": "qlength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14, Table 16",
+                  "Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha2-with-dsa (SHA-384)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.3"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 200,
+                        "name": "qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 250,
+                        "name": "qlength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14",
+                  "Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha2-with-dsa (SHA-512)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.4"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 200,
+                        "name": "qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 250,
+                        "name": "qlength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14",
+                  "Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha3-with-dsa (SHA3-256)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.6"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 200,
+                        "name": "qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 250,
+                        "name": "qlength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14",
+                  "Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha3-with-dsa (SHA3-384)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.7"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 200,
+                        "name": "qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 250,
+                        "name": "qlength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14",
+                  "Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "sha3-with-dsa (SHA3-512)",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.8"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2029-01-01"
+                  },
+                  "Recommendation": "L",
+                  "Parameter": [
+                     {
+                        "Min": 1900,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 200,
+                        "name": "qlength"
+                     }
+                  ]
+               },
+               {
+                  "Validity": {},
+                  "Recommendation": "R",
+                  "Parameter": [
+                     {
+                        "Min": 3000,
+                        "name": "plength"
+                     },
+                     {
+                        "Min": 250,
+                        "name": "qlength"
+                     }
+                  ]
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14",
+                  "Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ECDSA with SHA-256",
+               "ObjectIdentifier": "1.2.840.10045.4.3.2",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13, Table 14, Table 16"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ECDSA with SHA-384",
+               "ObjectIdentifier": "1.2.840.10045.4.3.3",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13, Table 14, Table 16"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ECDSA with SHA-512",
+               "ObjectIdentifier": "1.2.840.10045.4.3.4",
+               "URI": ["http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13, Table 14, Table 16"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ECDSA with SHA3-256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.10",
+               "URI": ["http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-256"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 14, Table 16"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ECDSA with SHA3-384",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.11",
+               "URI": ["http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-384"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 14, Table 16"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ECDSA with SHA3-512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.12",
+               "URI": ["http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-512"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 14, Table 16"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "EC-SDSA-opt",
+               "ObjectIdentifier": "1.0.14888.3.0.13"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "End": "2027-01-01"
+                  },
+                  "Recommendation": "L"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 14 NOTE 1, Table D.2; OID id-dswa-dl-EC-SDSA-opt from ISO/IEC 14888-3; no XML Security URI (Table 16 NOTE 2)"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "FRP256v1",
+               "ObjectIdentifier": "1.2.250.1.223.101.256.1"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3, Table 12"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "brainpoolP256r1",
+               "ObjectIdentifier": "1.3.36.3.3.2.8.1.1.7"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3, Table 12"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "brainpoolP384r1",
+               "ObjectIdentifier": "1.3.36.3.3.2.8.1.1.11"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3, Table 12"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "brainpoolP512r1",
+               "ObjectIdentifier": "1.3.36.3.3.2.8.1.1.13"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3, Table 12"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "secp256r1",
+               "ObjectIdentifier": "1.2.840.10045.3.1.7"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3, Table 12"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "secp384r1",
+               "ObjectIdentifier": "1.3.132.0.34"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3, Table 12"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "secp521r1",
+               "ObjectIdentifier": "1.3.132.0.35"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3, Table 12"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "id-Ed25519",
+               "ObjectIdentifier": "1.3.101.112",
+               "URI": ["http://www.w3.org/2021/04/xmldsig-more#eddsa-ed25519"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 13, Table 14, Table 16"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "id-Ed448",
+               "ObjectIdentifier": "1.3.101.113",
+               "URI": ["http://www.w3.org/2021/04/xmldsig-more#eddsa-ed448"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 13, Table 14, Table 16"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ML-DSA-44",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.17",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-44"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a",
+                  "ML-DSA-44 restricted, see clause 6.2.2.5 and Table 3.1",
+                  "Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ML-DSA-65",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.18",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-65"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a",
+                  "Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ML-DSA-87",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.19",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-dsa-87"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.1, Table 4, Table 13, Table 14, Table 15a",
+                  "Should be used as component of a hybrid signature as specified in clause 6.4 and should not be used stand-alone for the creation of signatures (clause 6.2.2.5, Table 4 NOTE 5)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHA2-192s",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.22",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-192s"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHA2-192f",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.23",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-192f"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHA2-256s",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.24",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-256s"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {
+                     "Start": "2026-02-01"
+                  },
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHA2-256f",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.25",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-sha2-256f"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHAKE-192s",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.28",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-192s"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHAKE-192f",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.29",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-192f"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHAKE-256s",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.30",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-256s"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "SLH-DSA-SHAKE-256f",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.31",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:slh-dsa-shake-256f"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 3.2, Table 4, Table 13, Table 14, Table 15a",
+                  "May be used stand-alone or as component of a hybrid signature as specified in clause 6.4 (clause 6.2.2.6)",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-sha2-192s-with-sha512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.37"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-sha2-192f-with-sha512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.38"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-sha2-256s-with-sha512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.39"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-sha2-256f-with-sha512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.40"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-shake-192s-with-shake256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.43"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-shake-192f-with-shake256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.44"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-shake-256s-with-shake256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.45"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "hash-slh-dsa-shake-256f-with-shake256",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.3.46"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 4, Table 13",
+                  "Restricted, see clause 6.2.2.6"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "id-alg-hss-lms-hashsig",
+               "ObjectIdentifier": "1.2.840.113549.1.9.16.3.17"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 13",
+                  "Conditional, see clause 6.2.2.7"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "id-alg-xmss-hashsig",
+               "ObjectIdentifier": "1.3.6.1.5.5.7.6.34"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 13",
+                  "Conditional, see clause 6.2.2.7"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "id-alg-xmssmt-hashsig",
+               "ObjectIdentifier": "1.3.6.1.5.5.7.6.35"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 13",
+                  "Conditional, see clause 6.2.2.7"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ML-KEM-512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.4.1",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-kem-512"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3.5, Table 13, Table 15a",
+                  "ML-KEM-512 restricted, see Table 3.5",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ML-KEM-768",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.4.2",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-kem-768"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3.5, Table 13, Table 15a",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
+               "Name": "ML-KEM-1024",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.4.3",
+               "URI": ["urn:ietf:params:xml:ns:cpxmlsec:algorithms:ml-kem-1024"]
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "ETSI TS 119 312 V2.2.1, Table 3.5, Table 13, Table 15a",
+                  "URI provisional and informative, see clause 10.3.2, Table 15a and Table 15a NOTE 1"
+               ]
+            }
+         }
+      ],
+      "version": "3",
+      "lang": "en-GB",
+      "id": "ETSI322JSON"
+   }
+}

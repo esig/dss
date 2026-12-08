@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <dssc:SecuritySuitabilityPolicy xmlns:dssc="urn:ietf:params:xml:ns:dssc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:etsi19322="http://uri.etsi.org/19322/v1.1.1#" id="idvalue0" lang="en" version="1">
   <dssc:PolicyName>
     <dssc:Name>ETSI ESI Cryptographic Suites</dssc:Name>
@@ -29,6 +29,9 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>Discontinued since ETSI TS 102 176-1 (Historical) V2.1.1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -45,69 +48,81 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.1 (Discontinued cryptographic hash functions)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>SHA224</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.2.4</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#sha224</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#sha224</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity>
         <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>L</etsi19322:Recommendation>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>SHA256</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.2.1</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmlenc#sha256</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmlenc#sha256</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- recommended -->
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>SHA384</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.2</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#sha384</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#sha384</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- recommended -->
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>SHA512</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.2.3</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmlenc#sha512</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmlenc#sha512</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- recommended -->
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
     <dssc:Information>
-      <dssc:Text/>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15</dssc:Text>
     </dssc:Information>
   </dssc:Algorithm>
 
@@ -115,45 +130,54 @@
     <dssc:AlgorithmIdentifier>
       <dssc:Name>SHA3-256</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.2.8</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-256</dssc:URI>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-256</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- recommended -->
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>SHA3-384</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.2.9</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-384</dssc:URI>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-384</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- recommended -->
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>SHA3-512</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.2.10</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-512</dssc:URI>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#sha3-512</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- recommended -->
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 1, Table 11, Table 15</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -170,6 +194,9 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.1 (Discontinued cryptographic hash functions)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -186,9 +213,10 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.1 (Discontinued cryptographic hash functions)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
-
-
 
   <!-- Signature algorithms -->
   <!-- RSA -->
@@ -257,6 +285,9 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>Discontinued since ETSI TS 102 176-1 (Historical) V2.1.1</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -324,14 +355,17 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.1 (SHA-1; discontinued cryptographic hash functions)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>sha224WithRSAEncryption</dssc:Name>
- <!-- PKCS#1v1.5 padding -->
+      <!-- PKCS#1v1.5 padding -->
       <dssc:ObjectIdentifier>1.2.840.113549.1.1.14</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#rsa-sha224</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#rsa-sha224</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -368,7 +402,7 @@
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
     <!-- legacy -->
-	<dssc:Evaluation>
+    <dssc:Evaluation>
       <dssc:Parameter name="moduluslength">
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
@@ -376,11 +410,11 @@
         <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>L</etsi19322:Recommendation>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
-	<!-- legacy -->
-	<dssc:Evaluation>
+    <!-- legacy -->
+    <dssc:Evaluation>
       <dssc:Parameter name="moduluslength">
         <dssc:Min>3000</dssc:Min>
       </dssc:Parameter>
@@ -388,17 +422,21 @@
         <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>L</etsi19322:Recommendation>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>sha256WithRSAEncryption</dssc:Name>
- <!-- PKCS#1v1.5 padding -->
+      <!-- PKCS#1v1.5 padding -->
       <dssc:ObjectIdentifier>1.2.840.113549.1.1.11</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#rsa-sha256</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#rsa-sha256</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -435,7 +473,7 @@
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
     <!-- legacy -->
-	<dssc:Evaluation>
+    <dssc:Evaluation>
       <dssc:Parameter name="moduluslength">
         <dssc:Min>1900</dssc:Min>
       </dssc:Parameter>
@@ -443,11 +481,11 @@
         <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>L</etsi19322:Recommendation>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
-	<!-- recommended -->
-	<dssc:Evaluation>
+    <!-- recommended -->
+    <dssc:Evaluation>
       <dssc:Parameter name="moduluslength">
         <dssc:Min>3000</dssc:Min>
       </dssc:Parameter>
@@ -455,17 +493,21 @@
         <dssc:End>2035-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>L</etsi19322:Recommendation>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>sha384WithRSAEncryption</dssc:Name>
- <!-- PKCS#1v1.5 padding -->
+      <!-- PKCS#1v1.5 padding -->
       <dssc:ObjectIdentifier>1.2.840.113549.1.1.12</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#rsa-sha384</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#rsa-sha384</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -525,14 +567,18 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>sha512WithRSAEncryption</dssc:Name>
- <!-- PKCS#1v1.5 padding -->
+      <!-- PKCS#1v1.5 padding -->
       <dssc:ObjectIdentifier>1.2.840.113549.1.1.13</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#rsa-sha512</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#rsa-sha512</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -592,14 +638,18 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>id-rsassa-pkcs1-v1-5-with-sha3-256</dssc:Name>
- <!-- PKCS#1v1.5 padding -->
+      <!-- PKCS#1v1.5 padding -->
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.14</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -659,14 +709,18 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>id-rsassa-pkcs1-v1-5-with-sha3-384</dssc:Name>
- <!-- PKCS#1v1.5 padding -->
+      <!-- PKCS#1v1.5 padding -->
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.15</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -726,14 +780,18 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>id-rsassa-pkcs1-v1-5-with-sha3-512</dssc:Name>
- <!-- PKCS#1v1.5 padding -->
+      <!-- PKCS#1v1.5 padding -->
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.16</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -793,6 +851,10 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -860,15 +922,18 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.1 (RIPEMD-160; discontinued cryptographic hash functions)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <!--  Signature suites RSA-PSS (id-RSASSA-PSS, hash function as AlgorithmIdentifier parameter)  -->
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>rsassa-pss</dssc:Name>
- <!-- PSS padding -->
+      <!-- PSS padding -->
       <dssc:ObjectIdentifier>1.2.840.113549.1.1.10</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#rsa-pss</dssc:URI>
+      <dssc:URI>http://www.w3.org/2007/05/xmldsig-more#rsa-pss</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -926,6 +991,9 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.3 (Discontinued signature suite special case: RSASSA-PSS with mgf1SHA-1Identifier, 1 536-bit key)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -990,6 +1058,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -1054,6 +1126,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -1118,6 +1194,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -1182,6 +1262,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -1246,6 +1330,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -1310,6 +1398,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 6, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with moduluslength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 6, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <!-- DSA -->
@@ -1317,7 +1409,7 @@
     <dssc:AlgorithmIdentifier>
       <dssc:Name>DSA</dssc:Name>
       <dssc:ObjectIdentifier>1.2.840.10040.4.1</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -1346,10 +1438,10 @@
         <dssc:End>2029-01-01+00:00</dssc:End>
       </dssc:Validity>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>L</etsi19322:Recommendation>
+        <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
-	<!-- recommended -->
+    <!-- recommended -->
     <dssc:Evaluation>
       <dssc:Parameter name="plength">
         <dssc:Min>3000</dssc:Min>
@@ -1359,9 +1451,13 @@
       </dssc:Parameter>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-      	<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 7, Table 13 (id-dsa)</dssc:Text>
+      <dssc:Text>Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
@@ -1412,6 +1508,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14, Table 16</dssc:Text>
+      <dssc:Text>Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
@@ -1461,6 +1561,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14</dssc:Text>
+      <dssc:Text>Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
@@ -1510,6 +1614,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14</dssc:Text>
+      <dssc:Text>Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
@@ -1559,6 +1667,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14</dssc:Text>
+      <dssc:Text>Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
@@ -1608,6 +1720,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14</dssc:Text>
+      <dssc:Text>Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
@@ -1657,6 +1773,10 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 7, Table 14</dssc:Text>
+      <dssc:Text>Keys with plength of at least 1 900 bits and less than 3 000 bits: end of issuance 2026-12-31, end of use 2028-12-31 (Table 7, clause 8.4)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <!-- ECDSA -->
@@ -1664,7 +1784,7 @@
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ECDSA with SHA-224</dssc:Name>
       <dssc:ObjectIdentifier>1.2.840.10045.4.3.1</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha224</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha224</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -1725,12 +1845,16 @@
         <etsi19322:Recommendation>L</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.1 (SHA-224; discontinued cryptographic hash functions)</dssc:Text>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.2 (Discontinued ECDSA key-size combinations: 163 bits and 224 bits)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ECDSA with SHA-256</dssc:Name>
       <dssc:ObjectIdentifier>1.2.840.10045.4.3.2</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -1784,17 +1908,20 @@
       <dssc:Parameter name="qlength">
         <dssc:Min>256</dssc:Min>
       </dssc:Parameter>
-      <dssc:Validity />
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13, Table 14, Table 16</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ECDSA with SHA-384</dssc:Name>
       <dssc:ObjectIdentifier>1.2.840.10045.4.3.3</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -1848,17 +1975,20 @@
       <dssc:Parameter name="qlength">
         <dssc:Min>256</dssc:Min>
       </dssc:Parameter>
-      <dssc:Validity />
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13, Table 14, Table 16</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ECDSA with SHA-512</dssc:Name>
       <dssc:ObjectIdentifier>1.2.840.10045.4.3.4</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512</dssc:URI>
+      <dssc:URI>http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -1912,17 +2042,20 @@
       <dssc:Parameter name="qlength">
         <dssc:Min>256</dssc:Min>
       </dssc:Parameter>
-      <dssc:Validity />
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 13, Table 14, Table 16</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ECDSA with SHA3-256</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.10</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-256</dssc:URI>
+      <dssc:URI>http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-256</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -1976,17 +2109,20 @@
       <dssc:Parameter name="qlength">
         <dssc:Min>256</dssc:Min>
       </dssc:Parameter>
-      <dssc:Validity />
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 14, Table 16</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ECDSA with SHA3-384</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.11</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-384</dssc:URI>
+      <dssc:URI>http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-384</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -2040,17 +2176,20 @@
       <dssc:Parameter name="qlength">
         <dssc:Min>256</dssc:Min>
       </dssc:Parameter>
-      <dssc:Validity />
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 14, Table 16</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>ECDSA with SHA3-512</dssc:Name>
       <dssc:ObjectIdentifier>2.16.840.1.101.3.4.3.12</dssc:ObjectIdentifier>
-	  <dssc:URI>http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-512</dssc:URI>
+      <dssc:URI>http://www.w3.org/2021/04/xmldsig-more#ecdsa-sha3-512</dssc:URI>
     </dssc:AlgorithmIdentifier>
     <!-- historical -->
     <dssc:Evaluation>
@@ -2104,11 +2243,14 @@
       <dssc:Parameter name="qlength">
         <dssc:Min>256</dssc:Min>
       </dssc:Parameter>
-      <dssc:Validity />
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 4, Table 14, Table 16</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -2168,11 +2310,14 @@
       <dssc:Parameter name="qlength">
         <dssc:Min>256</dssc:Min>
       </dssc:Parameter>
-      <dssc:Validity />
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.2 (Discontinued ECDSA key-size combinations: 163 bits and 224 bits)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -2232,11 +2377,14 @@
       <dssc:Parameter name="qlength">
         <dssc:Min>256</dssc:Min>
       </dssc:Parameter>
-      <dssc:Validity />
+      <dssc:Validity/>
       <etsi19322:MoreDetails>
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.1.1, Annex D, Table D.2 (Discontinued ECDSA key-size combinations: 163 bits and 224 bits)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <!-- EdDSA (RFC 8032) -->
@@ -2255,6 +2403,9 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 13, Table 14, Table 16</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <dssc:Algorithm>
@@ -2272,6 +2423,9 @@
         <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 13, Table 14, Table 16</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <!-- Post-Quantum Cryptography - ML-DSA -->
@@ -2657,92 +2811,113 @@
     <dssc:AlgorithmIdentifier>
       <dssc:Name>FRP256v1</dssc:Name>
       <dssc:ObjectIdentifier>1.2.250.1.223.101.256.1</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-		<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 3, Table 12</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>brainpoolP256r1</dssc:Name>
       <dssc:ObjectIdentifier>1.3.36.3.3.2.8.1.1.7</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-		<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 3, Table 12</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>brainpoolP384r1</dssc:Name>
       <dssc:ObjectIdentifier>1.3.36.3.3.2.8.1.1.11</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-		<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 3, Table 12</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>brainpoolP512r1</dssc:Name>
       <dssc:ObjectIdentifier>1.3.36.3.3.2.8.1.1.13</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-		<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 3, Table 12</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>secp256r1</dssc:Name>
       <dssc:ObjectIdentifier>1.2.840.10045.3.1.7</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-		<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 3, Table 12</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>secp384r1</dssc:Name>
       <dssc:ObjectIdentifier>1.3.132.0.34</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-		<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 3, Table 12</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
   <dssc:Algorithm>
     <dssc:AlgorithmIdentifier>
       <dssc:Name>secp512r1</dssc:Name>
       <dssc:ObjectIdentifier>1.3.132.0.35</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-		<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 3, Table 12</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 
   <!-- EC-SDSA-opt -->
@@ -2750,13 +2925,16 @@
     <dssc:AlgorithmIdentifier>
       <dssc:Name>EC-SDSA-opt</dssc:Name>
       <dssc:ObjectIdentifier>1.0.14888.3.0.13</dssc:ObjectIdentifier>
-	  <!-- URI not defined -->
+      <!-- URI not defined -->
     </dssc:AlgorithmIdentifier>
     <dssc:Evaluation>
       <dssc:Validity/>
       <etsi19322:MoreDetails>
-		<etsi19322:Recommendation>R</etsi19322:Recommendation>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
       </etsi19322:MoreDetails>
     </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>ETSI TS 119 312 V2.2.1, Table 2, Table 4, Table 14 NOTE 1, Table D.2; OID id-dswa-dl-EC-SDSA-opt from ISO/IEC 14888-3; no XML Security URI (Table 16 NOTE 2)</dssc:Text>
+    </dssc:Information>
   </dssc:Algorithm>
 </dssc:SecuritySuitabilityPolicy>

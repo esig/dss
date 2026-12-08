@@ -23,12 +23,15 @@ package eu.europa.esig.dss.policy.crypto.json;
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.model.policy.crypto.CryptographicSuiteCatalogue;
 import eu.europa.esig.dss.model.policy.crypto.CryptographicSuiteFactory;
+import eu.europa.esig.dss.policy.crypto.json.v121.CryptographicSuiteJson121Factory;
 import org.junit.jupiter.api.Test;
 
 import java.util.Iterator;
 import java.util.ServiceLoader;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CryptographicSuiteJsonFactoryTest {
 
@@ -64,6 +67,29 @@ class CryptographicSuiteJsonFactoryTest {
             }
         }
         assertNotNull(cryptographicSuiteCatalogue);
+
+        assertTrue(new CryptographicSuiteJson121Factory().isSupported(cryptoSuite));
+        assertFalse(new CryptographicSuiteJsonFactory().isSupported(cryptoSuite));
+    }
+
+    @Test
+    void v221serviceLoaderTest() {
+        FileDocument cryptoSuite = new FileDocument("src/test/resources/19312MachineReadable-v2.2.1.json");
+
+        ServiceLoader<CryptographicSuiteFactory> loader = ServiceLoader.load(CryptographicSuiteFactory.class);
+        Iterator<CryptographicSuiteFactory> factoryOptions = loader.iterator();
+
+        CryptographicSuiteCatalogue cryptographicSuiteCatalogue = null;
+        while (factoryOptions.hasNext()) {
+            CryptographicSuiteFactory factory = factoryOptions.next();
+            if (factory.isSupported(cryptoSuite)) {
+                cryptographicSuiteCatalogue = factory.loadCryptographicSuite(cryptoSuite);
+            }
+        }
+        assertNotNull(cryptographicSuiteCatalogue);
+
+        assertFalse(new CryptographicSuiteJson121Factory().isSupported(cryptoSuite));
+        assertTrue(new CryptographicSuiteJsonFactory().isSupported(cryptoSuite));
     }
 
     @Test
