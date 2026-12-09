@@ -194,12 +194,37 @@ public class CryptographicSuite19322 implements CryptographicSuite {
         List<String> uris = algorithm.getAlgorithmIdentifierURIs();
         if (uris != null && !uris.isEmpty()) {
             for (String uri : uris) {
-                try {
-                    return DigestAlgorithm.forXML(uri);
-                } catch (IllegalArgumentException e) {
-                    // continue silently
+                /*
+                 * 4.2.8 Algorithm-identifier
+                 *
+                 * NOTE: The sub-element URI of this element as defined in IETF RFC 5698 [1],
+                 * clause 3.8 can be used to include COSE and JOSE algorithm identifiers.
+                 */
+                DigestAlgorithm digestAlgorithm = digestAlgoForURI(uri);
+                if (digestAlgorithm != null) {
+                    return digestAlgorithm;
                 }
             }
+        }
+        return null;
+    }
+
+    private DigestAlgorithm digestAlgoForURI(String uri) {
+        try {
+            return DigestAlgorithm.forXML(uri);
+        } catch (IllegalArgumentException e) {
+            // continue silently
+        }
+        try {
+            return DigestAlgorithm.forJAdES(uri);
+        } catch (IllegalArgumentException e) {
+            // continue silently
+        }
+        try {
+            long longValue = Long.parseLong(uri);
+            return DigestAlgorithm.forCOSE(longValue);
+        } catch (IllegalArgumentException e) {
+            // continue silently
         }
         return null;
     }
@@ -306,15 +331,31 @@ public class CryptographicSuite19322 implements CryptographicSuite {
         List<String> uris = algorithm.getAlgorithmIdentifierURIs();
         if (uris != null && !uris.isEmpty()) {
             for (String uri : uris) {
-                try {
-                    SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.forXML(uri);
-                    if (signatureAlgorithm != null) {
-                        return signatureAlgorithm;
-                    }
-                } catch (IllegalArgumentException e) {
-                    // continue silently
+                SignatureAlgorithm signatureAlgorithm = signatureAlgoForURI(uri);
+                if (signatureAlgorithm != null) {
+                    return signatureAlgorithm;
                 }
             }
+        }
+        return null;
+    }
+
+    private SignatureAlgorithm signatureAlgoForURI(String uri) {
+        try {
+            return SignatureAlgorithm.forXML(uri);
+        } catch (IllegalArgumentException e) {
+            // continue silently
+        }
+        try {
+            return SignatureAlgorithm.forJWA(uri);
+        } catch (IllegalArgumentException e) {
+            // continue silently
+        }
+        try {
+            long longValue = Long.parseLong(uri);
+            return SignatureAlgorithm.forCOSE(longValue);
+        } catch (IllegalArgumentException e) {
+            // continue silently
         }
         return null;
     }

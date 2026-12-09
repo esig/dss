@@ -253,6 +253,90 @@ class CryptographicSuite19322Test {
     }
 
     @Test
+    void getAcceptableDigestAlgorithmsWithJAdESIdTest() {
+        List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
+
+        CryptographicSuiteAlgorithm sha224Definition = createDigestAlgorithmDefinition(DigestAlgorithm.SHA224,
+                Collections.singletonList(new EvaluationDTO("2000-01-01", "2029-01-01", null, null)));
+        sha224Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        sha224Definition.setAlgorithmIdentifierURIs(Collections.singletonList(DigestAlgorithm.SHA224.getJAdESId()));
+        algorithmList.add(sha224Definition);
+
+        CryptographicSuiteAlgorithm sha256Definition = createDigestAlgorithmDefinition(DigestAlgorithm.SHA256,
+                Collections.singletonList(new EvaluationDTO("2000-01-01", null, null, null)));
+        sha256Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        sha256Definition.setAlgorithmIdentifierURIs(Collections.singletonList(DigestAlgorithm.SHA256.getJAdESId()));
+        algorithmList.add(sha256Definition);
+
+        CryptographicSuite19322 cryptographicSuite = new CryptographicSuite19322(new CryptographicSuiteMetadata(), algorithmList);
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeZone(TimeZone.getTimeZone("UTC"));
+        calendar.clear();
+        calendar.set(2029, Calendar.JANUARY, 1);
+
+        Map<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> expected = new EnumMap<>(DigestAlgorithm.class);
+        expected.put(DigestAlgorithm.SHA224, createEvaluations(Collections.singletonList(
+                new EvaluationDTO("2000-01-01", "2029-01-01", null, null))));
+        expected.put(DigestAlgorithm.SHA256, createEvaluations(Collections.singletonList(
+                new EvaluationDTO("2000-01-01", null, null, null))));
+
+        assertEquals(expected, cryptographicSuite.getAcceptableDigestAlgorithms());
+    }
+
+    @Test
+    void getAcceptableDigestAlgorithmsWithCOSEIdTest() {
+        List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
+
+        CryptographicSuiteAlgorithm sha224Definition = createDigestAlgorithmDefinition(DigestAlgorithm.SHA256,
+                Collections.singletonList(new EvaluationDTO("2000-01-01", "2035-01-01", null, null)));
+        sha224Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        sha224Definition.setAlgorithmIdentifierURIs(Collections.singletonList(Long.toString(DigestAlgorithm.SHA256.getCoseId())));
+        algorithmList.add(sha224Definition);
+
+        CryptographicSuiteAlgorithm sha256Definition = createDigestAlgorithmDefinition(DigestAlgorithm.SHA512,
+                Collections.singletonList(new EvaluationDTO("2000-01-01", null, null, null)));
+        sha256Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        sha256Definition.setAlgorithmIdentifierURIs(Collections.singletonList(Long.toString(DigestAlgorithm.SHA512.getCoseId())));
+        algorithmList.add(sha256Definition);
+
+        CryptographicSuite19322 cryptographicSuite = new CryptographicSuite19322(new CryptographicSuiteMetadata(), algorithmList);
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeZone(TimeZone.getTimeZone("UTC"));
+        calendar.clear();
+        calendar.set(2029, Calendar.JANUARY, 1);
+
+        Map<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> expected = new EnumMap<>(DigestAlgorithm.class);
+        expected.put(DigestAlgorithm.SHA256, createEvaluations(Collections.singletonList(
+                new EvaluationDTO("2000-01-01", "2035-01-01", null, null))));
+        expected.put(DigestAlgorithm.SHA512, createEvaluations(Collections.singletonList(
+                new EvaluationDTO("2000-01-01", null, null, null))));
+
+        assertEquals(expected, cryptographicSuite.getAcceptableDigestAlgorithms());
+    }
+
+    @Test
+    void getAcceptableDigestAlgorithmsWithNullUriTest() {
+        List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
+
+        CryptographicSuiteAlgorithm sha224Definition = createDigestAlgorithmDefinition(DigestAlgorithm.SHA256,
+                Collections.singletonList(new EvaluationDTO("2000-01-01", "2035-01-01", null, null)));
+        sha224Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        sha224Definition.setAlgorithmIdentifierURIs(Collections.emptyList());
+        algorithmList.add(sha224Definition);
+
+        CryptographicSuiteAlgorithm sha256Definition = createDigestAlgorithmDefinition(DigestAlgorithm.SHA512,
+                Collections.singletonList(new EvaluationDTO("2000-01-01", null, null, null)));
+        sha256Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        sha256Definition.setAlgorithmIdentifierURIs(Collections.emptyList());
+        algorithmList.add(sha256Definition);
+
+        CryptographicSuite19322 cryptographicSuite = new CryptographicSuite19322(new CryptographicSuiteMetadata(), algorithmList);
+        assertEquals(Collections.emptyMap(), cryptographicSuite.getAcceptableDigestAlgorithms());
+    }
+
+    @Test
     void getAcceptableSignatureAlgorithmsEmptyList() {
         List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
 
@@ -620,6 +704,66 @@ class CryptographicSuite19322Test {
         )));
 
         assertEquals(expected, cryptographicSuite.getAcceptableSignatureAlgorithms());
+    }
+
+    @Test
+    void getAcceptableSignatureAlgorithmsWithJAdESIdTest() {
+        List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
+
+        CryptographicSuiteAlgorithm rsaSha256Definition = createSignatureAlgorithmDefinition(SignatureAlgorithm.RSA_SHA256, Collections.singletonList(
+                new EvaluationDTO("2000-01-01", null, Collections.emptyList(), null)
+        ));
+        rsaSha256Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        rsaSha256Definition.setAlgorithmIdentifierURIs(Collections.singletonList(SignatureAlgorithm.RSA_SHA256.getJWAId()));
+        algorithmList.add(rsaSha256Definition);
+
+        CryptographicSuite19322 cryptographicSuite = new CryptographicSuite19322(new CryptographicSuiteMetadata(), algorithmList);
+
+        Map<SignatureAlgorithm, Set<CryptographicSuiteEvaluation>> expected = new EnumMap<>(SignatureAlgorithm.class);
+
+        expected.put(SignatureAlgorithm.RSA_SHA256, createEvaluations(Collections.singletonList(
+                new EvaluationDTO("2000-01-01", null, Collections.emptyList(), null)
+        )));
+
+        assertEquals(expected, cryptographicSuite.getAcceptableSignatureAlgorithms());
+    }
+
+    @Test
+    void getAcceptableSignatureAlgorithmsWithCOSEIdTest() {
+        List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
+
+        CryptographicSuiteAlgorithm rsaSha256Definition = createSignatureAlgorithmDefinition(SignatureAlgorithm.RSA_SHA256, Collections.singletonList(
+                new EvaluationDTO("2000-01-01", null, Collections.emptyList(), null)
+        ));
+        rsaSha256Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        rsaSha256Definition.setAlgorithmIdentifierURIs(Collections.singletonList(Long.toString(SignatureAlgorithm.RSA_SHA256.getCOSEId())));
+        algorithmList.add(rsaSha256Definition);
+
+        CryptographicSuite19322 cryptographicSuite = new CryptographicSuite19322(new CryptographicSuiteMetadata(), algorithmList);
+
+        Map<SignatureAlgorithm, Set<CryptographicSuiteEvaluation>> expected = new EnumMap<>(SignatureAlgorithm.class);
+
+        expected.put(SignatureAlgorithm.RSA_SHA256, createEvaluations(Collections.singletonList(
+                new EvaluationDTO("2000-01-01", null, Collections.emptyList(), null)
+        )));
+
+        assertEquals(expected, cryptographicSuite.getAcceptableSignatureAlgorithms());
+    }
+
+    @Test
+    void getAcceptableSignatureAlgorithmsWithNullUriTest() {
+        List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
+
+        CryptographicSuiteAlgorithm rsaSha256Definition = createSignatureAlgorithmDefinition(SignatureAlgorithm.RSA_SHA256, Collections.singletonList(
+                new EvaluationDTO("2000-01-01", null, Collections.emptyList(), null)
+        ));
+        rsaSha256Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        rsaSha256Definition.setAlgorithmIdentifierURIs(Collections.emptyList());
+        algorithmList.add(rsaSha256Definition);
+
+        CryptographicSuite19322 cryptographicSuite = new CryptographicSuite19322(new CryptographicSuiteMetadata(), algorithmList);
+
+        assertEquals(Collections.emptyMap(), cryptographicSuite.getAcceptableSignatureAlgorithms());
     }
 
     @Test
