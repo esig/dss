@@ -283,7 +283,7 @@ public class ITextPDFSignatureService extends AbstractPDFSignatureService {
 			PdfStamper stp = prepareStamper(documentReader, os, parameters);
 			PdfSignatureAppearance sap = stp.getSignatureAppearance();
 
-			final DigestAlgorithm digestAlgorithm = CAdESUtils.getReferenceDigestAlgorithmOrDefault(
+			final DigestAlgorithm digestAlgorithm = CAdESUtils.getMessageDigestAlgorithmOrDefault(
 					parameters.getDigestAlgorithm(), parameters.getReferenceDigestAlgorithm());
 			final byte[] digest = DSSUtils.digest(digestAlgorithm, sap.getRangeStream());
 			final DSSMessageDigest messageDigest = new DSSMessageDigest(digestAlgorithm, digest);

@@ -23,12 +23,10 @@ package eu.europa.esig.dss.cades;
 import eu.europa.esig.dss.cms.CMS;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EvidenceRecordIncorporationType;
-import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.TimestampType;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.x509.CertificateToken;
-import eu.europa.esig.dss.signature.AbstractSignatureParameters;
 import eu.europa.esig.dss.signature.resources.InMemoryResourcesHandlerBuilder;
 import eu.europa.esig.dss.spi.DSSASN1Utils;
 import eu.europa.esig.dss.spi.DSSUtils;
@@ -722,15 +720,16 @@ public final class CAdESUtils {
 	}
 
 	/**
-	 * Returns {@code referenceDigestAlgorithm} if exists.
-	 * If not, it returns {@code digestAlgorithm}.
+	 * Returns digest algorithm used for message digest computation.
+	 * Returns {@code referenceDigestAlgorithm} if exists, f not, it returns {@code digestAlgorithm}.
 	 *
 	 * @param digestAlgorithm {@link DigestAlgorithm} used on signature creation
 	 * @param referenceDigestAlgorithm {@link DigestAlgorithm} used on references creation, if defined
 	 * @return {@link DigestAlgorithm}
 	 */
-	public static DigestAlgorithm getReferenceDigestAlgorithmOrDefault(
+	public static DigestAlgorithm getMessageDigestAlgorithmOrDefault(
 			DigestAlgorithm digestAlgorithm, DigestAlgorithm referenceDigestAlgorithm) {
 		return referenceDigestAlgorithm != null ? referenceDigestAlgorithm : digestAlgorithm;
 	}
+
 }

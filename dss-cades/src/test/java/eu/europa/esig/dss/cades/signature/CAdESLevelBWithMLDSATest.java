@@ -1,33 +1,39 @@
 package eu.europa.esig.dss.cades.signature;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-import java.util.stream.Stream;
-
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
-
 import eu.europa.esig.dss.cades.CAdESSignatureParameters;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
-import eu.europa.esig.dss.spi.DSSUtils;
-import eu.europa.esig.validationreport.jaxb.SignatureIdentifierType;
-import eu.europa.esig.xmldsig.jaxb.DigestMethodType;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.fail;
 
 @Tag("slow")
 class CAdESLevelBWithMLDSATest extends AbstractCAdESTestSignature {
 
 	private static final String HELLO_WORLD = "Hello World";
+
+	private static final Map<SignatureAlgorithm, Collection<DigestAlgorithm>> allowedDigestAlgos = new HashMap<>();
 
 	private DocumentSignatureService<CAdESSignatureParameters, CAdESTimestampParameters> service;
 	private CAdESSignatureParameters signatureParameters;
@@ -35,17 +41,30 @@ class CAdESLevelBWithMLDSATest extends AbstractCAdESTestSignature {
 
     private String signingAlias;
 
+	static {
+		allowedDigestAlgos.put(SignatureAlgorithm.ML_DSA_44, Arrays.asList(DigestAlgorithm.SHA256,
+				DigestAlgorithm.SHA384, DigestAlgorithm.SHA512, DigestAlgorithm.SHA3_256, DigestAlgorithm.SHA3_384,
+				DigestAlgorithm.SHA3_512, DigestAlgorithm.SHAKE128_256, DigestAlgorithm.SHAKE256, DigestAlgorithm.SHAKE256_512));
+		allowedDigestAlgos.put(SignatureAlgorithm.ML_DSA_65, Arrays.asList(DigestAlgorithm.SHA384,
+				DigestAlgorithm.SHA512, DigestAlgorithm.SHA3_384, DigestAlgorithm.SHA3_512, DigestAlgorithm.SHAKE256,
+				DigestAlgorithm.SHAKE256_512));
+		allowedDigestAlgos.put(SignatureAlgorithm.ML_DSA_87, Arrays.asList(DigestAlgorithm.SHA512,
+				DigestAlgorithm.SHA3_512, DigestAlgorithm.SHAKE256, DigestAlgorithm.SHAKE256_512));
+	}
+
     private static Stream<Arguments> data() {
-        return Stream.of(
-                Arguments.of(ML_DSA_44_GOOD_USER),
-                Arguments.of(ML_DSA_65_GOOD_USER),
-                Arguments.of(ML_DSA_87_GOOD_USER)
-        );
+		List<Arguments> args = new ArrayList<>();
+		for (DigestAlgorithm messageDigestAlgorithm : DigestAlgorithm.values()) {
+			args.add(Arguments.of(ML_DSA_44_GOOD_USER, messageDigestAlgorithm));
+			args.add(Arguments.of(ML_DSA_65_GOOD_USER, messageDigestAlgorithm));
+			args.add(Arguments.of(ML_DSA_87_GOOD_USER, messageDigestAlgorithm));
+		}
+        return args.stream();
     }
 
-    @ParameterizedTest(name = "Sign with ML-DSA certificate with alias {0}")
+    @ParameterizedTest(name = "Sign with ML-DSA certificate with alias {0} and message digest {1}")
 	@MethodSource("data")
-	void init(String alias) {
+	void init(String alias, DigestAlgorithm messageDigestAlgorithm) {
         this.signingAlias = alias;
 
 		documentToSign = new InMemoryDocument(HELLO_WORLD.getBytes());
@@ -56,22 +75,56 @@ class CAdESLevelBWithMLDSATest extends AbstractCAdESTestSignature {
 		signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
 		signatureParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_B);
         signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
-        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA512);
+        signatureParameters.setReferenceDigestAlgorithm(messageDigestAlgorithm);
 
 		service = new CAdESService(getOfflineCertificateVerifier());
 
-		super.signAndVerify();
+		SignatureAlgorithm signatureAlgorithm = signatureParameters.getSignatureAlgorithm();
+		if (allowedDigestAlgos.get(signatureAlgorithm).contains(messageDigestAlgorithm)) {
+			super.signAndVerify();
+
+		} else {
+			Exception exception = assertThrows(IllegalArgumentException.class, super::signAndVerify);
+			switch (signatureAlgorithm) {
+                case ML_DSA_44:
+					assertEquals(String.format("ML-DSA-44 requires one of SHA256, SHA384, SHA512, " +
+							"SHA3-256, SHA3-384, SHA3-512, SHAKE-128, SHAKE-256 as digest algorithm " +
+							"(RFC 9882). Found message digest algorithm : %s", messageDigestAlgorithm.getName()),
+							exception.getMessage());
+					break;
+				case ML_DSA_65:
+					assertEquals(String.format("ML-DSA-65 requires one of SHA384, SHA512, " +
+									"SHA3-384, SHA3-512, SHAKE-256 as digest algorithm " +
+									"(RFC 9882). Found message digest algorithm : %s", messageDigestAlgorithm.getName()),
+							exception.getMessage());
+					break;
+				case ML_DSA_87:
+					assertEquals(String.format("ML-DSA-87 requires one of SHA512, SHA3-512, SHAKE-256 as digest algorithm " +
+									"(RFC 9882). Found message digest algorithm : %s", messageDigestAlgorithm.getName()),
+							exception.getMessage());
+					break;
+                default:
+					fail(String.format("Unexpected signature algorithm : %s", signatureAlgorithm.getName()));
+			}
+		}
 	}
 
 	@Override
-	protected void checkBLevelValid(DiagnosticData diagnosticData) {
-		super.checkBLevelValid(diagnosticData);
+	protected void checkMessageDigestAlgorithm(DiagnosticData diagnosticData) {
+		// SHAKE256 produces 512 bits of output when used as a message digest algorithm in the CMS.
+		DigestAlgorithm messageDigestAlgorithm = signatureParameters.getReferenceDigestAlgorithm();
+		if (DigestAlgorithm.SHAKE256 == messageDigestAlgorithm) {
+			messageDigestAlgorithm = DigestAlgorithm.SHAKE256_512;
+		}
 
 		SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+		assertEquals(signatureParameters.getSignatureAlgorithm(), signature.getSignatureAlgorithm());
 		assertEquals(EncryptionAlgorithm.ML_DSA, signature.getEncryptionAlgorithm());
+		assertEquals(DigestAlgorithm.SHAKE256_512, signature.getDigestAlgorithm());
+		assertEquals(messageDigestAlgorithm, signature.getMessageDigest().getDigestMethod());
 	}
 
-    @Override
+	@Override
     protected void checkSignatureAlgorithm(final DiagnosticData diagnosticData) {
         super.checkSignatureAlgorithm(diagnosticData);
 

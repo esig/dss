@@ -815,7 +815,7 @@ public class CAdESSignature extends DefaultAdvancedSignature {
 			// try to match with found digest algorithm(s)
 			for (DigestAlgorithm digestAlgorithm : messageDigestAlgorithms) {
                 if ((DigestAlgorithm.SHAKE128.equals(digestAlgorithm) && messageDigestAlgorithms.contains(DigestAlgorithm.SHAKE128_256))
-                    ||(DigestAlgorithm.SHAKE256.equals(digestAlgorithm) && messageDigestAlgorithms.contains(DigestAlgorithm.SHAKE256_512))) {
+                    || (DigestAlgorithm.SHAKE256.equals(digestAlgorithm) && messageDigestAlgorithms.contains(DigestAlgorithm.SHAKE256_512))) {
                     continue;
                 }
 				try {

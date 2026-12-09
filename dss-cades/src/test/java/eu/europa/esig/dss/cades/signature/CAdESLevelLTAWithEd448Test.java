@@ -15,6 +15,7 @@ import eu.europa.esig.dss.simplereport.SimpleReport;
 import org.junit.jupiter.api.BeforeEach;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class CAdESLevelLTAWithEd448Test extends AbstractCAdESTestSignature {
 
@@ -44,6 +45,15 @@ class CAdESLevelLTAWithEd448Test extends AbstractCAdESTestSignature {
     }
 
     @Override
+    protected DSSDocument sign() {
+        Exception exception = assertThrows(IllegalArgumentException.class, super::sign);
+        assertEquals("ED448 requires SHAKE256-512 as digest algorithm (RFC 8419). " +
+                "Found message digest algorithm : SHA512", exception.getMessage());
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
+        return super.sign();
+    }
+
+    @Override
     protected DocumentSignatureService<CAdESSignatureParameters, CAdESTimestampParameters> getService() {
         return service;
     }
@@ -55,7 +65,7 @@ class CAdESLevelLTAWithEd448Test extends AbstractCAdESTestSignature {
         SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
         assertEquals(SignatureAlgorithm.ED448, signature.getSignatureAlgorithm());
         assertEquals(DigestAlgorithm.SHAKE256_512, signature.getDigestAlgorithm());
-        assertEquals(DigestAlgorithm.SHA512, signature.getMessageDigest().getDigestMethod());
+        assertEquals(DigestAlgorithm.SHAKE256_512, signature.getMessageDigest().getDigestMethod());
     }
 
     @Override

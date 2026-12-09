@@ -455,7 +455,7 @@ public class CAdESService extends
 		assertSignatureLevel(parameters);
 	}
 
-	private void assertCounterSignaturePossible(CAdESCounterSignatureParameters parameters) {
+    private void assertCounterSignaturePossible(CAdESCounterSignatureParameters parameters) {
 		assertSigningCertificateValid(parameters);
 		if (!SignatureLevel.CAdES_BASELINE_B.equals(parameters.getSignatureLevel())) {
 			throw new UnsupportedOperationException(String.format("A counter signature with a level '%s' is not supported! "

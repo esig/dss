@@ -159,7 +159,8 @@ public abstract class AbstractSignatureParameters<TP extends SerializableTimesta
 		this.signingCertificate = signingCertificate;
         setEncryptionAlgorithm(EncryptionAlgorithm.forKey(signingCertificate.getPublicKey()));
 
-        if (getEncryptionAlgorithm().isPQCAlgorithm()) {
+		EncryptionAlgorithm encryptionAlgorithm = getEncryptionAlgorithm();
+		if (encryptionAlgorithm.isPQCAlgorithm() || EncryptionAlgorithm.EDDSA.isEquivalent(encryptionAlgorithm)) {
             SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.forKey(signingCertificate.getPublicKey());
             setSignatureAlgorithm(signatureAlgorithm);
         }

@@ -197,7 +197,7 @@ public class PdfBoxSignatureService extends AbstractPDFSignatureService {
 			final OutputStream outputStream, final PdfBoxDocumentReader documentReader, boolean computeDigest) {
 		PDDocument pdDocument = documentReader.getPDDocument();
 
-		final DigestAlgorithm digestAlgorithm = CAdESUtils.getReferenceDigestAlgorithmOrDefault(
+		final DigestAlgorithm digestAlgorithm = CAdESUtils.getMessageDigestAlgorithmOrDefault(
 				parameters.getDigestAlgorithm(), parameters.getReferenceDigestAlgorithm());
 		final MessageDigest digest = DSSUtils.getMessageDigest(digestAlgorithm);
 		SignatureInterface signatureInterface = new SignatureInterface() {

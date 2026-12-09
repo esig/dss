@@ -95,7 +95,7 @@ class CAdESLevelBWithRSATest extends AbstractCAdESTestSignature {
 			} else {
 				Exception exception = assertThrows(IllegalArgumentException.class, super::signAndVerify);
 				assertEquals(String.format("The message digest algorithm shall be the same as the one used within " +
-								"the signature algorithm '%s'. Found reference digest algorithm : '%s'",
+								"the signature algorithm %s. Found reference digest algorithm : %s",
 						SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgo).getName(), messageDigestAlgo.getName()), exception.getMessage());
 			}
 		}

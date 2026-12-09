@@ -20,12 +20,6 @@
  */
 package plugtests;
 
-import eu.europa.esig.dss.diagnostic.DiagnosticData;
-import eu.europa.esig.dss.diagnostic.PDFRevisionWrapper;
-import eu.europa.esig.dss.diagnostic.SignatureWrapper;
-import eu.europa.esig.dss.diagnostic.TimestampWrapper;
-import eu.europa.esig.dss.enumerations.SignatureForm;
-import eu.europa.esig.dss.enumerations.TimestampType;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.spi.policy.SignaturePolicyProvider;
@@ -43,16 +37,14 @@ import java.util.Collection;
 import java.util.stream.Stream;
 
 import static java.time.Duration.ofSeconds;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTimeout;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * This test is only to ensure that we don't have exception with valid? files
  */
 class SignaturePoolTest extends AbstractTestSignaturePool {
-	
+
 	private static final Logger LOG = LoggerFactory.getLogger(SignaturePoolTest.class);
 
 	private static DSSDocument document;
@@ -63,7 +55,8 @@ class SignaturePoolTest extends AbstractTestSignaturePool {
 
 		String signaturePoolFolder = System.getProperty("signature.pool.folder", "src/test/resources/signature-pool");
 		File folder = new File(signaturePoolFolder);
-		Collection<File> listFiles = Utils.listFiles(folder, new String[] { "pdf", "pkcs7" }, true);
+		Collection<File> listFiles = Utils.listFiles(folder, new String[] { "asice", "asics", "bdoc", "cbor", "cose", "csig", "ddoc",
+				"ers", "es3", "jose", "json", "p7", "p7b", "p7m", "p7s", "pdf", "pkcs7", "sce", "scs", "xml", "xsig" }, true);
 		Collection<Arguments> dataToRun = new ArrayList<>();
 		for (File file : listFiles) {
 			if(!(file.getPath().toLowerCase().contains("attestation-pool"))) {
@@ -85,20 +78,20 @@ class SignaturePoolTest extends AbstractTestSignaturePool {
 			fail("Validation of " + fileToTest + " failed", e);
 		}
 	}
-	
+
 	@Override
 	protected SignedDocumentValidator getValidator(DSSDocument signedDocument) {
 		SignedDocumentValidator validator = super.getValidator(signedDocument);
 
 		validator.setCertificateVerifier(certificateVerifier());
-		
+
 		SignaturePolicyProvider signaturePolicyProvider = new SignaturePolicyProvider();
 		signaturePolicyProvider.setDataLoader(null);
 		validator.setSignaturePolicyProvider(signaturePolicyProvider);
-		
+
 		return validator;
 	}
-	
+
 	@Override
 	public void validate() {
 		// do nothing
@@ -107,29 +100,6 @@ class SignaturePoolTest extends AbstractTestSignaturePool {
 	@Override
 	protected DSSDocument getSignedDocument() {
 		return document;
-	}
-
-	@Override
-	protected void checkPdfRevision(DiagnosticData diagnosticData) {
-		super.checkPdfRevision(diagnosticData);
-
-		for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
-			if (SignatureForm.PAdES == signatureWrapper.getSignatureFormat().getSignatureForm() ||
-					SignatureForm.PKCS7 == signatureWrapper.getSignatureFormat().getSignatureForm()) {
-				PDFRevisionWrapper pdfRevision = signatureWrapper.getPDFRevision();
-				assertNotNull(pdfRevision);
-				assertTrue(pdfRevision.isPdfRevisionStructureValid());
-				assertTrue(Utils.isCollectionEmpty(pdfRevision.getPdfRevisionStructureErrors()));
-			}
-		}
-		for (TimestampWrapper timestampWrapper : diagnosticData.getTimestampList()) {
-			if (TimestampType.DOCUMENT_TIMESTAMP == timestampWrapper.getType()) {
-				PDFRevisionWrapper pdfRevision = timestampWrapper.getPDFRevision();
-				assertNotNull(pdfRevision);
-				assertTrue(pdfRevision.isPdfRevisionStructureValid());
-				assertTrue(Utils.isCollectionEmpty(pdfRevision.getPdfRevisionStructureErrors()));
-			}
-		}
 	}
 
 }

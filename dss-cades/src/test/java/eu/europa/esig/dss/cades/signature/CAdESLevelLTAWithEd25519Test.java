@@ -12,6 +12,7 @@ import eu.europa.esig.dss.simplereport.SimpleReport;
 import org.junit.jupiter.api.BeforeEach;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class CAdESLevelLTAWithEd25519Test extends AbstractCAdESTestSignature {
 
@@ -36,7 +37,17 @@ class CAdESLevelLTAWithEd25519Test extends AbstractCAdESTestSignature {
         signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
         signatureParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_LTA);
         signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHA512);
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA256);
         return signatureParameters;
+    }
+
+    @Override
+    protected DSSDocument sign() {
+        Exception exception = assertThrows(IllegalArgumentException.class, super::sign);
+        assertEquals("ED25519 requires SHA512 as digest algorithm (RFC 8419). " +
+                "Found message digest algorithm : SHA256", exception.getMessage());
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA512);
+        return super.sign();
     }
 
     @Override
