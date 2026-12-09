@@ -285,6 +285,38 @@ class CryptographicSuite19322Test {
     }
 
     @Test
+    void getAcceptableDigestAlgorithmsWithJAdESIANAIdTest() {
+        List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
+
+        CryptographicSuiteAlgorithm sha224Definition = createDigestAlgorithmDefinition(DigestAlgorithm.SHA224,
+                Collections.singletonList(new EvaluationDTO("2000-01-01", "2029-01-01", null, null)));
+        sha224Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        sha224Definition.setAlgorithmIdentifierURIs(Collections.singletonList(DigestAlgorithm.SHA224.getIANAHashRegistryId()));
+        algorithmList.add(sha224Definition);
+
+        CryptographicSuiteAlgorithm sha256Definition = createDigestAlgorithmDefinition(DigestAlgorithm.SHA256,
+                Collections.singletonList(new EvaluationDTO("2000-01-01", null, null, null)));
+        sha256Definition.setAlgorithmIdentifierOIDs(Collections.emptyList());
+        sha256Definition.setAlgorithmIdentifierURIs(Collections.singletonList(DigestAlgorithm.SHA256.getIANAHashRegistryId()));
+        algorithmList.add(sha256Definition);
+
+        CryptographicSuite19322 cryptographicSuite = new CryptographicSuite19322(new CryptographicSuiteMetadata(), algorithmList);
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeZone(TimeZone.getTimeZone("UTC"));
+        calendar.clear();
+        calendar.set(2029, Calendar.JANUARY, 1);
+
+        Map<DigestAlgorithm, Set<CryptographicSuiteEvaluation>> expected = new EnumMap<>(DigestAlgorithm.class);
+        expected.put(DigestAlgorithm.SHA224, createEvaluations(Collections.singletonList(
+                new EvaluationDTO("2000-01-01", "2029-01-01", null, null))));
+        expected.put(DigestAlgorithm.SHA256, createEvaluations(Collections.singletonList(
+                new EvaluationDTO("2000-01-01", null, null, null))));
+
+        assertEquals(expected, cryptographicSuite.getAcceptableDigestAlgorithms());
+    }
+
+    @Test
     void getAcceptableDigestAlgorithmsWithCOSEIdTest() {
         List<CryptographicSuiteAlgorithm> algorithmList = new ArrayList<>();
 

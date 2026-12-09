@@ -370,34 +370,139 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
      */
     ED448(EncryptionAlgorithm.EDDSA, DigestAlgorithm.SHAKE256_512),
 
+    /**
+     * ML-DSA with parameter set 44
+     */
     ML_DSA_44(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * ML-DSA with parameter set 65
+     */
     ML_DSA_65(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * ML-DSA with parameter set 87
+     */
     ML_DSA_87(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
 
+    /**
+     * SLH-DSA with SHA2-128s
+     */
     SLH_DSA_SHA2_128S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA256),
+
+    /**
+     * SLH-DSA with SHA2-128f
+     */
     SLH_DSA_SHA2_128F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA256),
+
+    /**
+     * SLH-DSA with SHA2-192s
+     */
     SLH_DSA_SHA2_192S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * SLH-DSA with SHA2-192f
+     */
     SLH_DSA_SHA2_192F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * SLH-DSA with SHA2-256s
+     */
     SLH_DSA_SHA2_256S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * SLH-DSA with SHA2-256f
+     */
     SLH_DSA_SHA2_256F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * SLH-DSA with SHAKE-128s
+     */
     SLH_DSA_SHAKE_128S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-128f
+     */
     SLH_DSA_SHAKE_128F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-192s
+     */
     SLH_DSA_SHAKE_192S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-192f
+     */
     SLH_DSA_SHAKE_192F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-256s
+     */
     SLH_DSA_SHAKE_256S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-256f
+     */
     SLH_DSA_SHAKE_256F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
 
+    /**
+     * HashSLH-DSA with SHA2-128s and SHA-256
+     */
     HASH_SLH_DSA_SHA2_128S_SHA256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA256),
+
+    /**
+     * HashSLH-DSA with SHA2-128f and SHA-256
+     */
     HASH_SLH_DSA_SHA2_128F_SHA256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA256),
+
+    /**
+     * HashSLH-DSA with SHA2-192s and SHA-512
+     */
     HASH_SLH_DSA_SHA2_192S_SHA512(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * HashSLH-DSA with SHA2-192f and SHA-512
+     */
     HASH_SLH_DSA_SHA2_192F_SHA512(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * HashSLH-DSA with SHA2-256s and SHA-512
+     */
     HASH_SLH_DSA_SHA2_256S_SHA512(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * HashSLH-DSA with SHA2-256f and SHA-512
+     */
     HASH_SLH_DSA_SHA2_256F_SHA512(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * HashSLH-DSA with SHAKE-128s and SHAKE-128
+     */
     HASH_SLH_DSA_SHAKE_128S_SHAKE128(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE128_256),
+
+    /**
+     * HashSLH-DSA with SHAKE-128f and SHAKE-128
+     */
     HASH_SLH_DSA_SHAKE_128F_SHAKE128(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE128_256),
+
+    /**
+     * HashSLH-DSA with SHAKE-192s and SHAKE-256
+     */
     HASH_SLH_DSA_SHAKE_192S_SHAKE256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * HashSLH-DSA with SHAKE-192f and SHAKE-256
+     */
     HASH_SLH_DSA_SHAKE_192F_SHAKE256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * HashSLH-DSA with SHAKE-256s and SHAKE-256
+     */
     HASH_SLH_DSA_SHAKE_256S_SHAKE256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * HashSLH-DSA with SHAKE-256f and SHAKE-256
+     */
     HASH_SLH_DSA_SHAKE_256F_SHAKE256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE256_512);
 
     /**
@@ -1055,7 +1160,21 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
     }
 
     /**
-     * This method return the {@code SignatureAlgorithm} or the default value if the algorithm is unknown.
+     * This method return the {@code SignatureAlgorithm} by COSE key.
+     *
+     * @param algorithmKey {@link Long} COSE algorithm key
+     * @return {@code SignatureAlgorithm} or default value
+     */
+    public static SignatureAlgorithm forCOSE(Long algorithmKey) {
+        final SignatureAlgorithm algorithm = COSE_ALGORITHMS.get(algorithmKey);
+        if (algorithm == null) {
+            throw new IllegalArgumentException(String.format(UNSUPPORTED_ALGO_MSG, algorithmKey));
+        }
+        return algorithm;
+    }
+
+    /**
+     * This method return the {@code SignatureAlgorithm} by COSE key or the default value if the algorithm is unknown.
      *
      * @param algorithmKey {@link Long} COSE algorithm key
      * @param defaultValue the default value to be returned if not found

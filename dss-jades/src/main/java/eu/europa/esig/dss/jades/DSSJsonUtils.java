@@ -127,7 +127,7 @@ public class DSSJsonUtils {
 	
 	/**
 	 * Copied from org.jose4j.base64url.internal.apache.commons.codec.binary.Base64
-	 * 
+	 * <p>
      * This is a copy of the STANDARD_ENCODE_TABLE above, but with + and /
      * changed to - and _ to make the encoded Base64 results more URL-SAFE.
      * This table is only used when the Base64's mode is set to URL-SAFE.
@@ -323,7 +323,7 @@ public class DSSJsonUtils {
 
 	/**
 	 * Concatenates the given strings with a '.' (dot) between.
-	 * 
+	 * <p>
 	 * Example: "xxx", "yyy", "zzz" to "xxx.yyy.zzz"
 	 * 
 	 * @param strings a list of {@link String}s to concatenate
@@ -1394,6 +1394,42 @@ public class DSSJsonUtils {
 		} catch (JoseException e) {
 			throw new DSSException(String.format("Unable to parse string : %s", e.getMessage()), e);
 		}
+	}
+
+	/**
+	 * Gets hash algorithm identifier based on the {@link JAdESSignatureParameters.DigestAlgorithmIdentifierType}
+	 *
+	 * @param digestAlgorithm {@link DigestAlgorithm}
+	 * @param digestAlgorithmIdentifierType {@link JAdESSignatureParameters.DigestAlgorithmIdentifierType}
+	 * @return {@link String}
+	 */
+	public static String getJAdESHashAlgoId(DigestAlgorithm digestAlgorithm,
+			JAdESSignatureParameters.DigestAlgorithmIdentifierType digestAlgorithmIdentifierType) {
+		Objects.requireNonNull(digestAlgorithmIdentifierType, "DigestAlgorithmIdentifierType cannot be null!");
+
+		String algoId;
+		switch (digestAlgorithmIdentifierType) {
+            case etsiTS1191821v111:
+				algoId = digestAlgorithm.getJAdESId();
+				break;
+            case iana:
+				algoId = digestAlgorithm.getIANAHashRegistryId();
+				break;
+            case ianaWithFallback:
+				algoId = digestAlgorithm.getIANAHashRegistryId();
+				if (algoId == null) {
+					algoId = digestAlgorithm.getJAdESId();
+				}
+				break;
+            default:
+				throw new UnsupportedOperationException(String.format("Not supported : %s", digestAlgorithmIdentifierType));
+
+		}
+		if (algoId == null) {
+			throw new IllegalArgumentException(String.format(
+					"Unsupported hash algorithm for JAdES : %s", digestAlgorithm.getName()));
+		}
+		return algoId;
 	}
 
 }

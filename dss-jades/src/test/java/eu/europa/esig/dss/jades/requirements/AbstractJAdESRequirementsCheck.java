@@ -141,6 +141,7 @@ public abstract class AbstractJAdESRequirementsCheck extends AbstractJAdESTestSi
 			assertNotNull(digAlg);
 			DigestAlgorithm digestAlgorithm = DigestAlgorithm.forJAdES(digAlg);
 			assertNotNull(digestAlgorithm);
+			assertEquals(digestAlgorithm.getIANAHashRegistryId(), digAlg); // default
 			assertNotEquals(DigestAlgorithm.SHA256, digestAlgorithm);
 
 			assertTrue(DSSJsonUtils.isBase64UrlEncoded((String) x5tNoMap.get("digVal")));

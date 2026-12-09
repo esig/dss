@@ -458,7 +458,8 @@ public class JAdESLevelBaselineB {
 		byte[] digestValue = signingCertificate.getDigest(digestAlgorithm);
 
 		Map<String, Object> x5toParams = new LinkedHashMap<>();
-		x5toParams.put(JAdESHeaderParameterNames.DIG_ALG, digestAlgorithm.getJAdESId());
+		x5toParams.put(JAdESHeaderParameterNames.DIG_ALG,
+				DSSJsonUtils.getJAdESHashAlgoId(digestAlgorithm, parameters.getDigestAlgorithmIdentifierType()));
 		x5toParams.put(JAdESHeaderParameterNames.DIG_VAL, DSSJsonUtils.toBase64Url(digestValue));
 
 		addHeader(JAdESHeaderParameterNames.X5T_O, new JsonObject(x5toParams));
@@ -701,7 +702,8 @@ public class JAdESLevelBaselineB {
 			sigPIdParams.put(JAdESHeaderParameterNames.ID, oid);
 			
 			if (signaturePolicy.getDigestAlgorithm() != null && signaturePolicy.getDigestValue() != null) {
-				sigPIdParams.put(JAdESHeaderParameterNames.DIG_ALG, signaturePolicy.getDigestAlgorithm().getJAdESId());
+				sigPIdParams.put(JAdESHeaderParameterNames.DIG_ALG,
+						DSSJsonUtils.getJAdESHashAlgoId(signaturePolicy.getDigestAlgorithm(), parameters.getDigestAlgorithmIdentifierType()));
 				sigPIdParams.put(JAdESHeaderParameterNames.DIG_VAL, DSSJsonUtils.toBase64Url(signaturePolicy.getDigestValue()));
 			}
 
@@ -889,7 +891,8 @@ public class JAdESLevelBaselineB {
 		sigDParams.put(JAdESHeaderParameterNames.PARS, getSignedDataReferences(detachedContents));
 
 		DigestAlgorithm digestAlgorithm = getReferenceDigestAlgorithmOrDefault(parameters);
-		sigDParams.put(JAdESHeaderParameterNames.HASH_M, digestAlgorithm.getJAdESId());
+		sigDParams.put(JAdESHeaderParameterNames.HASH_M,
+				DSSJsonUtils.getJAdESHashAlgoId(digestAlgorithm, parameters.getDigestAlgorithmIdentifierType()));
 		sigDParams.put(JAdESHeaderParameterNames.HASH_V, getSignedDataDigests(detachedContents, digestAlgorithm));
 		
 		sigDParams.put(JAdESHeaderParameterNames.CTYS, getSignedDataMimeTypesIfPresent(detachedContents));
@@ -915,21 +918,33 @@ public class JAdESLevelBaselineB {
 		DigestAlgorithm digestAlgorithm;
 		if (params.getReferenceDigestAlgorithm() != null) {
 			digestAlgorithm = params.getReferenceDigestAlgorithm();
+			String jadesIdentifier = getJAdESHashAlgoId(digestAlgorithm);
 
-			if (digestAlgorithm == null || digestAlgorithm.getJAdESId() == null) {
+			if (digestAlgorithm == null || jadesIdentifier == null) {
 				throw new IllegalArgumentException(String.format("The Reference DigestAlgorithm '%s' is not supported for JAdES creation! " +
 						"Define another algorithm within #setReferenceDigestAlgorithm method.", digestAlgorithm));
 			}
 
 		} else {
 			digestAlgorithm = params.getDigestAlgorithm();
-			if (digestAlgorithm == null || digestAlgorithm.getJAdESId() == null) {
+			String jadesIdentifier = getJAdESHashAlgoId(digestAlgorithm);
+
+			if (digestAlgorithm == null || jadesIdentifier == null) {
 				LOG.debug("No reference digest algorithm detected and the signature digest algorithm is {} " +
 						"not supported for JAdES references! Defaulting to SHA-512.", digestAlgorithm);
 				digestAlgorithm = DigestAlgorithm.SHA512;
 			}
 		}
 		return digestAlgorithm;
+	}
+
+	private String getJAdESHashAlgoId(DigestAlgorithm digestAlgorithm) {
+		try {
+			return DSSJsonUtils.getJAdESHashAlgoId(digestAlgorithm, parameters.getDigestAlgorithmIdentifierType());
+		} catch (IllegalArgumentException e) {
+			// process silently
+			return null;
+		}
 	}
 
 	private JSONArray getSignedDataDigests(List<DSSDocument> detachedContents, DigestAlgorithm digestAlgorithm) {

@@ -77,6 +77,18 @@ tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
 ...
 ----
 
+a|JAdES hash identifiers          a|Aligned with ETSI TS 119 182-1 v1.1.1, Annex E definition
+a|Aligned with ETSI TS 119 182-1 v1.2.1 IANA Hash Algorithm Registry by default.
+See below to restore the old behavior:
+[source,java]
+----
+import eu.europa.esig.dss.jades.JAdESSignatureParameters;
+
+JAdESSignatureParameters signatureParameters = new JAdESSignatureParameters();
+signatureParameters.setDigestAlgorithmIdentifierType(JAdESSignatureParameters.DigestAlgorithmIdentifierType.etsiTS1191821v111);
+...
+----
+
 |===
 
 .Code changes from version 6.5 to 6.5.1

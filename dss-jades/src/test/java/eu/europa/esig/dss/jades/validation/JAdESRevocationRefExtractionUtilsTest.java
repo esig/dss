@@ -55,7 +55,7 @@ class JAdESRevocationRefExtractionUtilsTest {
 		ocspIdJson.put("producedAt", "2020-07-10T08:40:30Z");
 		ocspRefJson.put("ocspId", ocspIdJson);
 
-		ocspRefJson.put("digAlg", DigestAlgorithm.SHA256.getJAdESId());
+		ocspRefJson.put("digAlg", DigestAlgorithm.SHA256.getIANAHashRegistryId());
 		ocspRefJson.put("digVal", Utils.toBase64(DSSUtils.digest(DigestAlgorithm.SHA256, "Hello".getBytes())));
 
 		LOG.info(ocspRefJson.toJSONString());
@@ -75,7 +75,7 @@ class JAdESRevocationRefExtractionUtilsTest {
 
 		JSONObject crlRefJson = new JSONObject();
 
-		crlRefJson.put("digAlg", DigestAlgorithm.SHA256.getJAdESId());
+		crlRefJson.put("digAlg", DigestAlgorithm.SHA256.getIANAHashRegistryId());
 		crlRefJson.put("digVal", Utils.toBase64(DSSUtils.digest(DigestAlgorithm.SHA256, "Hello".getBytes())));
 
 		JSONObject crlId = new JSONObject();

@@ -52,7 +52,7 @@ class JAdESCertificateRefExtractionUtilsTest {
 		String issuerBase64 = Utils.toBase64(DSSASN1Utils.getDEREncoded(issuerSerial));
 		certificateRefJson.put("kid", issuerBase64);
 
-		certificateRefJson.put("digAlg", DigestAlgorithm.SHA256.getJAdESId());
+		certificateRefJson.put("digAlg", DigestAlgorithm.SHA256.getIANAHashRegistryId());
 		certificateRefJson.put("digVal", Utils.toBase64(cert.getDigest(DigestAlgorithm.SHA256)));
 
 		LOG.info(certificateRefJson.toJSONString());
