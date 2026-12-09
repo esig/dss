@@ -112,6 +112,8 @@ class DefaultCryptographicSuiteTest {
         expectedMap.put(DigestAlgorithm.RIPEMD160, createEvaluations(new EvaluationDTO("2014-08-01")));
         expectedMap.put(DigestAlgorithm.WHIRLPOOL, createEvaluations(new EvaluationDTO("2020-12-01")));
 
+        expectedMap.put(DigestAlgorithm.SHAKE256_512, createEvaluations()); // to support Ed448
+
         assertAlgorithmsEquals(expectedMap, acceptableDigestAlgorithms);
     }
 

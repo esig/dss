@@ -84,7 +84,7 @@ class ValidationPolicyLoaderTest {
                 DigestAlgorithm.MD5, DigestAlgorithm.SHA1,
                 DigestAlgorithm.SHA224, DigestAlgorithm.SHA256, DigestAlgorithm.SHA384, DigestAlgorithm.SHA512,
                 DigestAlgorithm.SHA3_256, DigestAlgorithm.SHA3_384, DigestAlgorithm.SHA3_512,
-                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL));
+                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL, DigestAlgorithm.SHAKE256_512));
 
         assertEquals(fullSet, policy.getSignatureCryptographicConstraint(Context.SIGNATURE).getAcceptableDigestAlgorithms().keySet());
 
@@ -194,7 +194,7 @@ class ValidationPolicyLoaderTest {
                 DigestAlgorithm.MD5, DigestAlgorithm.SHA1,
                 DigestAlgorithm.SHA224, DigestAlgorithm.SHA256, DigestAlgorithm.SHA384, DigestAlgorithm.SHA512,
                 DigestAlgorithm.SHA3_256, DigestAlgorithm.SHA3_384, DigestAlgorithm.SHA3_512,
-                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL));
+                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL, DigestAlgorithm.SHAKE256_512));
 
         for (Context context : Context.values()) {
             if (Context.EVIDENCE_RECORD != context) {
@@ -279,7 +279,7 @@ class ValidationPolicyLoaderTest {
                 DigestAlgorithm.MD5, DigestAlgorithm.SHA1,
                 DigestAlgorithm.SHA224, DigestAlgorithm.SHA256, DigestAlgorithm.SHA384, DigestAlgorithm.SHA512,
                 DigestAlgorithm.SHA3_256, DigestAlgorithm.SHA3_384, DigestAlgorithm.SHA3_512,
-                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL));
+                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL, DigestAlgorithm.SHAKE256_512));
 
         assertEquals(fullSet, policy.getSignatureCryptographicConstraint(Context.SIGNATURE).getAcceptableDigestAlgorithms().keySet());
         assertEquals(emptySet, policy.getSignatureCryptographicConstraint(Context.TIMESTAMP).getAcceptableDigestAlgorithms().keySet());

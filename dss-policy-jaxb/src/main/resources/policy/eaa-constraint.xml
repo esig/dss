@@ -493,6 +493,7 @@
             <Algo>SHA3-512</Algo>
             <Algo>RIPEMD160</Algo>
             <Algo>WHIRLPOOL</Algo>
+            <Algo>SHAKE256-512</Algo> <!-- Not included as standalone in ETSI, but required by Ed448 in CMS -->
         </AcceptableDigestAlgo>
         <AlgoExpirationDate Level="FAIL" Format="yyyy-MM-dd" UpdateDate="2026-11-01" LevelAfterUpdate="WARN">
             <!-- Digest algorithms -->
@@ -505,6 +506,7 @@
             <Algo>SHA3-256</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->
             <Algo>SHA3-384</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->
             <Algo>SHA3-512</Algo> <!-- ETSI TS 119 312 v2.1.1 --> <!-- R -->
+            <Algo>SHAKE256-512</Algo>
             <Algo Date="2014-08-01">RIPEMD160</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <Algo Date="2020-12-01">WHIRLPOOL</Algo> <!-- ETSI TS 119 312 v2.1.1 -->
             <!-- end Digest algorithms -->

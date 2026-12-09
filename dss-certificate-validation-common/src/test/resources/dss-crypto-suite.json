@@ -243,6 +243,24 @@
          },
          {
             "AlgorithmIdentifier": {
+               "Name": "SHAKE256-512",
+               "ObjectIdentifier": "2.16.840.1.101.3.4.2.18"
+            },
+            "Evaluation": [
+               {
+                  "Validity": {},
+                  "Recommendation": "R"
+               }
+            ],
+            "Information": {
+               "Text": [
+                  "Not included as stand-alone hash function in ETSI TS 119 312, but required by RFC 8419",
+                  "As a message digest hash function for Ed448 in CMS"
+               ]
+            }
+         },
+         {
+            "AlgorithmIdentifier": {
                "Name": "md5WithRSAEncryption",
                "ObjectIdentifier": "1.2.840.113549.1.1.4",
                "URI": [

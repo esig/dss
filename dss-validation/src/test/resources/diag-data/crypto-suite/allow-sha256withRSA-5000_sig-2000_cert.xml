@@ -188,6 +188,23 @@
     </dssc:Evaluation>
   </dssc:Algorithm>
 
+  <dssc:Algorithm>
+    <dssc:AlgorithmIdentifier>
+      <dssc:Name>SHAKE256-512</dssc:Name>
+      <dssc:ObjectIdentifier>2.16.840.1.101.3.4.2.18</dssc:ObjectIdentifier>
+    </dssc:AlgorithmIdentifier>
+    <dssc:Evaluation>
+      <dssc:Validity/>
+      <etsi19322:MoreDetails>
+        <etsi19322:Recommendation>R</etsi19322:Recommendation>
+      </etsi19322:MoreDetails>
+    </dssc:Evaluation>
+    <dssc:Information>
+      <dssc:Text>Not included as stand-alone hash function in ETSI TS 119 312, but required by RFC 8419</dssc:Text>
+      <dssc:Text>As a message digest hash function for Ed448 in CMS</dssc:Text>
+    </dssc:Information>
+  </dssc:Algorithm>
+
 
 
   <!-- Signature algorithms -->
