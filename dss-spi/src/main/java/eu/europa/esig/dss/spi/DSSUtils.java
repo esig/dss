@@ -86,8 +86,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TimeZone;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -127,10 +125,6 @@ public final class DSSUtils {
 
 	/** The URN OID prefix (RFC 3061) */
 	private static final String OID_NAMESPACE_PREFIX = "urn:oid:";
-
-	/** URI regex defined in RFC 3986 Appendix B */
-	private static final Pattern RFC3986_URI_PATTERN = Pattern.compile(
-			"^(([^:/?#]+):)?(//([^/?#]*))?([^?#]*)(\\?([^#]*))?(#(.*))?");
 
 	/**
 	 * This class is a utility class and cannot be instantiated.
@@ -953,8 +947,8 @@ public final class DSSUtils {
 	}
 	
 	/**
-	 * This method encodes a URI (e.g. to be used within a ds:Reference element).
-	 * NOTE: This method aims for compliance with the RFC 2396 / RFC 3986 (see DSS-1475 and DSS-3750 for details),
+	 * This method encodes a filename URI (e.g. to be used within a ds:Reference element).
+	 * NOTE: This method aims for compliance with the RFC 2396 / RFC 3986 (see DSS-1475, DSS-3750, DSS-3993 for details),
 	 * but keeps non Unicode letter characters in their plain representation as they are allowed for definition within
 	 * filenames and/or XML elements.
 	 *
@@ -966,22 +960,13 @@ public final class DSSUtils {
 			return null;
 		}
 
-        Matcher matcher = RFC3986_URI_PATTERN.matcher(fileURI);
-		if (!matcher.matches()) {
-			LOG.warn("URI does not match RFC 3986 pattern: {}. Original URI is returned.", fileURI);
-			return fileURI;
-		}
-
-		String scheme = matcher.group(2);
-		String authority = matcher.group(4);
-		String path = matcher.group(5);
-		String query = matcher.group(7);
-		String fragment = matcher.group(9);
 		try {
-			URI safeUri = new URI(scheme, authority, path, query, fragment);
-			return safeUri.toString();
+			// "./" prefix prevents a colon within the first segment from being interpreted as a scheme delimiter
+			URI uri = new URI(null, null, "./" + fileURI, null, null);
+			return encodeColon(uri.getRawPath().substring(2));
+
 		} catch (URISyntaxException e) {
-			String errorMessage = "URI does not match RFC 3986 pattern: {}. Reason {}. Original URI is returned.";
+			String errorMessage = "Unable to encode URI: {}. Reason {}. Original document name is returned.";
 			if (LOG.isDebugEnabled()) {
 				LOG.warn(errorMessage, fileURI, e.getMessage(), e);
 			} else {
@@ -990,11 +975,37 @@ public final class DSSUtils {
 			return fileURI;
 		}
 	}
+
+	private static String encodeColon(String uri) {
+		if (!uri.contains(":/")) {
+			// a colon is not allowed within the first segment of a relative-path reference (see RFC 3986 (4.2))
+			int firstSegmentEnd = uri.indexOf('/');
+			if (firstSegmentEnd == -1) {
+				firstSegmentEnd = uri.length();
+			}
+			return uri.substring(0, firstSegmentEnd).replace(":", "%3A") +
+					uri.substring(firstSegmentEnd);
+		}
+		return uri;
+	}
+
+	/**
+	 * Encodes an arbitrary defined {@code URI} as per RFC 2396 / RFC 3986
+	 *
+	 * @param uri {@link URI}
+	 * @return {@link String}
+	 */
+	public static String encodeURI(URI uri) {
+		if (uri == null) {
+			return null;
+		}
+		return uri.toString();
+	}
 	
 	/**
 	 * Returns a message retrieved from an exception,
 	 * its cause message if the first is not defined,
-	 * or exception class name if non of them is specified
+	 * or exception class name if none of them is specified
 	 * 
 	 * @param e {@link Exception} to get message for
 	 * @return {@link String} exception message

@@ -25,6 +25,8 @@ import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.xades.DSSObject;
 
 import java.io.Serializable;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.List;
 
 /**
@@ -38,7 +40,7 @@ public class DSSReference implements Serializable {
 	private String id;
 
 	/** The URI attribute of the reference */
-	private String uri;
+	private URI uri;
 
 	/** The Type attribute of the reference */
 	private String type;
@@ -83,18 +85,42 @@ public class DSSReference implements Serializable {
 	/**
 	 * Gets URI attribute of the reference
 	 *
-	 * @return {@link String}
+	 * @return {@link URI}
 	 */
-	public String getUri() {
+	public URI getUri() {
 		return uri;
+	}
+
+	/**
+	 * Sets URI attribute of the reference from a String.
+	 * This method threats the {@code uri} value as an URI to external document or a fragment.
+	 * For a bigger control, please use the {@link #setUri(URI)} method.
+	 *
+	 * @param uri {@link String}
+	 */
+	public void setUri(String uri) {
+		if (uri == null) {
+			this.uri = null;
+			return;
+		}
+
+		try {
+			if (uri.startsWith("#")) {
+				this.uri = new URI(null, null, null, null, uri.substring(1));
+			} else {
+				this.uri = new URI(null, null, uri, null, null);
+			}
+		} catch (URISyntaxException e) {
+            throw new IllegalArgumentException(String.format("Invalid URI : %s", uri));
+        }
 	}
 
 	/**
 	 * Sets URI attribute of the reference
 	 *
-	 * @param uri {@link String}
+	 * @param uri {@link URI}
 	 */
-	public void setUri(String uri) {
+	public void setUri(URI uri) {
 		this.uri = uri;
 	}
 

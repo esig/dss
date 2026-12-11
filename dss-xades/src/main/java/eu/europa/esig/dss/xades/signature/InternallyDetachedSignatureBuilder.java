@@ -21,6 +21,7 @@
 package eu.europa.esig.dss.xades.signature;
 
 import eu.europa.esig.dss.model.DSSDocument;
+import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.xades.XAdESSignatureParameters;
@@ -115,7 +116,7 @@ class InternallyDetachedSignatureBuilder extends XPathPlacementSignatureBuilder 
 	protected void incorporateFiles() {
 		List<DSSReference> references = params.getReferences();
 		for (DSSReference ref : references) {
-			String elementId = DomUtils.getId(ref.getUri());
+			String elementId = DomUtils.getId(DSSUtils.encodeURI(ref.getUri()));
 			// the content shall be added only when it is not yet present in the document
 			if (XPathUtils.getElementById(documentDom, elementId) == null) {
 				Document doc = DomUtils.buildDOM(ref.getContents());

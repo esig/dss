@@ -46,6 +46,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -407,48 +409,115 @@ class DSSUtilsTest {
 	}
 
 	@Test
-	void encodeURI() {
-		assertNull(DSSUtils.encodeURI(null));
+	void encodeURI() throws URISyntaxException {
+
+		// Null URI
+		assertNull(DSSUtils.encodeURI((URI) null));
+		assertEquals("", DSSUtils.encodeURI(URI.create("")));
+		assertEquals("", DSSUtils.encodeURI(new URI(null, null, "", null, null)));
+
+		// Simple relative URIs
+		assertEquals("helloworld", DSSUtils.encodeURI(URI.create("helloworld")));
+		assertEquals("helloworld.txt", DSSUtils.encodeURI(URI.create("helloworld.txt")));
+		assertEquals("hello/world", DSSUtils.encodeURI(URI.create("hello/world")));
+		assertEquals("hello#world", DSSUtils.encodeURI(URI.create("hello#world")));
+
+		assertEquals("helloworld", DSSUtils.encodeURI(new URI(null, null, "helloworld", null, null)));
+		assertEquals("hello/world", DSSUtils.encodeURI(new URI(null, null, "hello/world", null, null)));
+		assertEquals("hello%20world", DSSUtils.encodeURI(new URI(null, null, "hello world", null, null)));
+		assertEquals("#hello%20world", DSSUtils.encodeURI(new URI(null, null, null, null, "hello world")));
+		assertEquals("hello%23world", DSSUtils.encodeURI(new URI(null, null, "hello#world", null, null)));
+		assertEquals("hello#world", DSSUtils.encodeURI(new URI(null, null, "hello", null, "world")));
+
+		// Relative paths
+		assertEquals("folder/file.txt", DSSUtils.encodeURI(URI.create("folder/file.txt")));
+		assertEquals("folder/a:b.txt", DSSUtils.encodeURI(URI.create("folder/a:b.txt")));
+		assertEquals("./a:b.txt", DSSUtils.encodeURI(URI.create("./a:b.txt")));
+
+		// Absolute URIs
+		assertEquals("https://example.com/test", DSSUtils.encodeURI(URI.create("https://example.com/test")));
+		assertEquals("https://example.com/a/b/c", DSSUtils.encodeURI(URI.create("https://example.com/a/b/c")));
+
+		// URI query component
+		assertEquals("https://example.com/search?q=value",
+				DSSUtils.encodeURI(URI.create("https://example.com/search?q=value")));
+		assertEquals("https://example.com/search?q=value&sort=asc",
+				DSSUtils.encodeURI(URI.create("https://example.com/search?q=value&sort=asc")));
+
+		// URI fragment component
+		assertEquals("https://example.com/test#section",
+				DSSUtils.encodeURI(URI.create("https://example.com/test#section")));
+
+		// URI containing both query and fragment components
+		assertEquals("https://example.com/search?q=value&sort=asc#top",
+				DSSUtils.encodeURI(URI.create("https://example.com/search?q=value&sort=asc#top")));
+
+		// URI schemes
+		assertEquals("urn:example:abc", DSSUtils.encodeURI(URI.create("urn:example:abc")));
+		assertEquals("mailto:user@example.com", DSSUtils.encodeURI(URI.create("mailto:user@example.com")));
+
+		// Unicode characters
+		assertEquals("hällo/world", DSSUtils.encodeURI(URI.create("hällo/world")));
+		assertEquals("привет.xml", DSSUtils.encodeURI(URI.create("привет.xml")));
+		assertEquals("δοκιμή.xml", DSSUtils.encodeURI(URI.create("δοκιμή.xml")));
+
+		// Multiple '#' characters inside the fragment
+		assertEquals("#hello%23world", DSSUtils.encodeURI(URI.create("#hello%23world")));
+		assertEquals("#one%23two%23three", DSSUtils.encodeURI(URI.create("#one%23two%23three")));
+
+		// Basic fragment identifiers
+		assertEquals("#helloworld", DSSUtils.encodeURI(URI.create("#helloworld")));
+		assertEquals("#abc123", DSSUtils.encodeURI(URI.create("#abc123")));
+		assertEquals("#a_b-c~d", DSSUtils.encodeURI(URI.create("#a_b-c~d")));
+		assertEquals("#äöü", DSSUtils.encodeURI(URI.create("#äöü")));
+
+		// Fragment with characters requiring encoding
+		assertEquals("#hello%20world", DSSUtils.encodeURI(URI.create("#hello%20world")));
+		assertEquals("#hello/?world", DSSUtils.encodeURI(URI.create("#hello/?world")));
+		assertEquals("#hello:@world", DSSUtils.encodeURI(URI.create("#hello:@world")));
+	}
+
+	@Test
+	void encodeURIFilename() {
+		assertNull(DSSUtils.encodeURI((String) null));
 		assertEquals("", DSSUtils.encodeURI(""));
 
 		// simple filename
 		assertEquals("helloworld", DSSUtils.encodeURI("helloworld"));
 		assertEquals("helloworld.txt", DSSUtils.encodeURI("helloworld.txt"));
 
-		// Basic fragment identifiers
-		assertEquals("#helloworld", DSSUtils.encodeURI("#helloworld"));
-		assertEquals("#abc123", DSSUtils.encodeURI("#abc123"));
-		assertEquals("#a_b-c~d", DSSUtils.encodeURI("#a_b-c~d"));
-		assertEquals("#äöü", DSSUtils.encodeURI("#äöü"));
+		// '#' and '?' are a part of the filename, not fragment or query delimiters
+		assertEquals("file%20%23%20name.txt", DSSUtils.encodeURI("file # name.txt"));
+		assertEquals("doc.xml%23sig", DSSUtils.encodeURI("doc.xml#sig"));
+		assertEquals("%23helloworld", DSSUtils.encodeURI("#helloworld"));
+		assertEquals("what%3F.txt", DSSUtils.encodeURI("what?.txt"));
+		assertEquals("folder/a%3Fb%23c.txt", DSSUtils.encodeURI("folder/a?b#c.txt"));
+		assertEquals("012éù*34ä5µ£%206789~%23%25&()+=%60%20@%7B%5B%5D%7D'.txt",
+				DSSUtils.encodeURI("012éù*34ä5µ£ 6789~#%&()+=` @{[]}'.txt"));
 
-		// Fragment with characters needing encoding
-		assertEquals("#hello%20world", DSSUtils.encodeURI("#hello world"));
-		assertEquals("#hello/?world", DSSUtils.encodeURI("#hello/?world"));
-		assertEquals("#hello:@world", DSSUtils.encodeURI("#hello:@world"));
+		// Colon within the first segment of a relative path
+		assertEquals("a%20b%3Ac.txt", DSSUtils.encodeURI("a b:c.txt"));
+		assertEquals("1%3A2.txt", DSSUtils.encodeURI("1:2.txt"));
+		assertEquals("dir/a:b%23c.txt", DSSUtils.encodeURI("dir/a:b#c.txt"));
 
-		// Multiple # inside fragment
-		assertEquals("#hello%23world", DSSUtils.encodeURI("#hello#world"));
-		assertEquals("#one%23two%23three", DSSUtils.encodeURI("#one#two#three"));
-
-		// Full URLs with fragments
-		assertEquals("https://example.com/test#section", DSSUtils.encodeURI("https://example.com/test#section"));
-		assertEquals("https://example.com/a/b#c/d", DSSUtils.encodeURI("https://example.com/a/b#c/d"));
-		assertEquals("https://example.com/hi#world/tree%23one", DSSUtils.encodeURI("https://example.com/hi#world/tree#one"));
+		assertEquals("https://example.com/test%23section", DSSUtils.encodeURI("https://example.com/test#section"));
+		assertEquals("https://example.com/a/b%23c/d", DSSUtils.encodeURI("https://example.com/a/b#c/d"));
+		assertEquals("https://example.com/hi%23world/tree%23one", DSSUtils.encodeURI("https://example.com/hi#world/tree#one"));
 
 		// Full URLs containing spaces / illegal chars
-		assertEquals("https://example.com/hello%20world#frag", DSSUtils.encodeURI("https://example.com/hello world#frag"));
-		assertEquals("https://example.com/a%20b/c#d%20e", DSSUtils.encodeURI("https://example.com/a b/c#d e"));
+		assertEquals("https://example.com/hello%20world%23frag", DSSUtils.encodeURI("https://example.com/hello world#frag"));
+		assertEquals("https://example.com/a%20b/c%23d%20e", DSSUtils.encodeURI("https://example.com/a b/c#d e"));
 
 		// Corrupted URLs
-		assertEquals("https:/example.com/a%20b/c#d%20e", DSSUtils.encodeURI("https:/example.com/a b/c#d e"));
-		assertEquals("https/example.com/a%20b/c#d%20e", DSSUtils.encodeURI("https/example.com/a b/c#d e"));
-		assertEquals("https//example.com/a%20b/c#d%20e", DSSUtils.encodeURI("https//example.com/a b/c#d e"));
+		assertEquals("https:/example.com/a%20b/c%23d%20e", DSSUtils.encodeURI("https:/example.com/a b/c#d e"));
+		assertEquals("https/example.com/a%20b/c%23d%20e", DSSUtils.encodeURI("https/example.com/a b/c#d e"));
+		assertEquals("https//example.com/a%20b/c%23d%20e", DSSUtils.encodeURI("https//example.com/a b/c#d e"));
 
 		// Failed URL transformation URL
-		assertEquals("https:example.com/a b/c#d e", DSSUtils.encodeURI("https:example.com/a b/c#d e"));
+		assertEquals("https%3Aexample.com/a%20b/c%23d%20e", DSSUtils.encodeURI("https:example.com/a b/c#d e"));
 
 		// URL with complex query
-		assertEquals("https://test.com/search?q=a%20b&sort=asc#top", DSSUtils.encodeURI("https://test.com/search?q=a b&sort=asc#top"));
+		assertEquals("https://test.com/search%3Fq=a%20b&sort=asc%23top", DSSUtils.encodeURI("https://test.com/search?q=a b&sort=asc#top"));
 
 		// Path-only references
 		assertEquals("Hello%20world.txt", DSSUtils.encodeURI("Hello world.txt"));
@@ -459,31 +528,33 @@ class DSSUtilsTest {
 		assertEquals("path/with%25percent", DSSUtils.encodeURI("path/with%percent"));
 
 		// Path + fragment
-		assertEquals("my/path#id", DSSUtils.encodeURI("my/path#id"));
-		assertEquals("my/path#id%23sub", DSSUtils.encodeURI("my/path#id#sub"));
-		assertEquals("folder/file%20name#my%20fragment", DSSUtils.encodeURI("folder/file name#my fragment"));
+		assertEquals("my/path%23id", DSSUtils.encodeURI("my/path#id"));
+		assertEquals("my/path%23id%23sub", DSSUtils.encodeURI("my/path#id#sub"));
+		assertEquals("folder/file%20name%23my%20fragment", DSSUtils.encodeURI("folder/file name#my fragment"));
 
 		// Relative references
 		assertEquals("doc.xml", DSSUtils.encodeURI("doc.xml"));
-		assertEquals("doc.xml#sig", DSSUtils.encodeURI("doc.xml#sig"));
-		assertEquals("doc%20name.xml#frag%20id", DSSUtils.encodeURI("doc name.xml#frag id"));
+		assertEquals("doc.xml%23sig", DSSUtils.encodeURI("doc.xml#sig"));
+		assertEquals("doc%20name.xml%23frag%20id", DSSUtils.encodeURI("doc name.xml#frag id"));
 
 		// Embedded scheme inside path
-		assertEquals("hello/https://google.com/hi#world/tree%23one", DSSUtils.encodeURI("hello/https://google.com/hi#world/tree#one"));
-		assertEquals("prefix/urn:example:abc#x%23y", DSSUtils.encodeURI("prefix/urn:example:abc#x#y"));
+		assertEquals("hello/https://google.com/hi%23world/tree%23one", DSSUtils.encodeURI("hello/https://google.com/hi#world/tree#one"));
+		assertEquals("prefix/urn:example:abc%23x%23y", DSSUtils.encodeURI("prefix/urn:example:abc#x#y"));
 
 		// Unicode outside fragment
 		assertEquals("hällo/world", DSSUtils.encodeURI("hällo/world"));
 		assertEquals("path/✓/check", DSSUtils.encodeURI("path/✓/check"));
 		assertEquals("привет.xml", DSSUtils.encodeURI("привет.xml"));
 		assertEquals("δοκιμή.xml", DSSUtils.encodeURI("δοκιμή.xml"));
+		assertEquals("привет%20%231.xml", DSSUtils.encodeURI("привет #1.xml"));
 
 		// Illegal characters requiring encoding
 		assertEquals("a%3Cb", DSSUtils.encodeURI("a<b"));
 		assertEquals("a%3Eb", DSSUtils.encodeURI("a>b"));
+		assertEquals("a%3Cb%3E", DSSUtils.encodeURI("a<b>"));
 		assertEquals("x%7Cy", DSSUtils.encodeURI("x|y"));
-		assertEquals("file%20name#frag", DSSUtils.encodeURI("file name#frag"));
-		assertEquals("file#f%20r%23a*g", DSSUtils.encodeURI("file#f r#a*g"));
+		assertEquals("file%20name%23frag", DSSUtils.encodeURI("file name#frag"));
+		assertEquals("file%23f%20r%23a*g", DSSUtils.encodeURI("file#f r#a*g"));
 	}
 
 	@Test

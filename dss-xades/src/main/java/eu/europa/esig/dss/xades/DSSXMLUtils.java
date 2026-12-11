@@ -975,7 +975,8 @@ public final class DSSXMLUtils {
 	 * @return {@link ReferenceOutputType}
 	 */
 	public static ReferenceOutputType getReferenceOutputType(final DSSReference reference) {
-		ReferenceOutputType outputType = getDereferenceOutputType(reference.getUri());
+		Objects.requireNonNull(reference, "Reference cannot be null!");
+		ReferenceOutputType outputType = getDereferenceOutputType(DSSUtils.encodeURI(reference.getUri()));
 		if (Utils.isCollectionNotEmpty(reference.getTransforms())) {
 			for (DSSTransform transform : reference.getTransforms()) {
 				String algorithmUri = transform.getAlgorithm();

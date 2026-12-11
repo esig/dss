@@ -21,6 +21,7 @@
 package eu.europa.esig.dss.xades.reference;
 
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
+import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.xades.DSSXMLUtils;
 import eu.europa.esig.dss.xades.XAdESSignatureParameters;
@@ -73,9 +74,11 @@ public class ReferenceVerifier {
                     LOG.debug("ds:Object is defined for reference with Id '{}'. Use the provided value.", reference.getId());
                     continue;
                 }
-                if (DomUtils.isElementReference(reference.getUri()) && !DSSXMLUtils.isObjectReferenceType(reference.getType()) && DomUtils.isDOM(reference.getContents())) {
+                String uri = DSSUtils.encodeURI(reference.getUri());
+                if (DomUtils.isElementReference(uri) && !DSSXMLUtils.isObjectReferenceType(reference.getType()) &&
+                        DomUtils.isDOM(reference.getContents())) {
                     Document document = DomUtils.buildDOM(reference.getContents());
-                    String id = DomUtils.getId(reference.getUri());
+                    String id = DomUtils.getId(uri);
                     if (XPathUtils.getElementById(document, id) == null) {
                         throw new IllegalArgumentException(String.format("An element with Id '%s' has not been found in the provided content!", id));
                     }
@@ -102,7 +105,6 @@ public class ReferenceVerifier {
                     }
 
                 } else {
-                    String uri = reference.getUri();
                     if (Utils.isStringBlank(uri) || DomUtils.isElementReference(uri)) {
                         LOG.warn("A reference with id='{}' and uri='{}' points to an XML Node, while no transforms are defined! "
                                 + "The configuration can lead to an unexpected result!", reference.getId(), uri);
