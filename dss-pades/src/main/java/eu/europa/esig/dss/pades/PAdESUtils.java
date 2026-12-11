@@ -45,11 +45,10 @@ import eu.europa.esig.dss.spi.exception.IllegalInputException;
 import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandler;
 import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandlerBuilder;
 import eu.europa.esig.dss.utils.Utils;
+import org.bouncycastle.asn1.ASN1Encodable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.BufferedInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -298,23 +297,30 @@ public final class PAdESUtils {
 	 * @param document {@link DSSDocument} PDF document to extract revisions from
 	 * @return a list of {@link PdfByteRangeDocument}s representing extracted revisions
 	 */
+
 	public static List<PdfByteRangeDocument> extractRevisions(DSSDocument document) {
 		assertPdfDocument(document);
 
 		final List<PdfByteRangeDocument> revisions = new ArrayList<>();
 
 		int position = 0;
-		// line prefix compared to %%EOF
-		final byte[] line = new byte[PDF_EOF_STRING.length];
+		boolean trailerRevision = false;
+
+		// Line prefix compared to PDF markers
+		final byte[] line = new byte[PDF_TRAILER.length];
 		int lineLength = 0;
-		// end of the last %%EOF, with its line break
+
+		// End of the last %%EOF, with its line break
 		int eofPosition = 0;
-		// bytes still to check for a line break after %%EOF
+
+		// Bytes still to check for a line break after %%EOF
 		int eofBytesToRead = 0;
+
 		try (InputStream is = document.openStream()) {
-			// NOTE: read by blocks, as per-byte read calls are costly on large documents
+			// Read by blocks, as per-byte read calls are costly on large documents
 			final byte[] buffer = new byte[8192];
 			int count;
+
 			while ((count = is.read(buffer)) != -1) {
 				for (int i = 0; i < count; i++) {
 					byte b = buffer[i];
@@ -333,6 +339,7 @@ public final class PAdESUtils {
 						} else {
 							eofBytesToRead = 0;
 						}
+
 						revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, eofPosition)));
 						continue;
 					}
@@ -342,26 +349,46 @@ public final class PAdESUtils {
 					}
 					++lineLength;
 
-					if (lineLength == line.length && Arrays.equals(PDF_EOF_STRING, line)) {
+					if (lineLength == PDF_EOF_STRING.length && matchesBytes(PDF_EOF_STRING, line)) {
+						trailerRevision = false;
 						lineLength = 0;
 						eofPosition = position;
 						eofBytesToRead = 2;
 
-					} else if (DSSUtils.isLineBreakByte(b) || lineLength > line.length) {
+					} else if (DSSUtils.isLineBreakByte(b) || lineLength > PDF_TRAILER.length) {
 						lineLength = 0;
+
+					} else if ((lineLength == PDF_PREAMBLE.length && matchesBytes(PDF_PREAMBLE, line))
+							|| (lineLength == PDF_TRAILER.length && matchesBytes(PDF_TRAILER, line))) {
+						trailerRevision = true;
 					}
 				}
 			}
 
+			// Handle %%EOF at the end of the document without a trailing line break
 			if (eofBytesToRead > 0) {
 				revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, eofPosition)));
+			}
+
+			// Handle a trailing revision without %%EOF
+			if (trailerRevision) {
+				revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, position), false));
 			}
 
 			return revisions;
 
 		} catch (IOException e) {
-			throw new DSSException("Unable to retrieve the PDF revision", e);
+			throw new DSSException("Unable to retrieve the PDF revisions", e);
 		}
+	}
+
+	private static boolean matchesBytes(byte[] expected, byte[] actual) {
+		for (int i = 0; i < expected.length; i++) {
+			if (expected[i] != actual[i]) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private static ByteRange getTwoIntegersByteRange(int offset, int position) {
