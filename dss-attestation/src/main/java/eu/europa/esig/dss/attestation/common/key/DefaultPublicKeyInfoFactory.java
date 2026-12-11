@@ -21,8 +21,11 @@
 package eu.europa.esig.dss.attestation.common.key;
 
 import eu.europa.esig.dss.enumerations.EllipticCurve;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.spi.DSSSecurityProvider;
 import eu.europa.esig.dss.utils.Utils;
+
+import org.bouncycastle.jcajce.interfaces.MLDSAPublicKey;
 import org.bouncycastle.jcajce.provider.asymmetric.edec.BCEdDSAPublicKey;
 import org.bouncycastle.jcajce.provider.asymmetric.edec.BCXDHPublicKey;
 
@@ -46,6 +49,7 @@ import java.util.Objects;
  * - EdDSA public keys represented by {@link BCEdDSAPublicKey};
  * - XDH public keys represented by {@link BCXDHPublicKey};
  * - RSA public keys represented by {@link RSAPublicKey}.
+ * - ML-DSA public keys represented by {@link MLDSAPublicKey}
  * <p>
  * Applications using different cryptographic providers or custom public key
  * implementations may extend this class or provide a custom
@@ -77,6 +81,8 @@ public class DefaultPublicKeyInfoFactory implements PublicKeyInfoFactory {
             return createXDH((BCXDHPublicKey) publicKey);
         } else if (publicKey instanceof RSAPublicKey) {
             return createRSA((RSAPublicKey) publicKey);
+        } else if (publicKey instanceof MLDSAPublicKey) {
+            return createMLDSA((MLDSAPublicKey) publicKey);
         } else {
             throw new UnsupportedOperationException(String.format("The key of type '%s' is not supported! " +
                     "Provide a custom PublicKeyInfoFactory should you need to support the key.", publicKey.getClass().getSimpleName()));
@@ -147,6 +153,16 @@ public class DefaultPublicKeyInfoFactory implements PublicKeyInfoFactory {
         return PublicKeyInfo.rsaKey(
                 toRSAUnsignedBytes(publicKey.getModulus()),
                 toRSAUnsignedBytes(publicKey.getPublicExponent()));
+    }
+
+    /**
+     * Creates an ML-DSA public key representation
+     *
+     * @param publicKey {@link MLDSAPublicKey}
+     * @return {@link PublicKeyInfo}
+     */
+    protected PublicKeyInfo createMLDSA(MLDSAPublicKey publicKey) {
+        return PublicKeyInfo.akpKey(SignatureAlgorithm.forJAVA(publicKey.getAlgorithm()), publicKey.getPublicData());
     }
 
     private byte[] toECUnsignedBytes(BigInteger bigInteger, int size) {

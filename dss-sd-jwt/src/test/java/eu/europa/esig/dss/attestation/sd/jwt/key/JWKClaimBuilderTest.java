@@ -25,6 +25,7 @@ import eu.europa.esig.dss.attestation.sd.jwt.creation.SDJWTClaim;
 import eu.europa.esig.dss.attestation.sd.jwt.creation.SDJWTClaimObject;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EllipticCurve;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.jades.DSSJsonUtils;
 import eu.europa.esig.dss.model.Digest;
 import eu.europa.esig.dss.model.x509.CertificateToken;
@@ -71,6 +72,23 @@ class JWKClaimBuilderTest {
         assertEquals("P-256", getClaim(object, "crv").getValue());
         assertEquals(DSSJsonUtils.toBase64Url(keyInfo.getX()), getClaim(object, "x").getValue());
         assertEquals(DSSJsonUtils.toBase64Url(keyInfo.getY()), getClaim(object, "y").getValue());
+    }
+
+    @Test
+    void createMinimalMLDSAJWK() {
+        PublicKeyInfo.AKPKey keyInfo = PublicKeyInfo.akpKey(
+                SignatureAlgorithm.ML_DSA_44,
+                new byte[] { 10, 20, 30 });
+
+        SDJWTClaim claim = new JWKClaimBuilder()
+                .publicKeyInfo(keyInfo)
+                .create();
+
+        SDJWTClaimObject object = assertInstanceOf(SDJWTClaimObject.class, claim);
+
+        assertEquals("AKP", getClaim(object, "kty").getValue());
+        assertEquals("ML-DSA-44", getClaim(object, "alg").getValue());
+        assertEquals(DSSJsonUtils.toBase64Url(keyInfo.getPublicKey()), getClaim(object, "pub").getValue());
     }
 
     @Test

@@ -23,6 +23,8 @@ package eu.europa.esig.dss.attestation.mdoc;
 import eu.europa.esig.dss.attestation.mdoc.claim.MdocVerifiedClaimDeviceKey;
 import eu.europa.esig.dss.cbades.COSEConstants;
 import eu.europa.esig.dss.enumerations.EllipticCurve;
+import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.attestation.claim.VerifiedClaim;
 import eu.europa.esig.dss.model.attestation.claim.VerifiedClaimByteString;
@@ -31,6 +33,8 @@ import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.bouncycastle.jcajce.provider.asymmetric.edec.KeyFactorySpi;
+import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
+import org.bouncycastle.jcajce.spec.MLDSAPublicKeySpec;
 
 import java.io.IOException;
 import java.math.BigInteger;
@@ -41,6 +45,7 @@ import java.security.spec.ECPoint;
 import java.security.spec.ECPublicKeySpec;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.RSAPublicKeySpec;
+import java.security.spec.X509EncodedKeySpec;
 import java.util.Objects;
 
 /**
@@ -117,6 +122,10 @@ public abstract class COSEKeyParser {
         } else if (Objects.equals(COSEConstants.COSE_KEY_TYPE_RSA_NAME, kty.getStringValue()) ||
                 (kty.getNumberValue() != null && Objects.equals(COSEConstants.COSE_KEY_TYPE_RSA_VALUE, kty.getNumberValue().longValue()))) {
             return new RSAKeyParser(coseKey);
+
+        } else if (Objects.equals(COSEConstants.COSE_KEY_TYPE_AKP_NAME, kty.getStringValue()) ||
+                (kty.getNumberValue() != null && Objects.equals(COSEConstants.COSE_KEY_TYPE_AKP_VALUE, kty.getNumberValue().longValue()))) {
+            return new AKPKeyParser(coseKey);
 
         } else {
             throw new UnsupportedOperationException(String.format("CBOR_Key type '%s' is not supported!", kty.getValueAsString()));
@@ -256,6 +265,47 @@ public abstract class COSEKeyParser {
 
         }
 
+    }
+
+    /**
+     * Parse an ML-DSA public key
+     */
+    private static class AKPKeyParser extends COSEKeyParser {
+
+        /**
+         * Default constructor
+         */
+        public AKPKeyParser(final MdocVerifiedClaimDeviceKey coseKey) {
+            super(coseKey);
+        }
+
+        @Override
+        public PublicKey parse() {
+            VerifiedClaim alg = coseKey.get(COSEConstants.COSE_KEY_TYPE_AKP_ALG);
+            if (alg == null) {
+                throw new NullPointerException("No 'alg' claim is found for the AKP public key!");
+            }
+            if (!alg.isNumberValueType()) {
+                throw new UnsupportedOperationException("The 'alg' of the AKP public key must be a COSE algorithm number!");
+            }
+            SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.forCOSE(alg.getNumberValue().longValue());
+            if (!EncryptionAlgorithm.ML_DSA.equals(signatureAlgorithm.getEncryptionAlgorithm())) {
+                throw new UnsupportedOperationException("Only ML-DSA is supported as AKP key");
+            }
+
+            VerifiedClaimByteString publicKey = coseKey.getAsByteString(COSEConstants.COSE_KEY_TYPE_AKP_PUB);
+            if (publicKey == null) {
+                throw new NullPointerException("No 'pub' claim is found for the AKP public key!");
+            }
+
+            try {
+                MLDSAParameterSpec mldsaParameterSpec = MLDSAParameterSpec.fromName(signatureAlgorithm.getJCEId());
+                MLDSAPublicKeySpec spec = new MLDSAPublicKeySpec(mldsaParameterSpec, publicKey.getBinaryValue());
+                return KeyFactory.getInstance(signatureAlgorithm.getJCEId()).generatePublic(spec);
+            } catch (NoSuchAlgorithmException | InvalidKeySpecException e) {
+                throw new DSSException(String.format("Unable to read the key : %s", e.getMessage()), e);
+            }
+        }
     }
 
 }

@@ -21,6 +21,7 @@
 package eu.europa.esig.dss.attestation.common.key;
 
 import eu.europa.esig.dss.enumerations.EllipticCurve;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 
 import java.io.Serializable;
 import java.util.Arrays;
@@ -85,6 +86,10 @@ public abstract class PublicKeyInfo implements Serializable {
      */
     public static RSAKey rsaKey(byte[] modulus, byte[] exponent) {
         return new RSAKey(modulus, exponent);
+    }
+
+    public static AKPKey akpKey(SignatureAlgorithm algorithm, byte[] publicKey) {
+        return new AKPKey(algorithm, publicKey);
     }
 
     /**
@@ -352,6 +357,77 @@ public abstract class PublicKeyInfo implements Serializable {
             return result;
         }
 
+    }
+
+    /**
+     * Representation of an AKP public key
+     */
+    public static class AKPKey extends PublicKeyInfo {
+
+        private static final long serialVersionUID = 6842195730814627951L;
+
+        /**
+         * The algorithm
+         */
+        private final SignatureAlgorithm algorithm;
+
+        /**
+         * The public key
+         */
+        private final byte[] publicKey;
+
+        public AKPKey(final SignatureAlgorithm algorithm, final byte[] publicKey) {
+            Objects.requireNonNull(algorithm, "Algorithm cannot be null");
+            Objects.requireNonNull(publicKey, "Public key cannot be null");
+
+            this.algorithm = algorithm;
+            this.publicKey = publicKey;
+        }
+
+        /**
+         * Gets the key algorithm
+         *
+         * @return the key algorithm
+         */
+        public SignatureAlgorithm getAlgorithm() {
+            return algorithm;
+        }
+
+        /**
+         * Gets the public key
+         *
+         * @return the public key
+         */
+        public byte[] getPublicKey() {
+            return publicKey;
+        }
+
+        /**
+         * Gets the key type identifier.
+         *
+         * @return {@code AKP}
+         */
+        @Override
+        public String getKeyType() {
+            return "AKP";
+        }
+
+        @Override
+        public boolean equals(final Object object) {
+            if (this == object) return true;
+            if (object == null || getClass() != object.getClass()) return false;
+
+            final AKPKey akpKey = (AKPKey) object;
+            return Objects.equals(algorithm, akpKey.algorithm)
+                    && Arrays.equals(publicKey, akpKey.getPublicKey());
+        }
+
+        @Override
+        public int hashCode() {
+            int result = algorithm.hashCode();
+            result = 31 * result + Arrays.hashCode(publicKey);
+            return result;
+        }
     }
 
 }

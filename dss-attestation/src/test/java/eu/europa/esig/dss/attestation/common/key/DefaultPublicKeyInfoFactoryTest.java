@@ -21,6 +21,8 @@
 package eu.europa.esig.dss.attestation.common.key;
 
 import eu.europa.esig.dss.enumerations.EllipticCurve;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -122,7 +124,7 @@ class DefaultPublicKeyInfoFactoryTest {
 
     @Test
     void testEd25519() throws Exception {
-        KeyPair kp = generateEd("Ed25519");
+        KeyPair kp = generateEdOrMLDSA("Ed25519");
         PublicKeyInfo publicKeyInfo = factory.create(kp.getPublic());
 
         PublicKeyInfo.OKPKey okpKey = assertInstanceOf(PublicKeyInfo.OKPKey.class, publicKeyInfo);
@@ -132,7 +134,7 @@ class DefaultPublicKeyInfoFactoryTest {
 
     @Test
     void testEd448() throws Exception {
-        KeyPair kp = generateEd("Ed448");
+        KeyPair kp = generateEdOrMLDSA("Ed448");
         PublicKeyInfo publicKeyInfo = factory.create(kp.getPublic());
 
         PublicKeyInfo.OKPKey okpKey = assertInstanceOf(PublicKeyInfo.OKPKey.class, publicKeyInfo);
@@ -142,7 +144,7 @@ class DefaultPublicKeyInfoFactoryTest {
 
     @Test
     void testX25519() throws Exception {
-        KeyPair kp = generateEd("X25519");
+        KeyPair kp = generateEdOrMLDSA("X25519");
         PublicKeyInfo publicKeyInfo = factory.create(kp.getPublic());
 
         PublicKeyInfo.OKPKey okpKey = assertInstanceOf(PublicKeyInfo.OKPKey.class, publicKeyInfo);
@@ -152,12 +154,42 @@ class DefaultPublicKeyInfoFactoryTest {
 
     @Test
     void testX448() throws Exception {
-        KeyPair kp = generateEd("X448");
+        KeyPair kp = generateEdOrMLDSA("X448");
         PublicKeyInfo publicKeyInfo = factory.create(kp.getPublic());
 
         PublicKeyInfo.OKPKey okpKey = assertInstanceOf(PublicKeyInfo.OKPKey.class, publicKeyInfo);
         assertEquals(EllipticCurve.X448, okpKey.getCurve());
         assertEquals(EllipticCurve.X448.getSize(), okpKey.getX().length);
+    }
+
+    @Test
+    void testMLDSA44() throws Exception {
+        KeyPair kp = generateEdOrMLDSA("ML-DSA-44");
+        PublicKeyInfo publicKeyInfo = factory.create(kp.getPublic());
+
+        PublicKeyInfo.AKPKey akpKey = assertInstanceOf(PublicKeyInfo.AKPKey.class, publicKeyInfo);
+        assertEquals(SignatureAlgorithm.ML_DSA_44, akpKey.getAlgorithm());
+        assertEquals(1312, akpKey.getPublicKey().length);
+    }
+
+    @Test
+    void testMLDSA65() throws Exception {
+        KeyPair kp = generateEdOrMLDSA("ML-DSA-65");
+        PublicKeyInfo publicKeyInfo = factory.create(kp.getPublic());
+
+        PublicKeyInfo.AKPKey akpKey = assertInstanceOf(PublicKeyInfo.AKPKey.class, publicKeyInfo);
+        assertEquals(SignatureAlgorithm.ML_DSA_65, akpKey.getAlgorithm());
+        assertEquals(1952, akpKey.getPublicKey().length);
+    }
+
+    @Test
+    void testMLDSA87() throws Exception {
+        KeyPair kp = generateEdOrMLDSA("ML-DSA-87");
+        PublicKeyInfo publicKeyInfo = factory.create(kp.getPublic());
+
+        PublicKeyInfo.AKPKey akpKey = assertInstanceOf(PublicKeyInfo.AKPKey.class, publicKeyInfo);
+        assertEquals(SignatureAlgorithm.ML_DSA_87, akpKey.getAlgorithm());
+        assertEquals(2592, akpKey.getPublicKey().length);
     }
 
     @Test
@@ -208,7 +240,7 @@ class DefaultPublicKeyInfoFactoryTest {
         return kpg.generateKeyPair();
     }
 
-    private KeyPair generateEd(String alg) throws Exception {
+    private KeyPair generateEdOrMLDSA(String alg) throws Exception {
         KeyPairGenerator kpg = KeyPairGenerator.getInstance(alg, "BC");
         return kpg.generateKeyPair();
     }

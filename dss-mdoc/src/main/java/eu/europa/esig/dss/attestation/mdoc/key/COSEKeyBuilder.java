@@ -74,6 +74,8 @@ public class COSEKeyBuilder {
             return createOKP((PublicKeyInfo.OKPKey) publicKeyInfo);
         } else if (publicKeyInfo instanceof PublicKeyInfo.RSAKey) {
             return createRSA((PublicKeyInfo.RSAKey) publicKeyInfo);
+        } else if (publicKeyInfo instanceof PublicKeyInfo.AKPKey) {
+            return createAKP((PublicKeyInfo.AKPKey) publicKeyInfo);
         }
         throw new UnsupportedOperationException(String.format(
                 "Unsupported key info type: '%s'", publicKeyInfo.getClass().getSimpleName()));
@@ -101,6 +103,14 @@ public class COSEKeyBuilder {
                 .put(COSEConstants.COSE_KEY_KTY, COSEConstants.COSE_KEY_TYPE_RSA_VALUE)
                 .put(COSEConstants.COSE_KEY_TYPE_RSA_N, publicKeyInfo.getModulus())
                 .put(COSEConstants.COSE_KEY_TYPE_RSA_E, publicKeyInfo.getExponent())
+                .value();
+    }
+
+    private CBORValue createAKP(PublicKeyInfo.AKPKey publicKeyInfo) {
+        return CBOR.map()
+                .put(COSEConstants.COSE_KEY_KTY, COSEConstants.COSE_KEY_TYPE_AKP_VALUE)
+                .put(COSEConstants.COSE_KEY_TYPE_AKP_ALG, publicKeyInfo.getAlgorithm().getCOSEId())
+                .put(COSEConstants.COSE_KEY_TYPE_AKP_PUB, publicKeyInfo.getPublicKey())
                 .value();
     }
 
