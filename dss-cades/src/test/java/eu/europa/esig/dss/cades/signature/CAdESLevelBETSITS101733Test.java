@@ -97,7 +97,7 @@ class CAdESLevelBETSITS101733Test extends AbstractCAdESTestSignature {
 		signerLocation.setPostalAddress(Arrays.asList("Line1", "Line2"));
 		signatureParameters.bLevel().setSignerLocation(signerLocation);
 
-		signatureParameters.bLevel().setClaimedSignerRoles(Arrays.asList("supplier"));
+		signatureParameters.bLevel().setClaimedSignerRoles(Collections.singletonList("supplier"));
 		signatureParameters.bLevel().setCommitmentTypeIndications(Arrays.asList(CommitmentTypeEnum.ProofOfOrigin, CommitmentTypeEnum.ProofOfApproval));
 
 		signatureParameters.setSigningCertificate(getSigningCert());
