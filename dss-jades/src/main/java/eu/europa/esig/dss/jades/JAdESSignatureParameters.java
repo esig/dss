@@ -56,31 +56,6 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 	}
 
 	/**
-	 * Defines the convention used to represent digest algorithm identifiers
-	 * in JAdES signatures.
-	 */
-	public enum DigestAlgorithmIdentifierType {
-		/**
-		 * (Legacy) Uses digest algorithm identifiers defined in Annex E of
-		 * ETSI TS 119 182-1 V1.1.1.
-		 * Uses this option for restoring the DSS 6.5 or prior behaviour.
-		 */
-		etsiTS1191821v111,
-		/**
-		 * Uses digest algorithm identifiers defined in the IANA Hash
-		 * Algorithm Registry, without applying any fallback.
-		 */
-		iana,
-		/**
-		 * Uses digest algorithm identifiers defined in the IANA Hash
-		 * Algorithm Registry whenever available. For digest algorithms
-		 * not present in the IANA registry, falls back to the identifiers
-		 * defined in Annex E of ETSI TS 119 182-1 V1.1.1.
-		 */
-		ianaWithFallback
-	}
-
-	/**
 	 * Defines if certificate chain binaries must be included into the signed header ('x5c' attribute)
 	 * <p>
 	 * DEFAULT: TRUE (the certificate chain header will be included into the signed header)
@@ -201,10 +176,10 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 	/**
 	 * Defines the convention used to represent digest algorithm identifiers in JAdES signatures.
 	 * <p>
-	 * Default : {@link DigestAlgorithmIdentifierType#ianaWithFallback}
+	 * Default : {@link JAdESDigestAlgorithmIdentifierType#IANA_WITH_FALLBACK}
 	 * (uses the "IANA Named Information Hash Algorithm Registry")
 	 */
-	private DigestAlgorithmIdentifierType digestAlgorithmIdentifierType = DigestAlgorithmIdentifierType.ianaWithFallback;
+	private JAdESDigestAlgorithmIdentifierType digestAlgorithmIdentifierType = JAdESDigestAlgorithmIdentifierType.IANA_WITH_FALLBACK;
 
 	/**
 	 * Default constructor instantiating object with default parameters
@@ -589,10 +564,10 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 	 * Gets the convention used to represent digest algorithm identifiers
 	 * in JAdES signatures.
 	 *
-	 * @return the {@link DigestAlgorithmIdentifierType} defining the
+	 * @return the {@link JAdESDigestAlgorithmIdentifierType} defining the
 	 *         digest algorithm identifier convention
 	 */
-	public DigestAlgorithmIdentifierType getDigestAlgorithmIdentifierType() {
+	public JAdESDigestAlgorithmIdentifierType getDigestAlgorithmIdentifierType() {
 		return digestAlgorithmIdentifierType;
 	}
 
@@ -600,16 +575,16 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 	 * Sets the convention used to represent digest algorithm identifiers
 	 * in JAdES signatures.
 	 * Should the old behavior be restored (DSS 6.5 or before), please use 
-	 * the {@link DigestAlgorithmIdentifierType#etsiTS1191821v111} parameter.
+	 * the {@link JAdESDigestAlgorithmIdentifierType#ETSI_TS_119_182_1_v111} parameter.
 	 * <p>
-	 * Default : {@link DigestAlgorithmIdentifierType#ianaWithFallback}
+	 * Default : {@link JAdESDigestAlgorithmIdentifierType#IANA_WITH_FALLBACK}
 	 * (uses the "IANA Named Information Hash Algorithm Registry")
 	 *
 	 * @param digestAlgorithmIdentifierType the
-	 *        {@link DigestAlgorithmIdentifierType} defining the
+	 *        {@link jadesDigestAlgorithmIdentifierType} defining the
 	 *        digest algorithm identifier convention
 	 */
-	public void setDigestAlgorithmIdentifierType(DigestAlgorithmIdentifierType digestAlgorithmIdentifierType) {
+	public void setDigestAlgorithmIdentifierType(JAdESDigestAlgorithmIdentifierType digestAlgorithmIdentifierType) {
 		Objects.requireNonNull(digestAlgorithmIdentifierType, "DigestAlgorithmIdentifierType cannot be null!");
 		this.digestAlgorithmIdentifierType = digestAlgorithmIdentifierType;
 	}
@@ -632,7 +607,7 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 				", sigDMechanism=" + sigDMechanism +
 				", jadesSigningTimeType=" + jadesSigningTimeType +
 				", expirationTime=" + expirationTime +
-				", digestAlgorithmIdentifierType=" + digestAlgorithmIdentifierType +
+				", JAdESDigestAlgorithmIdentifierType=" + digestAlgorithmIdentifierType +
 				"] " + super.toString();
 	}
 

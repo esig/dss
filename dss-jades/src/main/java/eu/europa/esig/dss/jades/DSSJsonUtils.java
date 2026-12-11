@@ -1397,25 +1397,25 @@ public class DSSJsonUtils {
 	}
 
 	/**
-	 * Gets hash algorithm identifier based on the {@link JAdESSignatureParameters.DigestAlgorithmIdentifierType}
+	 * Gets hash algorithm identifier based on the {@link JAdESDigestAlgorithmIdentifierType}
 	 *
 	 * @param digestAlgorithm {@link DigestAlgorithm}
-	 * @param digestAlgorithmIdentifierType {@link JAdESSignatureParameters.DigestAlgorithmIdentifierType}
+	 * @param digestAlgorithmIdentifierType {@link JAdESDigestAlgorithmIdentifierType}
 	 * @return {@link String}
 	 */
 	public static String getJAdESHashAlgoId(DigestAlgorithm digestAlgorithm,
-			JAdESSignatureParameters.DigestAlgorithmIdentifierType digestAlgorithmIdentifierType) {
-		Objects.requireNonNull(digestAlgorithmIdentifierType, "DigestAlgorithmIdentifierType cannot be null!");
+											JAdESDigestAlgorithmIdentifierType digestAlgorithmIdentifierType) {
+		Objects.requireNonNull(digestAlgorithmIdentifierType, "JAdESDigestAlgorithmIdentifierType cannot be null!");
 
 		String algoId;
 		switch (digestAlgorithmIdentifierType) {
-            case etsiTS1191821v111:
+			case ETSI_TS_119_182_1_v111:
 				algoId = digestAlgorithm.getJAdESId();
 				break;
-            case iana:
+			case IANA:
 				algoId = digestAlgorithm.getIANAHashRegistryId();
 				break;
-            case ianaWithFallback:
+			case IANA_WITH_FALLBACK:
 				algoId = digestAlgorithm.getIANAHashRegistryId();
 				if (algoId == null) {
 					algoId = digestAlgorithm.getJAdESId();

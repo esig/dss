@@ -5,6 +5,7 @@ import eu.europa.esig.dss.enumerations.JWSSerializationType;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.jades.DSSJsonUtils;
+import eu.europa.esig.dss.jades.JAdESDigestAlgorithmIdentifierType;
 import eu.europa.esig.dss.jades.JAdESSignatureParameters;
 import eu.europa.esig.dss.jades.JAdESTimestampParameters;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -38,7 +39,7 @@ class JAdESWithIANAHashAlgoIdTest extends AbstractJAdESTestSignature {
         signatureParameters.setSignatureLevel(SignatureLevel.JAdES_BASELINE_B);
         signatureParameters.setJwsSerializationType(JWSSerializationType.COMPACT_SERIALIZATION);
         signatureParameters.setSigningCertificateDigestMethod(DigestAlgorithm.SHA224);
-        signatureParameters.setDigestAlgorithmIdentifierType(JAdESSignatureParameters.DigestAlgorithmIdentifierType.iana);
+        signatureParameters.setDigestAlgorithmIdentifierType(JAdESDigestAlgorithmIdentifierType.IANA);
 
         service = new JAdESService(getOfflineCertificateVerifier());
     }
