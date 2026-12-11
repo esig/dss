@@ -31,6 +31,7 @@ import eu.europa.esig.dss.spi.client.http.Protocol;
 import eu.europa.esig.dss.spi.exception.DSSDataLoaderMultipleException;
 import eu.europa.esig.dss.spi.exception.DSSExternalResourceException;
 import eu.europa.esig.dss.utils.Utils;
+import org.apache.hc.client5.http.DnsResolver;
 import org.apache.hc.client5.http.HttpRequestRetryStrategy;
 import org.apache.hc.client5.http.auth.AuthScope;
 import org.apache.hc.client5.http.auth.Credentials;
@@ -280,6 +281,11 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 	 * Creates schedules tasks for auto-completion of the initiated requests
 	 */
 	private ScheduledThreadPoolExecutor requestTimeoutExecutor;
+
+	/**
+	 * Provides a DNS lookup
+	 */
+	private DnsResolver dnsResolver;
 
 	/**
 	 * The default constructor for CommonsDataLoader.
@@ -887,6 +893,24 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
         this.requestTimeoutExecutor = requestTimeoutExecutor;
     }
 
+	/**
+	 * Gets the DNS resolver
+	 *
+	 * @return {@link DnsResolver}
+	 */
+    public DnsResolver getDnsResolver() {
+        return dnsResolver;
+    }
+
+	/**
+	 * Sets the DNS resolver
+	 *
+	 * @param dnsResolver {@link DnsResolver}
+	 */
+    public void setDnsResolver(DnsResolver dnsResolver) {
+        this.dnsResolver = dnsResolver;
+    }
+
     @Override
 	public byte[] get(final String urlString) {
 		if (!isUrlAccepted(urlString)) {
@@ -1280,6 +1304,7 @@ public class CommonsDataLoader implements DataLoader, AdvancedDataLoader {
 		final PoolingHttpClientConnectionManagerBuilder builder = PoolingHttpClientConnectionManagerBuilder.create()
 				.setTlsSocketStrategy(getTlsSocketStrategy())
 				.setDefaultSocketConfig(getSocketConfig())
+				.setDnsResolver(getDnsResolver())
 				.setMaxConnTotal(getConnectionsMaxTotal())
 				.setMaxConnPerRoute(getConnectionsMaxPerRoute());
 
