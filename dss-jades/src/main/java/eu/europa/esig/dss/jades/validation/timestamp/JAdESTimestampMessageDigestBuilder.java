@@ -35,13 +35,13 @@ import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.DSSMessageDigest;
 import eu.europa.esig.dss.spi.DSSMessageDigestCalculator;
 import eu.europa.esig.dss.spi.DSSUtils;
-import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.spi.validation.timestamp.TimestampMessageDigestBuilder;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampToken;
-import org.jose4j.json.internal.json_simple.JSONValue;
+import eu.europa.esig.dss.utils.Utils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -432,11 +432,8 @@ public class JAdESTimestampMessageDigestBuilder implements TimestampMessageDiges
 			digestCalculator.update((byte) '.');
 
 			/*
-			 * 7) If the elements of the etsiU array appear as the base64url encodings of
-			 * the unsigned components, then proceed as specified in clause 5.3.6.3.1.1 of
-			 * the present document. If the elements of the etsiU array appear as clear
-			 * instances of unsigned components, then proceed as specified in clause
-			 * 5.3.6.3.1.2 of the present document.
+			 * 7) Construct the final octet stream by concatenating the UTF-8 encodings of
+			 *    the etsiU JSON array elements, in the order of their appearance within the array.
 			 */
 			List<Object> etsiU = DSSJsonUtils.getEtsiU(jws);
 			if (DSSJsonUtils.checkComponentsUnicity(etsiU)) {
@@ -486,19 +483,32 @@ public class JAdESTimestampMessageDigestBuilder implements TimestampMessageDiges
 	private byte[] getEtsiUComponentValue(EtsiUComponent etsiUComponent, String canonicalizationMethod) {
 		Object component = etsiUComponent.getComponent();
 		if (etsiUComponent.isBase64UrlEncoded()) {
-			return ((String) component).getBytes();
+			/*
+			 * 7a) Construct the final octet stream by concatenating, in order of appearance,
+			 *    the UTF-8 encoding of all etsiU JSON array elements preceding the arcTst JSON
+			 *    object that contains the electronic time-stamp under validation.
+			 */
+			return ((String) component).getBytes(StandardCharsets.UTF_8);
+
 		} else {
-			return getCanonicalizedValue(etsiUComponent.getValue(), canonicalizationMethod);
+			/*
+			 * 7b) Take all the elements in etsiU JSON array, in the order they appear within
+			 *     the etsiU JSON array, canonicalize each one of them using the canonicalization
+			 *     algorithm identified in the canonAlg member of arcTst, and concatenate each
+			 *     resulting octet stream to the final octet stream.
+			 */
+			return getCanonicalizedValue(component, canonicalizationMethod);
 		}
 	}
 	
 	private byte[] getCanonicalizedValue(Object jsonObject, String canonicalizationMethod) {
-		// TODO: canonicalization is not supported yet
-		LOG.warn("Canonicalization is not supported in the current version. "
-				+ "The message imprint computation can lead to an unexpected result");
-		// temporary solution
-		String jsonString = JSONValue.toJSONString(jsonObject);
-		return jsonString.getBytes();
+		try {
+			return DSSJsonUtils.canonicalizeJson(jsonObject, canonicalizationMethod);
+		} catch (Exception e) {
+			LOG.warn("An error occurred on JSON canonicalization : {}. " +
+					"This may impact the message-digest computation.", e.getMessage(), e);
+			return DSSUtils.EMPTY_BYTE_ARRAY;
+		}
 	}
 
 }

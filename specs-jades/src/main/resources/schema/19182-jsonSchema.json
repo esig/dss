@@ -30,7 +30,7 @@
 		"tstContainer":{
 			"type": "object",
 			"properties": {
-				"canonAlg": {"type": "string", "format": "uri"},
+				"canonAlg": {"type": "string"},
 				"tstTokens": {
 					"type": "array",
 					"items": {"$ref":"#/definitions/tstToken"},

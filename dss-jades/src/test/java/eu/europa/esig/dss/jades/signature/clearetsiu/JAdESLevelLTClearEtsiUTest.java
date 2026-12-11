@@ -23,7 +23,7 @@ package eu.europa.esig.dss.jades.signature.clearetsiu;
 import eu.europa.esig.dss.jades.JAdESSignatureParameters;
 import eu.europa.esig.dss.jades.signature.JAdESLevelLTFlattenedSerializationTest;
 
-public class JAdESLevelLTClearEtsiUTest extends JAdESLevelLTFlattenedSerializationTest {
+class JAdESLevelLTClearEtsiUTest extends JAdESLevelLTFlattenedSerializationTest {
 
 	@Override
 	protected JAdESSignatureParameters getSignatureParameters() {

@@ -45,6 +45,7 @@ import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.jades.JAdESProtectedHeaderUtils;
 import eu.europa.esig.jades.JAdESUnprotectedHeaderUtils;
 import org.bouncycastle.asn1.x509.IssuerSerial;
+import org.erdtman.jcs.JsonCanonicalizer;
 import org.jose4j.base64url.Base64Url;
 import org.jose4j.json.JsonUtil;
 import org.jose4j.json.internal.json_simple.JSONArray;
@@ -124,6 +125,9 @@ public class DSSJsonUtils {
 
 	/** The binary content encoding (RFC 2045) */
 	public static final String CONTENT_ENCODING_BINARY = "binary";
+
+	/** The identifier for the canonicalization algorithm specified in IETF RFC 8785 */
+	public static final String IETF_RFC_8785_CANONICALIZATION = "jcs";
 	
 	/**
 	 * Copied from org.jose4j.base64url.internal.apache.commons.codec.binary.Base64
@@ -1430,6 +1434,34 @@ public class DSSJsonUtils {
 					"Unsupported hash algorithm for JAdES : %s", digestAlgorithm.getName()));
 		}
 		return algoId;
+	}
+
+	/**
+	 * This method canonicalizes the given {@code jsonObject} according to the specified {@code canonicalizationMethod}.
+	 * If the canonicalization method is not supported, the {@code UnsupportedOperationException} is thrown.
+	 *
+	 * @param jsonObject {@link Object} representing a JSON object to be serialized
+	 * @param canonicalizationMethod {@link String}
+	 * @return byte array containing the serialized UTF-8 encoded string
+	 * @throws UnsupportedOperationException if the canonicalization method is not supported
+	 */
+	public static byte[] canonicalizeJson(Object jsonObject, String canonicalizationMethod) {
+		Objects.requireNonNull(jsonObject, "JSON Object cannot be null!");
+		Objects.requireNonNull(canonicalizationMethod, "Canonicalization method cannot be null!");
+
+		if (IETF_RFC_8785_CANONICALIZATION.equals(canonicalizationMethod)) {
+			String jsonString = JSONValue.toJSONString(jsonObject);
+			try {
+				JsonCanonicalizer jsonCanonicalizer = new JsonCanonicalizer(jsonString);
+				return jsonCanonicalizer.getEncodedUTF8();
+			} catch (IOException e) {
+				throw new DSSException(String.format("Unable to canonicalize JSON : %s", e.getMessage()), e);
+			}
+
+		} else {
+			throw new UnsupportedOperationException(String.format(
+					"The canonicalization method '%s' is not supported!", canonicalizationMethod));
+		}
 	}
 
 }

@@ -42,25 +42,26 @@ import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.spi.validation.ValidationContext;
 import eu.europa.esig.dss.spi.validation.analyzer.DocumentAnalyzer;
-import eu.europa.esig.dss.validation.timestamp.DetachedTimestampAnalyzer;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampToken;
 import eu.europa.esig.dss.utils.Utils;
+import eu.europa.esig.dss.validation.timestamp.DetachedTimestampAnalyzer;
 import org.jose4j.json.JsonUtil;
 import org.jose4j.lang.JoseException;
 import org.junit.jupiter.api.BeforeEach;
 
 import java.io.File;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
-class JAdESLevelLTAFlattenedSerializationTest extends AbstractJAdESTestSignature {
+public class JAdESLevelLTAFlattenedSerializationTest extends AbstractJAdESTestSignature {
 
 	private DocumentSignatureService<JAdESSignatureParameters, JAdESTimestampParameters> service;
 	private DSSDocument documentToSign;
@@ -135,6 +136,9 @@ class JAdESLevelLTAFlattenedSerializationTest extends AbstractJAdESTestSignature
 					List<?> tstTokens = (List<?>) arcTst.get(JAdESHeaderParameterNames.TST_TOKENS);
 					assertEquals(1, tstTokens.size());
 
+					String canonAlg = (String) arcTst.get(JAdESHeaderParameterNames.CANON_ALG);
+					assertNull(canonAlg);
+
 					Map<?, ?> tstToken = (Map<?, ?>) tstTokens.get(0);
 					arcTstValue = (String) tstToken.get(JAdESHeaderParameterNames.VAL);
 					assertNotNull(arcTstValue);
@@ -166,7 +170,7 @@ class JAdESLevelLTAFlattenedSerializationTest extends AbstractJAdESTestSignature
 				arcTstMessageImprintBuilder.append((String) etsiUMember);
 			}
 			String arcTstMessageImprint = arcTstMessageImprintBuilder.toString();
-			tstAnalyzer.setDetachedContents(Arrays.asList(new InMemoryDocument(arcTstMessageImprint.getBytes())));
+			tstAnalyzer.setDetachedContents(Collections.singletonList(new InMemoryDocument(arcTstMessageImprint.getBytes())));
 
 			ValidationContext validationContext = tstAnalyzer.validate();
 			assertEquals(0, validationContext.getProcessedSignatures().size());

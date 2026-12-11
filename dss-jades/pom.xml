@@ -41,6 +41,10 @@
 			<groupId>org.bitbucket.b_c</groupId>
 			<artifactId>jose4j</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>io.github.erdtman</groupId>
+			<artifactId>java-json-canonicalization</artifactId>
+		</dependency>
 				
 		<dependency>
 			<groupId>eu.europa.ec.joinup.sd-dss</groupId>

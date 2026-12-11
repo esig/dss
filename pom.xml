@@ -55,6 +55,7 @@
 		<verapdf.version>1.30.4</verapdf.version>
 		<httpclient5.version>5.6.5</httpclient5.version>
 		<json-sKema.version>0.33.0</json-sKema.version>
+		<java-json-canonicalization.version>1.1</java-json-canonicalization.version>
 
 		<jakarta.xml.bind-api.version>3.0.1</jakarta.xml.bind-api.version> <!-- Version 4 requires JDK 11+ -->
 		<jakarta.activation-api.version>2.1.4</jakarta.activation-api.version>
@@ -1211,6 +1212,11 @@
 				<groupId>com.github.erosb</groupId>
 				<artifactId>json-sKema</artifactId>
 				<version>${json-sKema.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>io.github.erdtman</groupId>
+				<artifactId>java-json-canonicalization</artifactId>
+				<version>${java-json-canonicalization.version}</version>
 			</dependency>
 
 			<!-- REST/SOAP API -->

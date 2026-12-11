@@ -33,8 +33,10 @@ public class JAdESTimestampParameters extends TimestampParameters {
 	
 	/**
 	 * The canonicalization method to use for timestamp's message imprint computation
+	 * <p>
+	 * Default : 'jcs' canonicalization method is used as defined in IETF RFC 8785.
 	 */
-	private String canonicalizationMethod;
+	private String canonicalizationMethod = DSSJsonUtils.IETF_RFC_8785_CANONICALIZATION;
 
 	/**
 	 * Empty constructor
@@ -67,8 +69,7 @@ public class JAdESTimestampParameters extends TimestampParameters {
 	 * @param canonicalizationMethod {@link String}
 	 */
 	public void setCanonicalizationMethod(String canonicalizationMethod) {
-		throw new UnsupportedOperationException("Canonicalization is not supported in the current version.");
-		// TODO : this.canonicalizationMethod = canonicalizationMethod;
+		this.canonicalizationMethod = canonicalizationMethod;
 	}
 
 	@Override

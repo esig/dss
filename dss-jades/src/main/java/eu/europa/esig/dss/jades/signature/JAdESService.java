@@ -26,6 +26,7 @@ import eu.europa.esig.dss.enumerations.JWSSerializationType;
 import eu.europa.esig.dss.enumerations.MimeTypeEnum;
 import eu.europa.esig.dss.enumerations.SigDMechanism;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.enumerations.SigningOperation;
 import eu.europa.esig.dss.enumerations.TimestampType;
@@ -259,6 +260,20 @@ public class JAdESService extends AbstractSignatureService<JAdESSignatureParamet
 			throw new IllegalArgumentException(String.format("The type '%s' does not support signature extension!",
 					parameters.getJwsSerializationType()));
 		}
+		assertTimestampParametersValid(parameters);
+	}
+
+	private void assertTimestampParametersValid(JAdESSignatureParameters parameters) {
+		if (SignatureLevel.JAdES_BASELINE_B != parameters.getSignatureLevel()) {
+			if (!DSSJsonUtils.IETF_RFC_8785_CANONICALIZATION.equals(
+					parameters.getArchiveTimestampParameters().getCanonicalizationMethod())) {
+				throw new UnsupportedOperationException(String.format(
+						"The time-stamp canonicalization algorithm '%s' is not supported by the implementation! " +
+						"The supported algorithm is '%s'", parameters.getArchiveTimestampParameters().getCanonicalizationMethod(),
+						DSSJsonUtils.IETF_RFC_8785_CANONICALIZATION));
+			}
+
+		}
 	}
 
 	private JAdESLevelBaselineExtension getExtensionProfile(JAdESSignatureParameters parameters) {
@@ -416,6 +431,7 @@ public class JAdESService extends AbstractSignatureService<JAdESSignatureParamet
 		assertMultiDocumentsAllowed(toSignDocuments, parameters);
 		assertSigningCertificateValid(parameters);
 		assertParametersConfigurationValid(parameters);
+		assertTimestampParametersValid(parameters);
 	}
 
 	/**
