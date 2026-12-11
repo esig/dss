@@ -8,6 +8,8 @@ import java.io.File;
 import java.util.List;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -33,8 +35,22 @@ import eu.europa.esig.dss.utils.Utils;
 @Tag("slow")
 class JAdESLevelLTAWithSLHDSATest extends AbstractJAdESTestSignature {
 
-    static {
-        System.setProperty("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus", "true");
+    private static final String PROPERTY = "eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus";
+    private static String original;
+
+    @BeforeAll
+    static void before() {
+        original = System.getProperty(PROPERTY);
+        System.setProperty(PROPERTY, "true");
+    }
+
+    @AfterAll
+    static void after() {
+        if (original == null) {
+            System.clearProperty(PROPERTY);
+        } else {
+            System.setProperty(PROPERTY, original);
+        }
     }
 
 	private DocumentSignatureService<JAdESSignatureParameters, JAdESTimestampParameters> service;

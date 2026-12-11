@@ -13,6 +13,7 @@ import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.xades.XAdESSignatureParameters;
 import eu.europa.esig.dss.xades.XAdESTimestampParameters;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -30,9 +31,22 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class XAdESLevelBWithSLHDSATest extends AbstractXAdESTestSignature {
 
     private static final String HELLO_WORLD = "Hello World";
+    private static final String PROPERTY = "eu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris";
+    private static String original;
 
-    static {
-        System.setProperty("eu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris", "true");
+    @BeforeAll
+    static void before() {
+        original = System.getProperty(PROPERTY);
+        System.setProperty(PROPERTY, "true");
+    }
+
+    @AfterAll
+    static void after() {
+        if (original == null) {
+            System.clearProperty(PROPERTY);
+        } else {
+            System.setProperty(PROPERTY, original);
+        }
     }
 
     private DocumentSignatureService<XAdESSignatureParameters, XAdESTimestampParameters> service;
@@ -125,11 +139,6 @@ class XAdESLevelBWithSLHDSATest extends AbstractXAdESTestSignature {
     @Override
     protected String getSigningAlias() {
         return signingAlias;
-    }
-
-    @AfterAll
-    public static void reset() {
-        System.setProperty("eu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris", "false");
     }
 
 }

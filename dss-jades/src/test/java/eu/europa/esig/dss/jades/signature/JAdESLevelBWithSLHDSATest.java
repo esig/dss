@@ -11,6 +11,7 @@ import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -25,8 +26,13 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @Tag("slow")
 class JAdESLevelBWithSLHDSATest extends AbstractJAdESTestSignature {
 
-    static {
-        System.setProperty("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus", "true");
+    private static final String PROPERTY = "eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus";
+    private static String original;
+
+    @BeforeAll
+    static void before() {
+        original = System.getProperty(PROPERTY);
+        System.setProperty(PROPERTY, "true");
     }
 
 	private DocumentSignatureService<JAdESSignatureParameters, JAdESTimestampParameters> service;
@@ -104,9 +110,13 @@ class JAdESLevelBWithSLHDSATest extends AbstractJAdESTestSignature {
 		return signingAlias;
 	}
 
-	@AfterAll
-	public static void reset() {
-		System.setProperty("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus", "false");
-	}
+    @AfterAll
+    static void after() {
+        if (original == null) {
+            System.clearProperty(PROPERTY);
+        } else {
+            System.setProperty(PROPERTY, original);
+        }
+    }
 
 }
