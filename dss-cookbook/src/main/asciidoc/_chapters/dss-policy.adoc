@@ -3510,11 +3510,45 @@ Default: `FAIL`
 
 The `<Cryptographic>` block defines list of acceptable digest and encryption algorithms, as well as the dates of their expiration. The `<Cryptographic>` element may be defined for each particular token (e.g. for a signing-certificate, for revocation data, etc.) to define specific rules for the algorithms processing within the given token, as well as may be defined within `<ConstraintsParameters>` to define the general rules for all token types, if no specific rules are defined.
 
+* `AcceptablePQCSignatureAlgo` - This constraints defines acceptable post-quantum signature algorithms. If a different post-quantum signature algorithms iss used from the defined list, the check will fail.
+
+Default: `FAIL` (`ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, `SLH-DSA-SHA2-192S`, `SLH-DSA-SHA2-192F`, `SLH-DSA-SHA2-256S`, `SLH-DSA-SHA2-256F`, `SLH-DSA-SHAKE-192S`, `SLH-DSA-SHAKE-192F`, `SLH-DSA-SHAKE-256S`, `SLH-DSA-SHAKE-256F`, `SLH-DSA-SHA2-192S-WITH-SHA512`, `SLH-DSA-SHA2-192F-WITH-SHA512`, `SLH-DSA-SHA2-256S-WITH-SHA512`, `SLH-DSA-SHA2-256F-WITH-SHA512`, `SLH-DSA-SHAKE-192S-WITH-SHAKE256`, `SLH-DSA-SHAKE-192F-WITH-SHAKE256`, `SLH-DSA-SHAKE-256S-WITH-SHAKE256`, `SLH-DSA-SHAKE-256F-WITH-SHAKE256`)
+
+[source,xml,indent=0]
+.Example PQC signature algorithm constraint (excerpt)
+----
+<Cryptographic Level="FAIL">
+    ...
+    <AcceptablePQCSignatureAlgo>
+        <Algo>ML-DSA-44</Algo>
+        <Algo>ML-DSA-65</Algo>
+        <Algo>ML-DSA-87</Algo>
+        <Algo>SLH-DSA-SHA2-192S</Algo>
+        <Algo>SLH-DSA-SHA2-192F</Algo>
+        <Algo>SLH-DSA-SHA2-256S</Algo>
+        <Algo>SLH-DSA-SHA2-256F</Algo>
+        <Algo>SLH-DSA-SHAKE-192S</Algo>
+        <Algo>SLH-DSA-SHAKE-192F</Algo>
+        <Algo>SLH-DSA-SHAKE-256S</Algo>
+        <Algo>SLH-DSA-SHAKE-256F</Algo>
+        <Algo>SLH-DSA-SHA2-192S-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-192F-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-256S-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-256F-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHAKE-192S-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-192F-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-256S-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-256F-WITH-SHAKE256</Algo>
+    </AcceptablePQCSignatureAlgo>
+    ...
+</Cryptographic>
+----
+
 * `AcceptableEncryptionAlgo` - this constraint defines a list of acceptable encryption algorithms. If a different encryption algorithm is used from the defined list, the check will fail.
 
 NOTE: Starting from DSS version `6.4`, the `Level` argument within the `AcceptableEncryptionAlgo` element, when defined, applies to the validation of the signature algorithm holistically.
 
-Default: `FAIL` (`RSA`, `DSA`, `ECDSA`, `PLAIN-ECDSA`)
+Default: `FAIL` (`RSA`, `DSA`, `ECDSA`, `PLAIN-ECDSA`, `Ed25519`, `Ed448`)
 
 [source,xml,indent=0]
 .Example of AcceptableEncryptionAlgo usage (with FAIL validation level)
@@ -3527,6 +3561,8 @@ Default: `FAIL` (`RSA`, `DSA`, `ECDSA`, `PLAIN-ECDSA`)
         <Algo>DSA</Algo>
         <Algo>ECDSA</Algo>
         <Algo>PLAIN-ECDSA</Algo>
+        <Algo>Ed25519</Algo>
+        <Algo>Ed448</Algo>
     </AcceptableEncryptionAlgo>
     ...
 </Cryptographic>
@@ -3636,7 +3672,30 @@ NOTE: If one of the `UpdateDate` or `LevelAfterUpdate` attributes is not defined
         <Algo Date="2012-08-01" Size="163">PLAIN-ECDSA</Algo>
         <Algo Date="2021-10-01" Size="224">PLAIN-ECDSA</Algo>
         <Algo Size="256">PLAIN-ECDSA</Algo>
+        <Algo>Ed25519</Algo>
+        <Algo>Ed448</Algo>
         <!-- end Encryption algorithms -->
+        <!-- PQC Signature algorithms -->
+        <Algo>ML-DSA-44</Algo>
+        <Algo>ML-DSA-65</Algo>
+        <Algo>ML-DSA-87</Algo>
+        <Algo>SLH-DSA-SHA2-192S</Algo>
+        <Algo>SLH-DSA-SHA2-192F</Algo>
+        <Algo>SLH-DSA-SHA2-256S</Algo>
+        <Algo>SLH-DSA-SHA2-256F</Algo>
+        <Algo>SLH-DSA-SHAKE-192S</Algo>
+        <Algo>SLH-DSA-SHAKE-192F</Algo>
+        <Algo>SLH-DSA-SHAKE-256S</Algo>
+        <Algo>SLH-DSA-SHAKE-256F</Algo>
+        <Algo>SLH-DSA-SHA2-192S-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-192F-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-256S-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-256F-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHAKE-192S-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-192F-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-256S-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-256F-WITH-SHAKE256</Algo>
+        <!-- end PQC Signature algorithms -->
     </AlgoExpirationDate>
     ...
 </Cryptographic>

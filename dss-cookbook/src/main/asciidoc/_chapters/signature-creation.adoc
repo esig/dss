@@ -135,7 +135,7 @@ The vertical column specifies available signature profiles and their extensions.
 
 ==== Signature algorithms
 
-DSS supports several signature algorithms (combination of an encryption algorithm and a digest algorithm). Below, you can find the supported combinations. The support of the algorithms depends on the registered OID (ASN1) or URI (XML).
+DSS supports several signature algorithms. For conventional algorithms these are commonly represented as a combination of an encryption algorithm and a digest algorithm. Post-quantum signature algorithms are described separately below. The support of the algorithms depends on the registered OID (ASN1) or URI (XML).
 
 In the next table, XAdES also applies to ASiC with embedded XAdES signatures and CAdES also concerns PAdES and ASiC with embedded CAdES signatures.
 
@@ -208,6 +208,48 @@ NOTE: SmartCards/HSMs don't allow signing with all digest algorithms. Please ref
 
 | JAdES | | | icon:check-circle[role="lime"] | icon:check-circle[role="lime"] | icon:check-circle[role="lime"] | | | | | | | |
 |=====
+
+[[PostQuantumSignatures]]
+===== PQC signatures
+DSS supports ML-DSA-44, ML-DSA-65 and ML-DSA-87; SLH-DSA with SHA2 or SHAKE and the 128s, 128f, 192s, 192f, 256s and 256f parameter sets; and the corresponding pre-hash HashSLH-DSA variants.
+Pure SLH-DSA and HashSLH-DSA are distinct signature algorithms; hashing data independently and signing the resulting digest is not automatically equivalent to using a pre-hash variant.
+
+In the next table, ASiC uses the corresponding CAdES or XAdES signature format.
+
+[cols="2,2,2,2",options="header"]
+|===
+| Format | ML-DSA | SLH-DSA | HashSLH-DSA
+| CAdES / PAdES | Supported | Supported | Supported
+| XAdES | Draft identifiers, opt-in | Draft identifiers, opt-in | No XML identifier
+| JAdES | Supported | Two draft identifiers, opt-in | No JWS identifier
+| CB-AdES | Supported | No COSE identifier | No COSE identifier
+|===
+
+Draft support can change when standards and identifiers evolve. The current XAdES mappings use the identifiers proposed in https://www.ietf.org/archive/id/draft-eastlake-rfc9231bis-xmlsec-uris-09.html[draft-eastlake-rfc9231bis-xmlsec-uris-09].
+The JAdES draft mapping exposes only `SLH-DSA-SHA2-128s` and `SLH-DSA-SHAKE-128s`, based on https://www.ietf.org/archive/id/draft-ietf-cose-sphincs-plus-10.html[draft-ietf-cose-sphincs-plus-10].
+
+To opt into these draft identifiers, set the relevant JVM system property to `true` before DSS initialization:
+
+[source,text]
+----
+-Deu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris=true
+-Deu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus=true
+----
+
+===== PQC digest configuration
+
+The digest associated with a DSS `SignatureAlgorithm` is not necessarily the document or reference digest. For example, ML-DSA-87 uses `DigestAlgorithm.SHAKE256_512` in DSS signature parameters, while the CMS message digest is configured separately with `setReferenceDigestAlgorithm(...)`.
+For CAdES and PAdES, DSS checks the CMS message digest against the signature parameter set:
+
+[cols="2,4",options="header"]
+|===
+| Signature parameter set | Accepted CMS message digests
+| ML-DSA-44; SLH-DSA / HashSLH-DSA 128 | SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-384, SHA3-512, SHAKE128-256 or SHAKE256-512
+| ML-DSA-65; SLH-DSA / HashSLH-DSA 192 | SHA-384, SHA-512, SHA3-384, SHA3-512 or SHAKE256-512
+| ML-DSA-87; SLH-DSA / HashSLH-DSA 256 | SHA-512, SHA3-512 or SHAKE256-512
+|===
+
+See RFC 9882 (cf. <<R46>>) for ML-DSA and RFC 9814 (cf. <<R45>>) for SLH-DSA CMS conventions, and apply the relevant validation policy and profile.
 
 [[DSSDocuments]]
 === Representation of documents in DSS

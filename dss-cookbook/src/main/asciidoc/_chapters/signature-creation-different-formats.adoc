@@ -139,6 +139,20 @@ To familiarize yourself with this type of signature it is advisable to read the 
 
 An example of code to perform a `PAdES-BASELINE-B` type signature can be found in section <<PAdES>> of the Annex.
 
+==== PAdES content size for post-quantum signatures
+
+PAdES reserves space in the PDF for the complete CMS signature, not just the raw signature value. PQC signatures, certificates and timestamp tokens can require substantially more space than conventional equivalents.
+Configure `PAdESSignatureParameters.setContentSize(...)` before computing the data to sign; for an archive timestamp, configure `getArchiveTimestampParameters().setContentSize(...)` separately.
+Choose the sizes for the actual signature algorithm, certificate chain, timestamp and embedded attributes, and test the largest expected inputs. An insufficient reservation causes signing or timestamping to fail with a message instructing the caller to increase the content size.
+
+[source,java]
+.Example content size configuration
+----
+PAdESSignatureParameters parameters = new PAdESSignatureParameters();
+parameters.setContentSize(160000);
+parameters.getArchiveTimestampParameters().setContentSize(160000);
+----
+
 [[PAdESVisibleSignature]]
 ==== PAdES Visible Signature
 
