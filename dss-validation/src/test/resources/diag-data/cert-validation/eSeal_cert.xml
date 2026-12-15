@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DiagnosticData xmlns="http://dss.esig.europa.eu/validation/diagnostic">
+    <ValidationDate>2026-12-15T08:02:41Z</ValidationDate>
+    <UsedCertificates>
+        <Certificate Id="C-3A674D888321E30ED14C5280636142349800EB7679B5044199AB6A8D53B0508A">
+            <SubjectDistinguishedName Format="CANONICAL">o=tyche research bench (test entity),cn=agent-runtime endorser ca (research test entity)</SubjectDistinguishedName>
+            <SubjectDistinguishedName Format="RFC2253">O=Tyche research bench (test entity),CN=Agent-runtime endorser CA (research test entity)</SubjectDistinguishedName>
+            <IssuerDistinguishedName Format="CANONICAL">o=tyche research bench (test entity),cn=agent-runtime endorser ca (research test entity)</IssuerDistinguishedName>
+            <IssuerDistinguishedName Format="RFC2253">O=Tyche research bench (test entity),CN=Agent-runtime endorser CA (research test entity)</IssuerDistinguishedName>
+            <SerialNumber>300450066312493502373528987564293512568854859058</SerialNumber>
+            <CommonName>Agent-runtime endorser CA (research test entity)</CommonName>
+            <OrganizationName>Tyche research bench (test entity)</OrganizationName>
+            <Sources>
+                <Source>TRUSTED_LIST</Source>
+                <Source>OTHER</Source>
+            </Sources>
+            <NotAfter>2036-11-23T20:02:19Z</NotAfter>
+            <NotBefore>2026-11-26T20:02:19Z</NotBefore>
+            <PublicKeySize>256</PublicKeySize>
+            <PublicKeyEncryptionAlgo>ECDSA</PublicKeyEncryptionAlgo>
+            <EntityKey>EK-C1BDB997A3747C40E92142158E4F231EB1E4BBAEF43811FE2B29ED2BB11A2483</EntityKey>
+            <IssuerEntityKey key="true" subjectName="true">EK-C1BDB997A3747C40E92142158E4F231EB1E4BBAEF43811FE2B29ED2BB11A2483</IssuerEntityKey>
+            <BasicSignature>
+                <SignatureAlgoUsedToSignThisToken>SHA256withECDSA</SignatureAlgoUsedToSignThisToken>
+                <KeyLengthUsedToSignThisToken>256</KeyLengthUsedToSignThisToken>
+                <SignatureIntact>true</SignatureIntact>
+                <SignatureValid>true</SignatureValid>
+            </BasicSignature>
+            <CertificateChain/>
+            <Trusted>true</Trusted>
+            <SelfSigned>true</SelfSigned>
+            <CertificateExtensions>
+                <SubjectKeyIdentifier OID="2.5.29.14" critical="false">
+                    <ski>XDDM+eGklmFvWgW58LVrgssWCTY=</ski>
+                </SubjectKeyIdentifier>
+                <BasicConstraints CA="true" pathLenConstraint="2147483647" OID="2.5.29.19" critical="true"/>
+                <KeyUsages OID="2.5.29.15" critical="true">
+                    <keyUsageBit>keyCertSign</keyUsageBit>
+                    <keyUsageBit>crlSign</keyUsageBit>
+                </KeyUsages>
+            </CertificateExtensions>
+            <TrustServiceProviders>
+                <TrustServiceProvider TL="TL-9F86D081884C7D659A2FEAA0C55AD015A3BF4F1B2B0B822CD15D6C15B0F00A08">
+                    <TSPNames>
+                        <TSPName lang="en">Agent-runtime endorser (research test entity)</TSPName>
+                    </TSPNames>
+                    <TSPRegistrationIdentifiers/>
+                    <TrustServices>
+                        <TrustService ServiceDigitalIdentifier="C-3A674D888321E30ED14C5280636142349800EB7679B5044199AB6A8D53B0508A">
+                            <ServiceNames>
+                                <ServiceName lang="en">Agent-runtime endorser CA (research test entity)</ServiceName>
+                            </ServiceNames>
+                            <ServiceType>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</ServiceType>
+                            <Status>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</Status>
+                            <StartDate>2026-11-27T20:02:19Z</StartDate>
+                            <AdditionalServiceInfoUris>
+                                <AdditionalServiceInfoUri>http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSignatures</AdditionalServiceInfoUri>
+                                <AdditionalServiceInfoUri>http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForAgentRuntimeEndorsement</AdditionalServiceInfoUri>
+                            </AdditionalServiceInfoUris>
+                        </TrustService>
+                    </TrustServices>
+                </TrustServiceProvider>
+            </TrustServiceProviders>
+            <TrustedEntities/>
+            <DigestAlgoAndValue>
+                <DigestMethod>SHA256</DigestMethod>
+                <DigestValue>OmdNiIMh4w7RTFKAY2FCNJgA63Z5tQRBmatqjVOwUIo=</DigestValue>
+            </DigestAlgoAndValue>
+        </Certificate>
+        <Certificate Id="C-9714C66D595F28D2D1E264AA5831D9C84588C551F64E9EE88B64A1AF9E2692FA">
+            <SubjectDistinguishedName Format="CANONICAL">o=tyche research bench (test entity),cn=leaf a-seal\, issued by e</SubjectDistinguishedName>
+            <SubjectDistinguishedName Format="RFC2253">O=Tyche research bench (test entity),CN=Leaf a-seal\, issued by E</SubjectDistinguishedName>
+            <IssuerDistinguishedName Format="CANONICAL">o=tyche research bench (test entity),cn=agent-runtime endorser ca (research test entity)</IssuerDistinguishedName>
+            <IssuerDistinguishedName Format="RFC2253">O=Tyche research bench (test entity),CN=Agent-runtime endorser CA (research test entity)</IssuerDistinguishedName>
+            <SerialNumber>64340037625104442283123666763604706130825458272</SerialNumber>
+            <CommonName>Leaf a-seal, issued by E</CommonName>
+            <OrganizationName>Tyche research bench (test entity)</OrganizationName>
+            <Sources>
+                <Source>UNKNOWN</Source>
+            </Sources>
+            <NotAfter>2028-11-27T18:02:19Z</NotAfter>
+            <NotBefore>2026-11-28T18:02:19Z</NotBefore>
+            <PublicKeySize>256</PublicKeySize>
+            <PublicKeyEncryptionAlgo>ECDSA</PublicKeyEncryptionAlgo>
+            <EntityKey>EK-8109CED88CE7DE40768B8330755331D4F5D0D2FBB971820F0A0BA1C84BF4FC8D</EntityKey>
+            <IssuerEntityKey key="true" subjectName="true">EK-C1BDB997A3747C40E92142158E4F231EB1E4BBAEF43811FE2B29ED2BB11A2483</IssuerEntityKey>
+            <BasicSignature>
+                <SignatureAlgoUsedToSignThisToken>SHA256withECDSA</SignatureAlgoUsedToSignThisToken>
+                <KeyLengthUsedToSignThisToken>256</KeyLengthUsedToSignThisToken>
+                <SignatureIntact>true</SignatureIntact>
+                <SignatureValid>true</SignatureValid>
+            </BasicSignature>
+            <SigningCertificate Certificate="C-3A674D888321E30ED14C5280636142349800EB7679B5044199AB6A8D53B0508A"/>
+            <CertificateChain>
+                <ChainItem Certificate="C-3A674D888321E30ED14C5280636142349800EB7679B5044199AB6A8D53B0508A"/>
+            </CertificateChain>
+            <Trusted>false</Trusted>
+            <SelfSigned>false</SelfSigned>
+            <CertificateExtensions>
+                <AuthorityKeyIdentifier OID="2.5.29.35" critical="false">
+                    <keyIdentifier>XDDM+eGklmFvWgW58LVrgssWCTY=</keyIdentifier>
+                </AuthorityKeyIdentifier>
+                <SubjectKeyIdentifier OID="2.5.29.14" critical="false">
+                    <ski>Rflt/6FpVmE/ZRL+euUYLaIazoQ=</ski>
+                </SubjectKeyIdentifier>
+                <BasicConstraints CA="false" OID="2.5.29.19" critical="true"/>
+                <KeyUsages OID="2.5.29.15" critical="true">
+                    <keyUsageBit>digitalSignature</keyUsageBit>
+                    <keyUsageBit>nonRepudiation</keyUsageBit>
+                </KeyUsages>
+                <QcStatements OID="1.3.6.1.5.5.7.1.3" critical="false">
+                    <QcCompliance present="true"/>
+                    <QcSSCD present="true"/>
+                    <QcTypes>
+                        <QcType Description="qc-type-eseal">0.4.0.1862.1.6.2</QcType>
+                    </QcTypes>
+                    <QcCClegislation/>
+                </QcStatements>
+            </CertificateExtensions>
+            <TrustServiceProviders>
+                <TrustServiceProvider TL="TL-9F86D081884C7D659A2FEAA0C55AD015A3BF4F1B2B0B822CD15D6C15B0F00A08">
+                    <TSPNames>
+                        <TSPName lang="en">Agent-runtime endorser (research test entity)</TSPName>
+                    </TSPNames>
+                    <TSPTradeNames/>
+                    <TSPRegistrationIdentifiers/>
+                    <TrustServices>
+                        <TrustService ServiceDigitalIdentifier="C-3A674D888321E30ED14C5280636142349800EB7679B5044199AB6A8D53B0508A">
+                            <ServiceNames>
+                                <ServiceName lang="en">Agent-runtime endorser CA (research test entity)</ServiceName>
+                            </ServiceNames>
+                            <ServiceType>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</ServiceType>
+                            <Status>http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/granted</Status>
+                            <StartDate>2026-11-27T20:02:19Z</StartDate>
+                            <CapturedQualifiers/>
+                            <AdditionalServiceInfoUris>
+                                <AdditionalServiceInfoUri>http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForeSignatures</AdditionalServiceInfoUri>
+                                <AdditionalServiceInfoUri>http://uri.etsi.org/TrstSvc/TrustedList/SvcInfoExt/ForAgentRuntimeEndorsement</AdditionalServiceInfoUri>
+                            </AdditionalServiceInfoUris>
+                        </TrustService>
+                    </TrustServices>
+                </TrustServiceProvider>
+            </TrustServiceProviders>
+            <Revocations/>
+            <DigestAlgoAndValue>
+                <DigestMethod>SHA256</DigestMethod>
+                <DigestValue>lxTGbVlfKNLR4mSqWDHZyEWIxVH2Tp7oi2Shr54mkvo=</DigestValue>
+            </DigestAlgoAndValue>
+        </Certificate>
+    </UsedCertificates>
+    <UsedRevocations/>
+    <TrustedLists>
+        <TrustedList Id="TL-9F86D081884C7D659A2FEAA0C55AD015A3BF4F1B2B0B822CD15D6C15B0F00A08">
+            <CountryCode>ZZ</CountryCode>
+            <Url>test</Url>
+            <Type>http://uri.etsi.org/TrstSvc/TrustedList/TSLType/EUgeneric</Type>
+            <SequenceNumber>1</SequenceNumber>
+            <Version>5</Version>
+            <LastLoading>2026-12-15T08:02:41Z</LastLoading>
+            <IssueDate>2026-11-28T19:57:19Z</IssueDate>
+            <NextUpdate>2026-12-05T20:02:19Z</NextUpdate>
+            <WellSigned>true</WellSigned>
+            <StructuralValidation valid="true"/>
+        </TrustedList>
+    </TrustedLists>
+    <ListsOfTrustedEntities/>
+</DiagnosticData>

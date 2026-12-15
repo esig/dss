@@ -1068,6 +1068,35 @@ class CertificateProcessExecutorTest extends AbstractTestValidationExecutor {
 		assertNotNull(simpleReport.getCertificateRevocationDate(certificateId));
 	}
 
+	@Test
+	void certForESealTest() throws Exception {
+		XmlDiagnosticData diagnosticData = DiagnosticDataFacade.newFacade().unmarshall(
+				new File("src/test/resources/diag-data/cert-validation/eSeal_cert.xml"));
+		assertNotNull(diagnosticData);
+
+		String certificateId = "C-9714C66D595F28D2D1E264AA5831D9C84588C551F64E9EE88B64A1AF9E2692FA";
+
+		DefaultCertificateProcessExecutor executor = new DefaultCertificateProcessExecutor();
+		executor.setCertificateId(certificateId);
+		executor.setDiagnosticData(diagnosticData);
+		executor.setValidationPolicy(loadDefaultPolicy());
+		executor.setCurrentTime(diagnosticData.getValidationDate());
+
+		CertificateReports reports = executor.execute();
+		checkReports(reports);
+
+		eu.europa.esig.dss.simplecertificatereport.SimpleCertificateReport simpleReport = reports.getSimpleReport();
+		assertNotNull(simpleReport);
+
+		// not qualified is expected due to QCType and ASI conflict
+		assertEquals(CertificateQualification.CERT_FOR_ESEAL, simpleReport.getQualificationAtCertificateIssuance());
+		assertTrue(checkMessageValuePresence(simpleReport.getQualificationErrorsAtIssuanceTime(certificateId),
+				i18nProvider.getMessage(MessageTag.QUAL_HAS_TS_CERT_TYPE_ANS)));
+		assertEquals(CertificateQualification.CERT_FOR_ESEAL, simpleReport.getQualificationAtValidationTime());
+		assertTrue(checkMessageValuePresence(simpleReport.getQualificationErrorsAtValidationTime(certificateId),
+				i18nProvider.getMessage(MessageTag.QUAL_HAS_TS_CERT_TYPE_ANS)));
+	}
+
 	private void checkReports(CertificateReports reports) {
 		assertNotNull(reports);
 		assertNotNull(reports.getDiagnosticData());
