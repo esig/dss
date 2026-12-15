@@ -88,6 +88,17 @@ public final class XPathUtils {
     }
 
     /**
+     * Gets the XPath String executor
+     *
+     * @return {@link XPathStringExecutor}
+     */
+    public static XPathStringExecutor getXPathStringExecutor() {
+        XPathStringExecutor executor = xPathQueryExecutorLoader.getXPathStringExecutor();
+        executor.setNamespaceContext(namespacePrefixMapper);
+        return executor;
+    }
+
+    /**
      * This method allows to register a namespace and associated prefix. If the prefix exists already it is replaced.
      *
      * @param namespace
