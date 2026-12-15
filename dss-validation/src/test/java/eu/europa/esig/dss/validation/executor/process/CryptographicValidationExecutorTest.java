@@ -1419,4 +1419,56 @@ class CryptographicValidationExecutorTest extends AbstractProcessExecutorTest {
         checkReports(reports);
     }
 
+    @Test
+    void dss4038SigAlgoTest() throws Exception {
+        XmlDiagnosticData diagnosticData = DiagnosticDataFacade.newFacade().unmarshall(
+                new File("src/test/resources/diag-data/diag_data_not_supported_algo.xml"));
+        assertNotNull(diagnosticData);
+
+        EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
+        CryptographicConstraint cryptographic = validationPolicy.getCryptographic();
+        cryptographic.getAcceptableEncryptionAlgo().setLevel(Level.WARN);
+        cryptographic.getMiniPublicKeySize().setLevel(Level.WARN);
+
+        DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
+        executor.setDiagnosticData(diagnosticData);
+        executor.setValidationPolicy(validationPolicy);
+        executor.setCurrentTime(diagnosticData.getValidationDate());
+
+        Reports reports = executor.execute();
+
+        SimpleReport simpleReport = reports.getSimpleReport();
+        assertEquals(Indication.TOTAL_FAILED, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
+
+        checkReports(reports);
+    }
+
+    @Test
+    void dss4038DigestAlgoTest() throws Exception {
+        XmlDiagnosticData diagnosticData = DiagnosticDataFacade.newFacade().unmarshall(
+                new File("src/test/resources/diag-data/valid-diag-data.xml"));
+        assertNotNull(diagnosticData);
+
+        XmlSignature xmlSignature = diagnosticData.getSignatures().get(0);
+        xmlSignature.getDigestMatchers().get(0).setDigestMethod(null);
+
+        EtsiValidationPolicy validationPolicy = loadDefaultPolicy();
+        CryptographicConstraint cryptographic = validationPolicy.getCryptographic();
+        cryptographic.getAcceptableDigestAlgo().setLevel(Level.WARN);
+
+        DefaultSignatureProcessExecutor executor = new DefaultSignatureProcessExecutor();
+        executor.setDiagnosticData(diagnosticData);
+        executor.setValidationPolicy(validationPolicy);
+        executor.setCurrentTime(diagnosticData.getValidationDate());
+
+        Reports reports = executor.execute();
+
+        SimpleReport simpleReport = reports.getSimpleReport();
+        assertEquals(Indication.INDETERMINATE, simpleReport.getIndication(simpleReport.getFirstSignatureId()));
+        assertEquals(SubIndication.CRYPTO_CONSTRAINTS_FAILURE_NO_POE, simpleReport.getSubIndication(simpleReport.getFirstSignatureId()));
+
+        checkReports(reports);
+    }
+
 }

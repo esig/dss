@@ -100,6 +100,9 @@ public final class CryptographicSuiteUtils {
      */
     public static boolean isSignatureAlgorithmWithKeySizeReliable(CryptographicSuite cryptographicSuite,
                                                                   SignatureAlgorithm signatureAlgorithm, String keyLength) {
+        if (signatureAlgorithm == null) {
+            return false;
+        }
         int keySize = parseKeySize(keyLength);
         return isSignatureAlgorithmWithKeySizeReliable(cryptographicSuite, signatureAlgorithm, keySize);
     }
@@ -283,6 +286,9 @@ public final class CryptographicSuiteUtils {
      */
     public static boolean isDigestAlgorithmReliableAtTime(CryptographicSuite cryptographicSuite, DigestAlgorithm digestAlgorithm,
                                                           Date validationTime) {
+        if (digestAlgorithm == null) {
+            return false;
+        }
         Set<CryptographicSuiteEvaluation> evaluations = cryptographicSuite.getAcceptableDigestAlgorithms().get(digestAlgorithm);
         return reliableEvaluationExistsAtTime(evaluations, validationTime);
     }
