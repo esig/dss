@@ -618,12 +618,12 @@ public class CertificateNameConstraintsCheck extends ChainItem<XmlSubXCV> {
                 return isWithinDNSubtree(generalName.getValue(), subtreeGeneralName.getValue());
             case IP_ADDRESS:
                 return isWithinIPAddressSubtree(generalName.getValue(), subtreeGeneralName.getValue());
-            case REGISTERED_ID:
             case OTHER_NAME:
             case X400_ADDRESS:
             case EDI_PARTY_NAME:
-                LOG.warn("Unable to evaluate name constraint membership for unsupported name type '{}'", generalName.getType());
-                return false;
+            case REGISTERED_ID:
+                LOG.warn("The NameConstraint of type '{}' is not supported. Full comparison is executed.", generalName.getType());
+                return isWithinOtherNameSubtree(generalName.getValue(), subtreeGeneralName.getValue());
         }
         return false;
     }
@@ -896,6 +896,9 @@ public class CertificateNameConstraintsCheck extends ChainItem<XmlSubXCV> {
         return ipAddress.getBytes();
     }
 
+    private boolean isWithinOtherNameSubtree(String value, String subtree) {
+        return subtree.equals(value);
+    }
 
     @Override
     protected MessageTag getMessageTag() {
