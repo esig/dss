@@ -184,7 +184,7 @@ public abstract class CMSCertificateSource extends SignatureCertificateSource {
 			if (Utils.isArrayNotEmpty(certHash)) {
 				certRef.setCertDigest(new Digest(DigestAlgorithm.SHA1, certHash));
 				if (LOG.isDebugEnabled()) {
-					LOG.debug("Found Certificate Hash in signingCertificateAttributeV1 {} with algorithm {}", Utils.toHex(certHash), DigestAlgorithm.SHA1);
+					LOG.debug("Found Certificate hash in signingCertificateAttributeV1 {} with algorithm {}", Utils.toHex(certHash), DigestAlgorithm.SHA1);
 				}
 			}
 			certRef.setCertificateIdentifier(DSSASN1Utils.toSignerIdentifier(essCertID.getIssuerSerial()));
@@ -216,7 +216,7 @@ public abstract class CMSCertificateSource extends SignatureCertificateSource {
 			final byte[] certHash = essCertIDv2.getCertHash();
 			certRef.setCertDigest(new Digest(digestAlgorithm, certHash));
 			if (LOG.isDebugEnabled()) {
-				LOG.debug("Found Certificate Hash in SigningCertificateV2 {} with algorithm {}", Utils.toHex(certHash), digestAlgorithm);
+				LOG.debug("Found Certificate hash in SigningCertificateV2 {} with algorithm {}", Utils.toHex(certHash), digestAlgorithm);
 			}
 			certRef.setCertificateIdentifier(DSSASN1Utils.toSignerIdentifier(essCertIDv2.getIssuerSerial()));
 			addCertificateRef(certRef, origin);
