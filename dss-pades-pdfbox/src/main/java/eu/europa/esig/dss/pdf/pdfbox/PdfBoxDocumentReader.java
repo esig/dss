@@ -153,7 +153,7 @@ public class PdfBoxDocumentReader implements PdfDocumentReader {
 
 			} else if (PdfMemoryUsageSetting.Mode.MEMORY_FULL != pdfMemoryUsageSetting.getMode() && isFileRevision(dssDocument)) {
 				PdfByteRangeDocument revision = (PdfByteRangeDocument) dssDocument;
-				File file = ((FileDocument) revision.getPdfDocument()).getFile();
+				File file = ((FileDocument) revision.getDocument()).getFile();
 				ByteRange byteRange = revision.getByteRange();
 				// NOTE: FileRangeView closes the file on PDDocument.close()
 				FileRangeView fileRangeView = new FileRangeView(new RandomAccessReadBufferedFile(file),
@@ -162,7 +162,7 @@ public class PdfBoxDocumentReader implements PdfDocumentReader {
 					this.pdDocument = Loader.loadPDF(fileRangeView, passwordProtection, memoryUsageSetting.streamCache);
 				} catch (IOException | RuntimeException e) {
 					Utils.closeQuietly(fileRangeView);
-					throw e;
+					throw new DSSException(String.format("Unable to read PDF file revision : %s", e.getMessage()), e);
 				}
 
 			} else if (dssDocument instanceof InMemoryDocument) {
@@ -190,8 +190,8 @@ public class PdfBoxDocumentReader implements PdfDocumentReader {
 	private static boolean isFileRevision(DSSDocument dssDocument) {
 		if (dssDocument instanceof PdfByteRangeDocument) {
 			PdfByteRangeDocument byteRangeDocument = (PdfByteRangeDocument) dssDocument;
-			if (byteRangeDocument.getPdfDocument() instanceof FileDocument) {
-				File file = ((FileDocument) byteRangeDocument.getPdfDocument()).getFile();
+			if (byteRangeDocument.getDocument() instanceof FileDocument) {
+				File file = ((FileDocument) byteRangeDocument.getDocument()).getFile();
 				ByteRange byteRange = byteRangeDocument.getByteRange();
 				// NOTE: an invalid ByteRange (e.g. beyond the end of file) is read the default way
 				return byteRange.getSecondPartEnd() == 0 && byteRange.getFirstPartStart() >= 0 && byteRange.getFirstPartEnd() >= 0

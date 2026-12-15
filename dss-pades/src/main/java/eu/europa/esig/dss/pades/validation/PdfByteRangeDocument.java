@@ -74,7 +74,7 @@ public class PdfByteRangeDocument extends CommonDocument {
      *
      * @return {@link DSSDocument}
      */
-    public DSSDocument getPdfDocument() {
+    public DSSDocument getDocument() {
         return pdfDocument;
     }
 
