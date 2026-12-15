@@ -361,12 +361,20 @@ public class CertificateExtensionsUtils {
     }
 
     private static GeneralName getGeneralName(List<?> gn) {
-        if (Utils.collectionSize(gn) == 2) {
+        int numberOfEntries = Utils.collectionSize(gn);
+        if (gn == null || numberOfEntries < 2) {
+            LOG.warn("Unable to load the alternative name. Reason : Invalid sequence length!");
+            return null;
+        }
+
+        if (!(gn.get(0) instanceof Integer)) {
+            LOG.warn("Unable to load the alternative name. Reason : Invalid encoding!");
+            return null;
+        }
+
+        Integer typeIndex = (Integer) gn.get(0);
+        if (numberOfEntries == 2 || (typeIndex == 0 && numberOfEntries <= 4)) {
             try {
-                if (!(gn.get(0) instanceof Integer)) {
-                    LOG.warn("Unable to load the alternative name. Reason : Invalid encoding!");
-                    return null;
-                }
                 final GeneralName generalName = new GeneralName();
                 GeneralNameType type = GeneralNameType.fromIndex((Integer) gn.get(0));
                 generalName.setGeneralNameType(type);
