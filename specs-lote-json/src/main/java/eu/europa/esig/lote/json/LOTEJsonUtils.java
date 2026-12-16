@@ -45,7 +45,7 @@ public final class LOTEJsonUtils extends JSONSchemaAbstractUtils {
     private static final String RFC7517_URI = "rfcs/rfc7517.json";
 
     /** LoTE schema's location */
-    private static final String SCHEMA_LOCATION = "/schema/1960201_json_schema.json";
+    private static final String SCHEMA_LOCATION = "/schema/1960201_json_schema_lotetag.json";
 
     /** LoTE SIE Extension schema's location */
     private static final String SIE_EXTENSION_SCHEMA_LOCATION = "/schema/1960201_json_schema_sie.json";
