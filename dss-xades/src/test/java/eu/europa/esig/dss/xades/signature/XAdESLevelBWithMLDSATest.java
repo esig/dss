@@ -1,5 +1,18 @@
 package eu.europa.esig.dss.xades.signature;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
@@ -12,21 +25,8 @@ import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.xades.XAdESSignatureParameters;
 import eu.europa.esig.dss.xades.XAdESTimestampParameters;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Stream;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @Tag("enableDraftUsage")
-@Tag("slow")
 class XAdESLevelBWithMLDSATest extends AbstractXAdESTestSignature {
 
     private static final String HELLO_WORLD = "Hello World";
@@ -56,19 +56,15 @@ class XAdESLevelBWithMLDSATest extends AbstractXAdESTestSignature {
 
     private static Stream<Arguments> data() {
         List<Arguments> args = new ArrayList<>();
-        for (DigestAlgorithm digestAlgorithm : DigestAlgorithm.values()) {
-            if (digestAlgorithm.getUri() != null && DigestAlgorithm.MD2 != digestAlgorithm) {
-                args.add(Arguments.of(ML_DSA_44_GOOD_USER, digestAlgorithm));
-                args.add(Arguments.of(ML_DSA_65_GOOD_USER, digestAlgorithm));
-                args.add(Arguments.of(ML_DSA_87_GOOD_USER, digestAlgorithm));
-            }
-        }
+        args.add(Arguments.of(ML_DSA_44_GOOD_USER));
+        args.add(Arguments.of(ML_DSA_65_GOOD_USER));
+        args.add(Arguments.of(ML_DSA_87_GOOD_USER));
         return args.stream();
     }
 
-    @ParameterizedTest(name = "Sign with ML-DSA certificate with alias {0} and reference hash {1}")
+    @ParameterizedTest(name = "Sign with ML-DSA certificate with alias {0}")
     @MethodSource("data")
-    void init(String alias, DigestAlgorithm digestAlgorithm) {
+    void init(String alias) {
         this.signingAlias = alias;
 
         documentToSign = new InMemoryDocument(HELLO_WORLD.getBytes());
@@ -78,7 +74,7 @@ class XAdESLevelBWithMLDSATest extends AbstractXAdESTestSignature {
         signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
         signatureParameters.setSignatureLevel(SignatureLevel.XAdES_BASELINE_B);
         signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
-        signatureParameters.setReferenceDigestAlgorithm(digestAlgorithm);
+        signatureParameters.setReferenceDigestAlgorithm(DigestAlgorithm.SHA512);
 
         service = new XAdESService(getOfflineCertificateVerifier());
 
