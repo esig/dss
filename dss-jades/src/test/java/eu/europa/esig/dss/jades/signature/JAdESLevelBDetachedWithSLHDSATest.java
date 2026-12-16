@@ -31,6 +31,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+@Tag("enableDraftUsage")
 @Tag("slow")
 class JAdESLevelBDetachedWithSLHDSATest extends AbstractJAdESTestSignature {
 

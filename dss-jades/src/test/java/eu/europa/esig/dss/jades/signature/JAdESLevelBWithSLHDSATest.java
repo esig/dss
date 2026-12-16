@@ -23,7 +23,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@Tag("slow")
+@Tag("enableDraftUsage")
 class JAdESLevelBWithSLHDSATest extends AbstractJAdESTestSignature {
 
     private static final String PROPERTY = "eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus";

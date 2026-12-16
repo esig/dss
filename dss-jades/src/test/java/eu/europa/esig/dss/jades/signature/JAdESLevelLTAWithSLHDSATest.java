@@ -32,6 +32,7 @@ import eu.europa.esig.dss.simplereport.SimpleReport;
 import eu.europa.esig.dss.simplereport.jaxb.XmlTimestamp;
 import eu.europa.esig.dss.utils.Utils;
 
+@Tag("enableDraftUsage")
 @Tag("slow")
 class JAdESLevelLTAWithSLHDSATest extends AbstractJAdESTestSignature {
 
