@@ -50,18 +50,18 @@ class PAdESLevelBWithHashSLHDSATest extends AbstractPAdESTestSignature {
         List<DigestAlgorithm> digAlgo512b = Arrays.asList(DigestAlgorithm.SHA512, DigestAlgorithm.SHA3_512,
                 DigestAlgorithm.SHAKE256, DigestAlgorithm.SHAKE256_512);
 
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHA2_128F, digAlgo256b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHA2_128S, digAlgo256b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHAKE_128F, digAlgo256b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHAKE_128S, digAlgo256b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHA2_192F, digAlgo384b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHA2_192S, digAlgo384b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHAKE_192F, digAlgo384b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHAKE_192S, digAlgo384b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHA2_256F, digAlgo512b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHA2_256S, digAlgo512b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHAKE_256F, digAlgo512b);
-        allowedDigestAlgos.put(SignatureAlgorithm.SLH_DSA_SHAKE_256S, digAlgo512b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_128F_SHA256, digAlgo256b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_128S_SHA256, digAlgo256b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_128F_SHAKE128, digAlgo256b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_128S_SHAKE128, digAlgo256b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192F_SHA512, digAlgo384b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192S_SHA512, digAlgo384b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192F_SHAKE256, digAlgo384b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192S_SHAKE256, digAlgo384b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256F_SHA512, digAlgo512b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256S_SHA512, digAlgo512b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256F_SHAKE256, digAlgo512b);
+        allowedDigestAlgos.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256S_SHAKE256, digAlgo512b);
     }
 
     private static Stream<Arguments> data() {
