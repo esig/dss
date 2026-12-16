@@ -23,6 +23,7 @@ package eu.europa.esig.dss.spi;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.DSSMessageDigest;
+import eu.europa.esig.dss.model.Digest;
 import eu.europa.esig.dss.utils.Utils;
 
 import java.io.IOException;
@@ -78,7 +79,14 @@ public class DSSMessageDigestCalculator {
 
     private MessageDigest toMessageDigest(DigestAlgorithm digestAlgorithm) {
         try {
-            return digestAlgorithm.getMessageDigest();
+            switch (digestAlgorithm) {
+                case SHAKE128:
+                    return DigestAlgorithm.SHAKE128_256.getMessageDigest();
+                case SHAKE256:
+                    return DigestAlgorithm.SHAKE256_512.getMessageDigest();
+                default:
+                    return digestAlgorithm.getMessageDigest();
+            }
         } catch (NoSuchAlgorithmException e) {
             throw new DSSException(String.format("Unable to build MessageDigest for the algorithm '%s' : %s",
                     digestAlgorithm.getName(), e.getMessage()), e);
