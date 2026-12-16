@@ -55,7 +55,7 @@ class MRAWithCustomCertificateContentDeclarationPointedPartyQcTypeTest extends A
 
     @Override
     protected SignatureQualification getFinalSignatureQualification() {
-        return SignatureQualification.QESEAL;
+        return SignatureQualification.ADESEAL;
     }
 
     @Override
