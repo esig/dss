@@ -111,7 +111,7 @@ public class MdocIssuerSignedItem extends AbstractSelectiveDisclosure {
         } catch (Exception e) {
             throw new IllegalInputException(String.format("The issuerSignedItemBytes shall be CBOR encoded : %s", e.getMessage()), e);
         }
-        if (!cborObject.isByteString()) {
+        if (cborObject == null || !cborObject.isByteString()) {
             throw new IllegalInputException("The issuerSignedItemBytes shall be CBOR Byte String encoded!");
         }
         return (CBORByteString) cborObject;

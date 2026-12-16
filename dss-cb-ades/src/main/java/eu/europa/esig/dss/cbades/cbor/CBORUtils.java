@@ -43,6 +43,7 @@ import java.io.InputStream;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -365,9 +366,11 @@ public final class CBORUtils {
      * @return {@link CBORMap} if parsing is successful, NULL otherwise
      */
     public static CBORMap parseUHeadersEntry(CBORObject uHeadersEntry) {
+        Objects.requireNonNull(uHeadersEntry, "uHeaders entry cannot be null!");
+
         if (uHeadersEntry.isByteString()) {
             LOG.trace("CBOR Byte String encoded 'uHeader' component found. Parse to CBORMap.");
-            byte[] componentSerialized = ((CBORByteString) uHeadersEntry).getValueAsBytes();
+            byte[] componentSerialized = uHeadersEntry.getValueAsBytes();
             try {
                 uHeadersEntry = CBORUtils.parseCbor(componentSerialized);
             } catch (Exception e) {

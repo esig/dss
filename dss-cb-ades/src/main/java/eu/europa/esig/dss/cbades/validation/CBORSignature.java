@@ -483,8 +483,8 @@ public class CBORSignature {
                 CBORArray cborArray = (CBORArray) otherFields;
                 if (!cborArray.isEmpty()) {
                     CBORObject masterSignatureValue = cborArray.getItem(0);
-                    if (masterSignatureValue.isByteString()) {
-                        return ((CBORByteString) masterSignatureValue).getValueAsBytes();
+                    if (masterSignatureValue != null && masterSignatureValue.isByteString()) {
+                        return masterSignatureValue.getValueAsBytes();
                     } else {
                         LOG.warn("Content of the other_fields entry shall be of CBOR Byte String type!");
                     }

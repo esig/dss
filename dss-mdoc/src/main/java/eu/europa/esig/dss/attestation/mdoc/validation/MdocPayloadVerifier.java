@@ -119,7 +119,7 @@ public class MdocPayloadVerifier extends AttestationPayloadVerifier {
         try {
             CBORByteString payloadByteString = (CBORByteString) cborPayload;
             CBORObject msoObject = CBORUtils.parseCbor(payloadByteString.getValueAsBytes());
-            if (!msoObject.isByteString()) {
+            if (msoObject == null || !msoObject.isByteString()) {
                 throw new IllegalInputException("MobileSecurityObjectBytes shall be encoded as a CBOR byte string!");
             }
             return new CBORMap((CBORByteString) msoObject);
