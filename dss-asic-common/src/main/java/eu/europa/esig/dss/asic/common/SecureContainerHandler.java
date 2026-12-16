@@ -39,7 +39,11 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.attribute.FileAttribute;
+import java.nio.file.attribute.PosixFilePermission;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -309,7 +313,7 @@ public class SecureContainerHandler implements ZipContainerHandler {
 	}
 
 	private File copyToTemporaryFile(DSSDocument zipArchive) throws IOException {
-		Path temporaryFile = Files.createTempFile("dss-asic-", ".zip");
+		Path temporaryFile = createTemporaryZipFile();
 		try (InputStream is = zipArchive.openStream()) {
 			Files.copy(is, temporaryFile, StandardCopyOption.REPLACE_EXISTING);
 			return temporaryFile.toFile();
@@ -317,6 +321,28 @@ public class SecureContainerHandler implements ZipContainerHandler {
 			Files.deleteIfExists(temporaryFile);
 			throw e;
 		}
+	}
+
+	private static Path createTemporaryZipFile() throws IOException {
+		Path temporaryFile;
+		Path tempDirectory = Paths.get(System.getProperty("java.io.tmpdir"));
+		if (Files.getFileStore(tempDirectory).supportsFileAttributeView("posix")) {
+			FileAttribute<Set<PosixFilePermission>> attr = PosixFilePermissions.asFileAttribute(
+					PosixFilePermissions.fromString("rw-------"));
+			temporaryFile = Files.createTempFile("dss-asic-", ".zip", attr);
+
+		} else {
+			temporaryFile = Files.createTempFile("dss-asic-", ".zip");
+
+			File file = temporaryFile.toFile();
+			boolean secured = file.setReadable(true, true)
+					&& file.setWritable(true, true);
+			if (!secured) {
+				Files.deleteIfExists(temporaryFile);
+				throw new IOException("Unable to set secure permissions on temporary ZIP file");
+			}
+		}
+		return temporaryFile;
 	}
 
 	/**
