@@ -1,5 +1,7 @@
 package eu.europa.esig.dss.asic.cades.validation;
 
+import eu.europa.esig.dss.asic.common.SecureContainerHandlerBuilder;
+import eu.europa.esig.dss.asic.common.ZipUtils;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.diagnostic.TimestampWrapper;
@@ -12,14 +14,18 @@ import eu.europa.esig.dss.i18n.MessageTag;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.simplereport.SimpleReport;
+import eu.europa.esig.dss.spi.exception.IllegalInputException;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.validationreport.jaxb.SignersDocumentType;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ASiCSWithCAdESDuplicateNamesTest extends AbstractASiCWithCAdESTestValidation {
@@ -27,6 +33,16 @@ class ASiCSWithCAdESDuplicateNamesTest extends AbstractASiCWithCAdESTestValidati
     @Override
     protected DSSDocument getSignedDocument() {
         return new FileDocument("src/test/resources/validation/asic-cades-with-duplicate-file.scs");
+    }
+
+    @Test
+    @Override
+    public void validate() {
+        Exception exception = assertThrows(IllegalInputException.class, super::validate);
+        assertEquals("Duplicate ZIP entry in Central Directory: test.text", exception.getMessage());
+
+        ZipUtils.getInstance().setZipContainerHandlerBuilder(new SecureContainerHandlerBuilder().setVerifyZipEntries(false));
+        super.validate();
     }
 
     @Override
@@ -85,6 +101,11 @@ class ASiCSWithCAdESDuplicateNamesTest extends AbstractASiCWithCAdESTestValidati
                 .anyMatch(m -> MessageTag.BBB_FC_ISFP_ASICS_ANS.getId().equals(m.getKey())));
         assertTrue(simpleReport.getAdESValidationErrors(simpleReport.getFirstSignatureId()).stream()
                 .anyMatch(m -> MessageTag.BBB_CV_IRDOF_ANS.getId().equals(m.getKey())));
+    }
+
+    @AfterEach
+    void reset() {
+        ZipUtils.getInstance().setZipContainerHandlerBuilder(new SecureContainerHandlerBuilder());
     }
 
 }

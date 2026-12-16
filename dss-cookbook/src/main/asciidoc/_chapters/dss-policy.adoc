@@ -153,6 +153,8 @@ Default: `WARN`
 
 * `FilenameNoDuplicate` - this constraint is used to check whether ASiC container does not contain original files with duplicate filenames. If the files with same filenames are present, the check will fail.
 
+NOTE: The check is separate from the verification enforced by the `SecureContainerHandler` (see <<zipUtils>>).
+
 Default: `FAIL`
 
 [source,xml,indent=0]

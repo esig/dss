@@ -22,12 +22,24 @@ package eu.europa.esig.dss.asic.cades.validation;
 
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
+import eu.europa.esig.dss.spi.exception.IllegalInputException;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ASiCEMalformedValidationTest extends AbstractASiCWithCAdESTestValidation {
 
 	@Override
 	protected DSSDocument getSignedDocument() {
 		return new FileDocument("src/test/resources/validation/cp852encoded_signature.asice");
+	}
+
+	@Test
+	@Override
+	public void validate() {
+		Exception exception = assertThrows(IllegalInputException.class, super::validate);
+		assertEquals("The archive is malformed and cannot be safely validated. More details in debug.", exception.getMessage());
 	}
 
 }

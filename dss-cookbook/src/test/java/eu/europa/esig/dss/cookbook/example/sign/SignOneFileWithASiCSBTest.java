@@ -126,6 +126,12 @@ class SignOneFileWithASiCSBTest extends CookbookTools {
 			// If the number exceeds, an exception will be thrown.
 			secureContainerHandlerBuilder.setMaxCompressionRatio(100);
 
+			// Sets whether the structure validation of ZIP entries is to be performed on the ZIP archive.
+			// When enabled, the validation enforces verification of the presence of malformed ZIP entries,
+			// Such as entries with duplicate names or misconfigured local header and Central Directory.
+			// (Default : true) When error is encountered, throws an exception.
+			secureContainerHandlerBuilder.setVerifyZipEntries(true);
+
 			// Sets the maximum size of uncompressed data, exceeding which aforementioned security check is enforced.
 			// Default : 1000000 (1MB).
 			// NOTE : ZIP-bomb check can be not necessary for very small documents,
