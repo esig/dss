@@ -581,7 +581,7 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 	 * (uses the "IANA Named Information Hash Algorithm Registry")
 	 *
 	 * @param digestAlgorithmIdentifierType the
-	 *        {@link jadesDigestAlgorithmIdentifierType} defining the
+	 *        {@link JAdESDigestAlgorithmIdentifierType} defining the
 	 *        digest algorithm identifier convention
 	 */
 	public void setDigestAlgorithmIdentifierType(JAdESDigestAlgorithmIdentifierType digestAlgorithmIdentifierType) {
