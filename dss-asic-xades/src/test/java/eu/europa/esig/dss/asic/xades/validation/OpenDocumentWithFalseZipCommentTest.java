@@ -20,12 +20,19 @@
  */
 package eu.europa.esig.dss.asic.xades.validation;
 
+import eu.europa.esig.dss.asic.common.SecureContainerHandlerBuilder;
+import eu.europa.esig.dss.asic.common.ZipUtils;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
+import eu.europa.esig.dss.spi.exception.IllegalInputException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class OpenDocumentWithFalseZipCommentTest extends AbstractOpenDocumentTestValidation {
 
@@ -34,12 +41,27 @@ class OpenDocumentWithFalseZipCommentTest extends AbstractOpenDocumentTestValida
         return new FileDocument("src/test/resources/validation/false-zip-comment.odp");
     }
 
+    @Test
+    @Override
+    public void validate() {
+        Exception exception = assertThrows(IllegalInputException.class, super::validate);
+        assertEquals("The archive is malformed and cannot be safely validated. More details in debug.", exception.getMessage());
+
+        ZipUtils.getInstance().setZipContainerHandlerBuilder(new SecureContainerHandlerBuilder().setVerifyZipEntries(false));
+        super.validate();
+    }
+
     @Override
     protected void checkContainerInfo(DiagnosticData diagnosticData) {
         super.checkContainerInfo(diagnosticData);
 
         assertNull(diagnosticData.getZipComment());
         assertNotNull(diagnosticData.getMimetypeFileContent());
+    }
+
+    @AfterEach
+    void reset() {
+        ZipUtils.getInstance().setZipContainerHandlerBuilder(new SecureContainerHandlerBuilder());
     }
 
 }

@@ -59,6 +59,12 @@ public class SecureContainerHandlerBuilder implements ZipContainerHandlerBuilder
     private boolean extractComments = false;
 
     /**
+     * Sets whether the ZIP entries are to be verified, against their definition
+     * in the local header and Central Directory.
+     */
+    private boolean verifyZipEntries = true;
+
+    /**
      * The builder to be used to create a new {@code DSSResourcesHandler} for each internal call,
      * defining a way working with internal resources (e.g. in memory or by using temporary files).
      * The resources are used on a document creation
@@ -151,6 +157,21 @@ public class SecureContainerHandlerBuilder implements ZipContainerHandlerBuilder
     }
 
     /**
+     * Sets whether the ZIP entries are to be verified.
+     * When enabled, enforces comparison of duplicate entries, as well as content
+     * comparison between local header and Central Directory of the ZIP archive.
+     * <p>
+     * Default : true (validation is enforced)
+     *
+     * @param verifyZipEntries whether the validation is to be performed
+     * @return {@link SecureContainerHandlerBuilder}
+     */
+    public SecureContainerHandlerBuilder setVerifyZipEntries(boolean verifyZipEntries) {
+        this.verifyZipEntries = verifyZipEntries;
+        return this;
+    }
+
+    /**
      * Sets {@code DSSResourcesFactoryBuilder} to be used for a {@code DSSResourcesHandler}
      * creation in internal methods.
      * {@code DSSResourcesHandler} defines a way to operate with OutputStreams and create {@code DSSDocument}s.
@@ -172,6 +193,7 @@ public class SecureContainerHandlerBuilder implements ZipContainerHandlerBuilder
         secureContainerHandler.setMaxCompressionRatio(maxCompressionRatio);
         secureContainerHandler.setMaxAllowedFilesAmount(maxAllowedFilesAmount);
         secureContainerHandler.setMaxMalformedFiles(maxMalformedFiles);
+        secureContainerHandler.setVerifyZipEntries(verifyZipEntries);
         secureContainerHandler.setExtractComments(extractComments);
         secureContainerHandler.setResourcesHandlerBuilder(resourcesHandlerBuilder);
         return secureContainerHandler;

@@ -24,24 +24,33 @@ import eu.europa.esig.dss.enumerations.MimeType;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.FileDocument;
-import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandler;
-import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandlerBuilder;
 import eu.europa.esig.dss.signature.resources.InMemoryResourcesHandlerBuilder;
 import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.spi.exception.IllegalInputException;
+import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandler;
+import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandlerBuilder;
 import eu.europa.esig.dss.utils.Utils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.CRC32;
 import java.util.zip.ZipEntry;
@@ -100,6 +109,12 @@ public class SecureContainerHandler implements ZipContainerHandler {
 	private int malformedFilesCounter = 0;
 
 	/**
+	 * Sets whether the ZIP entries are to be verified, against their definition
+	 * in the local header and Central Directory.
+	 */
+	private boolean verifyZipEntries = true;
+
+	/**
 	 * The builder to be used to create a new {@code DSSResourcesHandler} for each internal call,
 	 * defining a way working with internal resources (e.g. in memory or by using temporary files).
 	 * The resources are used on a document creation
@@ -118,7 +133,7 @@ public class SecureContainerHandler implements ZipContainerHandler {
 	/**
 	 * Sets the maximum allowed threshold after exceeding each the security checks
 	 * are enforced
-	 * 
+	 * <p>
 	 * Default : 1000000 (1 MB)
 	 * 
 	 * @param threshold in bytes
@@ -130,7 +145,7 @@ public class SecureContainerHandler implements ZipContainerHandler {
 	/**
 	 * Sets the maximum allowed compression ratio If the container compression ratio
 	 * exceeds the value, an exception is being thrown
-	 * 
+	 * <p>
 	 * Default : 100
 	 * 
 	 * @param maxCompressionRatio the maximum compression ratio
@@ -141,7 +156,7 @@ public class SecureContainerHandler implements ZipContainerHandler {
 
 	/**
 	 * Sets the maximum allowed amount of files inside a container
-	 * 
+	 * <p>
 	 * Default : 1000
 	 * 
 	 * @param maxAllowedFilesAmount the maximum number of allowed files
@@ -152,7 +167,7 @@ public class SecureContainerHandler implements ZipContainerHandler {
 
 	/**
 	 * Sets the maximum allowed amount of malformed files
-	 * 
+	 * <p>
 	 * Default : 100
 	 * 
 	 * @param maxMalformedFiles the maximum number of malformed files
@@ -163,22 +178,35 @@ public class SecureContainerHandler implements ZipContainerHandler {
 
 	/**
 	 * Sets whether comments of ZIP entries shall be extracted.
-	 *
+	 * <p>
 	 * Enabling of the feature can be useful when editing an existing archive,
 	 * in order to preserve the existing data (i.e. comments).
 	 * When enabled, slightly decreases the performance (about 10% for {@code extractContainerContent(zipArchive)} method).
-	 *
+	 * <p>
 	 * Reason : All ZIP entries from a ZIP archive are extracted using {@code java.util.zip.ZipInputStream},
 	 * that is not able to extract comments for entries. In order to extract comments, the archive shall be read
 	 * again using {@code java.util.zip.ZipFile}.
 	 * For more information about limitations please see {@code <a href="https://stackoverflow.com/a/70848140">the link</a>}.
-	 *
+	 * <p>
 	 * Default : false (not extracted)
 	 *
 	 * @param extractComments whether comments shall be extracted
 	 */
 	public void setExtractComments(boolean extractComments) {
 		this.extractComments = extractComments;
+	}
+
+	/**
+	 * Sets whether the ZIP entries are to be verified.
+	 * When enabled, enforces comparison of duplicate entries, as well as content
+	 * comparison between local header and Central Directory of the ZIP archive.
+	 * <p>
+	 * Default : true (validation is enforced)
+	 *
+	 * @param verifyZipEntries whether the validation is to be performed
+	 */
+	public void setVerifyZipEntries(boolean verifyZipEntries) {
+		this.verifyZipEntries = verifyZipEntries;
 	}
 
 	/**
@@ -203,6 +231,7 @@ public class SecureContainerHandler implements ZipContainerHandler {
 			FileDocument zipFileDocument = (FileDocument) zipArchive;
 			List<ZipEntry> zipEntries = extractZipEntries(zipFileDocument);
 			if (!malformedEntriesDetected()) {
+				verifyZipEntries(zipFileDocument.getFile(), zipEntries);
 				for (ZipEntry zipEntry : zipEntries) {
 					result.add(new FileArchiveEntry(zipFileDocument, zipEntry));
 				}
@@ -214,17 +243,50 @@ public class SecureContainerHandler implements ZipContainerHandler {
 			}
 		}
 
-		long containerSize = DSSUtils.getFileByteSize(zipArchive);
-		try (InputStream is = zipArchive.openStream(); ZipInputStream zis = new ZipInputStream(is)) {
-			DSSDocument document;
-			while ((document = getNextDocument(zis, containerSize)) != null) {
-				result.add(document);
-				assertCollectionSizeValid(result);
+		if (verifyZipEntries) {
+			File temporaryArchive = null;
+			try {
+				// ZipInputStream cannot inspect the Central Directory.
+				// We need to extract ZipEntry to be able to validate inconformities in ASiC container.
+				temporaryArchive = copyToTemporaryFile(zipArchive);
+
+				List<ZipEntry> localEntries = new ArrayList<>();
+				long containerSize = DSSUtils.getFileByteSize(zipArchive);
+				try (InputStream is = Files.newInputStream(temporaryArchive.toPath()); ZipInputStream zis = new ZipInputStream(is)) {
+					ZipEntry entry;
+					while ((entry = getNextValidEntry(zis)) != null) {
+						DSSDocument document = getCurrentEntryDocument(zis, entry, containerSize);
+						localEntries.add(entry);
+						result.add(document);
+						assertCollectionSizeValid(result);
+					}
+					verifyZipEntries(temporaryArchive, localEntries);
+					return result;
+				}
+
+			} catch (IOException e) {
+				throw new IllegalInputException(String.format("Unable to process zip archive : %s", e.getMessage()), e);
+
+			} finally {
+				if (temporaryArchive != null && temporaryArchive.exists() && !temporaryArchive.delete()) {
+					LOG.warn("Unable to delete temporary ZIP archive '{}'.", temporaryArchive);
+				}
 			}
-		} catch (IOException e) {
-			throw new IllegalInputException("Unable to extract content from zip archive", e);
+
+		} else {
+			long containerSize = DSSUtils.getFileByteSize(zipArchive);
+			try (InputStream is = zipArchive.openStream(); ZipInputStream zis = new ZipInputStream(is)) {
+				DSSDocument document;
+				while ((document = getNextDocument(zis, containerSize)) != null) {
+					result.add(document);
+					assertCollectionSizeValid(result);
+				}
+				return result;
+
+			} catch (IOException e) {
+				throw new IllegalInputException("Unable to extract content from zip archive", e);
+			}
 		}
-		return result;
 	}
 
 	/**
@@ -244,6 +306,84 @@ public class SecureContainerHandler implements ZipContainerHandler {
 			}
 		}
 		return false;
+	}
+
+	private File copyToTemporaryFile(DSSDocument zipArchive) throws IOException {
+		Path temporaryFile = Files.createTempFile("dss-asic-", ".zip");
+		try (InputStream is = zipArchive.openStream()) {
+			Files.copy(is, temporaryFile, StandardCopyOption.REPLACE_EXISTING);
+			return temporaryFile.toFile();
+		} catch (IOException e) {
+			Files.deleteIfExists(temporaryFile);
+			throw e;
+		}
+	}
+
+	/**
+ 	 * Compares the entries read from local file headers with those exposed by
+ 	 * the Central Directory. This prevents ZipFile from resolving a ZipEntry
+ 	 * obtained from ZipInputStream to different content with the same name.
+	 *
+	 * @param archiveFile {@link File} archive to be validated
+	 * @param zipEntries a list of {@link ZipEntry}s extracted from the archive
+ 	 */
+	protected void verifyZipEntries(File archiveFile, List<ZipEntry> zipEntries) {
+		if (!verifyZipEntries) {
+			LOG.debug("Verification of ZIP entries is disabled. Continue on unverified ZIP archive.");
+			return;
+		}
+
+		Map<String, ZipEntry> centralEntries = new HashMap<>();
+		Set<String> localNames = new HashSet<>();
+		try (ZipFile zipFile = new ZipFile(archiveFile)) {
+			Enumeration<? extends ZipEntry> entries = zipFile.entries();
+			while (entries.hasMoreElements()) {
+				ZipEntry centralEntry = entries.nextElement();
+				if (centralEntries.put(centralEntry.getName(), centralEntry) != null) {
+					throw new IllegalInputException(String.format("Duplicate ZIP entry in Central Directory: %s", centralEntry.getName()));
+				}
+			}
+
+			for (ZipEntry zipEntry : zipEntries) {
+				String name = zipEntry.getName();
+				if (!localNames.add(name)) {
+					throw new IllegalInputException(String.format("Duplicate ZIP entry in local file headers: %s", name));
+				}
+
+				ZipEntry centralEntry = centralEntries.get(name);
+				if (centralEntry == null) {
+					throw new IllegalInputException(String.format("ZIP entry is missing from Central Directory: %s", name));
+				}
+
+				if (zipEntry.getMethod() != centralEntry.getMethod()
+						|| zipEntry.getCrc() != centralEntry.getCrc()
+						|| zipEntry.getSize() != centralEntry.getSize()
+						|| zipEntry.getCompressedSize() != centralEntry.getCompressedSize()) {
+					if (LOG.isDebugEnabled()) {
+						LOG.debug("Inconsistent local header and Central Directory for ZIP entry '{}'", name);
+						LOG.debug("Compared method (local={}, central={}), CRC (local={}, central={})," +
+										"size (local={}, central={}), compressed size (local={}, central={}).",
+								zipEntry.getMethod(), centralEntry.getMethod(),
+								zipEntry.getCrc(), centralEntry.getCrc(),
+								zipEntry.getSize(), centralEntry.getSize(),
+								zipEntry.getCompressedSize(), centralEntry.getCompressedSize());
+					}
+					throw new IllegalInputException(String.format("Inconsistent local header and Central Directory for ZIP entry: %s", name));
+				}
+			}
+
+			if (localNames.size() != centralEntries.size()) {
+				if (LOG.isDebugEnabled()) {
+					LOG.debug("The ZIP local file headers and Central Directory contain different entries. " +
+									"Compared {} local entries with {} Central Directory entries.",
+							localNames.size(), centralEntries.size());
+				}
+				throw new IllegalInputException("The ZIP local file headers and Central Directory contain different entries");
+			}
+
+		} catch (IOException e) {
+			throw new IllegalInputException("The archive is malformed and cannot be safely validated. More details in debug.", e);
+		}
 	}
 
 	/**

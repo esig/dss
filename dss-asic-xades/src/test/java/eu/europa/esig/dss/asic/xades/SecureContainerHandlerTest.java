@@ -31,6 +31,7 @@ import eu.europa.esig.dss.asic.xades.validation.ASiCContainerWithXAdESValidator;
 import eu.europa.esig.dss.enumerations.MimeType;
 import eu.europa.esig.dss.enumerations.MimeTypeEnum;
 import eu.europa.esig.dss.signature.resources.TempFileResourcesHandlerBuilder;
+import eu.europa.esig.dss.simplereport.SimpleReport;
 import eu.europa.esig.dss.spi.exception.IllegalInputException;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
@@ -67,10 +68,14 @@ class SecureContainerHandlerTest {
 	private static DSSDocument smallerDocument;
 	private static DSSDocument biggerDocument;
 
+	private static DSSDocument malformedDocument;
+
 	@BeforeAll
 	static void init() {
 		smallerDocument = new FileDocument("src/test/resources/validation/dss-2245-2400.asice");
 		biggerDocument = new FileDocument("src/test/resources/validation/dss-2245-2500.asice");
+
+		malformedDocument = new FileDocument("src/test/resources/validation/false-zip-comment.odp");
 	}
 
 	@AfterEach
@@ -359,6 +364,25 @@ class SecureContainerHandlerTest {
 
 		assertTrue(zipArchiveFile.delete());
 		assertFalse(zipArchiveFile.exists());
+	}
+
+	@Test
+	void testVerifyZipEntries() {
+		SecureContainerHandlerBuilder containerHandlerBuilder = new SecureContainerHandlerBuilder()
+				.setVerifyZipEntries(true);
+		ZipUtils.getInstance().setZipContainerHandlerBuilder(containerHandlerBuilder);
+
+		Exception exception = assertThrows(IllegalInputException.class, () -> getValidator(malformedDocument));
+		assertEquals("The archive is malformed and cannot be safely validated. More details in debug.", exception.getMessage());
+
+		containerHandlerBuilder.setVerifyZipEntries(false);
+
+		DocumentValidator validator = getValidator(malformedDocument);
+		Reports reports = validator.validateDocument();
+		assertNotNull(reports);
+
+		SimpleReport simpleReport = reports.getSimpleReport();
+		assertEquals(3, simpleReport.getSignaturesCount());
 	}
 
 }
