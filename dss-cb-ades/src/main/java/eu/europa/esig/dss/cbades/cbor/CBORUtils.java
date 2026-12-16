@@ -387,7 +387,7 @@ public final class CBORUtils {
             return null;
         }
 
-        if (!uHeadersEntry.isMap()) {
+        if ((uHeadersEntry == null) || !uHeadersEntry.isMap()) {
             LOG.warn("Encoded component of 'uHeaders' unsigned header parameter shall be of CBORMap type! Entry is skipped.");
             return null;
         }
