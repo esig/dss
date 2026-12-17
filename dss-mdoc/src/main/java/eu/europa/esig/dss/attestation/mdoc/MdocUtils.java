@@ -230,7 +230,7 @@ public final class MdocUtils {
         if (attestation.getDocument() != null) {
             errors.addAll(MdocDeviceResponseUtils.getInstance().validateAgainstSchema(
                     attestation.getDocument().getCborValue(), MdocDeviceResponseUtils.DOCUMENT));
-        } else {
+        } else if (attestation.getIssuerSigned() != null) {
             errors.addAll(MdocDeviceResponseUtils.getInstance().validateAgainstSchema(
                     attestation.getIssuerSigned().getCborValue(), MdocDeviceResponseUtils.ISSUER_SIGNED));
         }
