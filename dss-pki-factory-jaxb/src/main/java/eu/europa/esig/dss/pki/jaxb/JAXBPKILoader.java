@@ -23,7 +23,6 @@ package eu.europa.esig.dss.pki.jaxb;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
-import eu.europa.esig.dss.jaxb.parsers.SignatureAlgorithmParser;
 import eu.europa.esig.dss.model.x509.CertificateToken;
 import eu.europa.esig.dss.pki.exception.PKIException;
 import eu.europa.esig.dss.pki.jaxb.builder.JAXBCertEntityBuilder;

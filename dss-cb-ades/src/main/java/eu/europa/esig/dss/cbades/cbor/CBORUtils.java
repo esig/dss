@@ -23,7 +23,6 @@ package eu.europa.esig.dss.cbades.cbor;
 import eu.europa.ec.digit.cddl4j.cbor.CBOR;
 import eu.europa.ec.digit.cddl4j.cbor.CBORDecodeException;
 import eu.europa.ec.digit.cddl4j.cbor.CBORDecoder;
-import eu.europa.ec.digit.cddl4j.cbor.CBOREncoder;
 import eu.europa.ec.digit.cddl4j.cbor.CBORTags;
 import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;

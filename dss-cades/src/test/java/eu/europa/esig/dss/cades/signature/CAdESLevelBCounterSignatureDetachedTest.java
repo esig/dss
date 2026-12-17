@@ -20,7 +20,6 @@
  */
 package eu.europa.esig.dss.cades.signature;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;

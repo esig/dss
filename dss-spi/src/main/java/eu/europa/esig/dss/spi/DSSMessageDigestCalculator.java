@@ -23,7 +23,6 @@ package eu.europa.esig.dss.spi;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.DSSMessageDigest;
-import eu.europa.esig.dss.model.Digest;
 import eu.europa.esig.dss.utils.Utils;
 
 import java.io.IOException;
