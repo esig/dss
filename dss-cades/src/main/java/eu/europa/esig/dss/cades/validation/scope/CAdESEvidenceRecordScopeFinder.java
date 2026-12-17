@@ -64,6 +64,10 @@ public class CAdESEvidenceRecordScopeFinder extends EvidenceRecordScopeFinder {
     private boolean isSignatureCovered(EvidenceRecord evidenceRecord, AdvancedSignature signature) {
         CAdESSignature masterSignature = (CAdESSignature) evidenceRecord.getMasterSignature();
         CAdESSignature cadesSignature = (CAdESSignature) signature;
+
+        if (masterSignature == null) {
+            return false;
+        }
         return masterSignature.getCMS() == cadesSignature.getCMS();
     }
 

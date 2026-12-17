@@ -481,6 +481,7 @@ public final class DSSUtils {
 	 * @return hex encoded digest value
 	 */
 	public static String getSHA1Digest(final String stringToDigest) {
+        Objects.requireNonNull(stringToDigest, "The string to digest cannot be null");
 		return Utils.toHex(digest(DigestAlgorithm.SHA1, stringToDigest.getBytes(StandardCharsets.UTF_8)));
 	}
 

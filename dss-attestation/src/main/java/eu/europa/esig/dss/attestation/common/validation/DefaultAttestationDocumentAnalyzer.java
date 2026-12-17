@@ -188,6 +188,9 @@ public abstract class DefaultAttestationDocumentAnalyzer extends DefaultDocument
      * @param attestationPresentation {@link AttestationPresentation}
      */
     protected void processAttestationPresentationValidation(AttestationPresentation attestationPresentation) {
+        if (attestationPresentation == null) {
+            return;
+        }
         for (final Attestation attestation : attestationPresentation.getAttestations()) {
             processSignaturesValidation(attestation.getSignatures());
             processSignatureValidation(attestation.getKeyBindingSignature());

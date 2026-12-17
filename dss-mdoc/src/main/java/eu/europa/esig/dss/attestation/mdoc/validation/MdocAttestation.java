@@ -96,6 +96,9 @@ public class MdocAttestation extends DefaultAttestation {
         if (issuerSigned != null) {
             return issuerSigned;
         }
+        if (document == null) {
+            return null;
+        }
         return document.getIssuerSigned();
     }
 
