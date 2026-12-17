@@ -54,7 +54,7 @@ public class COSEParser extends AbstractCOSEParser {
      * The constructor to parse a CBORObject
      *
      * @param cborObject {@link CBORObject} to parse
-     * @deprecated since DSS 6.6. Use {@link }
+     * @deprecated since DSS 6.6. Use {@link #COSEParser(CBORValue)}
      */
     @Deprecated
     protected COSEParser(CBORObject cborObject) {
@@ -62,7 +62,7 @@ public class COSEParser extends AbstractCOSEParser {
     }
 
     /**
-     * The constructor to parse a CBORObject
+     * The constructor to parse a CBORValue
      *
      * @param cborValue {@link CBORValue} to parse
      */

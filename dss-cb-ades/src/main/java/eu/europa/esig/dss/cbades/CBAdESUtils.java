@@ -374,7 +374,7 @@ public class CBAdESUtils {
      *
      * @param crlRefMap {@link CBORMap} representing the 'CRLRef' CBOR object
      * @return {@link CRLRef}
-     * @deprecated since DSS 6.6. Use {@link #createCRLRef(CBORValue).}
+     * @deprecated since DSS 6.6. Use {@link #createCRLRef(CBORValue)}
      */
     @Deprecated
     public static CRLRef createCRLRef(CBORMap crlRefMap) {

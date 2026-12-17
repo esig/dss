@@ -56,10 +56,13 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 	/** HMAC */
 	HMAC("HMAC", "", ""),
 
+    /** ML-DSA */
     ML_DSA("ML-DSA", "", ""),
 
+    /** SLH-DSA */
     SLH_DSA("SLH-DSA", "", ""),
 
+    /** HashSLH-DSA */
     HASH_SLH_DSA("HASH-SLH-DSA", "", "");
 
 	/** The name of the algorithm */
