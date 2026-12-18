@@ -59,6 +59,7 @@ public class LoLoTEAnalysis extends AbstractRunnableLoTEAnalysis<LoLoTESource> {
      * @param cacheAccess {@link CacheAccessByKey}
      * @param dssFileLoader {@link DSSFileLoader}
      * @param latch {@link CountDownLatch}
+     * @param validationPolicy {@link ValidationPolicy}
      */
     public LoLoTEAnalysis(LoLoTESource source, CacheAccessByKey cacheAccess, DSSFileLoader dssFileLoader,
                           CountDownLatch latch, ValidationPolicy validationPolicy) {

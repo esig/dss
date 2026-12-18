@@ -78,6 +78,7 @@ public interface ILoTEAnalysisExecutor<S extends LoTESource> {
      *
      * @param document {@link DSSDocument} to be processed
      * @param signingCertificateSource {@link CertificateSource} containing signing certificate candidates
+     * @param validationPolicy {@link ValidationPolicy}
      * @return {@link ValidationTask}
      */
     ValidationTask getValidationTask(DSSDocument document, CertificateSource signingCertificateSource,

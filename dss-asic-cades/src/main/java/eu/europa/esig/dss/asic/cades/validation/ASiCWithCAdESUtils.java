@@ -87,6 +87,7 @@ public class ASiCWithCAdESUtils {
 	 *
 	 * @param signatureDigestAlgorithm {@link DigestAlgorithm} used on signature creation
 	 * @param referenceDigestAlgorithm {@link DigestAlgorithm} used on references creation, if defined
+	 * @return {@link DigestAlgorithm}
 	 */
 	public static DigestAlgorithm getReferenceDigestAlgorithmOrDefault(
 			DigestAlgorithm signatureDigestAlgorithm, DigestAlgorithm referenceDigestAlgorithm) {

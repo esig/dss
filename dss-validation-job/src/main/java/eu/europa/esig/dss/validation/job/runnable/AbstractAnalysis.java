@@ -75,6 +75,7 @@ public abstract class AbstractAnalysis {
 	 * @param source {@link DocumentSource} representing a document
 	 * @param cacheAccess {@link CacheAccessByKey}
 	 * @param dssFileLoader {@link DSSFileLoader}
+	 * @param validationPolicy {@link ValidationPolicy}
 	 */
 	protected AbstractAnalysis(final DocumentSource source, final CacheAccessByKey cacheAccess,
 							   final DSSFileLoader dssFileLoader, final ValidationPolicy validationPolicy) {

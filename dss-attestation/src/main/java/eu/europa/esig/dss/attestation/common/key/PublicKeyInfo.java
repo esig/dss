@@ -88,6 +88,15 @@ public abstract class PublicKeyInfo implements Serializable {
         return new RSAKey(modulus, exponent);
     }
 
+    /**
+     * Creates an AKP public key representation.
+     *
+     * @param algorithm
+     *            the used signature algortihm
+     * @param publicKey
+     *            the complete public key
+     * @return an AKP public key representation
+     */
     public static AKPKey akpKey(SignatureAlgorithm algorithm, byte[] publicKey) {
         return new AKPKey(algorithm, publicKey);
     }
@@ -376,6 +385,12 @@ public abstract class PublicKeyInfo implements Serializable {
          */
         private final byte[] publicKey;
 
+        /**
+         * Default constructor
+         *
+         * @param algorithm {@link SignatureAlgorithm}
+         * @param publicKey byte array
+         */
         public AKPKey(final SignatureAlgorithm algorithm, final byte[] publicKey) {
             Objects.requireNonNull(algorithm, "Algorithm cannot be null");
             Objects.requireNonNull(publicKey, "Public key cannot be null");

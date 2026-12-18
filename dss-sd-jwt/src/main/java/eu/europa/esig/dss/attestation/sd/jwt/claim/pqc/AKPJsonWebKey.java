@@ -43,7 +43,10 @@ public class AKPJsonWebKey extends PublicJsonWebKey {
     /** The AKP JWK key type. */
     public static final String KEY_TYPE = "AKP";
 
+    /** Base64-encoded public key */
     private final String encodedPublicKey;
+
+    /** Key algortihm */
     private final String keyAlgorithm;
 
     /**

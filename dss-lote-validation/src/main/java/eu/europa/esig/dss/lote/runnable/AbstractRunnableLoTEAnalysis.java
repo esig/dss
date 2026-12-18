@@ -85,6 +85,7 @@ public abstract class AbstractRunnableLoTEAnalysis<S extends LoTESource> impleme
      * @param cacheAccess {@link CacheAccessByKey}
      * @param dssFileLoader {@link DSSFileLoader}
      * @param latch {@link CountDownLatch}
+     * @param validationPolicy {@link ValidationPolicy}
      */
     protected AbstractRunnableLoTEAnalysis(final S source, final CacheAccessByKey cacheAccess,
                                            final DSSFileLoader dssFileLoader, final CountDownLatch latch,

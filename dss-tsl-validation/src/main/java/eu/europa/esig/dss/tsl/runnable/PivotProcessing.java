@@ -78,6 +78,7 @@ public class PivotProcessing extends AbstractAnalysis implements Callable<PivotP
 	 * @param lotlCacheAccess {@link AbstractCacheAccessByKey} cache access of the corresponding LOTL
 	 * @param preceedingPivotCacheAccessByKeyList a list of {@link AbstractCacheAccessByKey} to access other pivots
 	 * @param dssFileLoader {@link DSSFileLoader}
+	 * @param validationPolicy {@link ValidationPolicy}
 	 */
 	public PivotProcessing(final LOTLSource pivotSource, final TLCacheAccessByKey pivotCacheAccess,
 						   final TLCacheAccessByKey lotlCacheAccess, final List<TLCacheAccessByKey> preceedingPivotCacheAccessByKeyList,
