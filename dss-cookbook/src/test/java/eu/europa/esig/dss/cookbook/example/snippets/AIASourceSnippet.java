@@ -63,10 +63,11 @@ public class AIASourceSnippet {
         // Allows setting an implementation of the `DataLoader` interface,
         // processing a querying of a remote revocation server.
         // `CommonsDataLoader` instance is used by default.
-        onlineAIASource.setDataLoader(new CommonsDataLoader());
+        CommonsDataLoader dataLoader = new CommonsDataLoader();
+        onlineAIASource.setDataLoader(dataLoader);
 
-        // Restrict the accepted protocols to HTTP
-        onlineAIASource.setAcceptedProtocols(Collections.singletonList(Protocol.HTTP));
+        // Restrict the accepted protocols to HTTP (changed in DSS 6.6)
+        dataLoader.setAcceptedProtocols(Collections.singletonList(Protocol.HTTP));
 
         // end::demo-online[]
 
