@@ -33,7 +33,7 @@
                                             * DSS-standalone : Add options for List of Trusted Entities signing;
                                             * Dependencies update (BouncyCastle v1.87, OpenPdf, VeraPDF, json-sKema, etc.).
 
-Bug fixes :
+|v6.6.RC1           |December 2026          a|Bug fixes :
 
                                             * `OutOfMemoryError` for unchecked DER length on CRL parsing in `dss-crl-parser-stream` module;
                                             * Enforce connection closing on invalid responses, abort connection on reaching the filesize limit;
