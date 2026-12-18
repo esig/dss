@@ -235,6 +235,9 @@ public final class MdocUtils {
                     attestation.getIssuerSigned().getCborValue(), MdocDeviceResponseUtils.ISSUER_SIGNED));
         }
         MdocIssuerSigned issuerSigned = attestation.getIssuerSigned();
+        if (issuerSigned == null || issuerSigned.getIssuerAuth() == null) {
+            throw new IllegalStateException("Issuer signed and issuer auth cannot be null");
+        }
         CBORValue signaturePayload = issuerSigned.getIssuerAuth().getPayload();
         errors.addAll(MdocMobileSecurityObjectUtils.getInstance().validateAgainstSchema(
                 signaturePayload.asBytes(), MdocMobileSecurityObjectUtils.MOBILE_SECURITY_OBJECT_BYTES));
