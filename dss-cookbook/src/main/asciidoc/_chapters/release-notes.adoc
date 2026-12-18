@@ -588,7 +588,7 @@ The example below shows how to switch to DSS version `6.4` using <<BomModule>>:
 ----
 <properties>
     ...
-    <dss.version>6.4</dss.version>
+    <dss.version>6.4.1</dss.version>
     ...
 </properties>
 
