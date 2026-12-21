@@ -33,7 +33,7 @@ public enum LoTETypeEnum implements ListType {
     EUWalletProvidersList("http://uri.etsi.org/19602/LoTEType/EUWalletProvidersList", "EU List of wallet providers"),
 
     /** EU WRPAC Providers List */
-    EUWRPACProvidersList("https://uri.etsi.org/19602/LoTEType/EUWRPACProvidersList", "EU List of providers of wallet relying party access certificates"),
+    EUWRPACProvidersList("http://uri.etsi.org/19602/LoTEType/EUWRPACProvidersList", "EU List of providers of wallet relying party access certificates"),
 
     /** EU WRPRC Providers List */
     EUWRPRCProvidersList("http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList", "EU List of providers of wallet relying party registration certificates"),

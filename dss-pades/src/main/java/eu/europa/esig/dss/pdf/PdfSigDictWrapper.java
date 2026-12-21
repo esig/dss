@@ -25,19 +25,15 @@ import eu.europa.esig.dss.enumerations.CertificationPermission;
 import eu.europa.esig.dss.pades.validation.ByteRange;
 import eu.europa.esig.dss.pades.validation.PdfSignatureDictionary;
 import eu.europa.esig.dss.pades.validation.PdfSignatureField;
-import eu.europa.esig.dss.pdf.modifications.DefaultPdfObjectModificationsFinder;
-import eu.europa.esig.dss.pdf.modifications.ObjectModification;
 import eu.europa.esig.dss.pdf.modifications.PdfObjectModifications;
-import eu.europa.esig.dss.pdf.modifications.PdfObjectTree;
+import eu.europa.esig.dss.pdf.modifications.PdfSignatureDictionaryModificationsFinder;
 import eu.europa.esig.dss.utils.Utils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * The default implementation of {@code PdfSignatureDictionary}
@@ -320,81 +316,21 @@ public class PdfSigDictWrapper implements PdfSignatureDictionary {
 
 		} else if (signatureDictionary instanceof PdfSigDictWrapper) {
 			PdfSigDictWrapper revisionSigDictWrapper = (PdfSigDictWrapper) signatureDictionary;
-			DefaultPdfObjectModificationsFinder modificationsFinder = new DefaultPdfObjectModificationsFinder();
-
-			consistent = checkSigFieldsConsistency(modificationsFinder, signatureFields, revisionSigDictWrapper.getSignatureFields());
+			PdfSignatureDictionaryModificationsFinder modificationsFinder = new PdfSignatureDictionaryModificationsFinder();
+			PdfObjectModifications objectModifications = modificationsFinder.compareSignatureDictionaries(revisionSigDictWrapper, this);
+			// NOTE: we evaluate only "undefined" changes, as other modifications may be permitted
+			consistent = Utils.isCollectionEmpty(objectModifications.getUndefinedChanges());
+			if (LOG.isWarnEnabled() && !consistent) {
+				objectModifications.getUndefinedChanges().forEach(m -> {
+					LOG.warn("Signature field's object modification detected! Tree : {}", m.getObjectTree());
+				});
+			}
 
 		} else {
 			LOG.warn("Provided PdfSignatureDictionary shall be instance of PdfSigDictWrapper!");
 		}
 
 		return consistent;
-	}
-
-	private boolean checkSigFieldsConsistency(DefaultPdfObjectModificationsFinder modificationsFinder,
-											  List<PdfSignatureField> finalSignatureFields, List<PdfSignatureField> revisionSignatureFields) {
-		for (int i = 0; i < finalSignatureFields.size(); i++) {
-			PdfSignatureField finalSignatureField = finalSignatureFields.get(i);
-			PdfSignatureField revisionSignatureField = revisionSignatureFields.stream()
-					.filter(signatureField -> Objects.equals(finalSignatureField.getFieldName(), signatureField.getFieldName()))
-					.findFirst()
-					.orElse(null);
-			if (revisionSignatureField == null) {
-				LOG.warn("No matching signature field '{}' found in the signed revision!", finalSignatureField.getFieldName());
-				return false;
-			}
-
-			PdfDict revisionDict = revisionSignatureField.getDictionary();
-			PdfDict finalDict = finalSignatureField.getDictionary();
-
-			for (String key : revisionDict.list()) {
-				if (PAdESConstants.VALUE_NAME.equals(key)) {
-					// NOTE: /V dictionary shall be checked only once (same for given signature fields)
-					if (i == 0 && !checkDictionary(modificationsFinder, key, revisionDict, finalDict)) {
-						LOG.warn("The signature dictionary '{}' from final PDF revision is not equal to the signed revision version!",
-								finalSignatureField.getFieldName());
-						return false;
-					}
-
-				} else if (Arrays.asList(PAdESConstants.RECT_NAME, PAdESConstants.APPEARANCE_DICTIONARY_NAME, PAdESConstants.ANNOT_FLAG).contains(key)) {
-					if (!checkDictionary(modificationsFinder, key, revisionDict, finalDict)) {
-						LOG.warn("The signature field '{}' from final PDF revision is not equal to the signed revision version!",
-								finalSignatureField.getFieldName());
-						return false;
-					}
-				}
-
-			}
-		}
-		return true;
-	}
-
-	private boolean checkDictionary(DefaultPdfObjectModificationsFinder modificationsFinder, String key,
-									PdfDict revisionDict, PdfDict finalDict) {
-		PdfObjectModifications pdfObjectModifications = modificationsFinder.find(
-				key, revisionDict.getObject(key), finalDict.getObject(key));
-		List<ObjectModification> undefinedChanges = pdfObjectModifications.getUndefinedChanges();
-		removeTraversalData(undefinedChanges);
-		return Utils.isCollectionEmpty(undefinedChanges);
-	}
-
-	private void removeTraversalData(List<ObjectModification> modifications) {
-		// /Reference /Data dictionary contains references to PDF objects covered by the signature.
-		// The changes inside do not impact signature validity directly.
-		// For /AP we check only the top level, to avoid verification of the shared /Resources
-		if (Utils.isCollectionNotEmpty(modifications)) {
-			modifications.removeIf(objectModification ->
-					(objectModification.getObjectTree().getKeyChain().contains(PAdESConstants.REFERENCE_NAME) &&
-							objectModification.getObjectTree().getKeyChain().contains(PAdESConstants.DATA_NAME))
-					|| (objectModification.getObjectTree().getKeyChain().contains(PAdESConstants.APPEARANCE_DICTIONARY_NAME) &&
-							count(objectModification.getObjectTree(), PAdESConstants.RESOURCES_NAME) > 1 &&
-							count(objectModification.getObjectTree(), PAdESConstants.XOBJECT_NAME) > 1)
-			);
-		}
-	}
-
-	private long count(PdfObjectTree objectTree, String key) {
-		return objectTree.getKeyChain().stream().filter(key::equals).count();
 	}
 
 	@Override

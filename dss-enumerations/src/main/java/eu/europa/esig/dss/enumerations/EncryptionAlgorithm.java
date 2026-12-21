@@ -54,7 +54,16 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 	EDDSA("EdDSA", "", "EdDSA"),
 
 	/** HMAC */
-	HMAC("HMAC", "", "");
+	HMAC("HMAC", "", ""),
+
+    /** ML-DSA */
+    ML_DSA("ML-DSA", "", ""),
+
+    /** SLH-DSA */
+    SLH_DSA("SLH-DSA", "", ""),
+
+    /** HashSLH-DSA */
+    HASH_SLH_DSA("HASH-SLH-DSA", "", "");
 
 	/** The name of the algorithm */
 	private String name;
@@ -129,6 +138,15 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 			return EDDSA;
 		}
 
+        try {
+            SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.forJAVA(name);
+            if (signatureAlgorithm.isPQCAlgorithm()) {
+                return signatureAlgorithm.getEncryptionAlgorithm();
+            }
+        } catch (IllegalArgumentException e) {
+            // Do nothing
+        }
+
 		for (EncryptionAlgorithm encryptionAlgo : values()) {
 			if (encryptionAlgo.getName().equals(name) || encryptionAlgo.name().equals(name)) {
 				return encryptionAlgo;
@@ -169,7 +187,7 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 
 	/**
 	 * Get the algorithm name
-	 * 
+	 *
 	 * @return the name
 	 */
 	public String getName() {
@@ -178,7 +196,7 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 
 	/**
 	 * Get the ASN1 algorithm OID
-	 * 
+	 *
 	 * @return the OID
 	 */
 	@Override
@@ -188,7 +206,7 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 
 	/**
 	 * Get the algorithm padding
-	 * 
+	 *
 	 * @return the padding
 	 */
 	public String getPadding() {
@@ -233,4 +251,12 @@ public enum EncryptionAlgorithm implements OidBasedEnum {
 		return X25519 == this || X448 == this || EDDSA == this;
 	}
 
+    /**
+     * Verifies if the encryption algorithm is a PQC algorithm
+     *
+     * @return TRUE if the algorithm is a PQC algorithm, FALSE otherwise
+     */
+    public boolean isPQCAlgorithm() {
+        return ML_DSA == this || SLH_DSA == this || HASH_SLH_DSA == this;
+    }
 }

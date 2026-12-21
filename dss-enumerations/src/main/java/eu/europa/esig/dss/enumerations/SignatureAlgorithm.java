@@ -23,10 +23,13 @@ package eu.europa.esig.dss.enumerations;
 import java.io.IOException;
 import java.security.AlgorithmParameters;
 import java.security.GeneralSecurityException;
+import java.security.Key;
 import java.security.spec.PSSParameterSpec;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
@@ -365,7 +368,142 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
     /**
      * EDDSA with SHAKE256-512
      */
-    ED448(EncryptionAlgorithm.EDDSA, DigestAlgorithm.SHAKE256_512);
+    ED448(EncryptionAlgorithm.EDDSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * ML-DSA with parameter set 44
+     */
+    ML_DSA_44(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * ML-DSA with parameter set 65
+     */
+    ML_DSA_65(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * ML-DSA with parameter set 87
+     */
+    ML_DSA_87(EncryptionAlgorithm.ML_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * SLH-DSA with SHA2-128s
+     */
+    SLH_DSA_SHA2_128S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA256),
+
+    /**
+     * SLH-DSA with SHA2-128f
+     */
+    SLH_DSA_SHA2_128F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA256),
+
+    /**
+     * SLH-DSA with SHA2-192s
+     */
+    SLH_DSA_SHA2_192S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * SLH-DSA with SHA2-192f
+     */
+    SLH_DSA_SHA2_192F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * SLH-DSA with SHA2-256s
+     */
+    SLH_DSA_SHA2_256S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * SLH-DSA with SHA2-256f
+     */
+    SLH_DSA_SHA2_256F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * SLH-DSA with SHAKE-128s
+     */
+    SLH_DSA_SHAKE_128S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-128f
+     */
+    SLH_DSA_SHAKE_128F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-192s
+     */
+    SLH_DSA_SHAKE_192S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-192f
+     */
+    SLH_DSA_SHAKE_192F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-256s
+     */
+    SLH_DSA_SHAKE_256S(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * SLH-DSA with SHAKE-256f
+     */
+    SLH_DSA_SHAKE_256F(EncryptionAlgorithm.SLH_DSA, DigestAlgorithm.SHAKE256),
+
+    /**
+     * HashSLH-DSA with SHA2-128s and SHA-256
+     */
+    HASH_SLH_DSA_SHA2_128S_SHA256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA256),
+
+    /**
+     * HashSLH-DSA with SHA2-128f and SHA-256
+     */
+    HASH_SLH_DSA_SHA2_128F_SHA256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA256),
+
+    /**
+     * HashSLH-DSA with SHA2-192s and SHA-512
+     */
+    HASH_SLH_DSA_SHA2_192S_SHA512(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * HashSLH-DSA with SHA2-192f and SHA-512
+     */
+    HASH_SLH_DSA_SHA2_192F_SHA512(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * HashSLH-DSA with SHA2-256s and SHA-512
+     */
+    HASH_SLH_DSA_SHA2_256S_SHA512(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * HashSLH-DSA with SHA2-256f and SHA-512
+     */
+    HASH_SLH_DSA_SHA2_256F_SHA512(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHA512),
+
+    /**
+     * HashSLH-DSA with SHAKE-128s and SHAKE-128
+     */
+    HASH_SLH_DSA_SHAKE_128S_SHAKE128(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE128_256),
+
+    /**
+     * HashSLH-DSA with SHAKE-128f and SHAKE-128
+     */
+    HASH_SLH_DSA_SHAKE_128F_SHAKE128(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE128_256),
+
+    /**
+     * HashSLH-DSA with SHAKE-192s and SHAKE-256
+     */
+    HASH_SLH_DSA_SHAKE_192S_SHAKE256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * HashSLH-DSA with SHAKE-192f and SHAKE-256
+     */
+    HASH_SLH_DSA_SHAKE_192F_SHAKE256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * HashSLH-DSA with SHAKE-256s and SHAKE-256
+     */
+    HASH_SLH_DSA_SHAKE_256S_SHAKE256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE256_512),
+
+    /**
+     * HashSLH-DSA with SHAKE-256f and SHAKE-256
+     */
+    HASH_SLH_DSA_SHAKE_256F_SHAKE256(EncryptionAlgorithm.HASH_SLH_DSA, DigestAlgorithm.SHAKE256_512);
 
     /**
      * The encryption algorithm
@@ -451,6 +589,29 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         xmlAlgorithms.put("http://www.w3.org/2001/04/xmldsig-more#hmac-sha512", HMAC_SHA512);
         xmlAlgorithms.put("http://www.w3.org/2001/04/xmldsig-more#hmac-ripemd160", HMAC_RIPEMD160);
         // Following end.
+
+        if (Boolean.getBoolean("eu.europa.esig.dss.xades.pqc.enable_ietf_draft_eastlake_rfc9231bis_xmlsec_uris")) {
+            // TODO From a draft but not present in the standard at the moment
+            // https://www.ietf.org/archive/id/draft-eastlake-rfc9231bis-xmlsec-uris-09.html#name-ml-dsa
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-44", ML_DSA_44);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-65", ML_DSA_65);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#ml-dsa-87", ML_DSA_87);
+
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128s", SLH_DSA_SHA2_128S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-128f", SLH_DSA_SHA2_128F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192s", SLH_DSA_SHA2_192S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-192f", SLH_DSA_SHA2_192F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256s", SLH_DSA_SHA2_256S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-sha2-256f", SLH_DSA_SHA2_256F);
+
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128s", SLH_DSA_SHAKE_128S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-128f", SLH_DSA_SHAKE_128F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192s", SLH_DSA_SHAKE_192S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-192f", SLH_DSA_SHAKE_192F);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256s", SLH_DSA_SHAKE_256S);
+            xmlAlgorithms.put("http://www.w3.org/2026/08/xmldsig-more#slh-dsa-shake-256f", SLH_DSA_SHAKE_256F);
+        }
+
         return xmlAlgorithms;
     }
 
@@ -562,6 +723,36 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
 
         oidAlgorithms.put("1.2.840.113549.1.1.10", RSA_SSA_PSS_SHA1_MGF1);
 
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.17", ML_DSA_44);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.18", ML_DSA_65);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.19", ML_DSA_87);
+
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.20", SLH_DSA_SHA2_128S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.21", SLH_DSA_SHA2_128F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.22", SLH_DSA_SHA2_192S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.23", SLH_DSA_SHA2_192F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.24", SLH_DSA_SHA2_256S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.25", SLH_DSA_SHA2_256F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.26", SLH_DSA_SHAKE_128S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.27", SLH_DSA_SHAKE_128F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.28", SLH_DSA_SHAKE_192S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.29", SLH_DSA_SHAKE_192F);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.30", SLH_DSA_SHAKE_256S);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.31", SLH_DSA_SHAKE_256F);
+
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.35", HASH_SLH_DSA_SHA2_128S_SHA256);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.36", HASH_SLH_DSA_SHA2_128F_SHA256);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.37", HASH_SLH_DSA_SHA2_192S_SHA512);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.38", HASH_SLH_DSA_SHA2_192F_SHA512);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.39", HASH_SLH_DSA_SHA2_256S_SHA512);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.40", HASH_SLH_DSA_SHA2_256F_SHA512);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.41", HASH_SLH_DSA_SHAKE_128S_SHAKE128);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.42", HASH_SLH_DSA_SHAKE_128F_SHAKE128);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.43", HASH_SLH_DSA_SHAKE_192S_SHAKE256);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.44", HASH_SLH_DSA_SHAKE_192F_SHAKE256);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.45", HASH_SLH_DSA_SHAKE_256S_SHAKE256);
+        oidAlgorithms.put("2.16.840.1.101.3.4.3.46", HASH_SLH_DSA_SHAKE_256F_SHAKE256);
+
         return oidAlgorithms;
     }
 
@@ -672,6 +863,37 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         javaAlgorithms.put("SHA3-512withHMAC", HMAC_SHA3_512);
 
         javaAlgorithms.put("RIPEMD160withHMAC", HMAC_RIPEMD160);
+
+        javaAlgorithms.put("ML-DSA-44", ML_DSA_44);
+        javaAlgorithms.put("ML-DSA-65", ML_DSA_65);
+        javaAlgorithms.put("ML-DSA-87", ML_DSA_87);
+
+        javaAlgorithms.put("SLH-DSA-SHA2-128S", SLH_DSA_SHA2_128S);
+        javaAlgorithms.put("SLH-DSA-SHA2-128F", SLH_DSA_SHA2_128F);
+        javaAlgorithms.put("SLH-DSA-SHA2-192S", SLH_DSA_SHA2_192S);
+        javaAlgorithms.put("SLH-DSA-SHA2-192F", SLH_DSA_SHA2_192F);
+        javaAlgorithms.put("SLH-DSA-SHA2-256S", SLH_DSA_SHA2_256S);
+        javaAlgorithms.put("SLH-DSA-SHA2-256F", SLH_DSA_SHA2_256F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-128S", SLH_DSA_SHAKE_128S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-128F", SLH_DSA_SHAKE_128F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-192S", SLH_DSA_SHAKE_192S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-192F", SLH_DSA_SHAKE_192F);
+        javaAlgorithms.put("SLH-DSA-SHAKE-256S", SLH_DSA_SHAKE_256S);
+        javaAlgorithms.put("SLH-DSA-SHAKE-256F", SLH_DSA_SHAKE_256F);
+
+        javaAlgorithms.put("SLH-DSA-SHA2-128S-WITH-SHA256", HASH_SLH_DSA_SHA2_128S_SHA256);
+        javaAlgorithms.put("SLH-DSA-SHA2-128F-WITH-SHA256", HASH_SLH_DSA_SHA2_128F_SHA256);
+        javaAlgorithms.put("SLH-DSA-SHA2-192S-WITH-SHA512", HASH_SLH_DSA_SHA2_192S_SHA512);
+        javaAlgorithms.put("SLH-DSA-SHA2-192F-WITH-SHA512", HASH_SLH_DSA_SHA2_192F_SHA512);
+        javaAlgorithms.put("SLH-DSA-SHA2-256S-WITH-SHA512", HASH_SLH_DSA_SHA2_256S_SHA512);
+        javaAlgorithms.put("SLH-DSA-SHA2-256F-WITH-SHA512", HASH_SLH_DSA_SHA2_256F_SHA512);
+        javaAlgorithms.put("SLH-DSA-SHAKE-128S-WITH-SHAKE128", HASH_SLH_DSA_SHAKE_128S_SHAKE128);
+        javaAlgorithms.put("SLH-DSA-SHAKE-128F-WITH-SHAKE128", HASH_SLH_DSA_SHAKE_128F_SHAKE128);
+        javaAlgorithms.put("SLH-DSA-SHAKE-192S-WITH-SHAKE256", HASH_SLH_DSA_SHAKE_192S_SHAKE256);
+        javaAlgorithms.put("SLH-DSA-SHAKE-192F-WITH-SHAKE256", HASH_SLH_DSA_SHAKE_192F_SHAKE256);
+        javaAlgorithms.put("SLH-DSA-SHAKE-256S-WITH-SHAKE256", HASH_SLH_DSA_SHAKE_256S_SHAKE256);
+        javaAlgorithms.put("SLH-DSA-SHAKE-256F-WITH-SHAKE256", HASH_SLH_DSA_SHAKE_256F_SHAKE256);
+
         return javaAlgorithms;
     }
 
@@ -715,6 +937,18 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         jsonWebAlgorithms.put("PS512", RSA_SSA_PSS_SHA512_MGF1);
 
         jsonWebAlgorithms.put("EdDSA", ED25519);
+
+        jsonWebAlgorithms.put("ML-DSA-44", ML_DSA_44);
+        jsonWebAlgorithms.put("ML-DSA-65", ML_DSA_65);
+        jsonWebAlgorithms.put("ML-DSA-87", ML_DSA_87);
+
+
+        if (Boolean.getBoolean("eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus")) {
+            // TODO from this https://www.ietf.org/archive/id/draft-ietf-cose-sphincs-plus-10.html#name-the-slh-dsa-algorithm-famil
+            // This is still a draft and only proposed values for these 2
+            jsonWebAlgorithms.put("SLH-DSA-SHA2-128s", SLH_DSA_SHA2_128S);
+            jsonWebAlgorithms.put("SLH-DSA-SHAKE-128s", SLH_DSA_SHAKE_128S);
+        }
 
         return jsonWebAlgorithms;
     }
@@ -773,6 +1007,13 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         // RFC 9053, deprecated
         coseAlgorithms.put(-8L, ED25519);
 
+        // RFC 9964
+        coseAlgorithms.put(-48L, ML_DSA_44);
+        coseAlgorithms.put(-49L, ML_DSA_65);
+        coseAlgorithms.put(-50L, ML_DSA_87);
+
+        // TODO add SLH-DSA when defined, not yet specified in last draft https://www.ietf.org/archive/id/draft-ietf-cose-sphincs-plus-11.html
+
         return coseAlgorithms;
     }
 
@@ -785,6 +1026,41 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
         // TODO : ED448 -8 key left for legacy reasons, to be removed when upgrading to new default algorithm identifiers
         coseAlgorithms.put(SignatureAlgorithm.ED448, -8L);
         return coseAlgorithms;
+    }
+
+    /**
+     * List of PQC-safe signature algorithms
+     */
+    private static final List<SignatureAlgorithm> PQC_ALGORITHMS = registerPQCAlgorithms();
+
+    private static List<SignatureAlgorithm> registerPQCAlgorithms() {
+        return Arrays.asList(ML_DSA_44,
+                ML_DSA_65,
+                ML_DSA_87,
+                SLH_DSA_SHA2_128S,
+                SLH_DSA_SHA2_128F,
+                SLH_DSA_SHA2_192S,
+                SLH_DSA_SHA2_192F,
+                SLH_DSA_SHA2_256S,
+                SLH_DSA_SHA2_256F,
+                SLH_DSA_SHAKE_128S,
+                SLH_DSA_SHAKE_128F,
+                SLH_DSA_SHAKE_192S,
+                SLH_DSA_SHAKE_192F,
+                SLH_DSA_SHAKE_256S,
+                SLH_DSA_SHAKE_256F,
+                HASH_SLH_DSA_SHA2_128S_SHA256,
+                HASH_SLH_DSA_SHA2_128F_SHA256,
+                HASH_SLH_DSA_SHA2_192S_SHA512,
+                HASH_SLH_DSA_SHA2_192F_SHA512,
+                HASH_SLH_DSA_SHA2_256S_SHA512,
+                HASH_SLH_DSA_SHA2_256F_SHA512,
+                HASH_SLH_DSA_SHAKE_128S_SHAKE128,
+                HASH_SLH_DSA_SHAKE_128F_SHAKE128,
+                HASH_SLH_DSA_SHAKE_192S_SHAKE256,
+                HASH_SLH_DSA_SHAKE_192F_SHAKE256,
+                HASH_SLH_DSA_SHAKE_256S_SHAKE256,
+                HASH_SLH_DSA_SHAKE_256F_SHAKE256);
     }
 
     /**
@@ -884,7 +1160,21 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
     }
 
     /**
-     * This method return the {@code SignatureAlgorithm} or the default value if the algorithm is unknown.
+     * This method return the {@code SignatureAlgorithm} by COSE key.
+     *
+     * @param algorithmKey {@link Long} COSE algorithm key
+     * @return {@code SignatureAlgorithm} or default value
+     */
+    public static SignatureAlgorithm forCOSE(Long algorithmKey) {
+        final SignatureAlgorithm algorithm = COSE_ALGORITHMS.get(algorithmKey);
+        if (algorithm == null) {
+            throw new IllegalArgumentException(String.format(UNSUPPORTED_ALGO_MSG, algorithmKey));
+        }
+        return algorithm;
+    }
+
+    /**
+     * This method return the {@code SignatureAlgorithm} by COSE key or the default value if the algorithm is unknown.
      *
      * @param algorithmKey {@link Long} COSE algorithm key
      * @param defaultValue the default value to be returned if not found
@@ -963,13 +1253,55 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
      * @return the corresponding combination of both algorithms
      */
     public static SignatureAlgorithm getAlgorithm(final EncryptionAlgorithm encryptionAlgorithm, final DigestAlgorithm digestAlgorithm) {
-        for (SignatureAlgorithm currentAlgo : values()) {
-            if (Objects.equals(currentAlgo.getEncryptionAlgorithm(), encryptionAlgorithm)
-                    && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
-                return currentAlgo;
+        if (EncryptionAlgorithm.EDDSA.isEquivalent(encryptionAlgorithm)) {
+            for (SignatureAlgorithm currentAlgo : values()) {
+                if (EncryptionAlgorithm.EDDSA.isEquivalent(currentAlgo.getEncryptionAlgorithm())
+                        && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
+                    return currentAlgo;
+                }
+            }
+        } else {
+            for (SignatureAlgorithm currentAlgo : values()) {
+                if (Objects.equals(currentAlgo.getEncryptionAlgorithm(), encryptionAlgorithm)
+                        && Objects.equals(currentAlgo.getDigestAlgorithm(), digestAlgorithm)) {
+                    return currentAlgo;
+                }
             }
         }
         return null;
+    }
+
+    /**
+     * Returns the signature algorithm associated to the given key.
+     *
+     * @param key the key
+     * @return the linked signature algorithm
+     * @throws IllegalArgumentException if the key doesn't match any algorithm
+     */
+    public static SignatureAlgorithm forKey(Key key) {
+        Objects.requireNonNull(key, "Key cannot be null!");
+        if ("ML-DSA".equals(key.getAlgorithm())) {
+            return forMLDSA(key);
+        }
+        return forJAVA(key.getAlgorithm());
+    }
+
+    private static SignatureAlgorithm forMLDSA(Key key) {
+        // TODO : workaround to handle JDK ML-DSA keys. See https://github.com/bcgit/bc-java/issues/2467
+        byte[] encoded = key.getEncoded();
+        if (encoded == null) {
+            throw new IllegalArgumentException(String.format("Not supported implementation '%s'. " +
+                    "Null encoded key was obtained!", key.getClass().getSimpleName()));
+        }
+        int keyLength = encoded.length;
+        if (keyLength >= 2592) {
+            return SignatureAlgorithm.ML_DSA_87;
+        } else if (keyLength >= 1952) {
+            return SignatureAlgorithm.ML_DSA_65;
+        } else if (keyLength >= 1312) {
+            return SignatureAlgorithm.ML_DSA_44;
+        }
+        throw new IllegalArgumentException(String.format("Key length '%s' is too small for ML-DSA key!", keyLength));
     }
 
     /**
@@ -1062,11 +1394,28 @@ public enum SignatureAlgorithm implements OidAndUriBasedEnum {
     }
 
     /**
+     * Check if the algorithm is a PQC algorithm
+     *
+     * @return true if the signature algorithm is a PQC algorithm, false otherwise
+     */
+    public boolean isPQCAlgorithm() {
+        return PQC_ALGORITHMS.contains(this);
+    }
+
+    /**
      * Returns user-friendly name for the signature algorithm
      *
      * @return {@link String} name
      */
     public String getName() {
+        if (isPQCAlgorithm()) {
+            return getJCEId();
+        }
+
+        if (this == ED25519 || this == ED448) {
+            return toString();
+        }
+
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append(encryptionAlgo.getName());
         if (digestAlgo != null) {

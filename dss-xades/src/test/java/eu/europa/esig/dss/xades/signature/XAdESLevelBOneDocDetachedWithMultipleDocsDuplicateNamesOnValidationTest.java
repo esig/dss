@@ -22,8 +22,10 @@ package eu.europa.esig.dss.xades.signature;
 
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlSignatureScope;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlSignerData;
+import eu.europa.esig.dss.enumerations.DigestMatcherType;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.enumerations.SignatureScopeType;
@@ -31,6 +33,7 @@ import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
+import eu.europa.esig.dss.validation.SignedDocumentValidator;
 import eu.europa.esig.dss.xades.XAdESSignatureParameters;
 import eu.europa.esig.dss.xades.XAdESTimestampParameters;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +44,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class XAdESLevelBOneDocDetachedWithMultipleDocsDuplicateNamesOnValidationTest extends AbstractXAdESTestSignature {
 
@@ -69,6 +75,35 @@ class XAdESLevelBOneDocDetachedWithMultipleDocsDuplicateNamesOnValidationTest ex
     }
 
     @Override
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertFalse(signature.isSignatureIntact());
+        assertFalse(signature.isSignatureValid());
+        assertFalse(diagnosticData.isBLevelTechnicallyValid(signature.getId()));
+
+        List<XmlDigestMatcher> digestMatchers = signature.getDigestMatchers();
+        assertEquals(2, digestMatchers.size());
+
+        boolean refFound = false;
+        boolean sigPropFound = false;
+        for (XmlDigestMatcher xmlDigestMatcher : digestMatchers) {
+            if (DigestMatcherType.REFERENCE == xmlDigestMatcher.getType()) {
+                assertEquals("sample.xml", xmlDigestMatcher.getUri());
+                assertFalse(xmlDigestMatcher.isDataFound());
+                assertFalse(xmlDigestMatcher.isDataIntact());
+                assertNull(xmlDigestMatcher.getDocumentName());
+                refFound = true;
+            } else if (DigestMatcherType.SIGNED_PROPERTIES == xmlDigestMatcher.getType()) {
+                assertTrue(xmlDigestMatcher.isDataFound());
+                assertTrue(xmlDigestMatcher.isDataIntact());
+                sigPropFound = true;
+            }
+        }
+        assertTrue(refFound);
+        assertTrue(sigPropFound);
+    }
+
+    @Override
     protected void checkSignatureScopes(DiagnosticData diagnosticData) {
         super.checkSignatureScopes(diagnosticData);
 
@@ -81,7 +116,12 @@ class XAdESLevelBOneDocDetachedWithMultipleDocsDuplicateNamesOnValidationTest ex
         assertEquals(SignatureScopeType.FULL, signatureScope.getScope());
 
         XmlSignerData signerData = signatureScope.getSignerData();
-        assertArrayEquals(documentToSign.getDigestValue( signerData.getDigestAlgoAndValue().getDigestMethod()), signerData.getDigestAlgoAndValue().getDigestValue());
+        assertArrayEquals(documentToSign.getDigestValue(signerData.getDigestAlgoAndValue().getDigestMethod()), signerData.getDigestAlgoAndValue().getDigestValue());
+    }
+
+    @Override
+    protected void verifyOriginalDocuments(SignedDocumentValidator validator, DiagnosticData diagnosticData) {
+        // skip
     }
 
     @Override

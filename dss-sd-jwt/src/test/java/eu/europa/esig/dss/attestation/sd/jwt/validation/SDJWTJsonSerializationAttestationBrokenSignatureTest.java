@@ -20,10 +20,6 @@
  */
 package eu.europa.esig.dss.attestation.sd.jwt.validation;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.Indication;
@@ -34,6 +30,10 @@ import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.simplereport.SimpleReport;
 import eu.europa.esig.dss.simplereport.jaxb.XmlAttestation;
 import eu.europa.esig.validationreport.jaxb.SignersDocumentType;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SDJWTJsonSerializationAttestationBrokenSignatureTest extends AbstractSDJWTTestValidation {
 
@@ -58,9 +58,9 @@ class SDJWTJsonSerializationAttestationBrokenSignatureTest extends AbstractSDJWT
 
         XmlAttestation attestation = simpleReport.getAttestationById(simpleReport.getFirstAttestationId());
         assertEquals(Indication.FAILED, attestation.getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, attestation.getSubIndication());
+        assertEquals(SubIndication.SIG_CRYPTO_FAILURE, attestation.getSubIndication());
 
-        assertTrue(attestation.getAttestationSignature().get(0).getAdESValidationDetails().getError().stream().anyMatch(m -> MessageTag.BBB_CV_IRDOI_ANS.getId().equals(m.getKey())));
+        assertTrue(attestation.getAttestationSignature().get(0).getAdESValidationDetails().getError().stream().anyMatch(m -> MessageTag.BBB_CV_ISI_ANS.getId().equals(m.getKey())));
     }
 
     @Override

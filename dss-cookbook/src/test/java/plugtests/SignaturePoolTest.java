@@ -44,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.fail;
  * This test is only to ensure that we don't have exception with valid? files
  */
 class SignaturePoolTest extends AbstractTestSignaturePool {
-	
+
 	private static final Logger LOG = LoggerFactory.getLogger(SignaturePoolTest.class);
 
 	private static DSSDocument document;
@@ -78,20 +78,20 @@ class SignaturePoolTest extends AbstractTestSignaturePool {
 			fail("Validation of " + fileToTest + " failed", e);
 		}
 	}
-	
+
 	@Override
 	protected SignedDocumentValidator getValidator(DSSDocument signedDocument) {
 		SignedDocumentValidator validator = super.getValidator(signedDocument);
 
 		validator.setCertificateVerifier(certificateVerifier());
-		
+
 		SignaturePolicyProvider signaturePolicyProvider = new SignaturePolicyProvider();
 		signaturePolicyProvider.setDataLoader(null);
 		validator.setSignaturePolicyProvider(signaturePolicyProvider);
-		
+
 		return validator;
 	}
-	
+
 	@Override
 	public void validate() {
 		// do nothing

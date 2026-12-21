@@ -40,7 +40,7 @@ import eu.europa.esig.dss.signature.DocumentSignatureService;
 import eu.europa.esig.dss.spi.signature.AdvancedSignature;
 import org.junit.jupiter.api.BeforeEach;
 
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -89,7 +89,7 @@ class CAdESLevelBCounterSignatureTest extends AbstractCAdESCounterSignatureTest 
 		SignerLocation signerLocation = new SignerLocation();
 		signerLocation.setLocality("Kehlen");
 		signatureParameters.bLevel().setSignerLocation(signerLocation);
-		signatureParameters.bLevel().setCommitmentTypeIndications(Arrays.asList(CommitmentTypeEnum.ProofOfCreation));
+		signatureParameters.bLevel().setCommitmentTypeIndications(Collections.singletonList(CommitmentTypeEnum.ProofOfCreation));
 		return signatureParameters;
 	}
 

@@ -20,7 +20,7 @@
  */
 package eu.europa.esig.dss.cades.signature;
 
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
@@ -73,13 +73,13 @@ class CAdESLevelBCounterSignatureDetachedTest extends AbstractCAdESCounterSignat
 		SignerLocation signerLocation = new SignerLocation();
 		signerLocation.setLocality("Kehlen");
 		signatureParameters.bLevel().setSignerLocation(signerLocation);
-		signatureParameters.bLevel().setCommitmentTypeIndications(Arrays.asList(CommitmentTypeEnum.ProofOfCreation));
+		signatureParameters.bLevel().setCommitmentTypeIndications(Collections.singletonList(CommitmentTypeEnum.ProofOfCreation));
 		return signatureParameters;
 	}
 
 	@Override
 	protected List<DSSDocument> getDetachedContents() {
-		return Arrays.asList(documentToSign);
+		return Collections.singletonList(documentToSign);
 	}
 
 	@Override

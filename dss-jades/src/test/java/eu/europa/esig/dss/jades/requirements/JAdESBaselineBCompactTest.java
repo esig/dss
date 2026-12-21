@@ -20,6 +20,7 @@
  */
 package eu.europa.esig.dss.jades.requirements;
 
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.JWSSerializationType;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.jades.JAdESSignatureParameters;
@@ -31,6 +32,7 @@ class JAdESBaselineBCompactTest extends AbstractJAdESCompactSignatureRequirement
 		JAdESSignatureParameters signatureParameters = super.getSignatureParameters();
 		signatureParameters.setJwsSerializationType(JWSSerializationType.COMPACT_SERIALIZATION);
 		signatureParameters.setSignatureLevel(SignatureLevel.JAdES_BASELINE_B);
+		signatureParameters.setSigningCertificateDigestMethod(DigestAlgorithm.SHA256);
 		return signatureParameters;
 	}
 

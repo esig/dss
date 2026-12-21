@@ -22,11 +22,15 @@ package eu.europa.esig.dss.spi.client.http;
 
 import eu.europa.esig.dss.model.http.ResponseEnvelope;
 import eu.europa.esig.dss.spi.exception.DSSExternalResourceException;
+import eu.europa.esig.dss.utils.Utils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 
 /**
  * Implementation of native java DataLoader using the java.net.URL class.
@@ -38,18 +42,45 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 
 	private static final Logger LOG = LoggerFactory.getLogger(NativeHTTPDataLoader.class);
 
-	/** Max inputStream size */
-	private int maxInputSize;
+	/**
+	 * Default maximum input size value
+	 */
+	private static final int DEFAULT_MAX_INPUT_SIZE = 20 * 1024 * 1024; // 20 MB
 
 	/**
-	 * Timeout on the connection establishment with a remote resource.
+	 * Max inputStream size
+	 * Default : 20 MB
 	 */
-	private int connectTimeout = 0;
+	private int maxInputSize = DEFAULT_MAX_INPUT_SIZE;
 
 	/**
-	 * Timeout on the response reading from a remote resource.
+	 * Timeout on the connection establishment with a remote resource in millis.
+	 * Default : 60 seconds
 	 */
-	private int readTimeout = 0;
+	private int connectTimeout = 60000;
+
+	/**
+	 * Timeout on the response reading from a remote resource in millis.
+	 * Default : 60 seconds
+	 */
+	private int readTimeout = 60000;
+
+	/**
+	 * The maximum duration of an HTTP request
+	 * Default : 120 seconds
+	 */
+	private int requestTimeout = 120000;
+
+	/**
+	 * Collection of protocols to be accepted and used by the data loader
+	 * Default : HTTP and HTTPS
+	 */
+	private Collection<Protocol> acceptedProtocols = Arrays.asList(Protocol.HTTP, Protocol.HTTPS);
+
+	/**
+	 * Creates schedules tasks for auto-completion of the initiated requests
+	 */
+	private ScheduledThreadPoolExecutor requestTimeoutExecutor;
 
 	/**
 	 * Default constructor instantiating object with null values
@@ -74,6 +105,7 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 
 	/**
 	 * Sets the maximum InputStream size
+	 * Default: 20 MB
 	 *
 	 * @param maxInputSize maximum InputStream size
 	 */
@@ -93,7 +125,7 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	/**
 	 * Sets the timeout to establish a connection with a remote resource (in milliseconds).
 	 * Zero (0) value is used for no timeout.
-	 * Default: 0 (no timeout)
+	 * Default: 60000 (60 seconds)
 	 *
 	 * @param connectTimeout connection timeout value (in milliseconds)
 	 */
@@ -113,12 +145,82 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	/**
 	 * Sets the timeout to read a response from a remote resource (in milliseconds).
 	 * Zero (0) value is used for no timeout.
-	 * Default: 0 (no timeout)
+	 * Default: 60000 (60 seconds)
 	 *
 	 * @param readTimeout read timeout value (in milliseconds)
 	 */
 	public void setReadTimeout(int readTimeout) {
 		this.readTimeout = readTimeout;
+	}
+
+	/**
+	 * Gets the request timeout.
+	 *
+	 * @return the value (millis)
+	 */
+	public int getRequestTimeout() {
+		return requestTimeout;
+	}
+
+	/**
+	 * Sets the maximum duration of an HTTP request execution in milliseconds.
+	 * This is an absolute timeout covering the entire HTTP request/response
+	 * exchange, regardless of ongoing network activity.
+	 * A zero or negative value disables the timeout.
+	 *
+	 * @param requestTimeout timeout in milliseconds
+	 */
+	public void setRequestTimeout(final int requestTimeout) {
+		this.requestTimeout = requestTimeout;
+	}
+
+	/**
+	 * Gets a list of protocols accepted by the data loader
+	 *
+	 * @return a collection of accepted protocols
+	 */
+	public Collection<Protocol> getAcceptedProtocols() {
+		return acceptedProtocols;
+	}
+
+	/**
+	 * Sets a list of accepted protocols.
+	 * Default : HTTP and HTTPS
+	 * Use this method to allow FTP, FILE or LDAP connections.
+	 *
+	 * @param acceptedProtocols a collection of accepted protocols
+	 */
+	public void setAcceptedProtocols(Collection<Protocol> acceptedProtocols) {
+		this.acceptedProtocols = acceptedProtocols;
+	}
+
+	/**
+	 * Gets the executor used to schedule request timeout tasks.
+	 *
+	 * @return scheduled thread pool executor used for request timeouts
+	 */
+	public ScheduledThreadPoolExecutor getRequestTimeoutExecutor() {
+		if (requestTimeoutExecutor == null) {
+			requestTimeoutExecutor = new ScheduledThreadPoolExecutor(2);
+			requestTimeoutExecutor.setRemoveOnCancelPolicy(true);
+		}
+		return requestTimeoutExecutor;
+	}
+
+	/**
+	 * Sets an application-provided executor for scheduling request timeout tasks.
+	 * The supplied executor is not managed or shut down by this class.
+	 * The caller is responsible for its lifecycle.
+	 * <p>
+	 * Default : ScheduledThreadPoolExecutor with two threads.
+	 * The remove-on-cancel policy is enabled on the supplied executor to
+	 * prevent canceled timeout tasks from remaining in its queue.
+	 *
+	 * @param requestTimeoutExecutor executor to use, or {@code null} to use
+	 *                                the shared default executor
+	 */
+	public void setRequestTimeoutExecutor(ScheduledThreadPoolExecutor requestTimeoutExecutor) {
+		this.requestTimeoutExecutor = requestTimeoutExecutor;
 	}
 
 	/**
@@ -139,8 +241,10 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 		httpDataLoaderCall.setMaxInputSize(maxInputSize);
 		httpDataLoaderCall.setConnectTimeout(connectTimeout);
 		httpDataLoaderCall.setReadTimeout(readTimeout);
+		httpDataLoaderCall.setRequestTimeout(requestTimeout);
 		httpDataLoaderCall.setIncludeResponseDetails(includeResponseDetails);
 		httpDataLoaderCall.setIncludeResponseBody(includeResponseBody);
+		httpDataLoaderCall.setRequestTimeoutExecutor(getRequestTimeoutExecutor());
 		return httpDataLoaderCall;
 	}
 
@@ -157,6 +261,11 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	 */
 	protected ResponseEnvelope request(String url, HttpMethod method, byte[] content, boolean refresh,
 									   boolean includeResponseDetails, boolean includeResponseBody) {
+		if (!isUrlAccepted(url)) {
+			throw new DSSExternalResourceException(String.format(
+					"The protocol used in URL '%s' is not supported by the configuration! " +
+							"Please configure the #acceptedProtocols parameter.", url));
+		}
 		try {
 			Callable<ResponseEnvelope> task = createNativeHTTPDataLoaderCall(
 					url, method, content, refresh, includeResponseDetails, includeResponseBody);
@@ -234,6 +343,17 @@ public class NativeHTTPDataLoader implements DataLoader, AdvancedDataLoader {
 	@Override
 	public ResponseEnvelope requestPost(String url, byte[] content, boolean includeResponseDetails, boolean includeResponseBody) {
 		return request(url, HttpMethod.POST, content, false, includeResponseDetails, includeResponseBody);
+	}
+
+	private boolean isUrlAccepted(String url) {
+		if (Utils.isCollectionNotEmpty(acceptedProtocols)) {
+			for (Protocol protocol : acceptedProtocols) {
+				if (protocol.isTheSame(url)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/**

@@ -62,9 +62,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.security.auth.x500.X500Principal;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.security.PublicKey;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -227,7 +225,7 @@ public class TimestampToken extends Token {
 	 * @throws CMSException if CMS data building exception occurs
 	 */
 	public TimestampToken(final byte[] binaries, final TimestampType type, final List<TimestampedReference> timestampedReferences) throws TSPException, IOException, CMSException {
-		this(toCMSSignedData(binaries), type, timestampedReferences);
+		this(DSSUtils.toCMSSignedData(binaries), type, timestampedReferences);
 	}
 
 	/**
@@ -243,13 +241,7 @@ public class TimestampToken extends Token {
 	 */
 	public TimestampToken(final byte[] binaries, final TimestampType type, final List<TimestampedReference> timestampedReferences,
 						  final TimestampIdentifierBuilder identifierBuilder) throws TSPException, IOException, CMSException {
-		this(toCMSSignedData(binaries), type, timestampedReferences, identifierBuilder);
-	}
-
-	private static CMSSignedData toCMSSignedData(final byte[] encoded) throws IOException, CMSException {
-		try (InputStream is = new ByteArrayInputStream(encoded)) {
-			return new CMSSignedData(is);
-		}
+		this(DSSUtils.toCMSSignedData(binaries), type, timestampedReferences, identifierBuilder);
 	}
 
 	/**
@@ -419,9 +411,13 @@ public class TimestampToken extends Token {
 							signerInformation.getEncryptionAlgParams());
 				} else {
 					EncryptionAlgorithm encryptionAlgorithm = EncryptionAlgorithm.forName(candidate.getPublicKey().getAlgorithm());
-					final AlgorithmIdentifier hashAlgorithm = signerInformation.getDigestAlgorithmID();
-					final DigestAlgorithm digestAlgorithm = DigestAlgorithm.forOID(hashAlgorithm.getAlgorithm().getId());
-					signatureAlgorithm = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgorithm);
+                    if (encryptionAlgorithm.isPQCAlgorithm()) {
+                        signatureAlgorithm = SignatureAlgorithm.forOID(signerInformation.getEncryptionAlgOID());
+                    } else {
+                        final AlgorithmIdentifier hashAlgorithm = signerInformation.getDigestAlgorithmID();
+                        final DigestAlgorithm digestAlgorithm = DigestAlgorithm.forOID(hashAlgorithm.getAlgorithm().getId());
+                        signatureAlgorithm = SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgorithm);
+                    }
 				}
 			} else {
 				signatureValidity = SignatureValidity.INVALID;

@@ -65,19 +65,19 @@ public final class COSEConstants {
     /* COSE_Key */
 
     /** COSE_Key 'kty'. Array position '1' */
-    public static final int COSE_KEY_KTY = 1;
+    public static final long COSE_KEY_KTY = 1;
 
     /** COSE_Key 'kid'. Array position '2' */
-    public static final int COSE_KEY_KID = 2;
+    public static final long COSE_KEY_KID = 2;
 
     /** COSE_Key 'alg'. Array position '3' */
-    public static final int COSE_KEY_ALG = 3;
+    public static final long COSE_KEY_ALG = 3;
 
     /** COSE_Key 'key_ops'. Array position '4' */
-    public static final int COSE_KEY_KEY_OPS = 4;
+    public static final long COSE_KEY_KEY_OPS = 4;
 
     /** COSE_Key 'Base IV'. Array position '5' */
-    public static final int COSE_KEY_BASE_IV = 5;
+    public static final long COSE_KEY_BASE_IV = 5;
 
     /* COSE_Key "Table 21: Key Type Values" */
 
@@ -109,6 +109,20 @@ public final class COSEConstants {
 
     /** COSE_Key type 'OKP', Private Key */
     public static final long COSE_KEY_TYPE_OKP_D = -4;
+
+    /* RFC 9964 ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE) */
+
+    /** COSE_Key type 'AKP' name */
+    public static final String COSE_KEY_TYPE_AKP_NAME = "AKP";
+
+    /** COSE_Key type 'AKP' value */
+    public static final long COSE_KEY_TYPE_AKP_VALUE = 7;
+
+    /** COSE_Key type 'AKP', Algorithm */
+    public static final long COSE_KEY_TYPE_AKP_ALG = 3;
+
+    /** COSE_Key type 'AKP', Public key */
+    public static final long COSE_KEY_TYPE_AKP_PUB = -1;
 
     /* RFC 9053 "CBOR Object Signing and Encryption (COSE): Initial Algorithms". Type 2 */
 

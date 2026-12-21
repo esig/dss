@@ -264,9 +264,9 @@ public abstract class SignatureCertificateSource extends TokenCertificateSource 
 				}
 			}
 
-			if (Utils.isCollectionNotEmpty(candidates.getCertificateValidityList())) {
-				candidates.setTheCertificateValidity(candidates.getCertificateValidityList().get(0));
-			}
+            if (Utils.isCollectionNotEmpty(candidates.getCertificateValidityList())) {
+                candidates.setTheCertificateValidity(candidates.getCertificateValidityList().get(0));
+            }
 
 			return candidates;
 

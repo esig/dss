@@ -139,7 +139,7 @@ Default: `FAIL`
 
 * `FilenameAdherence` - this constraint is used to check whether filenames of the embedded documents (such as signature or timestamp documents) correspond to the ASiC specification. If a filename of document is not conformant to the specification, the check will fail.
 
-Default: `FAIL`
+Default: `WARN`
 
 [source,xml,indent=0]
 .Example of FilenameAdherence usage (with WARN validation level)
@@ -147,6 +147,22 @@ Default: `FAIL`
 <ContainerConstraints>
     ...
     <FilenameAdherence  Level="WARN" />
+    ...
+</ContainerConstraints>
+----
+
+* `FilenameNoDuplicate` - this constraint is used to check whether ASiC container does not contain original files with duplicate filenames. If the files with same filenames are present, the check will fail.
+
+NOTE: The check is separate from the verification enforced by the `SecureContainerHandler` (see <<zipUtils>>).
+
+Default: `FAIL`
+
+[source,xml,indent=0]
+.Example of FilenameNoDuplicate usage (with FAIL validation level)
+----
+<ContainerConstraints>
+    ...
+    <FilenameNoDuplicate  Level="FAIL" />
     ...
 </ContainerConstraints>
 ----
@@ -591,6 +607,22 @@ Note: executed for PAdES only
 <BasicSignatureConstraints>
     ...
     <PdfSignatureDictionary Level="FAIL" />
+    ...
+</BasicSignatureConstraints>
+----
+
+* `PdfRevision` - this constraint is used to verify consistency of the PDF revision. If the PDF revision is broken or not consistent, then the check will fail.
+
+Default: `FAIL`
+
+Note: executed for PAdES only
+
+[source,xml,indent=0]
+.Example of PdfRevision usage (with FAIL validation level)
+----
+<BasicSignatureConstraints>
+    ...
+    <PdfRevision Level="FAIL" />
     ...
 </BasicSignatureConstraints>
 ----
@@ -2923,6 +2955,20 @@ Default: `FAIL`
 </Attestation>
 ----
 
+* `StructuralValidation` - this constraint checks whether the structure of the attestation token is conformant to the applicable schema document.
+
+Default: `WARN`
+
+[source,xml,indent=0]
+.Example of StructuralValidation usage (with WARN validation level)
+----
+<Attestation>
+    ...
+    <StructuralValidation Level="WARN" />
+    ...
+</Attestation>
+----
+
 * `ETSI194721Conformance` - this constraint checks whether the attestation token is conformant to ETSI TS 119 472-1 (cf. <<R34>>).
 
 Default: `WARN`
@@ -3466,11 +3512,45 @@ Default: `FAIL`
 
 The `<Cryptographic>` block defines list of acceptable digest and encryption algorithms, as well as the dates of their expiration. The `<Cryptographic>` element may be defined for each particular token (e.g. for a signing-certificate, for revocation data, etc.) to define specific rules for the algorithms processing within the given token, as well as may be defined within `<ConstraintsParameters>` to define the general rules for all token types, if no specific rules are defined.
 
+* `AcceptablePQCSignatureAlgo` - This constraints defines acceptable post-quantum signature algorithms. If a different post-quantum signature algorithms iss used from the defined list, the check will fail.
+
+Default: `FAIL` (`ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, `SLH-DSA-SHA2-192S`, `SLH-DSA-SHA2-192F`, `SLH-DSA-SHA2-256S`, `SLH-DSA-SHA2-256F`, `SLH-DSA-SHAKE-192S`, `SLH-DSA-SHAKE-192F`, `SLH-DSA-SHAKE-256S`, `SLH-DSA-SHAKE-256F`, `SLH-DSA-SHA2-192S-WITH-SHA512`, `SLH-DSA-SHA2-192F-WITH-SHA512`, `SLH-DSA-SHA2-256S-WITH-SHA512`, `SLH-DSA-SHA2-256F-WITH-SHA512`, `SLH-DSA-SHAKE-192S-WITH-SHAKE256`, `SLH-DSA-SHAKE-192F-WITH-SHAKE256`, `SLH-DSA-SHAKE-256S-WITH-SHAKE256`, `SLH-DSA-SHAKE-256F-WITH-SHAKE256`)
+
+[source,xml,indent=0]
+.Example PQC signature algorithm constraint (excerpt)
+----
+<Cryptographic Level="FAIL">
+    ...
+    <AcceptablePQCSignatureAlgo>
+        <Algo>ML-DSA-44</Algo>
+        <Algo>ML-DSA-65</Algo>
+        <Algo>ML-DSA-87</Algo>
+        <Algo>SLH-DSA-SHA2-192S</Algo>
+        <Algo>SLH-DSA-SHA2-192F</Algo>
+        <Algo>SLH-DSA-SHA2-256S</Algo>
+        <Algo>SLH-DSA-SHA2-256F</Algo>
+        <Algo>SLH-DSA-SHAKE-192S</Algo>
+        <Algo>SLH-DSA-SHAKE-192F</Algo>
+        <Algo>SLH-DSA-SHAKE-256S</Algo>
+        <Algo>SLH-DSA-SHAKE-256F</Algo>
+        <Algo>SLH-DSA-SHA2-192S-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-192F-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-256S-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-256F-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHAKE-192S-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-192F-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-256S-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-256F-WITH-SHAKE256</Algo>
+    </AcceptablePQCSignatureAlgo>
+    ...
+</Cryptographic>
+----
+
 * `AcceptableEncryptionAlgo` - this constraint defines a list of acceptable encryption algorithms. If a different encryption algorithm is used from the defined list, the check will fail.
 
 NOTE: Starting from DSS version `6.4`, the `Level` argument within the `AcceptableEncryptionAlgo` element, when defined, applies to the validation of the signature algorithm holistically.
 
-Default: `FAIL` (`RSA`, `DSA`, `ECDSA`, `PLAIN-ECDSA`)
+Default: `FAIL` (`RSA`, `DSA`, `ECDSA`, `PLAIN-ECDSA`, `Ed25519`, `Ed448`)
 
 [source,xml,indent=0]
 .Example of AcceptableEncryptionAlgo usage (with FAIL validation level)
@@ -3483,6 +3563,8 @@ Default: `FAIL` (`RSA`, `DSA`, `ECDSA`, `PLAIN-ECDSA`)
         <Algo>DSA</Algo>
         <Algo>ECDSA</Algo>
         <Algo>PLAIN-ECDSA</Algo>
+        <Algo>Ed25519</Algo>
+        <Algo>Ed448</Algo>
     </AcceptableEncryptionAlgo>
     ...
 </Cryptographic>
@@ -3556,46 +3638,67 @@ NOTE: If one of the `UpdateDate` or `LevelAfterUpdate` attributes is not defined
 ----
 <Cryptographic Level="FAIL">
     ...
-    <AlgoExpirationDate Level="FAIL" Format="yyyy" UpdateDate="2022" LevelAfterUpdate="WARN">
-			<!-- Digest algorithms -->
-			<Algo Date="2005">MD5</Algo>
-			<Algo Date="2009">SHA1</Algo>
-			<Algo Date="2026">SHA224</Algo>
-			<Algo Date="2029">SHA256</Algo>
-			<Algo Date="2029">SHA384</Algo>
-			<Algo Date="2029">SHA512</Algo>
-			<Algo Date="2029">SHA3-256</Algo>
-			<Algo Date="2029">SHA3-384</Algo>
-			<Algo Date="2029">SHA3-512</Algo>
-			<Algo Date="2011">RIPEMD160</Algo>
-			<Algo Date="2015">WHIRLPOOL</Algo>
-			<!-- end Digest algorithms -->
-			<!-- Encryption algorithms -->
-			<Algo Date="2013" Size="1024">DSA</Algo>
-			<Algo Date="2026" Size="2048">DSA</Algo>
-			<Algo Date="2029" Size="3072">DSA</Algo>
-			<Algo Date="2009" Size="1024">RSA</Algo>
-			<Algo Date="2016" Size="1536">RSA</Algo>
-			<Algo Date="2026" Size="1900">RSA</Algo>
-			<Algo Date="2029" Size="3000">RSA</Algo>
-			<Algo Date="2009" Size="1024">RSASSA-PSS</Algo>
-			<Algo Date="2016" Size="1536">RSASSA-PSS</Algo>
-			<Algo Date="2026" Size="1900">RSASSA-PSS</Algo>
-			<Algo Date="2029" Size="3000">RSASSA-PSS</Algo>
-			<Algo Date="2013" Size="160">ECDSA</Algo>
-			<Algo Date="2013" Size="192">ECDSA</Algo>
-			<Algo Date="2016" Size="224">ECDSA</Algo>
-			<Algo Date="2029" Size="256">ECDSA</Algo>
-			<Algo Date="2029" Size="384">ECDSA</Algo>
-			<Algo Date="2029" Size="512">ECDSA</Algo>
-			<Algo Date="2013" Size="160">PLAIN-ECDSA</Algo>
-			<Algo Date="2013" Size="192">PLAIN-ECDSA</Algo>
-			<Algo Date="2016" Size="224">PLAIN-ECDSA</Algo>
-			<Algo Date="2029" Size="256">PLAIN-ECDSA</Algo>
-			<Algo Date="2029" Size="384">PLAIN-ECDSA</Algo>
-			<Algo Date="2029" Size="512">PLAIN-ECDSA</Algo>
-			<!-- end Encryption algorithms -->
-		</AlgoExpirationDate>
+    <AlgoExpirationDate Level="FAIL" Format="yyyy-MM-dd" UpdateDate="2026-11-01" LevelAfterUpdate="WARN">
+        <!-- Digest algorithms -->
+        <Algo Date="2004-08-01">MD5</Algo>
+        <Algo Date="2012-08-01">SHA1</Algo>
+        <Algo Date="2029-01-01">SHA224</Algo>
+        <Algo>SHA256</Algo>
+        <Algo>SHA384</Algo>
+        <Algo>SHA512</Algo>
+        <Algo>SHA3-256</Algo>
+        <Algo>SHA3-384</Algo>
+        <Algo>SHA3-512</Algo>
+        <Algo Date="2014-08-01">RIPEMD160</Algo>
+        <Algo Date="2020-12-01">WHIRLPOOL</Algo>
+        <!-- end Digest algorithms -->
+        <!-- Encryption algorithms -->
+        <Algo Date="2015-12-01" Size="1024">DSA</Algo>
+        <Algo Date="2029-01-01" Size="1900">DSA</Algo>
+        <Algo Size="3000">DSA</Algo>
+        <Algo Date="2010-08-01" Size="786">RSA</Algo>
+        <Algo Date="2019-10-01" Size="1024">RSA</Algo>
+        <Algo Date="2019-10-01" Size="1536">RSA</Algo>
+        <Algo Date="2029-01-01" Size="1900">RSA</Algo>
+        <Algo Date="2035-01-01" Size="3000">RSA</Algo>
+        <Algo Date="2010-08-01" Size="786">RSASSA-PSS</Algo>
+        <Algo Date="2019-10-01" Size="1024">RSASSA-PSS</Algo>
+        <Algo Date="2019-10-01" Size="1536">RSASSA-PSS</Algo>
+        <Algo Date="2029-01-01" Size="1900">RSASSA-PSS</Algo>
+        <Algo Size="3000">RSASSA-PSS</Algo>
+        <Algo Date="2012-08-01" Size="160">ECDSA</Algo>
+        <Algo Date="2012-08-01" Size="163">ECDSA</Algo>
+        <Algo Date="2021-10-01" Size="224">ECDSA</Algo>
+        <Algo Size="256">ECDSA</Algo>
+        <Algo Date="2012-08-01" Size="160">PLAIN-ECDSA</Algo>
+        <Algo Date="2012-08-01" Size="163">PLAIN-ECDSA</Algo>
+        <Algo Date="2021-10-01" Size="224">PLAIN-ECDSA</Algo>
+        <Algo Size="256">PLAIN-ECDSA</Algo>
+        <Algo>Ed25519</Algo>
+        <Algo>Ed448</Algo>
+        <!-- end Encryption algorithms -->
+        <!-- PQC Signature algorithms -->
+        <Algo>ML-DSA-44</Algo>
+        <Algo>ML-DSA-65</Algo>
+        <Algo>ML-DSA-87</Algo>
+        <Algo>SLH-DSA-SHA2-192S</Algo>
+        <Algo>SLH-DSA-SHA2-192F</Algo>
+        <Algo>SLH-DSA-SHA2-256S</Algo>
+        <Algo>SLH-DSA-SHA2-256F</Algo>
+        <Algo>SLH-DSA-SHAKE-192S</Algo>
+        <Algo>SLH-DSA-SHAKE-192F</Algo>
+        <Algo>SLH-DSA-SHAKE-256S</Algo>
+        <Algo>SLH-DSA-SHAKE-256F</Algo>
+        <Algo>SLH-DSA-SHA2-192S-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-192F-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-256S-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHA2-256F-WITH-SHA512</Algo>
+        <Algo>SLH-DSA-SHAKE-192S-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-192F-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-256S-WITH-SHAKE256</Algo>
+        <Algo>SLH-DSA-SHAKE-256F-WITH-SHAKE256</Algo>
+        <!-- end PQC Signature algorithms -->
+    </AlgoExpirationDate>
     ...
 </Cryptographic>
 ----
@@ -3795,7 +3898,7 @@ This table defines the correspondence between the enforced validation policy con
 [%header,cols="5*^.^1"]
 |===
    |Block                         |Constraint                      |Type                              |Indication            |SubIndication
-.9+|ContainerConstraints          |AcceptableContainerTypes        |MultiValuesConstraint             |FAILED                |FORMAT_FAILURE
+.10+|ContainerConstraints         |AcceptableContainerTypes        |MultiValuesConstraint             |FAILED                |FORMAT_FAILURE
                                   |ZipCommentPresent               |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |AcceptableZipComment            |MultiValuesConstraint             |FAILED                |FORMAT_FAILURE
                                   |MimeTypeFilePresent             |LevelConstraint                   |FAILED                |FORMAT_FAILURE
@@ -3803,6 +3906,7 @@ This table defines the correspondence between the enforced validation policy con
                                   |ManifestFilePresent             |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |SignedFilesPresent              |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |FilenameAdherence               |LevelConstraint                   |FAILED                |FORMAT_FAILURE
+                                  |FilenameNoDuplicate             |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |AllFilesSigned                  |LevelConstraint                   |FAILED                |FORMAT_FAILURE
 .2+|PDFAConstraints               |AcceptablePDFAProfiles          |MultiValuesConstraint             |FAILED                |FORMAT_FAILURE
                                   |PDFACompliant                   |LevelConstraint                   |FAILED                |FORMAT_FAILURE
@@ -3828,9 +3932,10 @@ This table defines the correspondence between the enforced validation policy con
                                   |ProspectiveCertificateChain     |LevelConstraint                   |INDETERMINATE         |NO_CERTIFICATE_CHAIN_FOUND
                                   |SignerInformationStore          |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |ByteRange                       |LevelConstraint                   |FAILED                |FORMAT_FAILURE
-.12+|BasicSignatureConstraints    |ByteRangeCollision              |LevelConstraint                   |FAILED                |FORMAT_FAILURE
+.13+|BasicSignatureConstraints    |ByteRangeCollision              |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |ByteRangeAllDocument            |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |PdfSignatureDictionary          |LevelConstraint                   |FAILED                |FORMAT_FAILURE
+                                  |PdfRevision                     |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |PdfPageDifference               |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |PdfAnnotationOverlap            |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |PdfVisualDifference             |LevelConstraint                   |FAILED                |FORMAT_FAILURE
@@ -3990,6 +4095,7 @@ This table defines the correspondence between the enforced validation policy con
                                   |DisclosureListExhaustive        |LevelConstraint                   |INDETERMINATE         |SIGNED_DATA_NOT_FOUND
                                   |KeyBindingSignaturePresent      |LevelConstraint                   |FAILED                |FORMAT_FAILURE
                                   |KeyBindingSignatureValid        |LevelConstraint                   |Indication from signature |SubIndication from signature
+                                  |StructuralValidation            |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |ETSI194721Conformance           |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |AttestationType                 |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |AttestationTypeIntegrityPresent |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
@@ -3997,8 +4103,8 @@ This table defines the correspondence between the enforced validation policy con
                                   |IssuanceDatePresent             |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |otBeforePresent                 |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |ExpirationPresent               |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
-                                  |NotExpired                      |LevelConstraint                   |INDETERMINATE         |OUT_OF_BOUNDS_NO_POE
-.16+|AttestationConstraints       |AdministrativeIssuanceDatePresent        |LevelConstraint          |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
+.16+|AttestationConstraints       |NotExpired                      |LevelConstraint                   |INDETERMINATE         |OUT_OF_BOUNDS_NO_POE
+                                  |AdministrativeIssuanceDatePresent        |LevelConstraint          |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |AdministrativeExpirationDatePresent      |LevelConstraint          |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |AdministrativePeriodNotExpired           |LevelConstraint          |INDETERMINATE         |OUT_OF_BOUNDS_NO_POE
                                   |Category                        |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
@@ -4013,8 +4119,8 @@ This table defines the correspondence between the enforced validation policy con
                                   |RevocationAvailable             |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |AcceptableRevocationFound       |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |NotRevoked                      |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
-                                  |NotOnHold                       |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
-.5+|AttestationConstraints        |UsePseudonym                    |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
+.6+|AttestationConstraints        |NotOnHold                       |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
+                                  |UsePseudonym                    |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |Claims                          |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |SupportedClaims                 |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE
                                   |SupportedNamespaces             |LevelConstraint                   |INDETERMINATE         |ATTESTATION_CONSTRAINTS_FAILURE

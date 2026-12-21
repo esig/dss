@@ -84,7 +84,7 @@ class ValidationPolicyLoaderTest {
                 DigestAlgorithm.MD5, DigestAlgorithm.SHA1,
                 DigestAlgorithm.SHA224, DigestAlgorithm.SHA256, DigestAlgorithm.SHA384, DigestAlgorithm.SHA512,
                 DigestAlgorithm.SHA3_256, DigestAlgorithm.SHA3_384, DigestAlgorithm.SHA3_512,
-                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL));
+                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL, DigestAlgorithm.SHAKE256_512));
 
         assertEquals(fullSet, policy.getSignatureCryptographicConstraint(Context.SIGNATURE).getAcceptableDigestAlgorithms().keySet());
 
@@ -194,7 +194,7 @@ class ValidationPolicyLoaderTest {
                 DigestAlgorithm.MD5, DigestAlgorithm.SHA1,
                 DigestAlgorithm.SHA224, DigestAlgorithm.SHA256, DigestAlgorithm.SHA384, DigestAlgorithm.SHA512,
                 DigestAlgorithm.SHA3_256, DigestAlgorithm.SHA3_384, DigestAlgorithm.SHA3_512,
-                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL));
+                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL, DigestAlgorithm.SHAKE256_512));
 
         for (Context context : Context.values()) {
             if (Context.EVIDENCE_RECORD != context) {
@@ -279,7 +279,7 @@ class ValidationPolicyLoaderTest {
                 DigestAlgorithm.MD5, DigestAlgorithm.SHA1,
                 DigestAlgorithm.SHA224, DigestAlgorithm.SHA256, DigestAlgorithm.SHA384, DigestAlgorithm.SHA512,
                 DigestAlgorithm.SHA3_256, DigestAlgorithm.SHA3_384, DigestAlgorithm.SHA3_512,
-                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL));
+                DigestAlgorithm.RIPEMD160, DigestAlgorithm.WHIRLPOOL, DigestAlgorithm.SHAKE256_512));
 
         assertEquals(fullSet, policy.getSignatureCryptographicConstraint(Context.SIGNATURE).getAcceptableDigestAlgorithms().keySet());
         assertEquals(emptySet, policy.getSignatureCryptographicConstraint(Context.TIMESTAMP).getAcceptableDigestAlgorithms().keySet());
@@ -625,7 +625,8 @@ class ValidationPolicyLoaderTest {
     private boolean checkEvaluationEquals(CryptographicSuiteEvaluation evaluationOne, CryptographicSuiteEvaluation evaluationTwo) {
         // NOTE: we compare manually because default XML Validation Policy does not create all parameters, defined in the cryptographic suites
         return Objects.equals(evaluationOne.getAlgorithmUsage(), evaluationTwo.getAlgorithmUsage()) &&
-                Objects.equals(evaluationOne.getValidityStart(), evaluationTwo.getValidityStart()) &&
+                // TODO Currently the XML validation policy does not allow to set a start-date
+                //Objects.equals(evaluationOne.getValidityStart(), evaluationTwo.getValidityStart()) &&
                 Objects.equals(evaluationOne.getValidityEnd(), evaluationTwo.getValidityEnd()) &&
                 Objects.equals(filterSupportedParameters(evaluationOne.getParameterList()), filterSupportedParameters(evaluationTwo.getParameterList()));
     }

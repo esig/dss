@@ -57,7 +57,7 @@ class TrustedListV6SignatureParametersBuilderTest extends AbstractXAdESTestSigna
 
     @BeforeEach
     void init() {
-        documentToSign = new FileDocument(new File("src/test/resources/eu-lotl-v6-no-sig.xml"));
+        documentToSign = new FileDocument(new File("src/test/resources/tl/eu-lotl-v6-no-sig.xml"));
         service = new XAdESService(getOfflineCertificateVerifier());
     }
 

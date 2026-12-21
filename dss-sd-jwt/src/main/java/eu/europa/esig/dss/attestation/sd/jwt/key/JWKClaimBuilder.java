@@ -170,6 +170,8 @@ public class JWKClaimBuilder {
                 createOKP(jwk, (PublicKeyInfo.OKPKey) publicKeyInfo);
             } else if (publicKeyInfo instanceof PublicKeyInfo.RSAKey) {
                 createRSA(jwk, (PublicKeyInfo.RSAKey) publicKeyInfo);
+            } else if (publicKeyInfo instanceof PublicKeyInfo.AKPKey) {
+                createAKP(jwk, (PublicKeyInfo.AKPKey) publicKeyInfo);
             } else {
                 throw new UnsupportedOperationException(String.format(
                         "Unsupported key info type: '%s'", publicKeyInfo.getClass().getSimpleName()));
@@ -218,6 +220,11 @@ public class JWKClaimBuilder {
     private void createRSA(SDJWTClaimObject jwk, PublicKeyInfo.RSAKey publicKeyInfo) {
         jwk.addChild(SDJWTClaim.create(SDJWTConstants.RSA_N, DSSJsonUtils.toBase64Url(publicKeyInfo.getModulus())));
         jwk.addChild(SDJWTClaim.create(SDJWTConstants.RSA_E, DSSJsonUtils.toBase64Url(publicKeyInfo.getExponent())));
+    }
+
+    private void createAKP(SDJWTClaimObject jwk, PublicKeyInfo.AKPKey publicKeyInfo) {
+        jwk.addChild(SDJWTClaim.create(SDJWTConstants.AKP_ALG, publicKeyInfo.getAlgorithm().getJCEId()));
+        jwk.addChild(SDJWTClaim.create(SDJWTConstants.AKP_PUB, DSSJsonUtils.toBase64Url(publicKeyInfo.getPublicKey())));
     }
 
 }

@@ -1062,7 +1062,7 @@ public class SignatureValidationContext implements ValidationContext {
 		revocations.addAll(getRelatedRevocationTokens(certToken));
 
 		Set<RevocationToken<?>> externalRevocationTokens = getExternalRevocationTokens(certToken, issuerToken);
-		revocations.addAll(getExternalRevocationTokens(certToken, issuerToken));
+		revocations.addAll(externalRevocationTokens);
 
 		if ((remoteOCSPSource != null || remoteCRLSource != null) &&
 				(Utils.isCollectionEmpty(revocations) || (Utils.isCollectionEmpty(externalRevocationTokens) && isRevocationDataRefreshNeeded(certToken, revocations)))) {
@@ -1108,9 +1108,10 @@ public class SignatureValidationContext implements ValidationContext {
 						CRLToken newCRLToken = new CRLToken(certToken, crlToken.getCrlValidity());
 						newCRLToken.setExternalOrigin(crlToken.getExternalOrigin());
 						newCRLToken.setSourceURL(crlToken.getSourceURL());
-						addRevocationTokenForVerification(newCRLToken);
-
-						result.add(newCRLToken);
+						if (getRevocationDataVerifier().isConsistent(newCRLToken)) {
+							addRevocationTokenForVerification(newCRLToken);
+							result.add(newCRLToken);
+						}
 					}
 				}
 			}

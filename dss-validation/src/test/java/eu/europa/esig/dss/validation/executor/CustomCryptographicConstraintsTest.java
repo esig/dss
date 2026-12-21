@@ -25,7 +25,6 @@ import eu.europa.esig.dss.detailedreport.jaxb.XmlBasicBuildingBlocks;
 import eu.europa.esig.dss.detailedreport.jaxb.XmlMessage;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlDiagnosticData;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlSignature;
-import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.Indication;
 import eu.europa.esig.dss.enumerations.Level;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
@@ -703,7 +702,7 @@ class CustomCryptographicConstraintsTest extends AbstractCryptographicConstraint
 	void signatureWithContentTstsNoExpirationDateTest() throws Exception {
 		XmlDiagnosticData xmlDiagnosticData = initializeExecutor("src/test/resources/diag-data/diag_data_pastSigValidation.xml");
 		XmlSignature xmlSignature = xmlDiagnosticData.getSignatures().get(0);
-		xmlSignature.getBasicSignature().setDigestAlgoUsedToSignThisToken(DigestAlgorithm.SHA1);
+        xmlSignature.getBasicSignature().setSignatureAlgoUsedToSignThisToken(SignatureAlgorithm.RSA_SHA1);
 
 		validationPolicyFile = new File("src/test/resources/diag-data/policy/all-constraint-specified-policy.xml");
 		assertEquals(Indication.TOTAL_PASSED, signatureConstraintAlgorithmExpirationDateIsNotDefined("SHA1", 0));

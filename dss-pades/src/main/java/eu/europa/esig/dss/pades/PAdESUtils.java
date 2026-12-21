@@ -22,8 +22,6 @@ package eu.europa.esig.dss.pades;
 
 import eu.europa.esig.dss.enumerations.CertificationPermission;
 import eu.europa.esig.dss.enumerations.PdfLockAction;
-import eu.europa.esig.dss.pdf.PdfMemoryUsageSetting;
-import eu.europa.esig.dss.spi.exception.IllegalInputException;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.DigestDocument;
@@ -38,19 +36,19 @@ import eu.europa.esig.dss.pdf.PdfArray;
 import eu.europa.esig.dss.pdf.PdfCMSRevision;
 import eu.europa.esig.dss.pdf.PdfDict;
 import eu.europa.esig.dss.pdf.PdfDssDict;
+import eu.europa.esig.dss.pdf.PdfMemoryUsageSetting;
 import eu.europa.esig.dss.pdf.PdfVriDict;
 import eu.europa.esig.dss.pdf.SigFieldPermissions;
-import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandler;
-import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandlerBuilder;
 import eu.europa.esig.dss.signature.resources.InMemoryResourcesHandlerBuilder;
 import eu.europa.esig.dss.spi.DSSUtils;
+import eu.europa.esig.dss.spi.exception.IllegalInputException;
+import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandler;
+import eu.europa.esig.dss.spi.signature.resources.DSSResourcesHandlerBuilder;
 import eu.europa.esig.dss.utils.Utils;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.BufferedInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -80,6 +78,9 @@ public final class PAdESUtils {
 
 	/** The string used to end a PDF revision */
 	private static final byte[] PDF_EOF_STRING = new byte[] { '%', '%', 'E', 'O', 'F' };
+
+	/** The bytes of a PDF trailer */
+	private static final byte[] PDF_TRAILER = new byte[]{ 't', 'r', 'a', 'i', 'l', 'e', 'r' };
 
 	/**
 	 * Empty constructor (singleton)
@@ -134,8 +135,35 @@ public final class PAdESUtils {
 	 *
 	 * @param byteRange {@link ByteRange} of a signature to get previous revision for
 	 * @param revisions a collection of {@link PdfByteRangeDocument} revisions
-	 * @return {@link DSSDocument} previous revision content if found, empty document otherwise
+	 * @return {@link PdfByteRangeDocument} previous revision content if found, empty document otherwise
 	 */
+	public static PdfByteRangeDocument getCurrentRevision(ByteRange byteRange, Collection<PdfByteRangeDocument> revisions) {
+		Objects.requireNonNull(byteRange, "ByteRange cannot be null!");
+		Objects.requireNonNull(revisions, "Revisions cannot be null!");
+
+		PdfByteRangeDocument bestCandidate = null;
+		int lastCoveredByte = byteRange.getSecondPartStart() + byteRange.getSecondPartEnd();
+		for (PdfByteRangeDocument byteRangeDocument : revisions) {
+			ByteRange currentByteRange = byteRangeDocument.getByteRange();
+			int byteRangeLength = currentByteRange.getLength();
+			if (lastCoveredByte >= byteRangeLength &&
+					(bestCandidate == null || byteRangeLength > bestCandidate.getByteRange().getLength())) {
+				bestCandidate = byteRangeDocument;
+			}
+		}
+		return bestCandidate;
+	}
+
+	/**
+	 * This method returns the best previous revision from {@code revisions} collection
+	 * corresponding to the {@code byteRange}
+	 *
+	 * @param byteRange {@link ByteRange} of a signature to get previous revision for
+	 * @param revisions a collection of {@link PdfByteRangeDocument} revisions
+	 * @return {@link DSSDocument} previous revision content if found, empty document otherwise
+	 * @deprecated since DSS 6.6. Please use {@link #getCurrentRevision(ByteRange, Collection)} instead.
+	 */
+	@Deprecated
 	public static DSSDocument getPreviousRevision(ByteRange byteRange, Collection<PdfByteRangeDocument> revisions) {
 		Objects.requireNonNull(byteRange, "ByteRange cannot be null!");
 		Objects.requireNonNull(revisions, "Revisions cannot be null!");
@@ -199,49 +227,56 @@ public final class PAdESUtils {
 		}
 		byte[] signature = Utils.toHex(cmsSignedData).getBytes();
 
-		ByteArrayOutputStream temp = null;
 		try (DSSResourcesHandler resourcesHandler = resourcesHandlerBuilder.createResourcesHandler();
 			 OutputStream os = resourcesHandler.createOutputStream();
-			 InputStream is = toBeSignedDocument.openStream();
-			 BufferedInputStream bis = new BufferedInputStream(is)) {
+			 InputStream is = toBeSignedDocument.openStream()) {
 
 			final byte startSuspicion = '<';
 			final byte continueSuspicion = '0';
 
 			boolean suspicion = false;
 			boolean cmsPasted = false;
+			int zeros = 0;
 
-			int b;
-			while ((b = bis.read()) != -1) {
+			// NOTE: read by blocks, as per-byte read/write calls are costly on large documents
+			final byte[] buffer = new byte[8192];
+			int count;
+			while ((count = is.read(buffer)) != -1) {
+				int from = 0;
+				for (int i = 0; i < count; i++) {
+					byte b = buffer[i];
 
-				if (suspicion) {
-					if (continueSuspicion == b) {
-						temp.write(b);
-						if (signature.length == temp.size()) {
-							if (cmsPasted) {
-								throw new IllegalInputException("PDF document contains more than one empty signature!");
+					if (suspicion) {
+						if (continueSuspicion == b) {
+							from = i + 1;
+							if (signature.length == ++zeros) {
+								if (cmsPasted) {
+									throw new IllegalInputException("PDF document contains more than one empty signature!");
+								}
+								os.write(signature);
+								suspicion = false;
+								cmsPasted = true;
 							}
-							os.write(signature);
-							temp.close();
-							suspicion = false;
-							cmsPasted = true;
-						}
-						continue;
+							continue;
 
-					} else {
-						os.write(temp.toByteArray());
-						temp.close();
-						suspicion = false;
+						} else {
+							if (zeros > 0) {
+								byte[] temp = new byte[zeros];
+								Arrays.fill(temp, continueSuspicion);
+								os.write(temp);
+							}
+							suspicion = false;
+						}
+					}
+
+					if (startSuspicion == b) {
+						os.write(buffer, from, i + 1 - from);
+						from = i + 1;
+						zeros = 0;
+						suspicion = true;
 					}
 				}
-
-				os.write(b);
-
-				if (startSuspicion == b) {
-					temp = new ByteArrayOutputStream();
-					suspicion = true;
-				}
-
+				os.write(buffer, from, count - from);
 			}
 
 			if (!cmsPasted) {
@@ -253,11 +288,6 @@ public final class PAdESUtils {
 		} catch (IOException e) {
 			throw new DSSException(String.format(
 					"Unable to replace /Contents value within a toBeSigned document. Reason : %s", e.getMessage()), e);
-
-		} finally {
-			if (temp != null) {
-				Utils.closeQuietly(temp);
-			}
 		}
 	}
 
@@ -267,69 +297,98 @@ public final class PAdESUtils {
 	 * @param document {@link DSSDocument} PDF document to extract revisions from
 	 * @return a list of {@link PdfByteRangeDocument}s representing extracted revisions
 	 */
+
 	public static List<PdfByteRangeDocument> extractRevisions(DSSDocument document) {
 		assertPdfDocument(document);
 
 		final List<PdfByteRangeDocument> revisions = new ArrayList<>();
 
 		int position = 0;
-		ByteArrayOutputStream tempLine = null;
-		try (InputStream is = document.openStream();
-			 BufferedInputStream bis = new BufferedInputStream(is)) {
-			tempLine = new ByteArrayOutputStream();
-			int b;
-			while ((b = bis.read()) != -1) {
-				++position;
+		boolean trailerRevision = false;
 
-				tempLine.write(b);
-				byte[] stringBytes = tempLine.toByteArray();
+		// Line prefix compared to PDF markers
+		final byte[] line = new byte[PDF_TRAILER.length];
+		int lineLength = 0;
 
-				if (Arrays.equals(PDF_EOF_STRING, stringBytes)) {
-					tempLine.close();
-					tempLine = new ByteArrayOutputStream();
+		// End of the last %%EOF, with its line break
+		int eofPosition = 0;
 
-					int eofPosition = position;
-					int c = bis.read();
-					if (c != -1) {
-						++position;
-					}
+		// Bytes still to check for a line break after %%EOF
+		int eofBytesToRead = 0;
 
-					if (DSSUtils.LINE_FEED == c) {
-						// if \n
-						++eofPosition;
-					} else if (DSSUtils.CARRIAGE_RETURN == c) {
-						// if \r
-						++eofPosition;
+		try (InputStream is = document.openStream()) {
+			// Read by blocks, as per-byte read calls are costly on large documents
+			final byte[] buffer = new byte[8192];
+			int count;
 
-						int d = bis.read();
-						if (d != -1) {
-							++position;
-						}
-						if (DSSUtils.LINE_FEED == d) {
-							// if \r\n
+			while ((count = is.read(buffer)) != -1) {
+				for (int i = 0; i < count; i++) {
+					byte b = buffer[i];
+					++position;
+
+					if (eofBytesToRead > 0) {
+						if (DSSUtils.LINE_FEED == b) {
+							// if \n or \r\n
 							++eofPosition;
+							eofBytesToRead = 0;
+						} else if (DSSUtils.CARRIAGE_RETURN == b && eofBytesToRead == 2) {
+							// if \r
+							++eofPosition;
+							eofBytesToRead = 1;
+							continue;
+						} else {
+							eofBytesToRead = 0;
 						}
+
+						revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, eofPosition)));
+						continue;
 					}
 
-					revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, eofPosition)));
+					if (lineLength < line.length) {
+						line[lineLength] = b;
+					}
+					++lineLength;
 
-				} else if (DSSUtils.isLineBreakByte((byte) b) || stringBytes.length > PDF_EOF_STRING.length) {
-					tempLine.close();
-					tempLine = new ByteArrayOutputStream();
+					if (lineLength == PDF_EOF_STRING.length && matchesBytes(PDF_EOF_STRING, line)) {
+						trailerRevision = false;
+						lineLength = 0;
+						eofPosition = position;
+						eofBytesToRead = 2;
+
+					} else if (DSSUtils.isLineBreakByte(b) || lineLength > PDF_TRAILER.length) {
+						lineLength = 0;
+
+					} else if ((lineLength == PDF_PREAMBLE.length && matchesBytes(PDF_PREAMBLE, line))
+							|| (lineLength == PDF_TRAILER.length && matchesBytes(PDF_TRAILER, line))) {
+						trailerRevision = true;
+					}
 				}
+			}
 
+			// Handle %%EOF at the end of the document without a trailing line break
+			if (eofBytesToRead > 0) {
+				revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, eofPosition)));
+			}
+
+			// Handle a trailing revision without %%EOF
+			if (trailerRevision) {
+				revisions.add(new PdfByteRangeDocument(document, getTwoIntegersByteRange(0, position), false));
 			}
 
 			return revisions;
 
 		} catch (IOException e) {
-			throw new DSSException("Unable to retrieve the last revision", e);
+			throw new DSSException("Unable to retrieve the PDF revisions", e);
+		}
+	}
 
-		} finally {
-			if (tempLine != null) {
-				Utils.closeQuietly(tempLine);
+	private static boolean matchesBytes(byte[] expected, byte[] actual) {
+		for (int i = 0; i < expected.length; i++) {
+			if (expected[i] != actual[i]) {
+				return false;
 			}
 		}
+		return true;
 	}
 
 	private static ByteRange getTwoIntegersByteRange(int offset, int position) {

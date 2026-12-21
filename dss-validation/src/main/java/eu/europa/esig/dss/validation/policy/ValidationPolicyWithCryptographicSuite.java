@@ -704,6 +704,11 @@ public class ValidationPolicyWithCryptographicSuite implements ValidationPolicy 
     }
 
     @Override
+    public LevelRule getPdfRevisionConstraint(Context context) {
+        return validationPolicy.getPdfRevisionConstraint(context);
+    }
+
+    @Override
     public LevelRule getPdfPageDifferenceConstraint(Context context) {
         return validationPolicy.getPdfPageDifferenceConstraint(context);
     }
@@ -1014,6 +1019,11 @@ public class ValidationPolicyWithCryptographicSuite implements ValidationPolicy 
     }
 
     @Override
+    public LevelRule getFilenameNoDuplicateConstraint() {
+        return validationPolicy.getFilenameNoDuplicateConstraint();
+    }
+
+    @Override
     public LevelRule getAllFilesSignedConstraint() {
         return validationPolicy.getAllFilesSignedConstraint();
     }
@@ -1206,6 +1216,11 @@ public class ValidationPolicyWithCryptographicSuite implements ValidationPolicy 
     @Override
     public LevelRule getAdministrativePeriodNotExpiredConstraint() {
         return validationPolicy.getAdministrativePeriodNotExpiredConstraint();
+    }
+
+    @Override
+    public LevelRule getAttestationStructuralValidationConstraint() {
+        return validationPolicy.getAttestationStructuralValidationConstraint();
     }
 
     @Override

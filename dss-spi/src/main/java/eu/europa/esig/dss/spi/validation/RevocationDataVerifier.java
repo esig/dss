@@ -78,6 +78,9 @@ public class RevocationDataVerifier {
     /** Default collection of certificate extension OIDs for revocation data check skip */
     private static final Collection<String> DEFAULT_REVOCATION_SKIP_CERTIFICATE_EXTENSIONS;
 
+    /** Default map of acceptable signature algorithms and their corresponding key length */
+    private static final Map<SignatureAlgorithm, Integer> DEFAULT_SIGNATURE_ALGORITHMS;
+
     /** Default maximum revocation freshness */
     private static final Long DEFAULT_MAXIMUM_REVOCATION_FRESHNESS = 0L;
 
@@ -92,6 +95,29 @@ public class RevocationDataVerifier {
         DEFAULT_ENCRYPTION_ALGORITHMS_KEY_LENGTH_MAP.put(EncryptionAlgorithm.RSASSA_PSS, 1900);
         DEFAULT_ENCRYPTION_ALGORITHMS_KEY_LENGTH_MAP.put(EncryptionAlgorithm.ECDSA, 256);
         DEFAULT_ENCRYPTION_ALGORITHMS_KEY_LENGTH_MAP.put(EncryptionAlgorithm.PLAIN_ECDSA, 256);
+
+        DEFAULT_SIGNATURE_ALGORITHMS = new EnumMap<>(SignatureAlgorithm.class);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ED25519, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ED448, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ML_DSA_44, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ML_DSA_65, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.ML_DSA_87, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHA2_192F, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHA2_192S, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHA2_256F, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHA2_256S, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHAKE_192F, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHAKE_192S, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHAKE_256F, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.SLH_DSA_SHAKE_256S, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192F_SHA512, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192S_SHA512, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256F_SHA512, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256S_SHA512, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192F_SHAKE256, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192S_SHAKE256, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256F_SHAKE256, 0);
+        DEFAULT_SIGNATURE_ALGORITHMS.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256S_SHAKE256, 0);
 
         DEFAULT_REVOCATION_SKIP_CERTIFICATE_EXTENSIONS = Arrays.asList(
                 OID.id_etsi_ext_valassured_ST_certs.getId(), OCSPObjectIdentifiers.id_pkix_ocsp_nocheck.getId(),
@@ -219,6 +245,7 @@ public class RevocationDataVerifier {
             revocationDataVerifier.setAcceptableDigestAlgorithms(DEFAULT_DIGEST_ALGORITHMS);
             revocationDataVerifier.setAcceptableEncryptionAlgorithmKeyLength(DEFAULT_ENCRYPTION_ALGORITHMS_KEY_LENGTH_MAP);
             revocationDataVerifier.setRevocationSkipCertificateExtensions(DEFAULT_REVOCATION_SKIP_CERTIFICATE_EXTENSIONS);
+            revocationDataVerifier.setAcceptableSignatureAlgorithmKeyLength(DEFAULT_SIGNATURE_ALGORITHMS);
             // #revocationSkipCertificatePolicies are empty
             revocationDataVerifier.setSignatureMaximumRevocationFreshness(DEFAULT_MAXIMUM_REVOCATION_FRESHNESS);
             revocationDataVerifier.setTimestampMaximumRevocationFreshness(DEFAULT_MAXIMUM_REVOCATION_FRESHNESS);
@@ -608,9 +635,10 @@ public class RevocationDataVerifier {
             return false;
         }
 
-        if (Utils.isMapNotEmpty(acceptableSignatureAlgorithmKeyLength) ) {
+        if (Utils.isMapNotEmpty(acceptableSignatureAlgorithmKeyLength)
+                && acceptableSignatureAlgorithmKeyLength.containsKey(signatureAlgorithm)) {
             Integer signatureAlgorithmMinKeySize = acceptableSignatureAlgorithmKeyLength.get(signatureAlgorithm);
-            if (signatureAlgorithmMinKeySize != null && isPublicKeySizeSupported(signatureAlgorithmMinKeySize, issuerCertificateToken)) {
+            if (isPublicKeySizeSupported(signatureAlgorithmMinKeySize, issuerCertificateToken)) {
                 return true;
             }
             // continue with Digest+Encryption algorithm pairs
@@ -644,6 +672,10 @@ public class RevocationDataVerifier {
     }
 
     private boolean isPublicKeySizeSupported(Integer minKeySize, CertificateToken certificateToken) {
+        if (minKeySize == null) {
+            return true;
+        }
+
         int publicKeySize = DSSPKUtils.getPublicKeySize(certificateToken.getPublicKey());
         if (publicKeySize <= 0) {
             LOG.warn("Key size of the certificate token with Id '{}' cannot be identified!", certificateToken.getDSSIdAsString());
@@ -720,9 +752,9 @@ public class RevocationDataVerifier {
     }
 
     /**
-     * This method verifies if the {@code revocationToken} considered within {@code context} 
+     * This method verifies if the {@code revocationToken} considered within {@code context}
      * is fresh enough relatively to the given {@code validationTime}
-     * 
+     *
      * @param revocationToken {@link RevocationToken} to be validated
      * @param validationTime {@link Date} the target time after which revocation token is expected to be refreshed
      * @param context {@link Context} of the current revocation token's validation process

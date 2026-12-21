@@ -20,8 +20,8 @@
  */
 package eu.europa.esig.dss.cbades;
 
-import eu.europa.esig.dss.cbades.cbor.CBORObject;
-import eu.europa.esig.dss.cbades.cbor.CBORObjectFactory;
+import eu.europa.ec.digit.cddl4j.cbor.CBOR;
+import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 
 /**
  * Contains a list of COSE and CB-AdES header parameter definitions
@@ -49,21 +49,21 @@ public enum COSEHeaderParameter {
     /** Partial Initialization Vector. CBOR Tag '6' */
     PARTIAL_IV(6L),
 
-    /* RFC 8152 Header parameters */
+    /* RFC 8152 Header parameters (legacy) */
 
     /** Counter signature. CBOR Tag '7' */
-    COUNTER_SIGNATURE(7L),
+    COUNTER_SIGNATURE_RFC_8152(7L),
 
     /** Counter signature0. CBOR Tag '9' */
-    COUNTER_SIGNATURE0(9L),
+    COUNTER_SIGNATURE0_RFC_8152(9L),
 
     /* RFC 9338 Header parameters */
 
-    /** Counter signature V2. CBOR Tag '11' */
-    COUNTER_SIGNATURE_V2(11L),
+    /** Counter signature (V2). CBOR Tag '11' */
+    COUNTER_SIGNATURE_RFC_9338(11L),
 
-    /** Counter signature0 V2. CBOR Tag '12' */
-    COUNTER_SIGNATURE0_V2(12L),
+    /** Counter signature0 (V2). CBOR Tag '12' */
+    COUNTER_SIGNATURE0_RFC_9338(12L),
 
     /* RFC 9597 Header Parameters */
 
@@ -342,10 +342,22 @@ public enum COSEHeaderParameter {
     RESPONDER_ID_CHOICE_RESPONDER_ID_BY_NAME(1L),
 
     /** ResponderIdChoice responderIdByKey: the key of the responder wrapped in a CBOR byte string. CBOR Tag '2' */
-    RESPONDER_ID_CHOICE_RESPONDER_ID_BY_KEY(2L);
+    RESPONDER_ID_CHOICE_RESPONDER_ID_BY_KEY(2L),
+
+    /** sigPst docOrLocalUri: either the signature policy document itself or a URI reference to it. CBOR Tag '1' */
+    SIG_PST_DOC_OR_LOCAL_URI(1L),
+
+    /** sigPst spDSpec: identifier of the technical specification defining the syntax of the signature policy. CBOR Tag '2' */
+    SIG_PST_SP_D_SPEC(2L),
+
+    /** docOrLocalUri sigPolDoc: The signature policy document itself. CBOR Tag '1' */
+    DOC_OR_LOCAL_URI_SIG_POL_DOC(1L),
+
+    /** docOrLocalUri sigPolLocalURI: a local URI to the signature policy document. CBOR Tag '2' */
+    DOC_OR_LOCAL_URI_SIG_POL_LOCAL_URI(2L);
     
     /** Long encoded key */
-    private final CBORObject cborKey;
+    private final CBORValue cborKey;
 
     /**
      * Default constructor
@@ -353,15 +365,15 @@ public enum COSEHeaderParameter {
      * @param longKey long key value
      */
     COSEHeaderParameter(final Long longKey) {
-        this.cborKey = CBORObjectFactory.toCBORObject(longKey);
+        this.cborKey = CBOR.integer(longKey);
     }
 
     /**
      * Gets a representation of the key in a form of a CBOR object
      *
-     * @return {@link CBORObject}
+     * @return {@link CBORValue}
      */
-    public CBORObject cbor() {
+    public CBORValue cbor() {
         return cborKey;
     }
 

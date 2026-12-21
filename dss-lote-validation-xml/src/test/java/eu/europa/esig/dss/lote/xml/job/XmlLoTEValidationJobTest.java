@@ -159,41 +159,41 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> LoTEInfos = summary.getOtherLoTEInfos();
         assertEquals(1, LoTEInfos.size());
 
-        LoTEInfo pidLoTE = LoTEInfos.get(0);
-        assertNotNull(pidLoTE.getDownloadCacheInfo().getLastStateTransitionTime());
-        assertNotNull(pidLoTE.getDownloadCacheInfo().getLastSuccessSynchronizationTime());
-        assertFalse(pidLoTE.getDownloadCacheInfo().getLastSuccessSynchronizationTime().after(pidLoTE.getDownloadCacheInfo().getLastStateTransitionTime()));
+        LoTEInfo pubeaaLoTE = LoTEInfos.get(0);
+        assertNotNull(pubeaaLoTE.getDownloadCacheInfo().getLastStateTransitionTime());
+        assertNotNull(pubeaaLoTE.getDownloadCacheInfo().getLastSuccessSynchronizationTime());
+        assertFalse(pubeaaLoTE.getDownloadCacheInfo().getLastSuccessSynchronizationTime().after(pubeaaLoTE.getDownloadCacheInfo().getLastStateTransitionTime()));
 
-        assertTrue(pidLoTE.getDownloadCacheInfo().isSynchronized());
-        assertTrue(pidLoTE.getParsingCacheInfo().isSynchronized());
-        assertTrue(pidLoTE.getValidationCacheInfo().isSynchronized());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isSynchronized());
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().isSynchronized());
+        assertTrue(pubeaaLoTE.getValidationCacheInfo().isSynchronized());
 
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
-        assertNotNull(pidLoTE.getUrl());
+        assertNotNull(pubeaaLoTE.getUrl());
 
-        assertNotNull(pidLoTE.getParsingCacheInfo().getSequenceNumber());
-        assertNotNull(pidLoTE.getParsingCacheInfo().getVersion());
-        assertEquals("EU", pidLoTE.getParsingCacheInfo().getTerritory());
-        assertNotNull(pidLoTE.getParsingCacheInfo().getIssueDate());
-        assertNotNull(pidLoTE.getParsingCacheInfo().getNextUpdateDate());
-        assertTrue(pidLoTE.getParsingCacheInfo().getIssueDate().before(pidLoTE.getParsingCacheInfo().getNextUpdateDate()));
-        assertNotNull(pidLoTE.getParsingCacheInfo().getDistributionPoints());
-        List<String> czDistributionPoints = pidLoTE.getParsingCacheInfo().getDistributionPoints();
+        assertNotNull(pubeaaLoTE.getParsingCacheInfo().getSequenceNumber());
+        assertNotNull(pubeaaLoTE.getParsingCacheInfo().getVersion());
+        assertEquals("EU", pubeaaLoTE.getParsingCacheInfo().getTerritory());
+        assertNotNull(pubeaaLoTE.getParsingCacheInfo().getIssueDate());
+        assertNotNull(pubeaaLoTE.getParsingCacheInfo().getNextUpdateDate());
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().getIssueDate().before(pubeaaLoTE.getParsingCacheInfo().getNextUpdateDate()));
+        assertNotNull(pubeaaLoTE.getParsingCacheInfo().getDistributionPoints());
+        List<String> czDistributionPoints = pubeaaLoTE.getParsingCacheInfo().getDistributionPoints();
         assertThrows(UnsupportedOperationException.class, () -> czDistributionPoints.add("bla"));
-        assertNotNull(pidLoTE.getParsingCacheInfo().getTrustedEntities());
-        assertEquals(1, pidLoTE.getParsingCacheInfo().getTrustedEntities().size());
-        List<TrustedEntity> trustedEntities = pidLoTE.getParsingCacheInfo().getTrustedEntities();
+        assertNotNull(pubeaaLoTE.getParsingCacheInfo().getTrustedEntities());
+        assertEquals(1, pubeaaLoTE.getParsingCacheInfo().getTrustedEntities().size());
+        List<TrustedEntity> trustedEntities = pubeaaLoTE.getParsingCacheInfo().getTrustedEntities();
         TrustedEntity emptyTrustedEntity = new TrustedEntity();
         assertThrows(UnsupportedOperationException.class, () -> trustedEntities.add(emptyTrustedEntity));
-        assertEquals(1, pidLoTE.getParsingCacheInfo().getTrustedEntities().size());
+        assertEquals(1, pubeaaLoTE.getParsingCacheInfo().getTrustedEntities().size());
 
-        TrustedEntity trustedEntity = pidLoTE.getParsingCacheInfo().getTrustedEntities().get(0);
+        TrustedEntity trustedEntity = pubeaaLoTE.getParsingCacheInfo().getTrustedEntities().get(0);
         Map<String, List<String>> electronicAddresses = trustedEntity.getElectronicAddresses();
         String key = "bla";
         List<String> emptyList = Collections.emptyList();
@@ -223,12 +223,12 @@ class XmlLoTEValidationJobTest {
         List<String> serviceSupplyPoints = latest.getServiceSupplyPoints();
         assertThrows(UnsupportedOperationException.class, () -> serviceSupplyPoints.add(key));
 
-        assertTrue(pidLoTE.getValidationCacheInfo().isValid());
-        assertEquals(Indication.TOTAL_PASSED, pidLoTE.getValidationCacheInfo().getIndication());
-        assertNull(pidLoTE.getValidationCacheInfo().getSubIndication());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getSigningTime());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getSigningCertificate());
-        assertEquals(pubeaaSigner, pidLoTE.getValidationCacheInfo().getSigningCertificate());
+        assertTrue(pubeaaLoTE.getValidationCacheInfo().isValid());
+        assertEquals(Indication.TOTAL_PASSED, pubeaaLoTE.getValidationCacheInfo().getIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getSubIndication());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getSigningTime());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getSigningCertificate());
+        assertEquals(pubeaaSigner, pubeaaLoTE.getValidationCacheInfo().getSigningCertificate());
     }
 
     @Test
@@ -242,6 +242,7 @@ class XmlLoTEValidationJobTest {
         loteValidationJob.setLoTESources(pubeaaLoTESource);
         loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
         loteValidationJob.setCacheCleaner(cacheCleaner);
+        loteValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
         loteValidationJob.offlineRefresh();
 
         assertEquals(1, trustedEntitiesCertificateSource.getCertificates().size());
@@ -301,6 +302,7 @@ class XmlLoTEValidationJobTest {
         loteValidationJob.setOfflineDataLoader(offlineFileLoader);
         loteValidationJob.setLoTESources(pubeaaLoTESource);
         loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
+        loteValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
         loteValidationJob.offlineRefresh();
 
         assertEquals(1, trustedEntitiesCertificateSource.getCertificates().size());
@@ -349,6 +351,7 @@ class XmlLoTEValidationJobTest {
         loteValidationJob.setOfflineDataLoader(offlineFileLoader);
         loteValidationJob.setLoTESources(pubeaaLoTESource);
         loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
+        loteValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
         loteValidationJob.offlineRefresh();
 
         assertEquals(1, trustedEntitiesCertificateSource.getCertificates().size());
@@ -400,13 +403,13 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
-        assertTrue(pidLoTE.getDownloadCacheInfo().isDesynchronized());
-        assertTrue(pidLoTE.getParsingCacheInfo().isDesynchronized());
-        assertTrue(pidLoTE.getValidationCacheInfo().isDesynchronized());
-        assertFalse(pidLoTE.getDownloadCacheInfo().isSynchronized());
-        assertFalse(pidLoTE.getParsingCacheInfo().isSynchronized());
-        assertFalse(pidLoTE.getValidationCacheInfo().isSynchronized());
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isDesynchronized());
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().isDesynchronized());
+        assertTrue(pubeaaLoTE.getValidationCacheInfo().isDesynchronized());
+        assertFalse(pubeaaLoTE.getDownloadCacheInfo().isSynchronized());
+        assertFalse(pubeaaLoTE.getParsingCacheInfo().isSynchronized());
+        assertFalse(pubeaaLoTE.getValidationCacheInfo().isSynchronized());
     }
 
     @Test
@@ -435,20 +438,20 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
-        assertEquals(Indication.TOTAL_FAILED, pidLoTE.getValidationCacheInfo().getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getSigningTime());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getSigningCertificate());
-        assertEquals(pubeaaSigner, pidLoTE.getValidationCacheInfo().getSigningCertificate());
+        assertEquals(Indication.TOTAL_FAILED, pubeaaLoTE.getValidationCacheInfo().getIndication());
+        assertEquals(SubIndication.HASH_FAILURE, pubeaaLoTE.getValidationCacheInfo().getSubIndication());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getSigningTime());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getSigningCertificate());
+        assertEquals(pubeaaSigner, pubeaaLoTE.getValidationCacheInfo().getSigningCertificate());
     }
 
     @Test
@@ -482,20 +485,20 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
-        assertEquals(Indication.TOTAL_FAILED, pidLoTE.getValidationCacheInfo().getIndication());
-        assertEquals(SubIndication.HASH_FAILURE, pidLoTE.getValidationCacheInfo().getSubIndication());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getSigningTime());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getSigningCertificate());
-        assertEquals(pubeaaSigner, pidLoTE.getValidationCacheInfo().getSigningCertificate());
+        assertEquals(Indication.TOTAL_FAILED, pubeaaLoTE.getValidationCacheInfo().getIndication());
+        assertEquals(SubIndication.HASH_FAILURE, pubeaaLoTE.getValidationCacheInfo().getSubIndication());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getSigningTime());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getSigningCertificate());
+        assertEquals(pubeaaSigner, pubeaaLoTE.getValidationCacheInfo().getSigningCertificate());
 
         assertFalse(Utils.isCollectionNotEmpty(trustedEntitiesCertificateSource.getCertificates()));
 
@@ -510,18 +513,86 @@ class XmlLoTEValidationJobTest {
         loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        pidLoTE = loteInfos.get(0);
+        pubeaaLoTE = loteInfos.get(0);
 
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
-        assertEquals(Indication.TOTAL_PASSED, pidLoTE.getValidationCacheInfo().getIndication());
+        assertEquals(Indication.TOTAL_PASSED, pubeaaLoTE.getValidationCacheInfo().getIndication());
 
         assertTrue(Utils.isCollectionNotEmpty(trustedEntitiesCertificateSource.getCertificates()));
+    }
+
+    @Test
+    void loteDefaultStrategyShallRejectInvalidSigTest() {
+        updateLoTELocation("src/test/resources/lote-pubeaa-broken-sig.xml");
+
+        TrustedEntitiesCertificateSource trustedEntitiesCertificateSource = new TrustedEntitiesCertificateSource();
+
+        FileCacheDataLoader fileCacheDataLoader = new FileCacheDataLoader();
+        fileCacheDataLoader.setCacheExpirationTime(0);
+        fileCacheDataLoader.setDataLoader(new MockDataLoader(urlMap));
+        fileCacheDataLoader.setFileCacheDirectory(cacheDirectory);
+
+        loteValidationJob = new LoTEValidationJob();
+        loteValidationJob.setOfflineDataLoader(offlineFileLoader);
+        loteValidationJob.setOnlineDataLoader(fileCacheDataLoader);
+        loteValidationJob.setLoTESources(getPUBEAAProviderListSource());
+        loteValidationJob.setTrustedEntitiesCertificateSource(trustedEntitiesCertificateSource);
+        loteValidationJob.offlineRefresh();
+
+        LoTEValidationJobSummary summary = loteValidationJob.getSummary();
+
+        assertEquals(0, summary.getNumberOfProcessedLoLoTEs());
+        assertEquals(1, summary.getNumberOfProcessedLoTEs());
+
+        List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
+        assertEquals(1, loteInfos.size());
+
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
+
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
+
+        assertEquals(Indication.TOTAL_FAILED, pubeaaLoTE.getValidationCacheInfo().getIndication());
+        assertEquals(SubIndication.HASH_FAILURE, pubeaaLoTE.getValidationCacheInfo().getSubIndication());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getSigningTime());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getSigningCertificate());
+        assertEquals(pubeaaSigner, pubeaaLoTE.getValidationCacheInfo().getSigningCertificate());
+
+        assertFalse(Utils.isCollectionNotEmpty(trustedEntitiesCertificateSource.getCertificates()));
+
+        updateLoTELocation("src/test/resources/lote-pubeaa.xml");
+
+        loteValidationJob.onlineRefresh();
+        summary = loteValidationJob.getSummary();
+
+        assertEquals(0, summary.getNumberOfProcessedLoLoTEs());
+        assertEquals(1, summary.getNumberOfProcessedLoTEs());
+
+        loteInfos = summary.getOtherLoTEInfos();
+        assertEquals(1, loteInfos.size());
+
+        pubeaaLoTE = loteInfos.get(0);
+
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
+
+        assertEquals(Indication.TOTAL_PASSED, pubeaaLoTE.getValidationCacheInfo().getIndication());
+
+        assertFalse(Utils.isCollectionNotEmpty(trustedEntitiesCertificateSource.getCertificates()));
     }
 
     @Test
@@ -539,18 +610,18 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertFalse(pidLoTE.getDownloadCacheInfo().isResultExist());
-        assertTrue(pidLoTE.getDownloadCacheInfo().isError());
-        assertNotNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNotNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getParsingCacheInfo().isResultExist());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getValidationCacheInfo().isResultExist());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getDownloadCacheInfo().isResultExist());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isError());
+        assertNotNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNotNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getParsingCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getValidationCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
     }
 
     @Test
@@ -568,19 +639,19 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertFalse(pidLoTE.getDownloadCacheInfo().isResultExist());
-        assertTrue(pidLoTE.getDownloadCacheInfo().isError());
-        assertNotNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNotNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getParsingCacheInfo().isResultExist());
-        assertFalse(pidLoTE.getParsingCacheInfo().isError());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getValidationCacheInfo().isResultExist());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getDownloadCacheInfo().isResultExist());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isError());
+        assertNotNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNotNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getParsingCacheInfo().isResultExist());
+        assertFalse(pubeaaLoTE.getParsingCacheInfo().isError());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getValidationCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
     }
 
     @Test
@@ -600,21 +671,21 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertTrue(pidLoTE.getDownloadCacheInfo().isResultExist());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertTrue(pidLoTE.getParsingCacheInfo().isResultExist());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getValidationCacheInfo().isResultExist());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertEquals("Number of signatures must be equal to 1 (currently : 0)", pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getValidationCacheInfo().isResultExist());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertEquals("Number of signatures must be equal to 1 (currently : 0)", pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
-        assertNull(pidLoTE.getValidationCacheInfo().getIndication());
-        assertNull(pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getSubIndication());
 
         assertEquals(1, Utils.collectionSize(trustedEntitiesCertificateSource.getCertificates()));
     }
@@ -640,21 +711,21 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertTrue(pidLoTE.getDownloadCacheInfo().isResultExist());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertTrue(pidLoTE.getParsingCacheInfo().isResultExist());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getValidationCacheInfo().isResultExist());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertEquals("Number of signatures must be equal to 1 (currently : 0)", pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getValidationCacheInfo().isResultExist());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertEquals("Number of signatures must be equal to 1 (currently : 0)", pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
-        assertNull(pidLoTE.getValidationCacheInfo().getIndication());
-        assertNull(pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getSubIndication());
 
         assertEquals(0, Utils.collectionSize(trustedEntitiesCertificateSource.getCertificates()));
     }
@@ -676,21 +747,21 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertTrue(pidLoTE.getDownloadCacheInfo().isResultExist());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertTrue(pidLoTE.getParsingCacheInfo().isResultExist());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getValidationCacheInfo().isResultExist());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertEquals("Number of signatures must be equal to 1 (currently : 2)", pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getValidationCacheInfo().isResultExist());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertEquals("Number of signatures must be equal to 1 (currently : 2)", pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
-        assertNull(pidLoTE.getValidationCacheInfo().getIndication());
-        assertNull(pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getSubIndication());
 
         assertEquals(1, Utils.collectionSize(trustedEntitiesCertificateSource.getCertificates()));
     }
@@ -716,21 +787,21 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertTrue(pidLoTE.getDownloadCacheInfo().isResultExist());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertTrue(pidLoTE.getParsingCacheInfo().isResultExist());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getValidationCacheInfo().isResultExist());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertEquals("Number of signatures must be equal to 1 (currently : 2)", pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNotNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getValidationCacheInfo().isResultExist());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertEquals("Number of signatures must be equal to 1 (currently : 2)", pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNotNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
 
-        assertNull(pidLoTE.getValidationCacheInfo().getIndication());
-        assertNull(pidLoTE.getValidationCacheInfo().getSubIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getIndication());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getSubIndication());
 
         assertEquals(0, Utils.collectionSize(trustedEntitiesCertificateSource.getCertificates()));
     }
@@ -750,19 +821,19 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertFalse(pidLoTE.getDownloadCacheInfo().isResultExist());
-        assertTrue(pidLoTE.getDownloadCacheInfo().isError());
-        assertNotNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNotNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getParsingCacheInfo().isResultExist());
-        assertFalse(pidLoTE.getParsingCacheInfo().isError());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertFalse(pidLoTE.getValidationCacheInfo().isResultExist());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getDownloadCacheInfo().isResultExist());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isError());
+        assertNotNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNotNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getParsingCacheInfo().isResultExist());
+        assertFalse(pubeaaLoTE.getParsingCacheInfo().isError());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertFalse(pubeaaLoTE.getValidationCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
     }
 
     @Test
@@ -780,20 +851,20 @@ class XmlLoTEValidationJobTest {
         List<LoTEInfo> loteInfos = summary.getOtherLoTEInfos();
         assertEquals(1, loteInfos.size());
 
-        LoTEInfo pidLoTE = loteInfos.get(0);
+        LoTEInfo pubeaaLoTE = loteInfos.get(0);
 
-        assertTrue(pidLoTE.getDownloadCacheInfo().isResultExist());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getDownloadCacheInfo().getExceptionStackTrace());
-        assertTrue(pidLoTE.getParsingCacheInfo().isResultExist());
-        assertFalse(pidLoTE.getParsingCacheInfo().isError());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getParsingCacheInfo().getExceptionStackTrace());
-        assertTrue(Utils.isCollectionNotEmpty(pidLoTE.getParsingCacheInfo().getStructureValidationMessages()));
-        assertTrue(pidLoTE.getParsingCacheInfo().getStructureValidationMessages().stream().anyMatch(k -> k.contains("LoTEVersionIdentifier")));
-        assertTrue(pidLoTE.getValidationCacheInfo().isResultExist());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionMessage());
-        assertNull(pidLoTE.getValidationCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getDownloadCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getDownloadCacheInfo().getExceptionStackTrace());
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().isResultExist());
+        assertFalse(pubeaaLoTE.getParsingCacheInfo().isError());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getParsingCacheInfo().getExceptionStackTrace());
+        assertTrue(Utils.isCollectionNotEmpty(pubeaaLoTE.getParsingCacheInfo().getStructureValidationMessages()));
+        assertTrue(pubeaaLoTE.getParsingCacheInfo().getStructureValidationMessages().stream().anyMatch(k -> k.contains("LoTEVersionIdentifier")));
+        assertTrue(pubeaaLoTE.getValidationCacheInfo().isResultExist());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionMessage());
+        assertNull(pubeaaLoTE.getValidationCacheInfo().getExceptionStackTrace());
     }
 
     private LoTESource getPUBEAAProviderListSource() {

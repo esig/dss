@@ -10,6 +10,38 @@
 This chapter covers the changes occurred between different versions of DSS within <<validationPolicy>>.
 
 [cols="2,5,5"]
+.Policy changes from version 6.5 to 6.5.2
+|===
+|Title                                |v6.5                           |v6.5.2
+|Duplicate filenames in ASiC          |
+----
+Not present
+----
+a|[source,xml]
+----
+<ContainerConstraints>
+    ...
+    <FilenameNoDuplicate Level="FAIL" />
+    ...
+</ContainerConstraints>
+----
+
+|PDF revision structure check          |
+----
+Not present
+----
+a|[source,xml]
+----
+<BasicSignatureConstraints>
+    ...
+    <PdfRevision Level="FAIL" />
+    ...
+</BasicSignatureConstraints>
+----
+
+|===
+
+[cols="2,5,5"]
 .Policy changes from version 6.3 to 6.4
 |===
 |Title                                |v6.3                           |v6.4

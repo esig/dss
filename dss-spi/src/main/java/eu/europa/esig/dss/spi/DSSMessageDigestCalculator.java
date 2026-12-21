@@ -78,7 +78,14 @@ public class DSSMessageDigestCalculator {
 
     private MessageDigest toMessageDigest(DigestAlgorithm digestAlgorithm) {
         try {
-            return digestAlgorithm.getMessageDigest();
+            switch (digestAlgorithm) {
+                case SHAKE128:
+                    return DigestAlgorithm.SHAKE128_256.getMessageDigest();
+                case SHAKE256:
+                    return DigestAlgorithm.SHAKE256_512.getMessageDigest();
+                default:
+                    return digestAlgorithm.getMessageDigest();
+            }
         } catch (NoSuchAlgorithmException e) {
             throw new DSSException(String.format("Unable to build MessageDigest for the algorithm '%s' : %s",
                     digestAlgorithm.getName(), e.getMessage()), e);

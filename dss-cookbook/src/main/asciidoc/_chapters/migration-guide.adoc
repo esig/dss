@@ -14,6 +14,83 @@ For changes within Diagnostic Data XSD please refer <<DiagnosticDataChanges>>.
 For changes within XML Signature Policy please refer <<ValidationPolicyChanges>>.
 
 [cols="2,5,5"]
+.Code changes from version 6.5 to 6.6
+|===
+|Title                               |v6.5                            |v6.6
+a|`PdfSignatureField` name          a|
+[source,java]
+----
+import eu.europa.esig.dss.pades.validation.PdfSignatureField;
+
+PdfSignatureField pdfSignatureField = ...
+String partialName = pdfSignatureField.getFieldName();
+----
+a|
+[source,java]
+----
+import eu.europa.esig.dss.pades.validation.PdfSignatureField;
+
+PdfSignatureField pdfSignatureField = ...
+String partialName = pdfSignatureField.getPartialFieldName();
+----
+
+a|TLv5 validation          |Built-in
+a|
+May require custom validation policy to accept legacy XAdES-BES/-EPES signatures
+
+[source,java]
+----
+import eu.europa.esig.dss.validation.policy.ValidationPolicyLoader;
+
+tlValidationJob.setValidationPolicy(
+        ValidationPolicyLoader.fromValidationPolicy("path/to/policy").create());
+----
+
+a|CB-AdES signing-certificate reference          a|
+[source,java]
+----
+import eu.europa.esig.dss.cbades.signature.CBAdESSignatureParameters;
+
+CBAdESSignatureParameters parameters = new CBAdESSignatureParameters();
+parameters.setIncludeCertificateChainThumbprints(true);
+----
+a|
+[source,java]
+----
+import eu.europa.esig.dss.cbades.signature.CBAdESSignatureParameters;
+import eu.europa.esig.dss.enumerations.CertificateThumbprints;
+
+CBAdESSignatureParameters parameters = new CBAdESSignatureParameters();
+signatureParameters.setCertificateThumbprints(CertificateThumbprints.CERTIFICATE_CHAIN);
+----
+
+a|TL Synchronization Strategy          a|Invalid and expired TLs are synchronized by default
+a|Invalid and expired TLs are rejected on trust store synchronization.
+To return to the previous behaviour, please use:
+[source,java]
+----
+import eu.europa.esig.dss.tsl.job.TLValidationJob;
+import eu.europa.esig.dss.validation.job.sync.AcceptAllStrategy;
+
+TLValidationJob tlValidationJob = new TLValidationJob();
+tlValidationJob.setSynchronizationStrategy(new AcceptAllStrategy<>());
+...
+----
+
+a|JAdES hash identifiers          a|Aligned with ETSI TS 119 182-1 v1.1.1, Annex E definition
+a|Aligned with ETSI TS 119 182-1 v1.2.1 IANA Hash Algorithm Registry by default.
+See below to restore the old behavior:
+[source,java]
+----
+import eu.europa.esig.dss.jades.JAdESSignatureParameters;
+
+JAdESSignatureParameters signatureParameters = new JAdESSignatureParameters();
+signatureParameters.setDigestAlgorithmIdentifierType(JAdESSignatureParameters.DigestAlgorithmIdentifierType.etsiTS1191821v111);
+...
+----
+
+|===
+
 .Code changes from version 6.5 to 6.5.1
 |===
 |Title                               |v6.5                                |v6.5.1

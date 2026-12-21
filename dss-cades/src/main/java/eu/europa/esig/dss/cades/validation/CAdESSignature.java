@@ -711,6 +711,10 @@ public class CAdESSignature extends DefaultAdvancedSignature {
 
 	@Override
 	public SignatureAlgorithm getSignatureAlgorithm() {
+        SignatureAlgorithm signatureAlgorithm = getEncryptedDigestAlgo();
+        if (signatureAlgorithm != null && signatureAlgorithm.isPQCAlgorithm()) {
+            return signatureAlgorithm;
+        }
 		return SignatureAlgorithm.getAlgorithm(getEncryptionAlgorithm(), getDigestAlgorithm());
 	}
 
@@ -810,10 +814,18 @@ public class CAdESSignature extends DefaultAdvancedSignature {
 		if (Utils.isCollectionNotEmpty(messageDigestAlgorithms)) {
 			// try to match with found digest algorithm(s)
 			for (DigestAlgorithm digestAlgorithm : messageDigestAlgorithms) {
-				byte[] base64Digest = originalDocument.getDigestValue(digestAlgorithm);
-				if (Arrays.equals(messageDigest.getValue(), base64Digest)) {
-					messageDigest.setAlgorithm(digestAlgorithm);
-					return true;
+                if ((DigestAlgorithm.SHAKE128.equals(digestAlgorithm) && messageDigestAlgorithms.contains(DigestAlgorithm.SHAKE128_256))
+                    || (DigestAlgorithm.SHAKE256.equals(digestAlgorithm) && messageDigestAlgorithms.contains(DigestAlgorithm.SHAKE256_512))) {
+                    continue;
+                }
+				try {
+					byte[] base64Digest = DSSUtils.digest(digestAlgorithm, originalDocument);
+					if (Arrays.equals(messageDigest.getValue(), base64Digest)) {
+						messageDigest.setAlgorithm(digestAlgorithm);
+						return true;
+					}
+				} catch (Exception e) {
+					// continue if digest algorithm is not found, not supported, etc.
 				}
 			}
 		} else {

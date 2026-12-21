@@ -20,10 +20,10 @@
  */
 package eu.europa.esig.dss.attestation.mdoc.creation;
 
-import eu.europa.esig.dss.cbades.cbor.CBORMap;
+import eu.europa.ec.digit.cddl4j.cbor.CBOR;
+import eu.europa.esig.dss.attestation.mdoc.MdocConstants;
 import eu.europa.esig.dss.cbades.cbor.CBORUtils;
 import eu.europa.esig.dss.cbades.signature.CBAdESSignatureParameters;
-import eu.europa.esig.dss.attestation.mdoc.MdocConstants;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EllipticCurve;
 import eu.europa.esig.dss.enumerations.SigDMechanism;
@@ -46,6 +46,7 @@ import java.util.Date;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -75,7 +76,7 @@ class MdocServiceTest extends PKIFactoryAccess {
 
     @Test
     void signAttestationWithDSSDocumentTest() {
-        DSSDocument cborPayload = new InMemoryDocument(CBORUtils.serializeCborObject(new CBORMap()), "payload.cbor");
+        DSSDocument cborPayload = new InMemoryDocument(CBORUtils.serializeCbor(CBOR.map().value()), "payload.cbor");
         DSSDocument nonCborPayload = new InMemoryDocument("not-cbor-content".getBytes(), "payload.txt");
         CBAdESSignatureParameters params = new CBAdESSignatureParameters();
         params.setDigestAlgorithm(DigestAlgorithm.SHA256);
@@ -149,6 +150,9 @@ class MdocServiceTest extends PKIFactoryAccess {
         exception = assertThrows(IllegalArgumentException.class, () -> service.getDataToSign(payloadParameters, params));
         assertEquals("MSO shall be signed by ECDSA or EDDSA algorithm! Obtained value : 'RSASSA_PSS'", exception.getMessage());
 
+        exception = assertThrows(IllegalArgumentException.class, () -> service.getDataToSign(new MdocPayloadParameters(), signatureParameters));
+        assertEquals("No selectively disclosable claims were defined! Please provide at least one for a compliant mdoc creation.", exception.getMessage());
+
         ToBeSigned dataToSign = service.getDataToSign(payloadParameters, signatureParameters);
         assertNotNull(dataToSign);
 
@@ -159,6 +163,9 @@ class MdocServiceTest extends PKIFactoryAccess {
 
         exception = assertThrows(NullPointerException.class, () -> service.signAttestation(payloadParameters, null, signatureValue));
         assertEquals("signatureParameters cannot be null!", exception.getMessage());
+
+        exception = assertThrows(IllegalArgumentException.class, () ->  service.signAttestation(new MdocPayloadParameters(), signatureParameters, signatureValue));
+        assertEquals("No selectively disclosable claims were defined! Please provide at least one for a compliant mdoc creation.", exception.getMessage());
 
         DSSDocument signedAttestation = service.signAttestation(payloadParameters, signatureParameters, signatureValue);
         assertNotNull(signedAttestation);
@@ -171,18 +178,21 @@ class MdocServiceTest extends PKIFactoryAccess {
         assertEquals("MdocPayloadParameters cannot be null!", exception.getMessage());
 
         MdocPayloadParameters params = new MdocPayloadParameters();
-        List<MdocIssuerSignedItem> disclosures = service.generateDisclosures(params);
-        assertNotNull(disclosures);
-        assertTrue(disclosures.isEmpty());
+
+        exception = assertThrows(IllegalArgumentException.class, () -> service.generateDisclosures(params));
+        assertEquals("No selectively disclosable claims were defined! Please provide at least one for a compliant mdoc creation.", exception.getMessage());
 
         params.selectivelyDisclosable().setGivenName("John");
         params.selectivelyDisclosable().setFamilyName("Doe");
-        disclosures = service.generateDisclosures(params);
+
+        List<MdocIssuerSignedItem> disclosures = service.generateDisclosures(params);
         assertNotNull(disclosures);
+        assertFalse(disclosures.isEmpty());
         assertEquals(2, disclosures.size());
         for (MdocIssuerSignedItem disclosure : disclosures) {
             assertNotNull(disclosure.getNamespace());
             assertNotNull(disclosure.getIssuerSignedItemBytes());
+            assertNotNull(disclosure.getIssuerSignedItemBytes().getTaggedValue());
         }
     }
 

@@ -121,15 +121,11 @@ public class CAdESBaselineRequirementsChecker extends BaselineRequirementsChecke
             return false;
         }
         // signing-time (Cardinality == 1)
-        Attribute[] signingTimeAttrs = CAdESUtils.getSignedAttributes(signerInformation,PKCSObjectIdentifiers.pkcs_9_at_signingTime);
+        Attribute[] signingTimeAttrs = CAdESUtils.getSignedAttributes(signerInformation, PKCSObjectIdentifiers.pkcs_9_at_signingTime);
         boolean signingTimePresent = getAttributeValuesSize(signingTimeAttrs) == 1;
         boolean cades = SignatureForm.CAdES.equals(signatureForm);
-        if (signingTimePresent != cades) {
-            if (cades) {
-                LOG.warn("signing-time attribute shall be present for {}-BASELINE-B signature (cardinality == 1})!", signatureForm);
-            } else {
-                LOG.warn("signing-time attribute shall not be present for {}-BASELINE-B signature (cardinality == 0})!", signatureForm);
-            }
+        if (cades && !signingTimePresent) {
+            LOG.warn("signing-time attribute shall be present for {}-BASELINE-B signature (cardinality == 1})!", signatureForm);
             return false;
         }
         // signer-attributes (Cardinality == 0 or 1)
@@ -141,6 +137,11 @@ public class CAdESBaselineRequirementsChecker extends BaselineRequirementsChecke
         // signature-policy-identifier (Cardinality == 0 or 1)
         if (Utils.arraySize(CAdESUtils.getSignedAttributes(signerInformation, PKCSObjectIdentifiers.id_aa_ets_sigPolicyId)) > 1) {
             LOG.warn("signature-policy-identifier attribute shall not be present multiple times for {}-BASELINE-B signature (cardinality == 0 or 1)!", signatureForm);
+            return false;
+        }
+        // cms-algorithm-protection (Cardinality == 0 or 1)
+        if (Utils.arraySize(CAdESUtils.getSignedAttributes(signerInformation, PKCSObjectIdentifiers.id_aa_cmsAlgorithmProtect)) > 1) {
+            LOG.warn("cms-algorithm-protection attribute shall not be present multiple times for {}-BASELINE-B signature (cardinality == 0 or 1)!", signatureForm);
             return false;
         }
         // Additional requirement (a)
@@ -229,10 +230,26 @@ public class CAdESBaselineRequirementsChecker extends BaselineRequirementsChecke
                     "for CAdES-BASELINE-LT signature (cardinality == 0)!");
             return false;
         }
+        // attribute-certificate-references (Cardinality == 0)
+        if (Utils.isArrayNotEmpty(CAdESUtils.getUnsignedAttributes(signerInformation, OID.attributeCertificateRefsOid))) {
+            LOG.warn("attribute-certificate-references attribute shall not be present " +
+                    "for CAdES-BASELINE-LT signature (cardinality == 0)!");
+            return false;
+        }
+        // attribute-revocation-references (Cardinality == 0)
+        if (Utils.isArrayNotEmpty(CAdESUtils.getUnsignedAttributes(signerInformation, OID.attributeRevocationRefsOid))) {
+            LOG.warn("attribute-revocation-references attribute shall not be present " +
+                    "for CAdES-BASELINE-LT signature (cardinality == 0)!");
+            return false;
+        }
+        // CAdES-C-timestamp (Cardinality == 0)
+        if (Utils.isArrayNotEmpty(CAdESUtils.getUnsignedAttributes(signerInformation, PKCSObjectIdentifiers.id_aa_ets_escTimeStamp))) {
+            LOG.warn("CAdES-C-timestamp attribute shall not be present for CAdES-BASELINE-LT signature (cardinality == 0)!");
+            return false;
+        }
         // time-stamped-certs-crls-references (Cardinality == 0)
         if (Utils.isArrayNotEmpty(CAdESUtils.getUnsignedAttributes(signerInformation, PKCSObjectIdentifiers.id_aa_ets_certCRLTimestamp))) {
-            LOG.warn("time-stamped-certs-crls-references attribute shall not be present " +
-                    "for CAdES-BASELINE-LT signature (cardinality == 0)!");
+            LOG.warn("time-stamped-certs-crls-references attribute shall not be present for CAdES-BASELINE-LT signature (cardinality == 0)!");
             return false;
         }
         return true;
@@ -595,6 +612,27 @@ public class CAdESBaselineRequirementsChecker extends BaselineRequirementsChecke
             }
         }
         return counter;
+    }
+
+    /**
+     * Returns the value of the Attribute from the provided array.
+     * If multiple attributes found, returns null
+     *
+     * @param attributes array of {@link Attribute}s
+     * @return {@link ASN1Encodable} value
+     */
+    protected ASN1Encodable getAttributeValue(Attribute... attributes) {
+        ASN1Encodable result = null;
+        for (Attribute attribute : attributes) {
+            ASN1Encodable attrValue = DSSASN1Utils.getAsn1Encodable(attribute);
+            if (result == null) {
+                result = attrValue;
+            } else {
+                // break for a conflict
+                return null;
+            }
+        }
+        return result;
     }
 
 }

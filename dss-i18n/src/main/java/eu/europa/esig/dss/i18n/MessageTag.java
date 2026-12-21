@@ -52,6 +52,8 @@ public enum MessageTag {
 
 	BBB_FC_ISDC,
 	BBB_FC_ISDC_ANS,
+	BBB_FC_IPDFRC,
+	BBB_FC_IPDFRC_ANS,
 	
 	BBB_FC_DSFREAP,
 	BBB_FC_DSFREAP_ANS,
@@ -96,6 +98,9 @@ public enum MessageTag {
 	BBB_FC_ITFCS_ANS,
 	BBB_FC_IMFCS,
 	BBB_FC_IMFCS_ANS,
+
+	BBB_FC_ISDIA,
+	BBB_FC_ISDIA_ANS,
 
 	BBB_FC_ITZCP,
 	BBB_FC_ITZCP_ANS,
@@ -704,6 +709,8 @@ public enum MessageTag {
 	EAA_QC_PSB_ANS,
 	EAA_QUAL_CONCLUSIVE,
 	EAA_QUAL_CONCLUSIVE_ANS,
+	EAA_ISAV,
+	EAA_ISAV_ANS,
     EAA_ETSI194721,
     EAA_ETSI194721_ANS,
 	EAA_VT_ITVR,
@@ -1157,6 +1164,8 @@ public enum MessageTag {
 
 	TRUSTED_LIST,
 
+	VALIDATION_ERROR,
+
 	VALIDATION_TIME,
 	
 	/* BasicBuildingBlocks titles */
@@ -1267,6 +1276,9 @@ public enum MessageTag {
 	QWAC1_PROFILE,
 	QWAC2_PROFILE,
 	TLS_BY_QWAC2_PROFILE,
+
+    /* Signature algorithm */
+    SIGNATURE_ALGORITHM_NAME,
 
 	/* Semantics */
 	SEMANTICS_TOTAL_PASSED,

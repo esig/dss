@@ -69,7 +69,7 @@ import eu.europa.esig.dss.xades.definition.XAdESNamespace;
 import eu.europa.esig.dss.xades.definition.tsl.TrustedListElement;
 import eu.europa.esig.dss.xades.definition.tsl.TrustedListPath;
 import eu.europa.esig.dss.xades.signature.XAdESService;
-import eu.europa.esig.dss.xades.tsl.TrustedListV5SignatureParametersBuilder;
+import eu.europa.esig.dss.xades.tsl.TrustedListV6SignatureParametersBuilder;
 import eu.europa.esig.dss.xml.common.definition.DSSNamespace;
 import eu.europa.esig.dss.xml.common.definition.xmldsig.XMLDSigNamespace;
 import eu.europa.esig.dss.xml.common.definition.xmldsig.XMLDSigPath;
@@ -83,6 +83,7 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.w3c.dom.Text;
 
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -132,6 +133,17 @@ public abstract class AbstractMRALOTLTest extends PKIFactoryAccess {
 
     protected DSSDocument createZZTL() {
         Document tlDocument = DomUtils.buildDOM(getOriginalTL());
+
+        Element versionElement = XPathUtils.getElement(tlDocument.getDocumentElement(), TrustedListPath.TSL_VERSION_IDENTIFIER_PATH);
+        assertNotNull(versionElement);
+        versionElement.setNodeValue("6");
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(new Date());
+        calendar.add(Calendar.MONTH, 6);
+        Element nextUpdateElement = XPathUtils.getElement(tlDocument.getDocumentElement(), TrustedListPath.NEXT_UPDATE_PATH);
+        assertNotNull(nextUpdateElement);
+        nextUpdateElement.setNodeValue(DSSUtils.formatDateToRFC(calendar.getTime()));
 
         Element otherTSLPointerElement = XPathUtils.getElement(tlDocument.getDocumentElement(), TrustedListPath.OTHER_TSL_POINTER_PATH);
         assertNotNull(otherTSLPointerElement);
@@ -186,7 +198,7 @@ public abstract class AbstractMRALOTLTest extends PKIFactoryAccess {
         DSSDocument tlToSign = new InMemoryDocument(DomUtils.serializeNode(tlDocument));
 
         XAdESService service = new XAdESService(getOfflineCertificateVerifier());
-        XAdESSignatureParameters signatureParameters = new TrustedListV5SignatureParametersBuilder(getSigningCert(), tlToSign).build();
+        XAdESSignatureParameters signatureParameters = new TrustedListV6SignatureParametersBuilder(getSigningCert(), tlToSign).build();
         ToBeSigned dataToSign = service.getDataToSign(tlToSign, signatureParameters);
         SignatureValue signatureValue = getToken().sign(dataToSign, signatureParameters.getDigestAlgorithm(), getPrivateKeyEntry());
         return service.signDocument(tlToSign, signatureParameters, signatureValue);
@@ -194,6 +206,17 @@ public abstract class AbstractMRALOTLTest extends PKIFactoryAccess {
 
     protected DSSDocument createZZLOTL() {
         Document lotlDocument = DomUtils.buildDOM(getOriginalLOTL());
+
+        Element versionElement = XPathUtils.getElement(lotlDocument.getDocumentElement(), TrustedListPath.TSL_VERSION_IDENTIFIER_PATH);
+        assertNotNull(versionElement);
+        versionElement.setNodeValue("6");
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(new Date());
+        calendar.add(Calendar.MONTH, 6);
+        Element nextUpdateElement = XPathUtils.getElement(lotlDocument.getDocumentElement(), TrustedListPath.NEXT_UPDATE_PATH);
+        assertNotNull(nextUpdateElement);
+        nextUpdateElement.setNodeValue(DSSUtils.formatDateToRFC(calendar.getTime()));
 
         NodeList tslPointers = XPathUtils.getNodeList(lotlDocument.getDocumentElement(), TrustedListPath.OTHER_TSL_POINTER_PATH);
         assertEquals(44, tslPointers.getLength());
@@ -216,7 +239,7 @@ public abstract class AbstractMRALOTLTest extends PKIFactoryAccess {
         DSSDocument lotlToSign = new InMemoryDocument(DomUtils.serializeNode(lotlDocument));
 
         XAdESService service = new XAdESService(getOfflineCertificateVerifier());
-        XAdESSignatureParameters signatureParameters = new TrustedListV5SignatureParametersBuilder(getSigningCert(), lotlToSign).build();
+        XAdESSignatureParameters signatureParameters = new TrustedListV6SignatureParametersBuilder(getSigningCert(), lotlToSign).build();
         ToBeSigned dataToSign = service.getDataToSign(lotlToSign, signatureParameters);
         SignatureValue signatureValue = getToken().sign(dataToSign, signatureParameters.getDigestAlgorithm(), getPrivateKeyEntry());
         DSSDocument signedLOTL = service.signDocument(lotlToSign, signatureParameters, signatureValue);

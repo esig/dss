@@ -182,18 +182,17 @@ public class JAdESLevelBaselineLTA extends JAdESLevelBaselineLT {
 	private void incorporateArcTst(JAdESSignature signature, JAdESEtsiUHeader etsiUHeader,
 								   JAdESSignatureParameters signatureParameters) {
 		TimestampBinary timestampBinary = getArchiveTimestamp(signature, signatureParameters);
-		JsonObject arcTst = DSSJsonUtils.getTstContainer(Collections.singletonList(timestampBinary),
-				signatureParameters.getArchiveTimestampParameters().getCanonicalizationMethod());
-		etsiUHeader.addComponent(JAdESHeaderParameterNames.ARC_TST, arcTst,
-				Utils.isTrue(signatureParameters.isBase64UrlEncodedEtsiUComponents()));
+		boolean isBase64UrlEncodedEtsiU = Utils.isTrue(signatureParameters.isBase64UrlEncodedEtsiUComponents());
+		String canonicalizationMethod = isBase64UrlEncodedEtsiU ? null :
+				signatureParameters.getArchiveTimestampParameters().getCanonicalizationMethod();
+		JsonObject arcTst = DSSJsonUtils.getTstContainer(Collections.singletonList(timestampBinary), canonicalizationMethod);
+		etsiUHeader.addComponent(JAdESHeaderParameterNames.ARC_TST, arcTst, isBase64UrlEncodedEtsiU);
 	}
 	
 	private TimestampBinary getArchiveTimestamp(JAdESSignature jadesSignature, JAdESSignatureParameters params) {
 		JAdESTimestampParameters archiveTimestampParameters = params.getArchiveTimestampParameters();
 		DigestAlgorithm digestAlgorithmForTimestampRequest = archiveTimestampParameters.getDigestAlgorithm();
-		// TODO : Support canonicalization
 		String canonicalizationMethod = archiveTimestampParameters.getCanonicalizationMethod();
-
 		final DSSMessageDigest messageDigest = jadesSignature.getTimestampSource().getArchiveTimestampData(
 				digestAlgorithmForTimestampRequest, canonicalizationMethod);
 		return tspSource.getTimeStampResponse(digestAlgorithmForTimestampRequest, messageDigest.getValue());

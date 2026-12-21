@@ -38,6 +38,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
+import java.net.URI;
 import java.util.List;
 
 /**
@@ -115,11 +116,12 @@ public class ReferenceProcessor {
          * 4. if the URI has no fragment identifier or the fragment identifier is a shortname XPointer,
          *    then delete all comment nodes
          */
-        if (DSSXMLUtils.isSameDocumentReference(reference.getUri()) && !DomUtils.isXPointerQuery(reference.getUri())) {
+        String uri = DSSUtils.encodeURI(reference.getUri());
+        if (DSSXMLUtils.isSameDocumentReference(uri) && !DomUtils.isXPointerQuery(uri)) {
             document = DomUtils.excludeComments(document);
         }
         // extract the target Node after performing comments removal (otherwise the relation to parent nodes can be lost)
-        return getNodeToTransform(document, reference);
+        return getNodeToTransform(document, reference, uri);
     }
 
     private Document getDocumentToTransform(DSSReference reference) {
@@ -131,8 +133,7 @@ public class ReferenceProcessor {
         return DomUtils.buildDOM(contents);
     }
 
-    private Node getNodeToTransform(Document doc, DSSReference reference) {
-        String uri = reference.getUri();
+    private Node getNodeToTransform(Document doc, DSSReference reference, String uri) {
         if (signatureParameters != null && signatureParameters.isEmbedXML()) {
             final Document doc2 = DomUtils.buildDOM();
             final Element dom = DomUtils.createElementNS(doc2, signatureParameters.getXmldsigNamespace(), XMLDSigElement.OBJECT);
@@ -184,12 +185,10 @@ public class ReferenceProcessor {
                 if (dssReference.getId() != null) {
                     referenceDom.setAttribute(XMLDSigAttribute.ID.getAttributeName(), dssReference.getId());
                 }
-                String uri = dssReference.getUri();
+                URI uri = dssReference.getUri();
                 if (uri != null) {
-                    if (!DSSXMLUtils.isSameDocumentReference(uri)) {
-                        uri = DSSUtils.encodeURI(uri);
-                    }
-                    referenceDom.setAttribute(XMLDSigAttribute.URI.getAttributeName(), uri);
+                    String uriString = DSSUtils.encodeURI(uri);
+                    referenceDom.setAttribute(XMLDSigAttribute.URI.getAttributeName(), uriString);
                 }
                 final String referenceType = dssReference.getType();
                 if (referenceType != null) {

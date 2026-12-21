@@ -46,7 +46,9 @@ public interface COSECounterSignStructure extends COSEStructure {
      * Serialized the current COSE counter signature structure to a CBOR Object
      *
      * @return {@link CBORObject}
+     * @deprecated since DSS 6.6. Use {@link #toCBORValue()}.
      */
+    @Deprecated
     CBORObject toCBORObject();
 
 }

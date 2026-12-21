@@ -66,20 +66,34 @@ public final class PAdESConstants {
 	/** 'TS' */
 	public static final String TS_DICTIONARY_NAME_VRI = "TS";
 
+	/** Annotation subtype 'Widget' (form) */
+	public static final String SUBTYPE_WIDGET = "Widget";
+
+	/** Dictionary type 'Annot' */
+	public static final String TYPE_ANNOT = "Annot";
+
 	/* Field names */
 
 	/** 'AcroForm' */
 	public static final String ACRO_FORM_NAME = "AcroForm";
+	/** 'A' */
+	public static final String ACTION_WIDGET_NAME = "A";
 	/** 'Action' */
 	public static final String ACTION_NAME = "Action";
+	/** 'AA' */
+	public static final String ADDITIONAL_ACTIONS_NAME = "AA";
 	/** 'F' (Annotation flag) */
 	public static final String ANNOT_FLAG = "F";
 	/** 'Action' */
 	public static final String ANNOTS_NAME = "Annots";
+	/** 'MK' (Appearance characteristics) */
+	public static final String APPEARANCE_CHARACTERISTICS_NAME = "MK";
 	/** 'AP' (Appearance dictionary) */
 	public static final String APPEARANCE_DICTIONARY_NAME = "AP";
 	/** 'AS' */
 	public static final String AS_NAME = "AS";
+	/** 'AF' (Associated files) */
+	public static final String ASSOCIATED_FILES_NAME = "AF";
 	/** 'ByteRange' */
 	public static final String BYTE_RANGE_NAME = "ByteRange";
 	/** 'Catalog' */
@@ -112,10 +126,16 @@ public final class PAdESConstants {
 	public static final String FIELDS_NAME = "Fields";
 	/** 'T' (Field name) */
 	public static final String FIELD_NAME_NAME = "T";
+	/** 'TU' (Field alternative name) */
+	public static final String FIELD_ALTERNATIVE_NAME_NAME = "TU";
+	/** 'TM' (Field mapping name) */
+	public static final String FIELD_MAPPING_NAME_NAME = "TM";
 	/** 'Filter' */
 	public static final String FILTER_NAME = "Filter";
 	/** 'Font' */
 	public static final String FONT_NAME = "Font";
+	/** 'FT' */
+	public static final String FT_NAME = "FT";
 	/** 'ITXT' (iText identifier) */
 	public static final String ITEXT_NAME = "ITXT";
 	/** 'Kids' */
@@ -134,9 +154,11 @@ public final class PAdESConstants {
 	public static final String NAME_NAME = "Name";
 	/** 'Names' */
 	public static final String NAMES_NAME = "Names";
+	/** 'OC' (Optional content) */
+	public static final String OPTIONAL_CONTENT_NAME = "OC";
 	/** 'OutputIntents' */
 	public static final String OUTPUT_INTENTS_NAME = "OutputIntents";
-	/** 'P' (Page) */
+	/** 'P' (Page), e.g. in /Type Annot dictionary */
 	public static final String PAGE_NAME = "P";
 	/** 'Parent' */
 	public static final String PARENT_NAME = "Parent";
@@ -152,8 +174,6 @@ public final class PAdESConstants {
 	public static final String RECT_NAME = "Rect";
 	/** 'Reference' */
 	public static final String REFERENCE_NAME = "Reference";
-	/** 'Resources' */
-	public static final String RESOURCES_NAME = "Resources";
 	/** 'Root' */
 	public static final String ROOT_NAME = "Root";
 	/** 'M' (Signing date) */
@@ -178,6 +198,10 @@ public final class PAdESConstants {
 	public static final String STRUCT_TREE_ROOT_PARENT_TREE_NEXT_KEY_NAME = "ParentTreeNextKey";
 	/** 'SubFilter' */
 	public static final String SUB_FILTER_NAME = "SubFilter";
+	/** 'Subtype' */
+	public static final String SUBTYPE_NAME = "Subtype";
+	/** 'SV' (Seed value) */
+	public static final String SV_NAME = "SV";
 	/** 'Type' */
 	public static final String TYPE_NAME = "Type";
 	/** 'TransformMethod' */
@@ -192,8 +216,6 @@ public final class PAdESConstants {
 	public static final String VALUE_NAME = "V";
 	/** 'Version' */
 	public static final String VERSION_NAME = "Version";
-	/** 'XObject' */
-	public static final String XOBJECT_NAME = "XObject";
 
 	/* Build properties dictionary */
 

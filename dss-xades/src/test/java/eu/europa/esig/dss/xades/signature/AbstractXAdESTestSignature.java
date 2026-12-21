@@ -257,6 +257,11 @@ public abstract class AbstractXAdESTestSignature extends AbstractPkiFactoryTestD
 	}
 
 	@Override
+	protected boolean digestAlgorithmSupported(DigestAlgorithm digestAlgorithm) {
+		return digestAlgorithm != null && digestAlgorithm.getUri() != null;
+	}
+
+	@Override
 	protected void validateETSIMessageDigest(SAMessageDigestType md) {
 		assertNull(md);
 	}

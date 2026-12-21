@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>eu.europa.ec.joinup.sd-dss</groupId>
 		<artifactId>sd-dss</artifactId>
-		<version>6.5.1</version>
+		<version>6.6.RC1</version>
 	</parent>
 
 	<artifactId>dss-jades</artifactId>
@@ -31,12 +31,21 @@
 			<artifactId>dss-validation</artifactId>
 			<optional>true</optional>
 		</dependency>
+		<dependency>
+			<groupId>eu.europa.ec.joinup.sd-dss</groupId>
+			<artifactId>specs-lote-json</artifactId>
+			<optional>true</optional>
+		</dependency>
 
 		<dependency>
 			<groupId>org.bitbucket.b_c</groupId>
 			<artifactId>jose4j</artifactId>
 		</dependency>
-				
+		<dependency>
+			<groupId>io.github.erdtman</groupId>
+			<artifactId>java-json-canonicalization</artifactId>
+		</dependency>
+
 		<dependency>
 			<groupId>eu.europa.ec.joinup.sd-dss</groupId>
 			<artifactId>dss-test</artifactId>
@@ -54,4 +63,37 @@
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <executions>
+                    <!-- Standard tests: draft JOSE algorithms disabled (property not set) -->
+                    <execution>
+                        <id>default-test</id>
+                        <configuration>
+                            <excludedGroups>${exclude.tag.tests},enableDraftUsage</excludedGroups>
+                        </configuration>
+                    </execution>
+                    <!-- Tests requiring draft algorithms: run in a separate JVM with the property set from startup -->
+                    <execution>
+                        <id>enable-draft-usage-tests</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <groups>enableDraftUsage</groups>
+                            <systemPropertyVariables>
+                                <eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus>true</eu.europa.esig.dss.jades.pqc.enable_draft-ietf-cose-sphincs-plus>
+                            </systemPropertyVariables>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
 </project>

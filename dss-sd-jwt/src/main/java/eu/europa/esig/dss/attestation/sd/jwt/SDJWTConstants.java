@@ -394,6 +394,12 @@ public class SDJWTConstants {
     /** Confirmation claim OKP "x" header */
     public static final String OKP_X = "x";
 
+    /** Confirmation claim AKP "alg" header */
+    public static final String AKP_ALG = "alg";
+
+    /** Confirmation claim AKP "pub" header */
+    public static final String AKP_PUB = "pub";
+
     // OpenID Identity Assurance Schema Definition 1.0 claims
 
     /** SD-JWT payload "evidence" header */

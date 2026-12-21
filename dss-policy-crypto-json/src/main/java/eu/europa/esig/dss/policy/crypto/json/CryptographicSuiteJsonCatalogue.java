@@ -143,8 +143,16 @@ public class CryptographicSuiteJsonCatalogue extends CryptographicSuiteCatalogue
     }
 
     private List<String> getAlgorithmIdentifierURIs(JsonObjectWrapper algorithmIdentifier) {
+        List<String> algorithmURIs = algorithmIdentifier.getAsStringList(CryptographicSuiteJsonConstraints.URI);
+        if (algorithmURIs != null && !algorithmURIs.isEmpty()) {
+            return algorithmURIs;
+        }
         String algorithmURI = algorithmIdentifier.getAsString(CryptographicSuiteJsonConstraints.URI);
         if (algorithmURI != null) {
+            if (LOG.isDebugEnabled()) {
+                LOG.debug("Legacy handling of ETSI TS 119 322 v2.1.1 definition for \"URI\" parameter. " +
+                        "Please update to the latest version of the cipher suites catalogue.");
+            }
             return Collections.singletonList(algorithmURI);
         }
         return Collections.emptyList();

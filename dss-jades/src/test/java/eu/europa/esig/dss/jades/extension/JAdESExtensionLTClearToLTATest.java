@@ -23,10 +23,9 @@ package eu.europa.esig.dss.jades.extension;
 import eu.europa.esig.dss.enumerations.JWSSerializationType;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
-import eu.europa.esig.dss.spi.exception.IllegalInputException;
+import eu.europa.esig.dss.jades.DSSJsonUtils;
 import eu.europa.esig.dss.jades.JAdESSignatureParameters;
 import eu.europa.esig.dss.jades.JAdESTimestampParameters;
-import eu.europa.esig.dss.jades.JWSConverter;
 import eu.europa.esig.dss.jades.signature.AbstractJAdESTestSignature;
 import eu.europa.esig.dss.jades.signature.JAdESService;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -66,26 +65,16 @@ class JAdESExtensionLTClearToLTATest extends AbstractJAdESTestSignature {
 		DSSDocument signedDocument = super.sign();
 
 		signatureParameters.setSignatureLevel(SignatureLevel.JAdES_BASELINE_LTA);
+		signatureParameters.getArchiveTimestampParameters().setCanonicalizationMethod("unknown");
 
-		Exception exception = assertThrows(IllegalInputException.class,
-				() -> service.extendDocument(signedDocument, signatureParameters));
-		assertEquals("Unable to extend JAdES-LTA level. Clear 'etsiU' incorporation requires a canonicalization method!",
-				exception.getMessage());
+		Exception exception = assertThrows(UnsupportedOperationException.class, () ->
+				service.extendDocument(signedDocument, signatureParameters));
+		assertEquals("The time-stamp canonicalization algorithm 'unknown' is not supported by the implementation! " +
+				"The supported algorithm is 'jcs'", exception.getMessage());
 
-		JAdESTimestampParameters archiveTimestampParameters = signatureParameters.getArchiveTimestampParameters();
-		exception = assertThrows(UnsupportedOperationException.class, () -> archiveTimestampParameters.setCanonicalizationMethod("c14n"));
-		assertEquals("Canonicalization is not supported in the current version.", exception.getMessage());
+		signatureParameters.getArchiveTimestampParameters().setCanonicalizationMethod(DSSJsonUtils.IETF_RFC_8785_CANONICALIZATION);
 
-		signatureParameters.setBase64UrlEncodedEtsiUComponents(true);
-
-		exception = assertThrows(IllegalInputException.class, () -> service.extendDocument(signedDocument, signatureParameters));
-		assertEquals("Extension is not possible! The encoding of 'etsiU' "
-				+ "components shall match! Use jadesSignatureParameters.setBase64UrlEncodedEtsiUComponents(false)",
-				exception.getMessage());
-
-		DSSDocument convertedDocument = JWSConverter.fromEtsiUWithClearJsonToBase64UrlIncorporation(signedDocument);
-
-		DSSDocument extendedDocument = service.extendDocument(convertedDocument, signatureParameters);
+		DSSDocument extendedDocument = service.extendDocument(signedDocument, signatureParameters);
 		assertNotNull(extendedDocument);
 		return extendedDocument;
 	}

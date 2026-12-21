@@ -21,6 +21,7 @@
 package eu.europa.esig.dss.pdf;
 
 import eu.europa.esig.dss.model.DSSDocument;
+import eu.europa.esig.dss.pades.validation.PdfRevisionStructure;
 import eu.europa.esig.dss.pades.validation.PdfSignatureDictionary;
 import eu.europa.esig.dss.pades.validation.PdfSignatureField;
 import eu.europa.esig.dss.pades.validation.dss.PdfCompositeDssDictionary;
@@ -57,11 +58,14 @@ public class PdfSignatureRevision extends PdfCMSRevision {
 	 *            {@link DSSDocument} the originally signed PDF revision (before signature)
 	 * @param coverCompleteRevision
 	 *            identifies if the signature covers the whole revision
+	 * @param revisionStructure
+	 *            {@link PdfRevisionStructure}
 	 */
-	public PdfSignatureRevision(PdfSignatureDictionary signatureDictionary, PdfCompositeDssDictionary compositeDssDictionary,
-								PdfDssDict dssDictionary, List<PdfSignatureField> signatureFields, DSSDocument signedContent,
-								DSSDocument previousRevision, boolean coverCompleteRevision) {
-		super(signatureDictionary, signatureFields, signedContent, previousRevision, coverCompleteRevision);
+	public PdfSignatureRevision(final PdfSignatureDictionary signatureDictionary, final PdfCompositeDssDictionary compositeDssDictionary,
+								final PdfDssDict dssDictionary, final List<PdfSignatureField> signatureFields, final DSSDocument signedContent,
+								final DSSDocument previousRevision, final boolean coverCompleteRevision,
+								final PdfRevisionStructure revisionStructure) {
+		super(signatureDictionary, signatureFields, signedContent, previousRevision, coverCompleteRevision, revisionStructure);
 		this.compositeDssDictionary = compositeDssDictionary;
 		this.dssDictionary = dssDictionary;
 	}

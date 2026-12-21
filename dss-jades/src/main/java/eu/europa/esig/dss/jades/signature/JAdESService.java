@@ -26,6 +26,7 @@ import eu.europa.esig.dss.enumerations.JWSSerializationType;
 import eu.europa.esig.dss.enumerations.MimeTypeEnum;
 import eu.europa.esig.dss.enumerations.SigDMechanism;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.enumerations.SigningOperation;
 import eu.europa.esig.dss.enumerations.TimestampType;
@@ -54,12 +55,9 @@ import eu.europa.esig.dss.spi.exception.IllegalInputException;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampToken;
 import eu.europa.esig.dss.utils.Utils;
-import org.bouncycastle.cms.CMSException;
-import org.bouncycastle.tsp.TSPException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -120,7 +118,7 @@ public class JAdESService extends AbstractSignatureService<JAdESSignatureParamet
 				DSSUtils.digest(digestAlgorithm, messageImprint));
 		try {
 			return new TimestampToken(timeStampResponse.getBytes(), TimestampType.CONTENT_TIMESTAMP);
-		} catch (TSPException | IOException | CMSException e) {
+		} catch (Exception e) {
 			throw new DSSException("Cannot create a content TimestampToken", e);
 		}
 	}
@@ -261,6 +259,20 @@ public class JAdESService extends AbstractSignatureService<JAdESSignatureParamet
 				!JWSSerializationType.FLATTENED_JSON_SERIALIZATION.equals(parameters.getJwsSerializationType())) {
 			throw new IllegalArgumentException(String.format("The type '%s' does not support signature extension!",
 					parameters.getJwsSerializationType()));
+		}
+		assertTimestampParametersValid(parameters);
+	}
+
+	private void assertTimestampParametersValid(JAdESSignatureParameters parameters) {
+		if (SignatureLevel.JAdES_BASELINE_B != parameters.getSignatureLevel()) {
+			if (!DSSJsonUtils.IETF_RFC_8785_CANONICALIZATION.equals(
+					parameters.getArchiveTimestampParameters().getCanonicalizationMethod())) {
+				throw new UnsupportedOperationException(String.format(
+						"The time-stamp canonicalization algorithm '%s' is not supported by the implementation! " +
+						"The supported algorithm is '%s'", parameters.getArchiveTimestampParameters().getCanonicalizationMethod(),
+						DSSJsonUtils.IETF_RFC_8785_CANONICALIZATION));
+			}
+
 		}
 	}
 
@@ -419,6 +431,7 @@ public class JAdESService extends AbstractSignatureService<JAdESSignatureParamet
 		assertMultiDocumentsAllowed(toSignDocuments, parameters);
 		assertSigningCertificateValid(parameters);
 		assertParametersConfigurationValid(parameters);
+		assertTimestampParametersValid(parameters);
 	}
 
 	/**
@@ -507,6 +520,25 @@ public class JAdESService extends AbstractSignatureService<JAdESSignatureParamet
 	}
 
 	private void assertParametersConfigurationValid(JAdESSignatureParameters parameters) {
+		assertSignatureLevel(parameters);
+		assertX5CHeaderPlacementValidity(parameters);
+	}
+
+	private void assertSignatureLevel(JAdESSignatureParameters parameters) {
+		Objects.requireNonNull(parameters.getSignatureLevel(), "SignatureLevel must be defined!");
+		switch (parameters.getSignatureLevel()) {
+			case JAdES_BASELINE_B:
+			case JAdES_BASELINE_T:
+			case JAdES_BASELINE_LT:
+			case JAdES_BASELINE_LTA:
+				return;
+			default:
+				throw new UnsupportedOperationException(
+						String.format("Unsupported signature format '%s'.", parameters.getSignatureLevel()));
+		}
+	}
+
+	private void assertX5CHeaderPlacementValidity(JAdESSignatureParameters parameters) {
 		if (JWSSerializationType.COMPACT_SERIALIZATION == parameters.getJwsSerializationType() && (
 				JAdESSignatureParameters.X5CHeaderPlacement.unprotectedHeader == parameters.getX5CHeaderPlacement() ||
 						JAdESSignatureParameters.X5CHeaderPlacement.etsiU == parameters.getX5CHeaderPlacement())) {

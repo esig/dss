@@ -50,6 +50,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class XAdESManifestLevelBValidationSameFilenamesTest extends AbstractXAdESTestSignature {
@@ -118,14 +119,16 @@ class XAdESManifestLevelBValidationSameFilenamesTest extends AbstractXAdESTestSi
         boolean foundSignedProperties = false;
         List<XmlDigestMatcher> digestMatchers = signatureWrapper.getDigestMatchers();
         for (XmlDigestMatcher xmlDigestMatcher : digestMatchers) {
-            assertTrue(xmlDigestMatcher.isDataFound());
-            assertTrue(xmlDigestMatcher.isDataIntact());
             switch (xmlDigestMatcher.getType()) {
                 case MANIFEST:
+                    assertTrue(xmlDigestMatcher.isDataFound());
+                    assertTrue(xmlDigestMatcher.isDataIntact());
                     foundManifest = true;
                     break;
                 case MANIFEST_ENTRY:
-                    assertNotNull(xmlDigestMatcher.getDocumentName());
+                    assertFalse(xmlDigestMatcher.isDataFound());
+                    assertFalse(xmlDigestMatcher.isDataIntact());
+                    assertNull(xmlDigestMatcher.getDocumentName());
                     assertNotEquals(xmlDigestMatcher.getUri(), xmlDigestMatcher.getDocumentName());
                     nbManifestEntries++;
                     break;
@@ -148,7 +151,7 @@ class XAdESManifestLevelBValidationSameFilenamesTest extends AbstractXAdESTestSi
 
         SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
         List<XmlSignatureScope> signatureScopes = signature.getSignatureScopes();
-        assertEquals(4, signatureScopes.size()); // manifest + 3 entry documents
+        assertEquals(1, signatureScopes.size()); // manifest + 3 entry documents
 
         int fullDocumentScope = 0;
         int digestDocumentScope = 0;
@@ -175,9 +178,9 @@ class XAdESManifestLevelBValidationSameFilenamesTest extends AbstractXAdESTestSi
             assertFalse(signerDataIds.contains(signerData.getId()));
             signerDataIds.add(signerData.getId());
         }
-        assertEquals(3, fullDocumentScope);
-        assertEquals(1, digestDocumentScope);
-        assertEquals(4, nameDefinedScope);
+        assertEquals(1, fullDocumentScope);
+        assertEquals(0, digestDocumentScope);
+        assertEquals(1, nameDefinedScope);
         assertEquals(0, nameNotDefinedScope);
     }
 
@@ -191,7 +194,7 @@ class XAdESManifestLevelBValidationSameFilenamesTest extends AbstractXAdESTestSi
         assertNotNull(digestAlgoAndValue.getDigestValue());
 
         List<ValidationObjectType> validationObjects = getValidationObjects(signersDocument);
-        assertEquals(4, validationObjects.size());
+        assertEquals(1, validationObjects.size());
     }
 
     @Override

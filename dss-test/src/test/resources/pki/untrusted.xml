@@ -7,7 +7,7 @@
         <issuer serialNumber="1">untrusted-root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -22,7 +22,7 @@
         <issuer serialNumber="1">untrusted-root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -40,7 +40,7 @@
         <ocspResponder serialNumber="2">untrusted-root-ca</ocspResponder>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -57,7 +57,7 @@
         <issuer serialNumber="4">untrusted-root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -72,7 +72,7 @@
         <issuer serialNumber="1">untrusted-root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>

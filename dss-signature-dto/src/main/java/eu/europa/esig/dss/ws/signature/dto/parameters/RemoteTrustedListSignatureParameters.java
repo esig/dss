@@ -28,7 +28,7 @@ import java.io.Serializable;
 
 /**
  * DTO used to define customizable parameters for a Trusted List signing
- *
+ * <p>
  * NOTE : other basic parameters are pre-configured for a Trusted List signing
  *
  */

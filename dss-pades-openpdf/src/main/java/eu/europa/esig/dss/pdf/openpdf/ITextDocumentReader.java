@@ -223,7 +223,7 @@ public class ITextDocumentReader implements PdfDocumentReader {
 			for (String name : names) {
 				PdfDictionary pdfField = allFields.get(name).getValue(0);
 				final ITextPdfDict fieldDict = new ITextPdfDict(pdfField);
-				final PdfSignatureField pdfSignatureField = new PdfSignatureField(fieldDict);
+				final PdfSignatureField pdfSignatureField = new PdfSignatureField(fieldDict, name);
 
 				int refNumber = 0;
 				PdfIndirectReference indirectObject = pdfField.getAsIndirectObject(PdfName.V);
@@ -253,7 +253,7 @@ public class ITextDocumentReader implements PdfDocumentReader {
 
 				} catch (Exception e) {
 					LOG.warn("Unable to create a PdfSignatureDictionary for field(s) {}",
-							pdfSignatureFields.stream().map(PdfSignatureField::getFieldName).collect(Collectors.toList()), e);
+							pdfSignatureFields.stream().map(PdfSignatureField::getFullyQualifiedName).collect(Collectors.toList()), e);
 				}
 			}
 		}
@@ -270,7 +270,7 @@ public class ITextDocumentReader implements PdfDocumentReader {
 		AcroFields acroFields = pdfReader.getAcroFields();
 		List<PdfSignatureField> fields = signatureDictionary.getSignatureFields();
 		if (Utils.isCollectionNotEmpty(fields)) {
-			return acroFields.signatureCoversWholeDocument(fields.get(0).getFieldName());
+			return acroFields.signatureCoversWholeDocument(fields.get(0).getFullyQualifiedName());
 		}
 		throw new DSSException("Not applicable use of the method isSignatureCoversWholeDocument. " +
 				"The requested signatureDictionary does not exist!");

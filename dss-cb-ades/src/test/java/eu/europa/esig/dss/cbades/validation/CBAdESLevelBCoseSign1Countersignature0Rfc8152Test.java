@@ -20,14 +20,15 @@
  */
 package eu.europa.esig.dss.cbades.validation;
 
-import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
+import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.enumerations.DigestMatcherType;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.FileDocument;
+import eu.europa.esig.dss.utils.Utils;
 
 import java.util.List;
 
@@ -45,7 +46,23 @@ class CBAdESLevelBCoseSign1Countersignature0Rfc8152Test extends AbstractCBAdESTe
     @Override
     protected void checkNumberOfSignatures(DiagnosticData diagnosticData) {
         super.checkNumberOfSignatures(diagnosticData);
-        assertEquals(2, diagnosticData.getSignatures().size());
+
+        List<SignatureWrapper> signatures = diagnosticData.getSignatures();
+        assertEquals(2, signatures.size());
+
+        boolean masterSigFound = false;
+        boolean counterSigFound = false;
+        for (SignatureWrapper signatureWrapper : signatures) {
+            if (!signatureWrapper.isCounterSignature()) {
+                assertEquals(COSESignatureType.COSE_SIGN1, signatureWrapper.getCOSESignatureType());
+                masterSigFound = true;
+            } else {
+                assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE0, signatureWrapper.getCOSESignatureType());
+                counterSigFound = true;
+            }
+        }
+        assertTrue(masterSigFound);
+        assertTrue(counterSigFound);
     }
 
     @Override
@@ -104,10 +121,13 @@ class CBAdESLevelBCoseSign1Countersignature0Rfc8152Test extends AbstractCBAdESTe
         boolean counterSigFound = false;
         for (SignatureWrapper signatureWrapper : signatures) {
             if (!signatureWrapper.isCounterSignature()) {
-                assertEquals(COSESignatureType.COSE_SIGN1, signatureWrapper.getCOSESignatureType());
+                assertTrue(signatureWrapper.isStructuralValidationValid());
+                assertTrue(Utils.isCollectionEmpty(signatureWrapper.getStructuralValidationMessages()));
                 masterSigFound = true;
+
             } else {
-                assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE0, signatureWrapper.getCOSESignatureType());
+                assertTrue(signatureWrapper.isStructuralValidationValid());
+                assertTrue(Utils.isCollectionEmpty(signatureWrapper.getStructuralValidationMessages()));
                 counterSigFound = true;
             }
         }

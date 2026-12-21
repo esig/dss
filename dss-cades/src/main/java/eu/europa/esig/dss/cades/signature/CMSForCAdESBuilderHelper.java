@@ -21,10 +21,14 @@
 package eu.europa.esig.dss.cades.signature;
 
 import eu.europa.esig.dss.cades.CAdESSignatureParameters;
+import eu.europa.esig.dss.cades.CAdESUtils;
 import eu.europa.esig.dss.cms.CMS;
 import eu.europa.esig.dss.cms.CMSBuilder;
 import eu.europa.esig.dss.cms.CMSSignerInfoGeneratorBuilder;
 import eu.europa.esig.dss.cms.operator.CustomContentSigner;
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
+import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.spi.x509.CertificateSource;
@@ -194,7 +198,8 @@ public class CMSForCAdESBuilderHelper {
                                                                                 AttributeTable unsignedAttributes) {
         return initCMSSignerInfoGeneratorBuilder()
                 .setSigningCertificate(signatureParameters.getSigningCertificate())
-                .setDigestAlgorithm(signatureParameters.getReferenceDigestAlgorithm())
+                .setDigestAlgorithm(CAdESUtils.getMessageDigestAlgorithmOrDefault(
+                        signatureParameters.getDigestAlgorithm(), signatureParameters.getReferenceDigestAlgorithm()))
                 .setSignedAttributes(signedAttributes)
                 .setUnsignedAttributes(unsignedAttributes);
     }
@@ -215,6 +220,184 @@ public class CMSForCAdESBuilderHelper {
         if (signatureParameters.getSigningCertificate() == null && !signatureParameters.isGenerateTBSWithoutCertificate()) {
             throw new IllegalArgumentException("Signing-certificate is not provided! " +
                     "Use #setGenerateWithoutCertificates(true) method.");
+        }
+        EncryptionAlgorithm encryptionAlgorithm = signatureParameters.getEncryptionAlgorithm();
+        DigestAlgorithm messageDigestAlgorithm = signatureParameters.getReferenceDigestAlgorithm();
+        if (EncryptionAlgorithm.RSA.isEquivalent(encryptionAlgorithm)
+                && messageDigestAlgorithm != null && messageDigestAlgorithm != signatureParameters.getDigestAlgorithm()) {
+            switch (signatureParameters.getDigestAlgorithm()) {
+                case SHA224:
+                case SHA256:
+                case SHA384:
+                case SHA512:
+                case SHA3_224:
+                case SHA3_256:
+                case SHA3_384:
+                case SHA3_512:
+                    // these algorithms are defined explicitly, thus allow different digest algorithm for message digest
+                    break;
+                default:
+                    throw new IllegalArgumentException(String.format(
+                            "The message digest algorithm shall be the same as the one used within " +
+                                    "the signature algorithm %s. Found reference digest algorithm : %s",
+                            signatureParameters.getSignatureAlgorithm().getName(), signatureParameters.getReferenceDigestAlgorithm().getName()));
+            }
+        }
+
+        messageDigestAlgorithm = CAdESUtils.getMessageDigestAlgorithmOrDefault(
+                signatureParameters.getDigestAlgorithm(), signatureParameters.getReferenceDigestAlgorithm());
+
+        SignatureAlgorithm signatureAlgorithm = signatureParameters.getSignatureAlgorithm();
+        switch (signatureAlgorithm) {
+            case ED25519:
+                if (DigestAlgorithm.SHA512 != messageDigestAlgorithm) {
+                    throw new IllegalArgumentException(String.format("%s requires SHA512 as digest algorithm " +
+                            "(RFC 8419). Found message digest algorithm : %s",
+                            signatureAlgorithm.getName(), messageDigestAlgorithm.getName()));
+                }
+                break;
+
+            case ED448:
+                if (DigestAlgorithm.SHAKE256_512 != messageDigestAlgorithm) {
+                    throw new IllegalArgumentException(String.format("%s requires SHAKE256-512 as digest algorithm " +
+                            "(RFC 8419). Found message digest algorithm : %s",
+                            signatureAlgorithm.getName(), messageDigestAlgorithm.getName()));
+                }
+                break;
+
+            /*
+             * RFC 9882. Table 1: Suitable Digest Algorithms for ML-DSA
+             */
+            case ML_DSA_44:
+                switch (messageDigestAlgorithm) {
+                    case SHA256:
+                    case SHA384:
+                    case SHA512:
+                    case SHA3_256:
+                    case SHA3_384:
+                    case SHA3_512:
+                    case SHAKE128_256:
+                    case SHAKE256:
+                    case SHAKE256_512:
+                        break;
+                    default:
+                        throw new IllegalArgumentException(String.format("%s requires one of SHA256, SHA384, SHA512, " +
+                                        "SHA3-256, SHA3-384, SHA3-512, SHAKE-128, SHAKE-256 as digest algorithm " +
+                                        "(RFC 9882). Found message digest algorithm : %s",
+                                signatureAlgorithm.getName(), messageDigestAlgorithm.getName()));
+                }
+                break;
+
+            case ML_DSA_65:
+                switch (messageDigestAlgorithm) {
+                    case SHA384:
+                    case SHA512:
+                    case SHA3_384:
+                    case SHA3_512:
+                    case SHAKE256:
+                    case SHAKE256_512:
+                        break;
+                    default:
+                        throw new IllegalArgumentException(String.format("%s requires one of SHA384, SHA512, " +
+                                        "SHA3-384, SHA3-512, SHAKE-256 as digest algorithm " +
+                                        "(RFC 9882). Found message digest algorithm : %s",
+                                signatureAlgorithm.getName(), messageDigestAlgorithm.getName()));
+                }
+                break;
+
+            case ML_DSA_87:
+                switch (messageDigestAlgorithm) {
+                    case SHA512:
+                    case SHA3_512:
+                    case SHAKE256:
+                    case SHAKE256_512:
+                        break;
+                    default:
+                        throw new IllegalArgumentException(String.format("%s requires one of SHA512, SHA3-512, " +
+                                        "SHAKE-256 as digest algorithm (RFC 9882). Found message digest algorithm : %s",
+                                signatureAlgorithm.getName(), messageDigestAlgorithm.getName()));
+                }
+                break;
+
+            /*
+             * RFC 9814 "4. Signed-Data Conventions"
+             * When signed attributes are present, to ensure collision resistance,
+             * the identified hash function MUST produce a hash value that is at least
+             * twice the size of the hash function used in the SLH-DSA tree
+             */
+            case SLH_DSA_SHA2_128F:
+            case SLH_DSA_SHA2_128S:
+            case SLH_DSA_SHAKE_128F:
+            case SLH_DSA_SHAKE_128S:
+            case HASH_SLH_DSA_SHA2_128F_SHA256:
+            case HASH_SLH_DSA_SHA2_128S_SHA256:
+            case HASH_SLH_DSA_SHAKE_128F_SHAKE128:
+            case HASH_SLH_DSA_SHAKE_128S_SHAKE128:
+                switch (messageDigestAlgorithm) {
+                    case SHA256:
+                    case SHA384:
+                    case SHA512:
+                    case SHA3_256:
+                    case SHA3_384:
+                    case SHA3_512:
+                    case SHAKE128_256:
+                    case SHAKE256:
+                    case SHAKE256_512:
+                        break;
+                    default:
+                        throw new IllegalArgumentException(String.format("%s requires a hash value that is at least " +
+                                        "twice the size of the hash function (RFC 9882). Found message digest algorithm : %s",
+                                signatureAlgorithm.getName(), messageDigestAlgorithm.getName()));
+                }
+                break;
+
+            case SLH_DSA_SHA2_192F:
+            case SLH_DSA_SHA2_192S:
+            case SLH_DSA_SHAKE_192F:
+            case SLH_DSA_SHAKE_192S:
+            case HASH_SLH_DSA_SHA2_192F_SHA512:
+            case HASH_SLH_DSA_SHA2_192S_SHA512:
+            case HASH_SLH_DSA_SHAKE_192F_SHAKE256:
+            case HASH_SLH_DSA_SHAKE_192S_SHAKE256:
+                switch (messageDigestAlgorithm) {
+                    case SHA384:
+                    case SHA512:
+                    case SHA3_384:
+                    case SHA3_512:
+                    case SHAKE256:
+                    case SHAKE256_512:
+                        break;
+                    default:
+                        throw new IllegalArgumentException(String.format("%s requires a hash value that is at least " +
+                                        "twice the size of the hash function (RFC 9882). Found message digest algorithm : %s",
+                                signatureAlgorithm.getName(), messageDigestAlgorithm.getName()));
+                }
+                break;
+
+            case SLH_DSA_SHA2_256F:
+            case SLH_DSA_SHA2_256S:
+            case SLH_DSA_SHAKE_256F:
+            case SLH_DSA_SHAKE_256S:
+            case HASH_SLH_DSA_SHA2_256F_SHA512:
+            case HASH_SLH_DSA_SHA2_256S_SHA512:
+            case HASH_SLH_DSA_SHAKE_256F_SHAKE256:
+            case HASH_SLH_DSA_SHAKE_256S_SHAKE256:
+                switch (messageDigestAlgorithm) {
+                    case SHA512:
+                    case SHA3_512:
+                    case SHAKE256:
+                    case SHAKE256_512:
+                        break;
+                    default:
+                        throw new IllegalArgumentException(String.format("%s requires a hash value that is at least " +
+                                        "twice the size of the hash function (RFC 9882). Found message digest algorithm : %s",
+                                signatureAlgorithm.getName(), messageDigestAlgorithm.getName()));
+                }
+                break;
+
+            default:
+                // no action
+                break;
         }
     }
 

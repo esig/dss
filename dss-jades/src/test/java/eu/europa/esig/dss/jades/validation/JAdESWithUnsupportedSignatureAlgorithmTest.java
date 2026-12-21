@@ -66,6 +66,12 @@ class JAdESWithUnsupportedSignatureAlgorithmTest extends AbstractJAdESTestValida
     }
 
     @Override
+    protected void checkSignatureAlgorithm(DiagnosticData diagnosticData) {
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertNull(signature.getSignatureAlgorithm());
+    }
+
+    @Override
     protected void checkSignatureScopes(DiagnosticData diagnosticData) {
         SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
         assertFalse(Utils.isCollectionNotEmpty(signature.getSignatureScopes()));

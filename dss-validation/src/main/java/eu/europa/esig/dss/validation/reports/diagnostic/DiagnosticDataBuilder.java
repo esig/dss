@@ -75,7 +75,6 @@ import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.RevocationOrigin;
 import eu.europa.esig.dss.enumerations.RevocationRefOrigin;
-import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureValidity;
 import eu.europa.esig.dss.enumerations.TokenExtractionStrategy;
 import eu.europa.esig.dss.model.Digest;
@@ -1744,11 +1743,7 @@ public abstract class DiagnosticDataBuilder {
 	protected XmlBasicSignature getXmlBasicSignature(final Token token) {
 		final XmlBasicSignature xmlBasicSignatureType = new XmlBasicSignature();
 
-		SignatureAlgorithm signatureAlgorithm = token.getSignatureAlgorithm();
-		if (signatureAlgorithm != null) {
-			xmlBasicSignatureType.setEncryptionAlgoUsedToSignThisToken(signatureAlgorithm.getEncryptionAlgorithm());
-			xmlBasicSignatureType.setDigestAlgoUsedToSignThisToken(signatureAlgorithm.getDigestAlgorithm());
-		}
+        xmlBasicSignatureType.setSignatureAlgoUsedToSignThisToken(token.getSignatureAlgorithm());
 		xmlBasicSignatureType.setKeyLengthUsedToSignThisToken(DSSPKUtils.getStringPublicKeySize(token));
 
 		SignatureValidity signatureValidity = token.getSignatureValidity();

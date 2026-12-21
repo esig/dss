@@ -44,12 +44,12 @@ The simplest way to include DSS to your project is to use https://central.sonaty
     <dependency>
         <groupId>eu.europa.ec.joinup.sd-dss</groupId>
         <artifactId>dss-xades</artifactId>
-        <version>6.5.1</version>
+        <version>6.6.RC1</version>
     </dependency>
     <dependency>
         <groupId>eu.europa.ec.joinup.sd-dss</groupId>
         <artifactId>dss-validation</artifactId>
-        <version>6.5.1</version>
+        <version>6.6.RC1</version>
     </dependency>
     ...
 </dependencies>
@@ -94,7 +94,7 @@ The root `pom.xml` of `dss-bom` defines versions of all modules within DSS-libra
         <dependency>
             <groupId>eu.europa.ec.joinup.sd-dss</groupId>
             <artifactId>dss-bom</artifactId>
-            <version>6.5.1</version>
+            <version>6.6.RC1</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -341,6 +341,12 @@ dss-json-common:: Utils for working with JSON-based content.
 specs-jws:: JSON Schemas based on the RFC 7515 specifications (<<R22>>).
 specs-jades:: ETSI TS 119 182-1 JSON Schemas for JAdES (<<R05>>).
 specs-lote-json:: ETSI TS 119 602 JSON schema for List of Trusted Entities (<<R33>>).
+
+===== CBOR validation modules
+
+dss-cbor-common:: Utils for working with CBOR-based content.
+specs-cb-ades:: CDDL Schemas based on the ETSI TS 119 152-1 specifications (<<R31>>).
+specs-mdoc:: CDDL Schemas based on the ISO/IEC 18013-5 specifications (<<R38>>).
 
 ===== Utils modules
 

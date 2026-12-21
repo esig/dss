@@ -1082,6 +1082,16 @@ public interface ValidationPolicy {
 	 *         the constraint file, null otherwise.
 	 */
 	LevelRule getPdfSignatureDictionaryConstraint(Context context);
+
+	/**
+	 * This constraint checks whether the PDF revision is consistent and has a valid structure.
+	 * NOTE: applicable only for PAdES
+	 *
+	 * @param context {@link Context}
+	 * @return {@code LevelRule} if PdfRevision element for a given context element is present in
+	 *         the constraint file, null otherwise.
+	 */
+	LevelRule getPdfRevisionConstraint(Context context);
 	
 	/**
 	 * Indicates if a PDF page difference check should be proceeded. If PdfPageDifference element is absent within
@@ -1633,6 +1643,13 @@ public interface ValidationPolicy {
 	LevelRule getFilenameAdherenceConstraint();
 
 	/**
+	 * Returns FilenameNoDuplicate constraint if present in the policy, null otherwise
+	 *
+	 * @return {@code LevelRule} if FilenameNoDuplicate element is present in the constraint file, null otherwise.
+	 */
+	LevelRule getFilenameNoDuplicateConstraint();
+
+	/**
 	 * Returns AllFilesSigned constraint if present in the policy, null otherwise
 	 *
 	 * @return {@code LevelRule} if AllFilesSigned element is present
@@ -1908,6 +1925,15 @@ public interface ValidationPolicy {
 	 * @return {@code LevelRule} if AdministrativePeriodNotExpired element is present
 	 */
 	LevelRule getAdministrativePeriodNotExpiredConstraint();
+
+	/**
+	 * Indicates if the structural validation of the attestation should be checked.
+	 * If attestation StructuralValidation element is absent within the constraint file then null is returned.
+	 *
+	 * @return {@code LevelRule} if attestation StructuralValidation element is present in the constraint file,
+	 *         null otherwise.
+	 */
+	LevelRule getAttestationStructuralValidationConstraint();
 
     /**
      * Returns ETSI194721Conformance constraint if present in the policy, null otherwise

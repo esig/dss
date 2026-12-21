@@ -195,6 +195,7 @@ public abstract class AbstractPkiFactoryTestSignature<SP extends SerializableSig
 		super.checkIssuerSigningCertificateValue(diagnosticData);
 		
 		String signingCertificateId = diagnosticData.getSigningCertificateId(diagnosticData.getFirstSignatureId());
+		assertNotNull(signingCertificateId);
 		String issuerDN = diagnosticData.getCertificateIssuerDN(signingCertificateId);
 		CertificateToken certificate = getSigningCert();
 		assertEquals(certificate.getIssuer().getRFC2253(), issuerDN);
@@ -458,25 +459,62 @@ public abstract class AbstractPkiFactoryTestSignature<SP extends SerializableSig
 		super.checkMessageDigestAlgorithm(diagnosticData);
 
 		AbstractSerializableSignatureParameters<TP> signatureParameters = (AbstractSerializableSignatureParameters<TP>) getSignatureParameters();
-		DigestAlgorithm expectedDigestAlgorithm = signatureParameters.getReferenceDigestAlgorithm();
-		if (expectedDigestAlgorithm == null) {
-			expectedDigestAlgorithm = getSignatureParameters().getDigestAlgorithm();
-		}
 
 		SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
 		List<XmlDigestMatcher> digestMatchers = signature.getDigestMatchers();
 		assertTrue(Utils.isCollectionNotEmpty(digestMatchers));
 		for (XmlDigestMatcher xmlDigestMatcher : digestMatchers) {
 			if (!DigestMatcherType.MANIFEST_ENTRY.equals(xmlDigestMatcher.getType())) {
+                DigestAlgorithm expectedDigestAlgorithm;
+                if (DigestMatcherType.COSE_SIG_STRUCTURE.equals(xmlDigestMatcher.getType())
+                    ||DigestMatcherType.JWS_SIGNING_INPUT.equals(xmlDigestMatcher.getType())) {
+                    expectedDigestAlgorithm = signatureParameters.getDigestAlgorithm();
+                } else {
+					expectedDigestAlgorithm = signatureParameters.getReferenceDigestAlgorithm();
+					if (expectedDigestAlgorithm == null) {
+                        if (DigestMatcherType.MESSAGE_DIGEST.equals(xmlDigestMatcher.getType())) {
+                            expectedDigestAlgorithm = getMessageDigestDigestAlgorithm(getSignatureParameters());
+                        } else {
+                            expectedDigestAlgorithm = getSignatureParameters().getDigestAlgorithm();
+                            if (!digestAlgorithmSupported(expectedDigestAlgorithm)) {
+                                expectedDigestAlgorithm = defaultDigestAlgortihm();
+                            }
+                        }
+					}
+                }
 				assertEquals(expectedDigestAlgorithm, xmlDigestMatcher.getDigestMethod());
 			}
 		}
 	}
 
+	protected boolean digestAlgorithmSupported(DigestAlgorithm digestAlgorithm) {
+		return true;
+	}
+
+	protected DigestAlgorithm defaultDigestAlgortihm() {
+		return DigestAlgorithm.SHA512;
+	}
+
+    protected DigestAlgorithm getMessageDigestDigestAlgorithm(SerializableSignatureParameters parameters) {
+        if (parameters.getSignatureAlgorithm() != null) {
+            if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128S
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_128F) {
+                return DigestAlgorithm.SHAKE128_256;
+            } else if (parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_192S
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_192F
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_256S
+                    || parameters.getSignatureAlgorithm() == SignatureAlgorithm.SLH_DSA_SHAKE_256F) {
+                return DigestAlgorithm.SHAKE256_512;
+            }
+        }
+
+        return parameters.getDigestAlgorithm();
+    }
+
 	@Override
 	protected void checkSignaturePolicyIdentifier(DiagnosticData diagnosticData) {
 		super.checkSignaturePolicyIdentifier(diagnosticData);
-		
+
 		Policy signaturePolicy = getSignatureParameters().bLevel().getSignaturePolicy();
 		if (signaturePolicy != null) {
 			SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());

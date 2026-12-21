@@ -1,1 +1,2 @@
 eu.europa.esig.dss.policy.crypto.json.CryptographicSuiteJsonFactory
+eu.europa.esig.dss.policy.crypto.json.v121.CryptographicSuiteJson121Factory

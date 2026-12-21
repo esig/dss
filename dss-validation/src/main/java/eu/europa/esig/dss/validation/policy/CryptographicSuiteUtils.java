@@ -100,6 +100,9 @@ public final class CryptographicSuiteUtils {
      */
     public static boolean isSignatureAlgorithmWithKeySizeReliable(CryptographicSuite cryptographicSuite,
                                                                   SignatureAlgorithm signatureAlgorithm, String keyLength) {
+        if (signatureAlgorithm == null) {
+            return false;
+        }
         int keySize = parseKeySize(keyLength);
         return isSignatureAlgorithmWithKeySizeReliable(cryptographicSuite, signatureAlgorithm, keySize);
     }
@@ -283,6 +286,9 @@ public final class CryptographicSuiteUtils {
      */
     public static boolean isDigestAlgorithmReliableAtTime(CryptographicSuite cryptographicSuite, DigestAlgorithm digestAlgorithm,
                                                           Date validationTime) {
+        if (digestAlgorithm == null) {
+            return false;
+        }
         Set<CryptographicSuiteEvaluation> evaluations = cryptographicSuite.getAcceptableDigestAlgorithms().get(digestAlgorithm);
         return reliableEvaluationExistsAtTime(evaluations, validationTime);
     }
@@ -376,6 +382,12 @@ public final class CryptographicSuiteUtils {
      */
     public static boolean isSignatureAlgorithmReliableAtTime(CryptographicSuite cryptographicSuite, SignatureAlgorithm signatureAlgorithm,
                                                              String keyLength, Date validationTime) {
+        // An unidentified signature algorithm (null) is not reliable. Without this check
+        // the validation ends with a NullPointerException when AcceptableEncryptionAlgo and MiniPublicKeySize
+        // are below FAIL (the check chain continues up to SignatureAlgorithmAtValidationTimeCheck).
+        if (signatureAlgorithm == null) {
+            return false;
+        }
         Set<CryptographicSuiteEvaluation> evaluations = cryptographicSuite.getAcceptableSignatureAlgorithms().get(signatureAlgorithm);
         return reliableEvaluationExistsAtTime(signatureAlgorithm.getEncryptionAlgorithm(), parseKeySize(keyLength), evaluations, validationTime);
     }

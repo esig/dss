@@ -49,6 +49,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class XAdESLevelBDetachedMultipleDocumentsSameNamesOnValidationTest extends AbstractXAdESMultipleDocumentsSignatureService {
@@ -82,20 +83,28 @@ class XAdESLevelBDetachedMultipleDocumentsSameNamesOnValidationTest extends Abst
     }
 
     @Override
-    protected void checkDigestMatchers(DiagnosticData diagnosticData) {
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
         SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertFalse(signature.isSignatureIntact());
+        assertFalse(signature.isSignatureValid());
+        assertFalse(signature.isBLevelTechnicallyValid());
+
         List<XmlDigestMatcher> digestMatchers = signature.getDigestMatchers();
-        assertTrue(Utils.isCollectionNotEmpty(digestMatchers));
+        assertEquals(4, Utils.collectionSize(digestMatchers));
 
         int referencesCounter = 0;
         for (XmlDigestMatcher digestMatcher : digestMatchers) {
-            assertTrue(digestMatcher.isDataFound());
-            assertTrue(digestMatcher.isDataIntact());
             if (DigestMatcherType.REFERENCE == digestMatcher.getType()) {
+                assertFalse(digestMatcher.isDataFound());
+                assertFalse(digestMatcher.isDataIntact());
                 assertNotNull(digestMatcher.getUri());
-                assertNotNull(digestMatcher.getDocumentName());
+                assertNull(digestMatcher.getDocumentName());
                 assertNotEquals(digestMatcher.getUri(), digestMatcher.getDocumentName());
                 ++referencesCounter;
+
+            } else {
+                assertTrue(digestMatcher.isDataFound());
+                assertTrue(digestMatcher.isDataIntact());
             }
             assertFalse(digestMatcher.isDuplicated());
         }
@@ -125,16 +134,7 @@ class XAdESLevelBDetachedMultipleDocumentsSameNamesOnValidationTest extends Abst
 
     @Override
     protected void verifyOriginalDocuments(SignedDocumentValidator validator, DiagnosticData diagnosticData) {
-        List<DSSDocument> retrievedDocuments = validator.getOriginalDocuments(diagnosticData.getFirstSignatureId());
-        for (DSSDocument document : documentToSigns) {
-            boolean found = false;
-            for (DSSDocument retrievedDoc : retrievedDocuments) {
-                if (Arrays.equals(DSSUtils.toByteArray(document), DSSUtils.toByteArray(retrievedDoc))) {
-                    found = true;
-                }
-            }
-            assertTrue(found);
-        }
+        // skip
     }
 
     @Override

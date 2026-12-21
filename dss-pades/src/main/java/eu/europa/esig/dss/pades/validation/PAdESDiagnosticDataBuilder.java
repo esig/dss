@@ -33,6 +33,7 @@ import eu.europa.esig.dss.diagnostic.jaxb.XmlPDFRevision;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlPDFSignatureDictionary;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlPDFSignatureField;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlSignature;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlStructuralValidation;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlTimestamp;
 import eu.europa.esig.dss.enumerations.CertificationPermission;
 import eu.europa.esig.dss.model.identifier.EncapsulatedRevocationTokenIdentifier;
@@ -96,6 +97,7 @@ public class PAdESDiagnosticDataBuilder extends CAdESDiagnosticDataBuilder {
 				}
 			}
 			xmlPDFRevision.setPDFSignatureDictionary(getXmlPDFSignatureDictionary(pdfRevision.getPdfSigDictInfo()));
+			xmlPDFRevision.setStructure(getPdfStructureValidation(pdfRevision.getRevisionStructure()));
 			xmlPDFRevision.setModificationDetection(getXmlModificationDetection(pdfRevision.getModificationDetection()));
 			return xmlPDFRevision;
 		}
@@ -104,7 +106,7 @@ public class PAdESDiagnosticDataBuilder extends CAdESDiagnosticDataBuilder {
 
 	private XmlPDFSignatureField getXmlPDFSignatureField(PdfSignatureField pdfSignatureField) {
 		XmlPDFSignatureField xmlPdfSignatureField = new XmlPDFSignatureField();
-		xmlPdfSignatureField.setName(pdfSignatureField.getFieldName());
+		xmlPdfSignatureField.setName(pdfSignatureField.getFullyQualifiedName());
 		xmlPdfSignatureField.setSigFieldLock(getXmlPDFLockDictionary(pdfSignatureField.getLockDictionary()));
 		return xmlPdfSignatureField;
 	}
@@ -155,6 +157,13 @@ public class PAdESDiagnosticDataBuilder extends CAdESDiagnosticDataBuilder {
 			XmlDocMDP xmlDocMDP = new XmlDocMDP();
 			xmlDocMDP.setPermissions(certificationPermission);
 			return xmlDocMDP;
+		}
+		return null;
+	}
+
+	private XmlStructuralValidation getPdfStructureValidation(PdfRevisionStructure pdfRevisionStructure) {
+		if (pdfRevisionStructure != null) {
+			return getXmlStructuralValidation(pdfRevisionStructure.getErrorMessages());
 		}
 		return null;
 	}

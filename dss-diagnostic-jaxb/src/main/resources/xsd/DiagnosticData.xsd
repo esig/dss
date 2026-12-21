@@ -355,6 +355,7 @@
 		<xs:sequence>
 			<xs:element name="SignatureField" type="PDFSignatureField" maxOccurs="unbounded" />
 			<xs:element name="PDFSignatureDictionary" type="PDFSignatureDictionary" />
+			<xs:element name="Structure" type="StructuralValidation" minOccurs="0" />
 			<xs:element name="ModificationDetection" type="ModificationDetection" minOccurs="0" />
 		</xs:sequence>
 	</xs:complexType>
@@ -1065,9 +1066,8 @@
 	
 	<xs:complexType name="BasicSignature">
 		<xs:sequence>
-			<xs:element name="EncryptionAlgoUsedToSignThisToken" type="xs:string" minOccurs="0" />
+			<xs:element name="SignatureAlgoUsedToSignThisToken" type="xs:string" minOccurs="0" />
 			<xs:element name="KeyLengthUsedToSignThisToken" type="xs:string" minOccurs="0" />
-			<xs:element name="DigestAlgoUsedToSignThisToken" type="xs:string" minOccurs="0" />
 			<xs:element name="SignatureIntact" type="xs:boolean" minOccurs="0" />
 			<xs:element name="SignatureValid" type="xs:boolean" minOccurs="0" />
 		</xs:sequence>

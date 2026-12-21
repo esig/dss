@@ -25,6 +25,7 @@ import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.policy.ValidationPolicy;
 import eu.europa.esig.dss.spi.attestation.AttestationValidationParameters;
 import eu.europa.esig.dss.spi.attestation.revocation.AttestationRevocationSource;
+import eu.europa.esig.dss.spi.policy.SignaturePolicyProvider;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.validation.attestation.AttestationDocumentValidator;
 import eu.europa.esig.dss.validation.policy.ValidationPolicyLoader;
@@ -56,8 +57,11 @@ public class RemoteAttestationValidationService {
     /** The validation policy to be used by default */
     private ValidationPolicy defaultValidationPolicy;
 
-    /** attestation revocation source */
+    /** Attestation revocation source */
     private AttestationRevocationSource attestationRevocationSource;
+
+    /** Loads a signature policy */
+    private SignaturePolicyProvider signaturePolicyProvider;
 
     /**
      * Default construction instantiating object with null certificate verifier
@@ -144,6 +148,24 @@ public class RemoteAttestationValidationService {
     }
 
     /**
+     * Gets a signature policy provider
+     *
+     * @return {@link SignaturePolicyProvider}
+     */
+    public SignaturePolicyProvider getSignaturePolicyProvider() {
+        return signaturePolicyProvider;
+    }
+
+    /**
+     * Sets a signature policy provider
+     *
+     * @param signaturePolicyProvider {@link SignaturePolicyProvider}
+     */
+    public void setSignaturePolicyProvider(SignaturePolicyProvider signaturePolicyProvider) {
+        this.signaturePolicyProvider = signaturePolicyProvider;
+    }
+
+    /**
      * Validates the Attestation Presentation document
      *
      * @param dataToValidate {@link AttestationToValidateDTO} the request
@@ -201,6 +223,9 @@ public class RemoteAttestationValidationService {
         // If null, uses default (NONE)
         if (dataToValidate.getTokenExtractionStrategy() != null) {
             validator.setTokenExtractionStrategy(dataToValidate.getTokenExtractionStrategy());
+        }
+        if (signaturePolicyProvider != null) {
+            validator.setSignaturePolicyProvider(signaturePolicyProvider);
         }
         return validator;
     }

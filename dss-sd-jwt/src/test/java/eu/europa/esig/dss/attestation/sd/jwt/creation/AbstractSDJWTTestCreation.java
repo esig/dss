@@ -45,6 +45,7 @@ import eu.europa.esig.dss.jades.validation.JWS;
 import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.spi.signature.AdvancedSignature;
 import eu.europa.esig.dss.utils.Utils;
+import eu.europa.esig.validationreport.jaxb.SignerInformationType;
 import org.jose4j.jwx.HeaderParameterNames;
 import org.jose4j.jwx.Headers;
 
@@ -539,4 +540,11 @@ public abstract class AbstractSDJWTTestCreation extends AbstractAttestationSDTes
         }
     }
 
+    @Override
+    protected void validateSignerInformation(final SignerInformationType signerInformation) {
+        // Skip check in case of key binding signature as we might not have the signer information if the certificate was not provided
+        if (!keyBindingPresent()) {
+            super.validateSignerInformation(signerInformation);
+        }
+    }
 }

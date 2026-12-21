@@ -788,6 +788,68 @@ class CryptographicSuiteJsonCatalogueTest {
         Map<IJsonString, IJsonValue> algorithmIdentifier = new HashMap<>();
         algorithmIdentifier.put(new JsonString("Name"), new JsonString("SHA256withRSA"));
         algorithmIdentifier.put(new JsonString("ObjectIdentifier"), new JsonString("1.2.840.113549.1.1.11"));
+        algorithmIdentifier.put(new JsonString("URI"), new JsonArray(Collections.singletonList(new JsonString("http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"))));
+
+        Map<IJsonString, IJsonValue> parameter = new HashMap<>();
+        parameter.put(new JsonString("name"), new JsonString("moduluslength"));
+        parameter.put(new JsonString("Min"), new JsonNumber(2048));
+        parameter.put(new JsonString("Max"), new JsonNumber(4096));
+
+        Map<IJsonString, IJsonValue> validity = new HashMap<>();
+        validity.put(new JsonString("Start"), new JsonString("2020-01-01"));
+        validity.put(new JsonString("End"), new JsonString("2030-01-01"));
+
+        Map<IJsonString, IJsonValue> evaluation = new HashMap<>();
+        evaluation.put(new JsonString("Validity"), new JsonObject(validity));
+        evaluation.put(new JsonString("AlgorithmUsage"), new JsonString("http://uri.etsi.org/19322/sign_data"));
+        evaluation.put(new JsonString("Recommendation"), new JsonString("R"));
+        evaluation.put(new JsonString("Parameter"), new JsonArray(Collections.singletonList(new JsonObject(parameter))));
+
+        JsonArray evaluations = new JsonArray(Collections.singletonList(new JsonObject(evaluation)));
+
+        Map<IJsonString, IJsonValue> information = new HashMap<>();
+        information.put(new JsonString("Text"), new JsonArray(Collections.singletonList(new JsonString("Widely used secure algorithm"))));
+
+        Map<IJsonString, IJsonValue> algorithm = new HashMap<>();
+        algorithm.put(new JsonString("AlgorithmIdentifier"), new JsonObject(algorithmIdentifier));
+        algorithm.put(new JsonString("Evaluation"), evaluations);
+        algorithm.put(new JsonString("Information"), new JsonObject(information));
+
+        JsonArray algorithms = new JsonArray(Collections.singletonList(new JsonObject(algorithm)));
+
+        Map<IJsonString, IJsonValue> root = new HashMap<>();
+        root.put(new JsonString("Algorithm"), algorithms);
+
+        CryptographicSuiteJsonCatalogue cryptographicSuite = new CryptographicSuiteJsonCatalogue(new JsonObjectWrapper(new JsonObject(root)));
+        List<CryptographicSuiteAlgorithm> result = cryptographicSuite.buildAlgorithmList();
+
+        assertEquals(1, result.size());
+        CryptographicSuiteAlgorithm rsa = result.get(0);
+        assertEquals("SHA256withRSA", rsa.getAlgorithmIdentifierName());
+        assertEquals(Collections.singletonList("1.2.840.113549.1.1.11"), rsa.getAlgorithmIdentifierOIDs());
+        assertEquals(Collections.singletonList("http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"), rsa.getAlgorithmIdentifierURIs());
+        assertEquals(Collections.singletonList("Widely used secure algorithm"), rsa.getInformationTextList());
+        assertEquals(1, rsa.getEvaluationList().size());
+
+        CryptographicSuiteEvaluation eval = rsa.getEvaluationList().get(0);
+        assertEquals(1, eval.getParameterList().size());
+
+        CryptographicSuiteParameter par = eval.getParameterList().get(0);
+        assertEquals("moduluslength", par.getName());
+        assertEquals(2048, par.getMin());
+        assertEquals(4096, par.getMax());
+
+        assertEquals(toDate("2020-01-01"), eval.getValidityStart());
+        assertEquals(toDate("2030-01-01"), eval.getValidityEnd());
+        assertEquals(Collections.singletonList(CryptographicSuiteAlgorithmUsage.SIGN_DATA), eval.getAlgorithmUsage());
+        assertEquals(CryptographicSuiteRecommendation.RECOMMENDED, eval.getRecommendation());
+    }
+
+    @Test
+    void testLegacyv211UriHanding() {
+        Map<IJsonString, IJsonValue> algorithmIdentifier = new HashMap<>();
+        algorithmIdentifier.put(new JsonString("Name"), new JsonString("SHA256withRSA"));
+        algorithmIdentifier.put(new JsonString("ObjectIdentifier"), new JsonString("1.2.840.113549.1.1.11"));
         algorithmIdentifier.put(new JsonString("URI"), new JsonString("http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"));
 
         Map<IJsonString, IJsonValue> parameter = new HashMap<>();
@@ -832,7 +894,7 @@ class CryptographicSuiteJsonCatalogueTest {
         assertEquals(1, rsa.getEvaluationList().size());
 
         CryptographicSuiteEvaluation eval = rsa.getEvaluationList().get(0);
-        assertEquals(eval.getParameterList().size(), 1);
+        assertEquals(1, eval.getParameterList().size());
 
         CryptographicSuiteParameter par = eval.getParameterList().get(0);
         assertEquals("moduluslength", par.getName());
@@ -1028,7 +1090,7 @@ class CryptographicSuiteJsonCatalogueTest {
             algorithmIdentifierMap.put(new JsonString("ObjectIdentifier"), new JsonString(algorithmOid));
         }
         if (algorithmUri != null) {
-            algorithmIdentifierMap.put(new JsonString("URI"), new JsonString(algorithmUri));
+            algorithmIdentifierMap.put(new JsonString("URI"), new JsonArray(Collections.singletonList(new JsonString(algorithmUri))));
         }
 
         algorithmMap.put(new JsonString("AlgorithmIdentifier"), new JsonObject(algorithmIdentifierMap));

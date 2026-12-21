@@ -7,7 +7,7 @@
         <issuer serialNumber="2000">external-root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -22,7 +22,7 @@
         <issuer serialNumber="2000">external-root-ca</issuer>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -40,7 +40,7 @@
         <crossCertificate serialNumber="2003">cc-root-ca</crossCertificate>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -58,7 +58,7 @@
         <crossCertificate serialNumber="2002">external-ca</crossCertificate>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -75,7 +75,7 @@
         <crossCertificate serialNumber="2002">external-ca</crossCertificate>
         <notBefore year="-1"/>
         <notAfter year="1"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA512</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -90,7 +90,7 @@
         <issuer serialNumber="2002">external-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -108,7 +108,7 @@
         <issuer serialNumber="2002">external-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -125,7 +125,7 @@
         <issuer serialNumber="2200">cc-root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>
@@ -140,7 +140,7 @@
         <issuer serialNumber="2003">cc-root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -158,7 +158,7 @@
         <issuer serialNumber="2003">cc-root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>crlSign</keyUsage>
@@ -175,7 +175,7 @@
         <issuer serialNumber="2201">cc-root-ca</issuer>
         <notBefore month="-11"/>
         <notAfter month="11"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>nonRepudiation</keyUsage>

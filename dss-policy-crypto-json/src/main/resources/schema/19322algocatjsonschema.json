@@ -2,7 +2,6 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "http://uri.etsi.org/19322/algoCatSchema",
   "definitions": {
-
     "SecuritySuitabilityPolicyType": {
       "type": "object",
       "required": [
@@ -129,8 +128,11 @@
           "minItems": 1
         },
         "URI": {
-          "type": "string",
-          "format": "uri",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
           "minItems": 0
         }
       }
@@ -225,5 +227,4 @@
       "$ref": "#/definitions/SecuritySuitabilityPolicyType"
     }
   }
-
 }

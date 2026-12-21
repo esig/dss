@@ -90,8 +90,8 @@ class CAdESCounterSignatureValidationTest extends AbstractCAdESTestValidation {
 	@Override
 	protected void checkSignatureLevel(DiagnosticData diagnosticData) {
 		super.checkSignatureLevel(diagnosticData);
-		// signing-time is absent
-		assertEquals(SignatureLevel.CAdES_T, diagnosticData.getSignatureFormat(diagnosticData.getFirstSignatureId()));
+		// signing-time is absent (also inconsistent in TST)
+		assertEquals(SignatureLevel.CAdES_BES, diagnosticData.getSignatureFormat(diagnosticData.getFirstSignatureId()));
 	}
 
 }

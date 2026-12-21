@@ -34,6 +34,7 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -43,6 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DSSJsonUtilsTest {
@@ -148,5 +150,67 @@ class DSSJsonUtilsTest {
             executor.shutdown();
         }
     }
+
+	@Test
+	void canonicalizeJsonTest() {
+		String inputJsonString = "{\n" +
+				"  \"peach\": \"This sorting order\",\n" +
+				"  \"péché\": \"is wrong according to French\",\n" +
+				"  \"pêche\": \"but canonicalization MUST\",\n" +
+				"  \"sin\":   \"ignore locale\"\n" +
+				"}";
+		Object inputJson = DSSJsonUtils.parseJsonString(inputJsonString);
+		String output = "{\"peach\":\"This sorting order\",\"péché\":\"is wrong according to French\"," +
+				"\"pêche\":\"but canonicalization MUST\",\"sin\":\"ignore locale\"}";
+		assertArrayEquals(output.getBytes(StandardCharsets.UTF_8), DSSJsonUtils.canonicalizeJson(inputJson, "jcs"));
+	}
+
+	@Test
+	void canonicalizeJsonInvalidTest() {
+		String inputJsonString = "{\n" +
+				"  \"peach\": \"This sorting order\",\n" +
+				"  \"péché\": \"is wrong according to French\",\n" +
+				"  \"pêche\": \"but canonicalization MUST\",\n" +
+				"  \"sin\":   \"ignore locale\"\n" +
+				"}";
+		Object inputJson = DSSJsonUtils.parseJsonString(inputJsonString);
+		String output = "{\"abricot\":\"This sorting order\",\"péché\":\"is wrong according to French\"," +
+				"\"pêche\":\"but canonicalization MUST\",\"sin\":\"ignore locale\"}";
+		assertFalse(Arrays.equals(output.getBytes(StandardCharsets.UTF_8), DSSJsonUtils.canonicalizeJson(inputJson, "jcs")));
+	}
+
+	@Test
+	void canonicalizeJsonNotSupportedTest() {
+		String inputJsonString = "{\n" +
+				"  \"peach\": \"This sorting order\",\n" +
+				"  \"péché\": \"is wrong according to French\",\n" +
+				"  \"pêche\": \"but canonicalization MUST\",\n" +
+				"  \"sin\":   \"ignore locale\"\n" +
+				"}";
+		Object inputJson = DSSJsonUtils.parseJsonString(inputJsonString);
+
+		Exception exception = assertThrows(UnsupportedOperationException.class, () ->
+				DSSJsonUtils.canonicalizeJson(inputJson, "notSupported"));
+		assertEquals("The canonicalization method 'notSupported' is not supported!", exception.getMessage());
+	}
+
+	@Test
+	void canonicalizeJsonNullTest() {
+		Exception exception = assertThrows(NullPointerException.class, () ->
+				DSSJsonUtils.canonicalizeJson(null, "jcs"));
+		assertEquals("JSON Object cannot be null!", exception.getMessage());
+
+		String inputJsonString = "{\n" +
+				"  \"peach\": \"This sorting order\",\n" +
+				"  \"péché\": \"is wrong according to French\",\n" +
+				"  \"pêche\": \"but canonicalization MUST\",\n" +
+				"  \"sin\":   \"ignore locale\"\n" +
+				"}";
+		Object inputJson = DSSJsonUtils.parseJsonString(inputJsonString);
+
+		exception = assertThrows(NullPointerException.class, () ->
+				DSSJsonUtils.canonicalizeJson(inputJson, null));
+		assertEquals("Canonicalization method cannot be null!", exception.getMessage());
+	}
 
 }

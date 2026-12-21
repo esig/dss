@@ -20,10 +20,10 @@
  */
 package eu.europa.esig.dss.cbades.validation;
 
-import eu.europa.esig.dss.diagnostic.jaxb.XmlCommitmentTypeIndication;
-import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlCommitmentTypeIndication;
+import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.enumerations.CommitmentTypeEnum;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -87,7 +87,7 @@ class CBAdESLevelBCoseSignCountersignatureV2Rfc9338Test extends AbstractCBAdESTe
                 masterSigFound = true;
 
             } else {
-                assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE_V2, signatureWrapper.getCOSESignatureType());
+                assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE, signatureWrapper.getCOSESignatureType());
                 assertFalse(signatureWrapper.isCOSETagged());
                 counterSigFound = true;
             }

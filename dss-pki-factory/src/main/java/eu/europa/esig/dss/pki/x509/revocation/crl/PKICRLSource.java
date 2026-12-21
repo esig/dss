@@ -307,12 +307,18 @@ public class PKICRLSource implements CRLSource {
         if (signatureEncryptionAlgorithm != null) {
             if (!signatureEncryptionAlgorithm.isEquivalent(crlIssuer.getEncryptionAlgorithm())) {
                 throw new IllegalArgumentException(String.format(
-                        "Defined EncryptionAlgorithm '%s' is not equivalent to the one returned by CRL Issuer '%s'", signatureEncryptionAlgorithm, crlIssuer.getEncryptionAlgorithm()));
+                        "Defined EncryptionAlgorithm '%s' is not equivalent to the one returned by CRL Issuer '%s'",
+                        signatureEncryptionAlgorithm, crlIssuer.getEncryptionAlgorithm()));
 
             }
         } else {
             signatureEncryptionAlgorithm = crlIssuer.getEncryptionAlgorithm();
         }
+
+        if (signatureEncryptionAlgorithm.isPQCAlgorithm() || signatureEncryptionAlgorithm.isEquivalent(EncryptionAlgorithm.EDDSA)) {
+            return crlIssuer.getCertificateToken().getSignatureAlgorithm();
+        }
+
         return SignatureAlgorithm.getAlgorithm(signatureEncryptionAlgorithm, digestAlgorithm);
     }
 

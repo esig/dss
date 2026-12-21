@@ -45,6 +45,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -64,8 +65,8 @@ class JAXBPKILoaderTest extends AbstractTestJaxbPKI {
         assertTrue(goodUserCertificate.getNotAfter().after(new Date()));
 
         assertEquals(EncryptionAlgorithm.RSA.getName(), goodUserCertificate.getPublicKey().getAlgorithm());
-        assertTrue(goodUserCertificate.getPublicKey() instanceof RSAPublicKey);
-        assertEquals(2048, ((RSAPublicKey) goodUserCertificate.getPublicKey()).getModulus().bitLength());
+        assertInstanceOf(RSAPublicKey.class, goodUserCertificate.getPublicKey());
+        assertEquals(3072, ((RSAPublicKey) goodUserCertificate.getPublicKey()).getModulus().bitLength());
 
         assertEquals(1, goodUserCertificate.getKeyUsageBits().size());
         assertEquals(KeyUsageBit.NON_REPUDIATION, goodUserCertificate.getKeyUsageBits().get(0));
@@ -104,8 +105,8 @@ class JAXBPKILoaderTest extends AbstractTestJaxbPKI {
         PrivateKey privateKey = goodUser.getPrivateKey();
         assertNotNull(privateKey);
         assertEquals(EncryptionAlgorithm.RSA.getName(), privateKey.getAlgorithm());
-        assertTrue(goodUserCertificate.getPublicKey() instanceof RSAPublicKey);
-        assertEquals(2048, ((RSAPrivateKey) privateKey).getModulus().bitLength());
+        assertInstanceOf(RSAPublicKey.class, goodUserCertificate.getPublicKey());
+        assertEquals(3072, ((RSAPrivateKey) privateKey).getModulus().bitLength());
 
         assertEquals(10, goodUserCertificate.getSerialNumber().intValue());
         assertEquals("good-user", DSSASN1Utils.getSubjectCommonName(goodUserCertificate));

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DiagnosticData xmlns="http://dss.esig.europa.eu/validation/diagnostic">
+    <DocumentName>test.pdf</DocumentName>
+    <ValidationDate>2026-12-15T12:07:41Z</ValidationDate>
+    <PDFAInfo compliant="false">
+        <ProfileId>PDF/A-1B</ProfileId>
+        <ValidationMessages>
+            <Error>The value of Creator entry from the document information dictionary, if present, and its analogous XMP property "xmp:CreatorTool" shall be equivalent</Error>
+            <Error>The value of Producer entry from the document information dictionary, if present, and its analogous XMP property "pdf:Producer" shall be equivalent</Error>
+            <Error>The value of CreationDate entry from the document information dictionary, if present, and its analogous XMP property "xmp:CreateDate" shall be equivalent</Error>
+            <Error>A Group object with an S key with a value of Transparency shall not be included in a form XObject. A Group object with an S key with a value of Transparency shall not be included in a page dictionary</Error>
+            <Error>The document catalog dictionary of a conforming file shall contain the Metadata key. The metadata stream dictionary shall contain entry Type with value /Metadata and entry Subtype with value /XML</Error>
+            <Error>The value of Author entry from the document information dictionary, if present, and its analogous XMP property "dc:creator" shall be equivalent. dc:creator shall contain exactly one entry</Error>
+            <Error>DeviceRGB may be used only if the file has a PDF/A-1 OutputIntent that uses an RGB colour space</Error>
+        </ValidationMessages>
+    </PDFAInfo>
+    <Attestations/>
+    <Signatures>
+        <Signature Id="S-58F1525B47F970D2BBA69F43516472CECD186D77D97499CE7ABEEC74FE4B7C63">
+            <SignatureFilename>test.pdf</SignatureFilename>
+            <ClaimedSigningTime>2022-05-05T12:09:26Z</ClaimedSigningTime>
+            <SignatureFormat>PAdES-BASELINE-B</SignatureFormat>
+            <StructuralValidation valid="true"/>
+            <DigestMatchers>
+                <DigestMatcher type="MESSAGE_DIGEST">
+                    <DigestMethod>SHA256</DigestMethod>
+                    <DigestValue>yldhrJY4ZYNXtg5XTIyi//O4Ur+JPNIMjW0jjWkQ9XI=</DigestValue>
+                    <DataFound>true</DataFound>
+                    <DataIntact>true</DataIntact>
+                </DigestMatcher>
+            </DigestMatchers>
+            <BasicSignature>
+                <KeyLengthUsedToSignThisToken>2048</KeyLengthUsedToSignThisToken>
+                <SignatureIntact>false</SignatureIntact>
+                <SignatureValid>false</SignatureValid>
+            </BasicSignature>
+            <SigningCertificate Certificate="C-13850C5270FCAD4184BB3279338E1B6217951751C3EA673B385F8D8CD9FF87D3"/>
+            <CertificateChain>
+                <ChainItem Certificate="C-13850C5270FCAD4184BB3279338E1B6217951751C3EA673B385F8D8CD9FF87D3"/>
+                <ChainItem Certificate="C-181437D46E96AF1C2A81B43E72B1EA219EC9B17787C74894364788D6F6A58B7C"/>
+            </CertificateChain>
+            <ContentType>1.2.840.113549.1.7.1</ContentType>
+            <CommitmentTypeIndications/>
+            <SignerInformationStore>
+                <SignerInfo Current="true">
+                    <IssuerName>C=LU, OU=PKI-TEST, O=Nowina Solutions, CN=good-ca</IssuerName>
+                    <SerialNumber>10</SerialNumber>
+                </SignerInfo>
+            </SignerInformationStore>
+            <PDFRevision>
+                <SignatureField name="Signature1"/>
+                <PDFSignatureDictionary consistent="true">
+                    <Type>Sig</Type>
+                    <Filter>Adobe.PPKLite</Filter>
+                    <SubFilter>ETSI.CAdES.detached</SubFilter>
+                    <ContactInfo>Jira</ContactInfo>
+                    <Location>Luxembourg</Location>
+                    <Reason>DSS testing</Reason>
+                    <SignatureByteRange valid="true">0 137402 156348 568</SignatureByteRange>
+                </PDFSignatureDictionary>
+                <Structure valid="true"/>
+            </PDFRevision>
+            <SignerDocumentRepresentations HashOnly="false" DocHashOnly="false"/>
+            <FoundCertificates>
+                <RelatedCertificate Certificate="C-13850C5270FCAD4184BB3279338E1B6217951751C3EA673B385F8D8CD9FF87D3">
+                    <Origin>SIGNED_DATA</Origin>
+                    <CertificateRef>
+                        <Origin>SIGNING_CERTIFICATE</Origin>
+                        <IssuerSerial match="true">MFYwUaRPME0xEDAOBgNVBAMMB2dvb2QtY2ExGTAXBgNVBAoMEE5vd2luYSBTb2x1dGlvbnMxETAPBgNVBAsMCFBLSS1URVNUMQswCQYDVQQGEwJMVQIBCg==</IssuerSerial>
+                        <DigestAlgoAndValue match="true">
+                            <DigestMethod>SHA256</DigestMethod>
+                            <DigestValue>E4UMUnD8rUGEuzJ5M44bYheVF1HD6mc7OF+NjNn/h9M=</DigestValue>
+                        </DigestAlgoAndValue>
+                    </CertificateRef>
+                </RelatedCertificate>
+                <RelatedCertificate Certificate="C-181437D46E96AF1C2A81B43E72B1EA219EC9B17787C74894364788D6F6A58B7C">
+                    <Origin>SIGNED_DATA</Origin>
+                </RelatedCertificate>
+            </FoundCertificates>
+            <FoundRevocations/>
+            <FoundTimestamps/>
+            <FoundEvidenceRecords/>
+            <SignatureScopes>
+                <SignatureScope SignerData="D-0730B5E3F033B54F41D18BCE3FC5D8298A146E9BA0800FBAA58D096118E04661">
+                    <Scope>FULL</Scope>
+                    <Name>Full PDF</Name>
+                    <Description>The document ByteRange : [0, 137402, 156348, 568]</Description>
+                </SignatureScope>
+            </SignatureScopes>
+            <SignatureDigestReference>
+                <DigestMethod>SHA256</DigestMethod>
+                <DigestValue>enO8Nr6uDCxRRenRAK+2+8aKXwXwGJkkIUxP9GX6jwY=</DigestValue>
+            </SignatureDigestReference>
+            <DataToBeSignedRepresentation>
+                <DigestMethod>SHA256</DigestMethod>
+                <DigestValue>NodVN156nE8uKJqYWVAZ7nhrO1LDO66CUsjpeE3PaFc=</DigestValue>
+            </DataToBeSignedRepresentation>
+            <SignatureValue>GbNdgENAbIGaOrtusLM9MgXVngSSoG+SLiteWoT0Kn1keuw+M4rzj/5+Mr19OBwmFyo+C7+Ole7MbI2F8yk/812gscOMAJ8cXxG2THc9KcT+Gb1xHOXSMHSkLF/7HxQwFewOkhJA1J0jWtp3m8RI0dtG4S4ILGcsmWzMVkqtRlyL5DTmAIk8A2eI4eOdFCV0K5Kc5AsUSP7kXkSCSF3K5F+3zsxvn8/8zvELP91Fns3mNcFDHJi1Zoil32BDNvrOK6B9q45g/A/b2HcS2uSANzcH+6sCTzK2PSGd3Mmf7bXe+CpEikuMAe+J1f7L4nEJ6r4Xf6DyqDKxDbLF5s1vpQ==</SignatureValue>
+        </Signature>
+    </Signatures>
+    <EvidenceRecords/>
+    <UsedAttestationRevocationTokens/>
+    <UsedCertificates>
+        <Certificate Id="C-13850C5270FCAD4184BB3279338E1B6217951751C3EA673B385F8D8CD9FF87D3">
+            <SubjectDistinguishedName Format="CANONICAL">c=lu,ou=pki-test,o=nowina solutions,cn=good-user</SubjectDistinguishedName>
+            <SubjectDistinguishedName Format="RFC2253">C=LU,OU=PKI-TEST,O=Nowina Solutions,CN=good-user</SubjectDistinguishedName>
+            <IssuerDistinguishedName Format="CANONICAL">c=lu,ou=pki-test,o=nowina solutions,cn=good-ca</IssuerDistinguishedName>
+            <IssuerDistinguishedName Format="RFC2253">C=LU,OU=PKI-TEST,O=Nowina Solutions,CN=good-ca</IssuerDistinguishedName>
+            <SerialNumber>10</SerialNumber>
+            <CommonName>good-user</CommonName>
+            <CountryName>LU</CountryName>
+            <OrganizationName>Nowina Solutions</OrganizationName>
+            <OrganizationalUnit>PKI-TEST</OrganizationalUnit>
+            <Sources>
+                <Source>SIGNATURE</Source>
+            </Sources>
+            <NotAfter>2023-02-01T15:00:16Z</NotAfter>
+            <NotBefore>2021-04-01T15:00:16Z</NotBefore>
+            <PublicKeySize>2048</PublicKeySize>
+            <PublicKeyEncryptionAlgo>RSA</PublicKeyEncryptionAlgo>
+            <EntityKey>EK-1B5F7EFE56FFDAECD72AEBE3FFFF10C08227C0C1F9918187B007984D775E4C17</EntityKey>
+            <IssuerEntityKey key="true" subjectName="true">EK-7E04E5A4BCB541442D812B068D2CDF69F9B4B3B9035473DEA6F853BB09658D27</IssuerEntityKey>
+            <BasicSignature>
+                <SignatureAlgoUsedToSignThisToken>SHA256withRSA</SignatureAlgoUsedToSignThisToken>
+                <KeyLengthUsedToSignThisToken>2048</KeyLengthUsedToSignThisToken>
+                <SignatureIntact>true</SignatureIntact>
+                <SignatureValid>true</SignatureValid>
+            </BasicSignature>
+            <SigningCertificate Certificate="C-181437D46E96AF1C2A81B43E72B1EA219EC9B17787C74894364788D6F6A58B7C"/>
+            <CertificateChain>
+                <ChainItem Certificate="C-181437D46E96AF1C2A81B43E72B1EA219EC9B17787C74894364788D6F6A58B7C"/>
+            </CertificateChain>
+            <Trusted>false</Trusted>
+            <SelfSigned>false</SelfSigned>
+            <CertificateExtensions>
+                <SubjectKeyIdentifier OID="2.5.29.14" critical="false">
+                    <ski>yVWxWNLQCxk0E1xM8ctEYC0PliY=</ski>
+                </SubjectKeyIdentifier>
+                <KeyUsages OID="2.5.29.15" critical="true">
+                    <keyUsageBit>nonRepudiation</keyUsageBit>
+                </KeyUsages>
+                <AuthorityInformationAccess OID="1.3.6.1.5.5.7.1.1" critical="false">
+                    <caIssuersUrl>http://dss.nowina.lu/pki-factory/crt/good-ca.crt</caIssuersUrl>
+                    <ocspUrl>http://dss.nowina.lu/pki-factory/ocsp/good-ca</ocspUrl>
+                </AuthorityInformationAccess>
+            </CertificateExtensions>
+            <TrustServiceProviders/>
+            <DigestAlgoAndValue>
+                <DigestMethod>SHA256</DigestMethod>
+                <DigestValue>E4UMUnD8rUGEuzJ5M44bYheVF1HD6mc7OF+NjNn/h9M=</DigestValue>
+            </DigestAlgoAndValue>
+        </Certificate>
+        <Certificate Id="C-181437D46E96AF1C2A81B43E72B1EA219EC9B17787C74894364788D6F6A58B7C">
+            <SubjectDistinguishedName Format="CANONICAL">c=lu,ou=pki-test,o=nowina solutions,cn=good-ca</SubjectDistinguishedName>
+            <SubjectDistinguishedName Format="RFC2253">C=LU,OU=PKI-TEST,O=Nowina Solutions,CN=good-ca</SubjectDistinguishedName>
+            <IssuerDistinguishedName Format="CANONICAL">c=lu,ou=pki-test,o=nowina solutions,cn=root-ca</IssuerDistinguishedName>
+            <IssuerDistinguishedName Format="RFC2253">C=LU,OU=PKI-TEST,O=Nowina Solutions,CN=root-ca</IssuerDistinguishedName>
+            <SerialNumber>4</SerialNumber>
+            <CommonName>good-ca</CommonName>
+            <CountryName>LU</CountryName>
+            <OrganizationName>Nowina Solutions</OrganizationName>
+            <OrganizationalUnit>PKI-TEST</OrganizationalUnit>
+            <Sources>
+                <Source>SIGNATURE</Source>
+            </Sources>
+            <NotAfter>2023-02-01T15:00:15Z</NotAfter>
+            <NotBefore>2021-04-01T15:00:15Z</NotBefore>
+            <PublicKeySize>2048</PublicKeySize>
+            <PublicKeyEncryptionAlgo>RSA</PublicKeyEncryptionAlgo>
+            <EntityKey>EK-7E04E5A4BCB541442D812B068D2CDF69F9B4B3B9035473DEA6F853BB09658D27</EntityKey>
+            <BasicSignature>
+                <SignatureAlgoUsedToSignThisToken>SHA256withRSA</SignatureAlgoUsedToSignThisToken>
+                <KeyLengthUsedToSignThisToken>?</KeyLengthUsedToSignThisToken>
+                <SignatureIntact>false</SignatureIntact>
+                <SignatureValid>false</SignatureValid>
+            </BasicSignature>
+            <CertificateChain/>
+            <Trusted>false</Trusted>
+            <SelfSigned>false</SelfSigned>
+            <CertificateExtensions>
+                <SubjectKeyIdentifier OID="2.5.29.14" critical="false">
+                    <ski>5N2O67uUmMdemeCUf+N7xeHPJGU=</ski>
+                </SubjectKeyIdentifier>
+                <BasicConstraints CA="true" pathLenConstraint="2147483647" OID="2.5.29.19" critical="true"/>
+                <KeyUsages OID="2.5.29.15" critical="true">
+                    <keyUsageBit>keyCertSign</keyUsageBit>
+                    <keyUsageBit>crlSign</keyUsageBit>
+                </KeyUsages>
+                <AuthorityInformationAccess OID="1.3.6.1.5.5.7.1.1" critical="false">
+                    <caIssuersUrl>http://dss.nowina.lu/pki-factory/crt/root-ca.crt</caIssuersUrl>
+                </AuthorityInformationAccess>
+                <CRLDistributionPoints OID="2.5.29.31" critical="false">
+                    <crlUrl>http://dss.nowina.lu/pki-factory/crl/root-ca.crl</crlUrl>
+                </CRLDistributionPoints>
+            </CertificateExtensions>
+            <DigestAlgoAndValue>
+                <DigestMethod>SHA256</DigestMethod>
+                <DigestValue>GBQ31G6WrxwqgbQ+crHqIZ7JsXeHx0iUNkeI1vali3w=</DigestValue>
+            </DigestAlgoAndValue>
+        </Certificate>
+    </UsedCertificates>
+    <UsedRevocations/>
+    <UsedTimestamps/>
+    <OriginalDocuments>
+        <SignerData Id="D-0730B5E3F033B54F41D18BCE3FC5D8298A146E9BA0800FBAA58D096118E04661">
+            <ReferencedName>Full PDF</ReferencedName>
+            <DigestAlgoAndValue>
+                <DigestMethod>SHA256</DigestMethod>
+                <DigestValue>vyNZXfjBmNr6J5bT6PCxv0oTxNgu7rHGOm8ZNMnpahE=</DigestValue>
+            </DigestAlgoAndValue>
+        </SignerData>
+    </OriginalDocuments>
+    <TrustedLists/>
+    <ListsOfTrustedEntities/>
+</DiagnosticData>

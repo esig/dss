@@ -20,13 +20,19 @@
  */
 package eu.europa.esig.dss.cbades.signature;
 
+import eu.europa.esig.dss.diagnostic.DiagnosticData;
+import eu.europa.esig.dss.diagnostic.SignatureWrapper;
+import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import org.junit.jupiter.api.BeforeEach;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class CBAdESLevelBWithEd25519Test extends AbstractCBAdESTestSignature {
 
@@ -48,6 +54,18 @@ class CBAdESLevelBWithEd25519Test extends AbstractCBAdESTestSignature {
         signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHA512);
 
         service = new CBAdESService(getOfflineCertificateVerifier());
+    }
+
+    @Override
+    protected void checkBLevelValid(DiagnosticData diagnosticData) {
+        super.checkBLevelValid(diagnosticData);
+
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertEquals(SignatureAlgorithm.ED25519, signature.getSignatureAlgorithm());
+        assertEquals(DigestAlgorithm.SHA512, signature.getDigestAlgorithm());
+        for (XmlDigestMatcher xmlDigestMatcher : signature.getDigestMatchers()) {
+            assertEquals(DigestAlgorithm.SHA512, xmlDigestMatcher.getDigestMethod());
+        }
     }
 
     @Override

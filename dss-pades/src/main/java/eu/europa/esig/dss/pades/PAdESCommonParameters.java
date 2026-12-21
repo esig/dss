@@ -69,18 +69,25 @@ public interface PAdESCommonParameters extends Serializable {
 	int getContentSize();
 	
 	/**
-	 * Returns a DigestAlgorithm to be used to hash the signed/timestamped data
+	 * Returns a DigestAlgorithm to be used on signature creation
 	 * 
 	 * @return {@link DigestAlgorithm}
 	 */
 	DigestAlgorithm getDigestAlgorithm();
 
 	/**
-	 * Returns a EncryptionAlgorithm to be used to hash the signed/timestamped data
+	 * Returns a EncryptionAlgorithm to be used on signature creation
 	 *
 	 * @return {@link EncryptionAlgorithm}
 	 */
 	EncryptionAlgorithm getEncryptionAlgorithm();
+
+	/**
+	 * Returns a DigestAlgorithm to be used to hash the signed/timestamped data
+	 *
+	 * @return {@link DigestAlgorithm}
+	 */
+	DigestAlgorithm getReferenceDigestAlgorithm();
 	
 	/**
 	 * Returns a password used to encrypt a document

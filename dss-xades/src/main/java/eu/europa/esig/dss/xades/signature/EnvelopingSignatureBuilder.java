@@ -116,7 +116,7 @@ class EnvelopingSignatureBuilder extends XAdESSignatureBuilder {
 					content = new InMemoryDocument(base64EncodedOriginalDocument.getBytes());
 				}
 				object.setContent(content);
-				object.setId(reference.getUri().substring(1));
+				object.setId(DSSUtils.encodeURI(reference.getUri()).substring(1));
 
 				incorporateObject(object);
 			}

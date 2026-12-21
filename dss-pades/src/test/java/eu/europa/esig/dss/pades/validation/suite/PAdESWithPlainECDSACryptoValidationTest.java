@@ -21,6 +21,7 @@
 package eu.europa.esig.dss.pades.validation.suite;
 
 import eu.europa.esig.dss.detailedreport.DetailedReport;
+import eu.europa.esig.dss.detailedreport.jaxb.XmlAOV;
 import eu.europa.esig.dss.detailedreport.jaxb.XmlBasicBuildingBlocks;
 import eu.europa.esig.dss.detailedreport.jaxb.XmlConclusion;
 import eu.europa.esig.dss.detailedreport.jaxb.XmlMessage;
@@ -85,7 +86,8 @@ class PAdESWithPlainECDSACryptoValidationTest {
         XmlBasicBuildingBlocks xmlBasicBuildingBlocks = detailedReport
                 .getBasicBuildingBlockById(diagnosticData.getFirstSignatureId());
         assertNotNull(xmlBasicBuildingBlocks);
-        XmlConclusion xmlConclusion = xmlBasicBuildingBlocks.getConclusion();
+        XmlAOV aov = xmlBasicBuildingBlocks.getAOV();
+        XmlConclusion xmlConclusion = aov.getConclusion();
         assertNotNull(xmlConclusion);
         List<XmlMessage> messages = xmlConclusion.getErrors();
         assertNotNull(messages);
@@ -117,7 +119,8 @@ class PAdESWithPlainECDSACryptoValidationTest {
         XmlBasicBuildingBlocks xmlBasicBuildingBlocks = detailedReport
                 .getBasicBuildingBlockById(diagnosticData.getFirstSignatureId());
         assertNotNull(xmlBasicBuildingBlocks);
-        XmlConclusion xmlConclusion = xmlBasicBuildingBlocks.getConclusion();
+        XmlAOV aov = xmlBasicBuildingBlocks.getAOV();
+        XmlConclusion xmlConclusion = aov.getConclusion();
         assertNotNull(xmlConclusion);
         List<XmlMessage> messages = xmlConclusion.getErrors();
         assertNotNull(messages);

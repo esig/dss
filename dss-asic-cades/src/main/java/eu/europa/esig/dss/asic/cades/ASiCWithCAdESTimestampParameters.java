@@ -88,6 +88,11 @@ public class ASiCWithCAdESTimestampParameters extends CAdESTimestampParameters i
 	}
 
 	@Override
+	public DigestAlgorithm getReferenceDigestAlgorithm() {
+		return getDigestAlgorithm();
+	}
+
+	@Override
 	public String toString() {
 		return "ASiCWithCAdESTimestampParameters [" +
 				"zipCreationDate=" + zipCreationDate +

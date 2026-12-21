@@ -269,13 +269,26 @@ public class CAdESLevelBaselineB {
 	}
 
 	/**
-	 * ETSI TS 101 733 V2.2.1 (2013-04)
+	 * Creates commitment-type-indication signed attribute, either based on ETSI EN 319 122-1 v1.3.1 (2023-06) or
+	 * ETSI TS 101 733 V2.2.1 (2013-04), depending on {@code en319122} flag in signature parameters
 	 * <p>
 	 * 5.11.1 commitment-type-indication Attribute
 	 * There may be situations where a signer wants to explicitly indicate to a verifier that by signing the data, it
 	 * illustrates a
 	 * type of commitment on behalf of the signer. The commitment-type-indication attribute conveys such
 	 * information.
+	 * <p>
+	 * {@code
+	 *   CommitmentTypeIndication ::= SEQUENCE {
+	 *     commitmentTypeId         CommitmentTypeIdentifier,
+	 *     commitmentTypeQualifier  SEQUENCE SIZE (1..MAX) OF CommitmentTypeQualifier OPTIONAL
+	 *   }
+	 *   CommitmentTypeIdentifier ::= OBJECT IDENTIFIER
+	 *   CommitmentTypeQualifier ::= SEQUENCE {
+	 *     commitmentQualifierId   COMMITMENT-QUALIFIER.&id,
+	 *     qualifier               COMMITMENT-QUALIFIER.&Qualifier OPTIONAL
+	 *   }
+	 * }
 	 *
 	 * @param parameters {@link CAdESSignatureParameters}
 	 * @param signedAttributes {@link ASN1EncodableVector} signed attributes
@@ -284,6 +297,10 @@ public class CAdESLevelBaselineB {
 		final List<CommitmentType> commitmentTypeIndications = parameters.bLevel().getCommitmentTypeIndications();
 		if (Utils.isCollectionNotEmpty(commitmentTypeIndications)) {
 			final int size = commitmentTypeIndications.size();
+			if (size > 1 && parameters.isEn319122()) {
+				throw new IllegalArgumentException("Maximum one commitment-type-indication is permitted by ETSI EN 319 122-1!");
+			}
+
 			ASN1Encodable[] asn1Encodables = new ASN1Encodable[size];
 			for (int ii = 0; ii < size; ii++) {
 				final CommitmentType commitmentType = commitmentTypeIndications.get(ii);

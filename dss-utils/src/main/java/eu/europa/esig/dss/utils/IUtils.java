@@ -430,7 +430,6 @@ public interface IUtils {
 	 */
 	boolean compareInputStreams(InputStream stream1, InputStream stream2) throws IOException;
 
-
 	/**
 	 * Checks if the {@code byteArray} starts with {@code prefixArray}
 	 *

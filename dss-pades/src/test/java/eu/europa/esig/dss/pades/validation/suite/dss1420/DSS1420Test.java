@@ -62,7 +62,7 @@ class DSS1420Test extends AbstractPAdESTestValidation {
 	
 	@Override
 	protected void checkBLevelValid(DiagnosticData diagnosticData) {
-		assertEquals(SignatureLevel.PAdES_BES, diagnosticData.getSignatureFormat(diagnosticData.getFirstSignatureId()));
+		assertEquals(SignatureLevel.PAdES_BASELINE_B, diagnosticData.getSignatureFormat(diagnosticData.getFirstSignatureId()));
 		assertFalse(diagnosticData.isBLevelTechnicallyValid(diagnosticData.getFirstSignatureId()));
 	}
 

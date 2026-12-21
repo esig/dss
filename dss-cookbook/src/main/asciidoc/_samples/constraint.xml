@@ -21,6 +21,7 @@
         <ManifestFilePresent Level="FAIL" />
         <SignedFilesPresent Level="FAIL" />
         <FilenameAdherence Level="WARN" />
+        <FilenameNoDuplicate Level="FAIL" />
         <AllFilesSigned Level="WARN" />
     </ContainerConstraints>
     <SignatureConstraints>
@@ -49,6 +50,7 @@
             <ByteRange Level="FAIL" />
             <ByteRangeCollision Level="WARN" />
             <PdfSignatureDictionary Level="FAIL" />
+            <PdfRevision Level="FAIL" />
             <PdfPageDifference Level="FAIL" />
             <PdfAnnotationOverlap Level="WARN" />
             <PdfVisualDifference Level="WARN" />
@@ -355,6 +357,7 @@
             <ByteRange Level="FAIL" />
             <ByteRangeCollision Level="WARN" />
             <PdfSignatureDictionary Level="FAIL" />
+            <PdfRevision Level="FAIL" />
             <PdfPageDifference Level="FAIL" />
             <PdfAnnotationOverlap Level="WARN" />
             <PdfVisualDifference Level="WARN" />
@@ -555,6 +558,38 @@
         <Cryptographic />
     </EvidenceRecord>
     <Cryptographic Level="FAIL">
+        <AcceptablePQCSignatureAlgo>
+            <!-- ML-DSA -->
+            <Algo>ML-DSA-44</Algo>
+            <Algo>ML-DSA-65</Algo>
+            <Algo>ML-DSA-87</Algo>
+            <!-- SLH-DSA -->
+            <!--	        <Algo>SLH-DSA-SHA2-128S</Algo>-->
+            <!--	        <Algo>SLH-DSA-SHA2-128F</Algo>-->
+            <Algo>SLH-DSA-SHA2-192S</Algo>
+            <Algo>SLH-DSA-SHA2-192F</Algo>
+            <Algo>SLH-DSA-SHA2-256S</Algo>
+            <Algo>SLH-DSA-SHA2-256F</Algo>
+            <!--	        <Algo>SLH-DSA-SHAKE-128S</Algo>-->
+            <!--	        <Algo>SLH-DSA-SHAKE-128F</Algo>-->
+            <Algo>SLH-DSA-SHAKE-192S</Algo>
+            <Algo>SLH-DSA-SHAKE-192F</Algo>
+            <Algo>SLH-DSA-SHAKE-256S</Algo>
+            <Algo>SLH-DSA-SHAKE-256F</Algo>
+            <!-- HashSLH-DSA -->
+            <!--	        <Algo>SLH-DSA-SHA2-128S-WITH-SHA256</Algo>-->
+            <!--	        <Algo>SLH-DSA-SHA2-128F-WITH-SHA256</Algo>-->
+            <Algo>SLH-DSA-SHA2-192S-WITH-SHA512</Algo>
+            <Algo>SLH-DSA-SHA2-192F-WITH-SHA512</Algo>
+            <Algo>SLH-DSA-SHA2-256S-WITH-SHA512</Algo>
+            <Algo>SLH-DSA-SHA2-256F-WITH-SHA512</Algo>
+            <!--	        <Algo>SLH-DSA-SHAKE-128S-WITH-SHAKE128</Algo>-->
+            <!--	        <Algo>SLH-DSA-SHAKE-128F-WITH-SHAKE128</Algo>-->
+            <Algo>SLH-DSA-SHAKE-192S-WITH-SHAKE256</Algo>
+            <Algo>SLH-DSA-SHAKE-192F-WITH-SHAKE256</Algo>
+            <Algo>SLH-DSA-SHAKE-256S-WITH-SHAKE256</Algo>
+            <Algo>SLH-DSA-SHAKE-256F-WITH-SHAKE256</Algo>
+        </AcceptablePQCSignatureAlgo>
         <AcceptableEncryptionAlgo>
             <Algo>RSA</Algo>
             <Algo>RSASSA-PSS</Algo>
@@ -623,6 +658,27 @@
             <Algo Date="2021-10-01" Size="224">PLAIN-ECDSA</Algo> <!-- ETSI TS 119 312 v1.5.1 -->
             <Algo Size="256">PLAIN-ECDSA</Algo> <!-- ETSI TS 119 312 v1.5.1 --> <!-- R -->
             <!-- end Encryption algorithms -->
+            <!-- PQC Signature algorithms -->
+            <Algo>ML-DSA-44</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>ML-DSA-65</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>ML-DSA-87</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHA2-192S</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHA2-192F</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHA2-256S</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHA2-256F</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHAKE-192S</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHAKE-192F</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHAKE-256S</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHAKE-256F</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHA2-192S-WITH-SHA512</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHA2-192F-WITH-SHA512</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHA2-256S-WITH-SHA512</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHA2-256F-WITH-SHA512</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHAKE-192S-WITH-SHAKE256</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHAKE-192F-WITH-SHAKE256</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHAKE-256S-WITH-SHAKE256</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <Algo>SLH-DSA-SHAKE-256F-WITH-SHAKE256</Algo> <!-- ETSI TS 119 312 v2.1.5 --> <!-- R -->
+            <!-- end PQC Signature algorithms -->
         </AlgoExpirationDate>
     </Cryptographic>
 

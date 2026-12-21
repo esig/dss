@@ -546,6 +546,7 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 		checkNumberOfSignatures(diagnosticData);
 		checkDigestAlgorithm(diagnosticData);
 		checkEncryptionAlgorithm(diagnosticData);
+        checkSignatureAlgorithm(diagnosticData);
 		checkSigningCertificateValue(diagnosticData);
 		checkIssuerSigningCertificateValue(diagnosticData);
 		checkCertificateChain(diagnosticData);
@@ -635,12 +636,18 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 		}
 	}
 
+    protected void checkSignatureAlgorithm(DiagnosticData diagnosticData) {
+        for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
+            assertNotNull(signatureWrapper.getSignatureAlgorithm());
+        }
+    }
+
 	protected void checkSigningCertificateValue(DiagnosticData diagnosticData) {
 		for (SignatureWrapper signatureWrapper : diagnosticData.getSignatures()) {
 			assertTrue(signatureWrapper.isSigningCertificateIdentified());
 			assertTrue(signatureWrapper.isSigningCertificateReferencePresent());
 			assertTrue(signatureWrapper.isSigningCertificateReferenceUnique());
-			
+
 			CertificateRefWrapper signingCertificateReference = signatureWrapper.getSigningCertificateReference();
 			assertNotNull(signingCertificateReference);
 			assertTrue(signingCertificateReference.isDigestValuePresent());
@@ -701,6 +708,7 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 			case CAdES_X:
 			case JAdES_BASELINE_T:
 			case PAdES_BASELINE_T:
+			case PKCS7_T:
 			case CB_AdES_BASELINE_T:
 				return true;
 			default:
@@ -718,6 +726,7 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 			case CAdES_XL:
 			case JAdES_BASELINE_LT:
 			case PAdES_BASELINE_LT:
+			case PKCS7_LT:
 			case CB_AdES_BASELINE_LT:
 				return true;
 			default:
@@ -734,6 +743,7 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 			case JAdES_BASELINE_LTA:
 			case PAdES_BASELINE_LTA:
 			case PAdES_LTV:
+			case PKCS7_LTA:
 			case CB_AdES_BASELINE_LTA:
 				return true;
 			default:
@@ -1975,7 +1985,13 @@ public abstract class AbstractPkiFactoryTestValidation extends PKIFactoryAccess 
 		DigestMethodType digestMethod = signatureIdentifier.getDigestAlgAndValue().getDigestMethod();
 		assertNotNull(digestMethod);
 		assertNotNull(digestMethod.getAlgorithm());
-		assertNotNull(DigestAlgorithm.forXML(digestMethod.getAlgorithm()));
+        if (DSSUtils.isUrnOid(digestMethod.getAlgorithm())) {
+            DigestAlgorithm digestAlgorithm = DigestAlgorithm.forOID(DSSUtils.getOidCode(digestMethod.getAlgorithm()));
+            assertNotNull(digestAlgorithm);
+            assertNull(digestAlgorithm.getUri());
+        } else {
+            assertNotNull(DigestAlgorithm.forXML(digestMethod.getAlgorithm()));
+        }
 		assertNotNull(signatureIdentifier.getDigestAlgAndValue().getDigestValue());
 		assertNotNull(signatureIdentifier.getSignatureValue());
 	}

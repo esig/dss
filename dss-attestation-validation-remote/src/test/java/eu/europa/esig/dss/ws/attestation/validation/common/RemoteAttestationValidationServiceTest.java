@@ -20,25 +20,32 @@
  */
 package eu.europa.esig.dss.ws.attestation.validation.common;
 
-import eu.europa.esig.dss.diagnostic.DiagnosticData;
-import eu.europa.esig.dss.diagnostic.AttestationWrapper;
-import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.attestation.revocation.source.ExternalResourcesAttestationRevocationSource;
+import eu.europa.esig.dss.diagnostic.AttestationWrapper;
+import eu.europa.esig.dss.diagnostic.DiagnosticData;
+import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.AttestationProfile;
 import eu.europa.esig.dss.enumerations.Indication;
 import eu.europa.esig.dss.model.FileDocument;
+import eu.europa.esig.dss.spi.DSSUtils;
+import eu.europa.esig.dss.spi.client.http.MemoryDataLoader;
+import eu.europa.esig.dss.spi.policy.SignaturePolicyProvider;
 import eu.europa.esig.dss.spi.validation.CommonCertificateVerifier;
 import eu.europa.esig.dss.validation.reports.Reports;
+import eu.europa.esig.dss.ws.attestation.validation.dto.AttestationToValidateDTO;
 import eu.europa.esig.dss.ws.converter.RemoteDocumentConverter;
 import eu.europa.esig.dss.ws.dto.RemoteDocument;
-import eu.europa.esig.dss.ws.attestation.validation.dto.AttestationToValidateDTO;
 import eu.europa.esig.dss.ws.validation.dto.WSReportsDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -71,6 +78,52 @@ class RemoteAttestationValidationServiceTest {
 
         DiagnosticData diagnosticData = reports.getDiagnosticData();
         assertEquals(1, diagnosticData.getAllAttestationRevocationTokens().size());
+    }
+
+    @Test
+    void testWithSignaturePolicyDefaultFile() {
+        RemoteDocument attestationPresentation = RemoteDocumentConverter.toRemoteDocument(new FileDocument("src/test/resources/sd-jwt-with-policy.json"));
+        AttestationToValidateDTO dto = new AttestationToValidateDTO(attestationPresentation);
+
+        WSReportsDTO result = validationService.validateAttestation(dto);
+        assertNotNull(result.getDiagnosticData());
+        assertNotNull(result.getDetailedReport());
+        assertNotNull(result.getSimpleReport());
+        assertNotNull(result.getValidationReport());
+
+        Reports reports = new Reports(result.getDiagnosticData(), result.getDetailedReport(), result.getSimpleReport(), result.getValidationReport());
+        DiagnosticData diagnosticData = reports.getDiagnosticData();
+
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertTrue(signature.isPolicyPresent());
+        assertFalse(signature.isPolicyIdentified());
+        assertFalse(signature.isPolicyDigestValid());
+    }
+
+    @Test
+    void testWithSignaturePolicyLoaderFile(){
+        RemoteDocument attestationPresentation = RemoteDocumentConverter.toRemoteDocument(new FileDocument("src/test/resources/sd-jwt-with-policy.json"));
+        AttestationToValidateDTO dto = new AttestationToValidateDTO(attestationPresentation);
+
+        SignaturePolicyProvider signaturePolicyProvider = new SignaturePolicyProvider();
+        Map<String, byte[]> policyMap = new HashMap<>();
+        policyMap.put("http://spuri.test", DSSUtils.toByteArray(new File("src/test/resources/signature-policy.der")));
+        signaturePolicyProvider.setDataLoader(new MemoryDataLoader(policyMap));
+        validationService.setSignaturePolicyProvider(signaturePolicyProvider);
+
+        WSReportsDTO result = validationService.validateAttestation(dto);
+        assertNotNull(result.getDiagnosticData());
+        assertNotNull(result.getDetailedReport());
+        assertNotNull(result.getSimpleReport());
+        assertNotNull(result.getValidationReport());
+
+        Reports reports = new Reports(result.getDiagnosticData(), result.getDetailedReport(), result.getSimpleReport(), result.getValidationReport());
+        DiagnosticData diagnosticData = reports.getDiagnosticData();
+
+        SignatureWrapper signature = diagnosticData.getSignatureById(diagnosticData.getFirstSignatureId());
+        assertTrue(signature.isPolicyPresent());
+        assertTrue(signature.isPolicyIdentified());
+        assertTrue(signature.isPolicyDigestValid());
     }
 
     private Reports validateReports(WSReportsDTO result) {

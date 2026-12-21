@@ -20,17 +20,14 @@
  */
 package eu.europa.esig.dss.cbades.signature;
 
+import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 import eu.europa.esig.dss.cbades.COSEHeaderParameter;
 import eu.europa.esig.dss.cbades.COSEParser;
 import eu.europa.esig.dss.cbades.COSEProtectedHeader;
 import eu.europa.esig.dss.cbades.COSESign;
 import eu.europa.esig.dss.cbades.COSESign1;
 import eu.europa.esig.dss.cbades.COSESignStructure;
-import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.cbades.COSEUnprotectedHeader;
-import eu.europa.esig.dss.cbades.cbor.CBORArray;
-import eu.europa.esig.dss.cbades.cbor.CBORObject;
-import eu.europa.esig.dss.cbades.cbor.CBORSimpleObject;
 import eu.europa.esig.dss.cbades.cbor.CBORUtils;
 import eu.europa.esig.dss.cbades.validation.CBAdESCertificateSource;
 import eu.europa.esig.dss.cbades.validation.CBAdESSignature;
@@ -44,8 +41,10 @@ import eu.europa.esig.dss.diagnostic.FoundCertificatesProxy;
 import eu.europa.esig.dss.diagnostic.RelatedCertificateWrapper;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.diagnostic.jaxb.XmlDigestMatcher;
+import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.enumerations.COSEStructureType;
 import eu.europa.esig.dss.enumerations.CertificateRefOrigin;
+import eu.europa.esig.dss.enumerations.CertificateThumbprints;
 import eu.europa.esig.dss.enumerations.DigestMatcherType;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
 import eu.europa.esig.dss.enumerations.MimeType;
@@ -66,6 +65,7 @@ import eu.europa.esig.validationreport.jaxb.SignatureIdentifierType;
 import eu.europa.esig.validationreport.jaxb.SignatureValidationReportType;
 import eu.europa.esig.validationreport.jaxb.ValidationReportType;
 
+import java.math.BigInteger;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -193,24 +193,22 @@ public abstract class AbstractCBAdESCounterSignatureTest extends AbstractCounter
                 fail(String.format("Unsupported context '%s'!", cose.getContext()));
             }
 
-            Set<CBORObject> keySet = protectedHeader.getKeys();
-            assertTrue(Utils.isCollectionNotEmpty(keySet));
-            for (CBORObject signedPropertyKey : keySet) {
+            List<CBORValue> keys = protectedHeader.getValue().getKeys();
+            assertTrue(Utils.isCollectionNotEmpty(keys));
+            for (CBORValue signedPropertyKey : keys) {
                 assertTrue(CBORUtils.getSupportedProtectedCriticalHeaders().contains(signedPropertyKey));
             }
 
-            CBORObject crit = protectedHeader.getHeader(COSEHeaderParameter.CRIT.cbor());
+            CBORValue crit = protectedHeader.getHeader(COSEHeaderParameter.CRIT.cbor());
             if (crit != null) {
                 assertTrue(crit.isArray());
-                assertInstanceOf(CBORArray.class, crit);
+                assertInstanceOf(CBORValue.class, crit);
 
-                CBORArray critArray = (CBORArray) crit;
-                assertFalse(critArray.isEmpty());
-                for (CBORObject critItem : critArray.getValueAsList()) {
+                assertTrue(crit.size() > 0);
+                for (CBORValue critItem : crit.getElements()) {
                     assertTrue(critItem.isUnsignedInteger() || critItem.isNegativeInteger());
-                    assertInstanceOf(CBORSimpleObject.class, critItem);
 
-                    Long labelId = critItem.getValueAsLong();
+                    BigInteger labelId = critItem.asInteger();
                     assertNotNull(labelId);
 
                     assertTrue(CBORUtils.getSupportedProtectedCriticalHeaders().contains(critItem));
@@ -277,7 +275,14 @@ public abstract class AbstractCBAdESCounterSignatureTest extends AbstractCounter
             assertNotNull(coseSignatureType);
 
             if (signature.isCounterSignature()) {
-                assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE_V2, coseSignatureType);
+                SignatureWrapper masterSignature = signature.getParent();
+                assertNotNull(masterSignature);
+                if (COSESignatureType.COSE_SIGN1 == masterSignature.getCOSESignatureType()) {
+                    assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE_V2, coseSignatureType);
+                } else {
+                    assertEquals(COSESignatureType.COSE_COUNTER_SIGNATURE, coseSignatureType);
+                }
+
             } else if (COSEStructureType.COSE_SIGN == getSignatureParameters().getCoseStructureType()) {
                 assertEquals(COSESignatureType.COSE_SIGN, coseSignatureType);
             } else if (COSEStructureType.COSE_SIGN1 == getSignatureParameters().getCoseStructureType()) {
@@ -345,7 +350,7 @@ public abstract class AbstractCBAdESCounterSignatureTest extends AbstractCounter
 
             FoundCertificatesProxy foundCertificates = signatureWrapper.foundCertificates();
             List<RelatedCertificateWrapper> signingCertificates = foundCertificates.getRelatedCertificatesByRefOrigin(CertificateRefOrigin.SIGNING_CERTIFICATE);
-            if (getSignatureParameters().isIncludeCertificateChainThumbprints()) {
+            if (CertificateThumbprints.CERTIFICATE_CHAIN == getSignatureParameters().getCertificateThumbprints()) {
                 BaselineBCertificateSelector certificateSelector = new BaselineBCertificateSelector(
                         getSignatureParameters().getSigningCertificate(), getSignatureParameters().getCertificateChain())
                         .setTrustAnchorBPPolicy(getSignatureParameters().bLevel().isTrustAnchorBPPolicy())

@@ -20,11 +20,12 @@
  */
 package eu.europa.esig.dss.cbades.signature;
 
+import eu.europa.ec.digit.cddl4j.cbor.CBOR;
+import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 import eu.europa.esig.dss.cbades.CBAdESUtils;
 import eu.europa.esig.dss.cbades.COSEParser;
 import eu.europa.esig.dss.cbades.COSESign;
 import eu.europa.esig.dss.cbades.COSESignStructure;
-import eu.europa.esig.dss.cbades.cbor.CBORByteString;
 import eu.europa.esig.dss.cbades.cbor.CBORUtils;
 import eu.europa.esig.dss.enumerations.COSESignatureType;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
@@ -38,6 +39,7 @@ import eu.europa.esig.dss.enumerations.TimestampType;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.DigestDocument;
+import eu.europa.esig.dss.model.SignaturePolicyStore;
 import eu.europa.esig.dss.model.SignatureValue;
 import eu.europa.esig.dss.model.TimestampBinary;
 import eu.europa.esig.dss.model.ToBeSigned;
@@ -52,12 +54,9 @@ import eu.europa.esig.dss.spi.exception.IllegalInputException;
 import eu.europa.esig.dss.spi.validation.CertificateVerifier;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampToken;
 import eu.europa.esig.dss.utils.Utils;
-import org.bouncycastle.cms.CMSException;
-import org.bouncycastle.tsp.TSPException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -69,6 +68,8 @@ import java.util.Objects;
 public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParameters, CBAdESTimestampParameters> implements
         MultipleDocumentsSignatureService<CBAdESSignatureParameters, CBAdESTimestampParameters>,
         CounterSignatureService<CBAdESCounterSignatureParameters> {
+
+    private static final long serialVersionUID = 3240600838386158252L;
 
     private static final Logger LOG = LoggerFactory.getLogger(CBAdESService.class);
 
@@ -88,12 +89,7 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
     @Override
     public ToBeSigned getDataToSign(DSSDocument toSignDocument, CBAdESSignatureParameters parameters) {
         Objects.requireNonNull(toSignDocument, "toSignDocument cannot be null!");
-        Objects.requireNonNull(parameters, "SignatureParameters cannot be null!");
-
-        assertSignatureParameters(parameters);
-
-        CBAdESBuilder cbadesBuilder = getCBAdESBuilder(parameters, Collections.singletonList(toSignDocument));
-        return cbadesBuilder.buildDataToBeSigned();
+        return getDataToSign(Collections.singletonList(toSignDocument), parameters);
     }
 
     @Override
@@ -101,7 +97,7 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
         Objects.requireNonNull(toSignDocuments, "toSignDocuments cannot be null!");
         Objects.requireNonNull(parameters, "SignatureParameters cannot be null!");
 
-        assertMultiDocumentsAllowed(toSignDocuments, parameters);
+        assertSignaturePossible(toSignDocuments, parameters);
 
         CBAdESBuilder cbadesBuilder = getCBAdESBuilder(parameters, toSignDocuments);
         return cbadesBuilder.buildDataToBeSigned();
@@ -118,8 +114,8 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
         Objects.requireNonNull(toSignDocuments, "toSignDocuments cannot be null!");
         Objects.requireNonNull(parameters, "SignatureParameters cannot be null!");
         Objects.requireNonNull(signatureValue, "SignatureValue cannot be null!");
-        assertMultiDocumentsAllowed(toSignDocuments, parameters);
-        assertSignatureParameters(parameters);
+
+        assertSignaturePossible(toSignDocuments, parameters);
 
         CBAdESBuilder cbadesBuilder = getCBAdESBuilder(parameters, toSignDocuments);
         DSSDocument signedDocument = cbadesBuilder.build(signatureValue);
@@ -186,8 +182,8 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
          *   if the COSE Payload is detached (the payload field is absent).
          */
         if (SignaturePackaging.DETACHED != parameters.getSignaturePackaging() || SigDMechanism.NO_SIG_D == parameters.getSigDMechanism()) {
-            CBORByteString cborByteString = new CBORByteString(messageImprint);
-            messageImprint = CBORUtils.serializeCborObject(cborByteString);
+            CBORValue cborByteString = CBOR.bytes(messageImprint);
+            messageImprint = CBORUtils.serializeCbor(cborByteString);
         }
 
         DigestAlgorithm digestAlgorithm = parameters.getContentTimestampParameters().getDigestAlgorithm();
@@ -195,7 +191,7 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
                 DSSUtils.digest(digestAlgorithm, messageImprint));
         try {
             return new TimestampToken(timeStampResponse.getBytes(), TimestampType.CONTENT_TIMESTAMP);
-        } catch (TSPException | IOException | CMSException e) {
+        } catch (Exception e) {
             throw new DSSException("Cannot create a content TimestampToken", e);
         }
     }
@@ -214,6 +210,24 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
     @Override
     public DSSDocument timestamp(List<DSSDocument> toTimestampDocuments, CBAdESTimestampParameters parameters) {
         throw new UnsupportedOperationException("Unsupported operation for this file format");
+    }
+
+    /**
+     * Incorporates a Signature Policy Store as a byte string encoded unsigned property into the CB-AdES Signature
+     *
+     * @param document             {@link DSSDocument} containing a CB-AdES Signature to add a SignaturePolicyStore to
+     * @param signaturePolicyStore {@link SignaturePolicyStore} to add
+     * @return {@link DSSDocument} CBAdESSignature with an incorporates SignaturePolicyStore
+     */
+    public DSSDocument addSignaturePolicyStore(DSSDocument document, SignaturePolicyStore signaturePolicyStore) {
+        Objects.requireNonNull(document, "The document cannot be null");
+        Objects.requireNonNull(signaturePolicyStore, "The signaturePolicyStore cannot be null");
+
+        CBAdESSignaturePolicyStoreBuilder builder = new CBAdESSignaturePolicyStoreBuilder();
+        DSSDocument signatureWithPolicyStore = builder.addSignaturePolicyStore(document, signaturePolicyStore);
+        signatureWithPolicyStore.setName(getFinalFileName(document, SigningOperation.ADD_SIG_POLICY_STORE));
+        signatureWithPolicyStore.setMimeType(document.getMimeType());
+        return signatureWithPolicyStore;
     }
 
     @Override
@@ -331,12 +345,24 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
     }
 
     /**
+     * Verifies whether the signature is possible with the provided configuration, throws an exception otherwise
+     *
+     * @param toSignDocuments a list of {@link DSSDocument}s to sign
+     * @param parameters {@link CBAdESSignatureParameters}
+     */
+    protected void assertSignaturePossible(List<DSSDocument> toSignDocuments, CBAdESSignatureParameters parameters) {
+        assertMultiDocumentsAllowed(toSignDocuments, parameters);
+        assertSignatureParameters(parameters);
+    }
+
+    /**
      * This method verifies validity of the signature parameters and provides the necessary configuration, where applicable
      *
      * @param signatureParameters {@link CBAdESSignatureParameters}
      */
     protected void assertSignatureParameters(final CBAdESSignatureParameters signatureParameters) {
         assertSigningCertificateValid(signatureParameters);
+        assertSignatureLevel(signatureParameters);
         if (signatureParameters.isTagged() == null) {
             signatureParameters.setTagged(true);
             LOG.debug("No tagged parameters provided. Use default value 'true' instead.'");
@@ -375,6 +401,20 @@ public class CBAdESService extends AbstractSignatureService<CBAdESSignatureParam
                     throw new UnsupportedOperationException(String.format(
                             "ECDSA with %s is not supported for COSE!", signatureAlgorithm.getDigestAlgorithm()));
             }
+        }
+    }
+
+    private void assertSignatureLevel(CBAdESSignatureParameters parameters) {
+        Objects.requireNonNull(parameters.getSignatureLevel(), "SignatureLevel must be defined!");
+        switch (parameters.getSignatureLevel()) {
+            case CB_AdES_BASELINE_B:
+            case CB_AdES_BASELINE_T:
+            case CB_AdES_BASELINE_LT:
+            case CB_AdES_BASELINE_LTA:
+                return;
+            default:
+                throw new UnsupportedOperationException(
+                        String.format("Unsupported signature format '%s'.", parameters.getSignatureLevel()));
         }
     }
 

@@ -23,6 +23,7 @@ package eu.europa.esig.dss.lote.json.parsing;
 import eu.europa.esig.dss.enumerations.ListType;
 import eu.europa.esig.dss.jades.DSSJsonUtils;
 import eu.europa.esig.dss.jades.JWSCompactSerializationParser;
+import eu.europa.esig.dss.jades.lote.JsonLoTEStructureVerifier;
 import eu.europa.esig.dss.jades.validation.JWS;
 import eu.europa.esig.dss.lote.parsing.AbstractLoTEParsingResult;
 import eu.europa.esig.dss.lote.parsing.LoTEParsingResult;
@@ -31,9 +32,6 @@ import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.utils.Utils;
 import eu.europa.esig.dss.validation.job.parsing.ParsingTask;
-import eu.europa.esig.json.JSONParser;
-import eu.europa.esig.json.JsonObjectWrapper;
-import eu.europa.esig.lote.json.LOTEJsonUtils;
 
 import java.util.Collections;
 import java.util.Date;
@@ -48,7 +46,7 @@ import java.util.Objects;
 public abstract class AbstractJsonLoTEParsingTask implements ParsingTask {
 
     /** Document ot parse */
-    private final DSSDocument document;
+    protected final DSSDocument document;
 
     /**
      * The default constructor
@@ -177,11 +175,10 @@ public abstract class AbstractJsonLoTEParsingTask implements ParsingTask {
      * Verifies the structure conformity of the List of Trusted Entities
      *
      * @param result {@link LoTEParsingResult}
-     * @param payload {@link String}
+     * @param loteDocument {@link DSSDocument}
      */
-    protected void verifyStructure(AbstractLoTEParsingResult result, String payload) {
-        JsonObjectWrapper jsonObject = new JSONParser().parse(payload);
-        List<String> errors = LOTEJsonUtils.getInstance().validateAgainstSchema(jsonObject);
+    protected void verifyStructure(AbstractLoTEParsingResult result, DSSDocument loteDocument) {
+        List<String> errors = new JsonLoTEStructureVerifier().validate(loteDocument);
         if (Utils.isCollectionNotEmpty(errors)) {
             result.setStructureValidationMessages(errors);
         }

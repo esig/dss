@@ -192,6 +192,11 @@ public abstract class AbstractJAdESTestSignature
 	}
 
 	@Override
+	protected boolean digestAlgorithmSupported(DigestAlgorithm digestAlgorithm) {
+		return digestAlgorithm != null && digestAlgorithm.getJAdESId() != null;
+	}
+
+	@Override
 	protected MimeType getExpectedMime() {
 		if (JWSSerializationType.COMPACT_SERIALIZATION.equals(getSignatureParameters().getJwsSerializationType())) {
 			return MimeTypeEnum.JOSE;

@@ -36,6 +36,7 @@ import eu.europa.esig.dss.pades.validation.ByteRange;
 import eu.europa.esig.dss.pades.validation.PAdESSignature;
 import eu.europa.esig.dss.pades.validation.PdfByteRangeDocument;
 import eu.europa.esig.dss.pades.validation.PdfRevision;
+import eu.europa.esig.dss.pades.validation.PdfRevisionStructure;
 import eu.europa.esig.dss.pades.validation.PdfSignatureDictionary;
 import eu.europa.esig.dss.pades.validation.PdfSignatureField;
 import eu.europa.esig.dss.pades.validation.PdfValidationDataContainer;
@@ -64,6 +65,7 @@ import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -113,7 +115,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 	 * Used to verify the signature field position placement validity
 	 */
 	protected PdfSignatureFieldPositionChecker pdfSignatureFieldPositionChecker = new PdfSignatureFieldPositionChecker();
-	
+
 	/**
 	 * Used to specify load mode of the PDF document
 	 */
@@ -121,7 +123,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 
 	/**
 	 * Constructor for the PDFSignatureService
-	 * 
+	 *
 	 * @param serviceMode            current instance is used to generate
 	 *                               Signature or DocumentTimeStamp revision
 	 * @param signatureDrawerFactory the factory of {@code SignatureDrawer}
@@ -162,7 +164,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 		Objects.requireNonNull(pdfSignatureFieldPositionChecker, "PdfSignatureFieldPositionChecker cannot be null!");
 		this.pdfSignatureFieldPositionChecker = pdfSignatureFieldPositionChecker;
 	}
-	
+
 	@Override
 	public void setPdfMemoryUsageSetting(PdfMemoryUsageSetting pdfMemoryUsageSetting) {
 		Objects.requireNonNull(pdfMemoryUsageSetting, "PdfMemoryUsageSetting cannot be null!");
@@ -172,7 +174,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 	/**
 	 * Returns a SignatureDrawer initialized from a provided
 	 * {@code signatureDrawerFactory}
-	 * 
+	 *
 	 * @param imageParameters {@link SignatureImageParameters} to use
 	 * @return {@link SignatureDrawer}
 	 */
@@ -441,7 +443,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 				PAdESConstants.SIGNATURE_DEFAULT_SUBFILTER.equals(parameters.getSubFilter()) ||
 				PAdESConstants.TIMESTAMP_DEFAULT_SUBFILTER.equals(parameters.getSubFilter())) &&
 				(DigestAlgorithm.SHA3_256 == parameters.getDigestAlgorithm() || DigestAlgorithm.SHA3_384 == parameters.getDigestAlgorithm() ||
-				DigestAlgorithm.SHA3_512 == parameters.getDigestAlgorithm() || DigestAlgorithm.SHAKE256 == parameters.getDigestAlgorithm());
+						DigestAlgorithm.SHA3_512 == parameters.getDigestAlgorithm() || DigestAlgorithm.SHAKE256 == parameters.getDigestAlgorithm());
 	}
 
 	/**
@@ -589,17 +591,20 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 						}
 					}
 
-					final DSSDocument previousRevision = PAdESUtils.getPreviousRevision(byteRange, revisionDocuments);
+					PdfByteRangeDocument currentRevision = PAdESUtils.getCurrentRevision(byteRange, revisionDocuments);
+					final DSSDocument previousRevision = getPreviousRevision(currentRevision, revisionDocuments);
+
+					PdfRevisionStructure pdfRevisionStructure = getPdfRevisionStructure(currentRevision, revisionDocuments);
 					PdfCMSRevision newRevision = null;
 					if (isDocTimestamp(signatureDictionary)) {
 						newRevision = new PdfDocTimestampRevision(signatureDictionary, fields, signedContent,
-								previousRevision, signatureCoversWholeDocument);
+								previousRevision, signatureCoversWholeDocument, pdfRevisionStructure);
 
 					} else if (isSignature(signatureDictionary)) {
 						// signature contains all dss dictionaries present after
 						newRevision = new PdfSignatureRevision(signatureDictionary, compositeDssDictionary,
 								containsDSSRevisions(revisions) ? dssDictionary : null, fields, signedContent,
-								previousRevision, signatureCoversWholeDocument);
+								previousRevision, signatureCoversWholeDocument, pdfRevisionStructure);
 
 					} else {
 						LOG.warn("The entry {} is skipped. A signature dictionary entry with a type '{}' " +
@@ -670,7 +675,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 
 	/**
 	 * Loads {@code PdfDocumentReader} instance
-	 * 
+	 *
 	 * @param dssDocument        {@link DSSDocument} to read
 	 * @param passwordProtection the password used to protect the document
 	 * @return {@link PdfDocumentReader}
@@ -683,7 +688,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 
 	/**
 	 * Sorts the signature dictionaries list starting from the latest revision to the first
-	 * 
+	 *
 	 * @param pdfSignatureDictionary a list of {@link PdfSignatureDictionary}s
 	 * @return a sorted map
 	 */
@@ -708,9 +713,9 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 		}
 	}
 
-    private List<String> getFieldNames(List<PdfSignatureField> signatureFields) {
-        return signatureFields.stream().map(PdfSignatureField::getFieldName).collect(Collectors.toList());
-    }
+	private List<String> getFieldNames(List<PdfSignatureField> signatureFields) {
+		return signatureFields.stream().map(PdfSignatureField::getFullyQualifiedName).collect(Collectors.toList());
+	}
 
 	private PdfDssDict getPreviousDssDictAndUpdateIfNeeded(List<PdfRevision> revisions,
 														   PdfCompositeDssDictionary compositeDssDictionary,
@@ -797,7 +802,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 
 	/**
 	 * Checks if the given signature dictionary represents a DocTimeStamp
-	 * 
+	 *
 	 * @param pdfSigDict {@link PdfSignatureDictionary} to check
 	 * @return TRUE if the signature dictionary represents a DocTimeStamp, FALSE
 	 *         otherwise
@@ -812,7 +817,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 
 	/**
 	 * Checks if the given signature dictionary represents a Signature
-	 * 
+	 *
 	 * @param pdfSigDict {@link PdfSignatureDictionary} to check
 	 * @return TRUE if the signature dictionary represents a Signature, FALSE
 	 *         otherwise
@@ -825,9 +830,41 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 				&& !PAdESConstants.TIMESTAMP_DEFAULT_SUBFILTER.equals(subFilter);
 	}
 
+	private DSSDocument getPreviousRevision(PdfByteRangeDocument currentRevision, List<PdfByteRangeDocument> revisionDocuments) {
+		if (currentRevision == null) {
+			return InMemoryDocument.createEmptyDocument();
+		}
+		int index = revisionDocuments.indexOf(currentRevision);
+		if (index == 0) {
+			return InMemoryDocument.createEmptyDocument();
+		}
+		return revisionDocuments.get(index - 1);
+	}
+
+	/**
+	 * Verifies validity of the signature revision and returns {@code PdfRevisionStructure}
+	 *
+	 * @param signatureRevision {@link DSSDocument} representing current revision for the applicable signature
+	 * @param revisionDocuments a list of {@link PdfByteRangeDocument} from the processing PDF document
+	 * @return {@link PdfRevisionStructure}
+	 */
+	protected PdfRevisionStructure getPdfRevisionStructure(DSSDocument signatureRevision,
+														   List<PdfByteRangeDocument> revisionDocuments) {
+		final PdfRevisionStructure revisionStructure = new PdfRevisionStructure();
+		if (!(signatureRevision instanceof PdfByteRangeDocument) || !((PdfByteRangeDocument) signatureRevision).isConsistent()) {
+			revisionStructure.setErrorMessages(Collections.singletonList("The signature revision is not consistent!"));
+		} else if (!revisionDocuments.stream().allMatch(PdfByteRangeDocument::isConsistent)) {
+			revisionStructure.setErrorMessages(Collections.singletonList("The document contains a broken or not consistent revision!"));
+		}
+		if (Utils.isCollectionNotEmpty(revisionStructure.getErrorMessages())) {
+			LOG.warn("PDF revision verification concluded with the errors : {}", revisionStructure.getErrorMessages());
+		}
+		return revisionStructure;
+	}
+
 	/**
 	 * Checks validity of the SignatureField position and returns the calculated signature field box
-	 * 
+	 *
 	 * @param signatureDrawer {@link SignatureDrawer}
 	 * @param documentReader  {@link PdfDocumentReader}
 	 * @param fieldParameters {@link SignatureFieldParameters}
@@ -835,8 +872,8 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 	 * @throws IOException if an exception occurs
 	 */
 	protected AnnotationBox getVisibleSignatureFieldBoxPosition(SignatureDrawer signatureDrawer,
-													   PdfDocumentReader documentReader,
-													   SignatureFieldParameters fieldParameters) throws IOException {
+																PdfDocumentReader documentReader,
+																SignatureFieldParameters fieldParameters) throws IOException {
 		AnnotationBox signatureFieldAnnotation = buildSignatureFieldBox(signatureDrawer);
 		if (signatureFieldAnnotation != null) {
 			assertSignatureFieldPositionValid(documentReader, signatureFieldAnnotation, fieldParameters.getPage());
@@ -846,7 +883,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 
 	/**
 	 * Returns a SignatureFieldBox. Used for a SignatureField position validation.
-	 * 
+	 *
 	 * @param signatureDrawer {@link SignatureDrawer}
 	 * @return {@link AnnotationBox}
 	 * @throws IOException if an exception occurs
@@ -869,7 +906,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 	/**
 	 * Checks if the signatureFieldBox overlaps with any existing annotations on the
 	 * given page and returns the respectful signature field box
-	 * 
+	 *
 	 * @param reader     {@link PdfDocumentReader} to be validated
 	 * @param parameters {@link SignatureFieldParameters}
 	 * @return {@link AnnotationBox} computed signature field box
@@ -1011,7 +1048,7 @@ public abstract class AbstractPDFSignatureService implements PDFSignatureService
 	/**
 	 * Returns a list of visual differences between the provided PDF and the signed
 	 * content
-	 * 
+	 *
 	 * @param signedRevisionReader {@link PdfDocumentReader} for the signed revision
 	 *                             content
 	 * @param finalRevisionReader  {@link PdfDocumentReader} for the input PDF

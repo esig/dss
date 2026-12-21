@@ -94,8 +94,9 @@ public class ASiCWithCAdESLevelBaselineLTA extends ASiCWithCAdESSignatureExtensi
     @Override
     public ASiCContent extend(ASiCContent asicContent, CAdESSignatureParameters parameters) {
         asicContent = super.extend(asicContent, parameters); // LT-level extension, if required
-        return extend(asicContent, getReferenceDigestAlgorithmOrDefault(parameters),
-                parameters.getArchiveTimestampParameters().getDigestAlgorithm()); // LTA-level extension
+        DigestAlgorithm digestAlgorithm = ASiCWithCAdESUtils.getReferenceDigestAlgorithmOrDefault(
+                parameters.getDigestAlgorithm(), parameters.getReferenceDigestAlgorithm());
+        return extend(asicContent, digestAlgorithm, parameters.getArchiveTimestampParameters().getDigestAlgorithm()); // LTA-level extension
     }
 
     /**

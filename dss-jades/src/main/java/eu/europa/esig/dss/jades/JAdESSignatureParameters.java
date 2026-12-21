@@ -174,6 +174,14 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 	private Date expirationTime;
 
 	/**
+	 * Defines the convention used to represent digest algorithm identifiers in JAdES signatures.
+	 * <p>
+	 * Default : {@link JAdESDigestAlgorithmIdentifierType#IANA_WITH_FALLBACK}
+	 * (uses the "IANA Named Information Hash Algorithm Registry")
+	 */
+	private JAdESDigestAlgorithmIdentifierType digestAlgorithmIdentifierType = JAdESDigestAlgorithmIdentifierType.IANA_WITH_FALLBACK;
+
+	/**
 	 * Default constructor instantiating object with default parameters
 	 */
 	public JAdESSignatureParameters() {
@@ -552,12 +560,45 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 		this.base64UrlEncodedEtsiUComponents = base64UrlEncodedEtsiUComponents;
 	}
 
+	/**
+	 * Gets the convention used to represent digest algorithm identifiers
+	 * in JAdES signatures.
+	 *
+	 * @return the {@link JAdESDigestAlgorithmIdentifierType} defining the
+	 *         digest algorithm identifier convention
+	 */
+	public JAdESDigestAlgorithmIdentifierType getDigestAlgorithmIdentifierType() {
+		return digestAlgorithmIdentifierType;
+	}
+
+	/**
+	 * Sets the convention used to represent digest algorithm identifiers
+	 * in JAdES signatures.
+	 * Should the old behavior be restored (DSS 6.5 or before), please use 
+	 * the {@link JAdESDigestAlgorithmIdentifierType#ETSI_TS_119_182_1_v111} parameter.
+	 * <p>
+	 * Default : {@link JAdESDigestAlgorithmIdentifierType#IANA_WITH_FALLBACK}
+	 * (uses the "IANA Named Information Hash Algorithm Registry")
+	 *
+	 * @param digestAlgorithmIdentifierType the
+	 *        {@link JAdESDigestAlgorithmIdentifierType} defining the
+	 *        digest algorithm identifier convention
+	 */
+	public void setDigestAlgorithmIdentifierType(JAdESDigestAlgorithmIdentifierType digestAlgorithmIdentifierType) {
+		Objects.requireNonNull(digestAlgorithmIdentifierType, "DigestAlgorithmIdentifierType cannot be null!");
+		this.digestAlgorithmIdentifierType = digestAlgorithmIdentifierType;
+	}
+
 	@Override
 	public String toString() {
 		return "JAdESSignatureParameters [" +
 				"includeCertificateChain=" + includeCertificateChain +
+				", x5cHeaderPlacement=" + x5cHeaderPlacement +
 				", includeSignatureType=" + includeSignatureType +
+				", signatureType='" + signatureType + '\'' +
 				", includeKeyIdentifier=" + includeKeyIdentifier +
+				", keyIdentifier='" + keyIdentifier + '\'' +
+				", contentType='" + contentType + '\'' +
 				", x509Url='" + x509Url + '\'' +
 				", base64UrlEncodedPayload=" + base64UrlEncodedPayload +
 				", base64UrlEncodedEtsiUComponents=" + base64UrlEncodedEtsiUComponents +
@@ -565,42 +606,55 @@ public class JAdESSignatureParameters extends AbstractSignatureParameters<JAdEST
 				", jwsSerializationType=" + jwsSerializationType +
 				", sigDMechanism=" + sigDMechanism +
 				", jadesSigningTimeType=" + jadesSigningTimeType +
+				", expirationTime=" + expirationTime +
+				", JAdESDigestAlgorithmIdentifierType=" + digestAlgorithmIdentifierType +
 				"] " + super.toString();
 	}
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
-		if (!super.equals(o)) return false;
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
 
-		JAdESSignatureParameters that = (JAdESSignatureParameters) o;
-		return includeCertificateChain == that.includeCertificateChain
-				&& includeSignatureType == that.includeSignatureType
-				&& includeKeyIdentifier == that.includeKeyIdentifier
-				&& base64UrlEncodedPayload == that.base64UrlEncodedPayload
-				&& base64UrlEncodedEtsiUComponents == that.base64UrlEncodedEtsiUComponents
-				&& Objects.equals(x509Url, that.x509Url)
-				&& signingCertificateDigestMethod == that.signingCertificateDigestMethod
-				&& jwsSerializationType == that.jwsSerializationType
-				&& sigDMechanism == that.sigDMechanism
-				&& jadesSigningTimeType == that.jadesSigningTimeType;
-	}
+        JAdESSignatureParameters that = (JAdESSignatureParameters) o;
+        return includeCertificateChain == that.includeCertificateChain
+                && includeSignatureType == that.includeSignatureType
+                && includeKeyIdentifier == that.includeKeyIdentifier
+                && base64UrlEncodedPayload == that.base64UrlEncodedPayload
+                && x5cHeaderPlacement == that.x5cHeaderPlacement
+                && Objects.equals(signatureType, that.signatureType)
+                && Objects.equals(keyIdentifier, that.keyIdentifier)
+                && Objects.equals(contentType, that.contentType)
+                && Objects.equals(x509Url, that.x509Url)
+                && Objects.equals(base64UrlEncodedEtsiUComponents, that.base64UrlEncodedEtsiUComponents)
+                && signingCertificateDigestMethod == that.signingCertificateDigestMethod
+                && jwsSerializationType == that.jwsSerializationType
+                && sigDMechanism == that.sigDMechanism
+                && jadesSigningTimeType == that.jadesSigningTimeType
+                && Objects.equals(expirationTime, that.expirationTime)
+                && digestAlgorithmIdentifierType == that.digestAlgorithmIdentifierType;
+    }
 
-	@Override
-	public int hashCode() {
-		int result = super.hashCode();
-		result = 31 * result + Boolean.hashCode(includeCertificateChain);
-		result = 31 * result + Boolean.hashCode(includeSignatureType);
-		result = 31 * result + Boolean.hashCode(includeKeyIdentifier);
-		result = 31 * result + Objects.hashCode(x509Url);
-		result = 31 * result + Boolean.hashCode(base64UrlEncodedPayload);
-		result = 31 * result + Boolean.hashCode(base64UrlEncodedEtsiUComponents);
-		result = 31 * result + Objects.hashCode(signingCertificateDigestMethod);
-		result = 31 * result + Objects.hashCode(jwsSerializationType);
-		result = 31 * result + Objects.hashCode(sigDMechanism);
-		result = 31 * result + Objects.hashCode(jadesSigningTimeType);
-		return result;
-	}
+    @Override
+    public int hashCode() {
+        int result = super.hashCode();
+        result = 31 * result + Boolean.hashCode(includeCertificateChain);
+        result = 31 * result + Objects.hashCode(x5cHeaderPlacement);
+        result = 31 * result + Boolean.hashCode(includeSignatureType);
+        result = 31 * result + Objects.hashCode(signatureType);
+        result = 31 * result + Boolean.hashCode(includeKeyIdentifier);
+        result = 31 * result + Objects.hashCode(keyIdentifier);
+        result = 31 * result + Objects.hashCode(contentType);
+        result = 31 * result + Objects.hashCode(x509Url);
+        result = 31 * result + Boolean.hashCode(base64UrlEncodedPayload);
+        result = 31 * result + Objects.hashCode(base64UrlEncodedEtsiUComponents);
+        result = 31 * result + Objects.hashCode(signingCertificateDigestMethod);
+        result = 31 * result + Objects.hashCode(jwsSerializationType);
+        result = 31 * result + Objects.hashCode(sigDMechanism);
+        result = 31 * result + Objects.hashCode(jadesSigningTimeType);
+        result = 31 * result + Objects.hashCode(expirationTime);
+        result = 31 * result + Objects.hashCode(digestAlgorithmIdentifierType);
+        return result;
+    }
 
 }

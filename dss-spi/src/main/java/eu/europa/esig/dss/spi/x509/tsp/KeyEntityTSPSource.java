@@ -26,6 +26,7 @@ import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.model.DSSException;
 import eu.europa.esig.dss.model.TimestampBinary;
 import eu.europa.esig.dss.model.x509.CertificateToken;
+import eu.europa.esig.dss.spi.DSSASN1Utils;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.DERSet;
 import org.bouncycastle.asn1.cms.Attribute;
@@ -421,7 +422,16 @@ public class KeyEntityTSPSource implements TSPSource {
             }
             keyAlgorithm = encryptionAlgorithm;
         }
-        return SignatureAlgorithm.getAlgorithm(keyAlgorithm, digestAlgorithm);
+
+        if (keyAlgorithm.isPQCAlgorithm()) {
+            return SignatureAlgorithm.forJAVA(privateKey.getAlgorithm());
+        }
+        SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.getAlgorithm(keyAlgorithm, digestAlgorithm);
+        if (signatureAlgorithm == null) {
+            throw new UnsupportedOperationException(String.format(
+                    "No SignatureAlgorithm found for %s with %s !", keyAlgorithm, digestAlgorithm));
+        }
+        return signatureAlgorithm;
     }
 
     /**
@@ -442,21 +452,26 @@ public class KeyEntityTSPSource implements TSPSource {
     /**
      * This method initializes the {@code TimeStampResponseGenerator}
      *
-     * @param digestAlgorithm {@link DigestAlgorithm} used to generate the message-imprint
+     * @param requestDigestAlgorithm {@link DigestAlgorithm} used to generate the message-imprint
      * @param getTime {@link Date} production time of the time-stamp
      * @return {@link TimeStampResponseGenerator}
      */
-    protected TimeStampResponseGenerator initResponseGenerator(DigestAlgorithm digestAlgorithm, Date getTime) {
+    protected TimeStampResponseGenerator initResponseGenerator(DigestAlgorithm requestDigestAlgorithm, Date getTime) {
         try {
             SignatureAlgorithm signatureAlgorithm = getSignatureAlgorithm();
+            DigestAlgorithm signatureDigestAlgorithm = requestDigestAlgorithm;
+            EncryptionAlgorithm currentEncryptionAlgorithm = signatureAlgorithm.getEncryptionAlgorithm();
+            if (currentEncryptionAlgorithm.isPQCAlgorithm() || currentEncryptionAlgorithm.isEquivalent(EncryptionAlgorithm.EDDSA)) {
+                signatureDigestAlgorithm = signatureAlgorithm.getDigestAlgorithm();
+            }
             ContentSigner signer = new JcaContentSignerBuilder(signatureAlgorithm.getJCEId()).build(privateKey);
 
             X509CertificateHolder certificateHolder = new X509CertificateHolder(certificate.getEncoded());
             SignerInfoGenerator infoGenerator = new SignerInfoGeneratorBuilder(new BcDigestCalculatorProvider())
-                    .setSignedAttributeGenerator(getSignedAttributeGenerator(getTime)).build(signer, certificateHolder);
+                    .setSignedAttributeGenerator(getSignedAttributeGenerator(getTime, requestDigestAlgorithm)).build(signer, certificateHolder);
 
-            AlgorithmIdentifier digestAlgorithmIdentifier = new AlgorithmIdentifier(getASN1ObjectIdentifier(digestAlgorithm));
-            DigestCalculator digestCalculator = new JcaDigestCalculatorProviderBuilder().build().get(digestAlgorithmIdentifier);
+            AlgorithmIdentifier digestAlgorithmIdentifier = DSSASN1Utils.getAlgorithmIdentifier(signatureDigestAlgorithm);
+            DigestCalculator digestCalculator = getDigestCalculator(digestAlgorithmIdentifier);
 
             TimeStampTokenGenerator tokenGenerator = new TimeStampTokenGenerator(infoGenerator, digestCalculator, getASN1ObjectIdentifier(tsaPolicy));
 
@@ -471,24 +486,35 @@ public class KeyEntityTSPSource implements TSPSource {
         }
     }
 
+    private DigestCalculator getDigestCalculator(AlgorithmIdentifier digestAlgorithmIdentifier) throws OperatorCreationException {
+        return new JcaDigestCalculatorProviderBuilder().build().get(digestAlgorithmIdentifier);
+    }
+
     /**
      * Returns generator for signed attributes of a time-stamp
      *
      * @param getTime {@link Date} production time of the time-stamp
+     * @param digestAlgorithm {@link DigestAlgorithm} to be used for signing-certificate-v2 creation
      * @return {@link CMSAttributeTableGenerator}
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    protected CMSAttributeTableGenerator getSignedAttributeGenerator(Date getTime) {
+    protected CMSAttributeTableGenerator getSignedAttributeGenerator(Date getTime, DigestAlgorithm digestAlgorithm) {
         return new DefaultSignedAttributeTableGenerator() {
 
             @Override
             protected Hashtable createStandardAttributeTable(Map map) {
+
                 Hashtable hashtable = super.createStandardAttributeTable(map);
 
                 // Ensure the same productionTime is used
                 if (getTime != null) {
                     Attribute attr = new Attribute(CMSAttributes.signingTime, new DERSet(new Time(getTime)));
                     hashtable.put(CMSAttributes.signingTime, attr);
+                }
+
+                if (digestAlgorithm != null) {
+                    Attribute attribute = DSSASN1Utils.createSigningCertificateAttribute(digestAlgorithm, new CertificateToken(certificate));
+                    hashtable.put(attribute.getAttrType(), attribute);
                 }
 
                 return hashtable;

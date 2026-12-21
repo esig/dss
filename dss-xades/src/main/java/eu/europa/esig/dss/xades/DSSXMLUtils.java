@@ -975,7 +975,8 @@ public final class DSSXMLUtils {
 	 * @return {@link ReferenceOutputType}
 	 */
 	public static ReferenceOutputType getReferenceOutputType(final DSSReference reference) {
-		ReferenceOutputType outputType = getDereferenceOutputType(reference.getUri());
+		Objects.requireNonNull(reference, "Reference cannot be null!");
+		ReferenceOutputType outputType = getDereferenceOutputType(DSSUtils.encodeURI(reference.getUri()));
 		if (Utils.isCollectionNotEmpty(reference.getTransforms())) {
 			for (DSSTransform transform : reference.getTransforms()) {
 				String algorithmUri = transform.getAlgorithm();
@@ -1281,10 +1282,22 @@ public final class DSSXMLUtils {
 	 * @return {@link DigestAlgorithm}
 	 */
 	public static DigestAlgorithm getReferenceDigestAlgorithmOrDefault(XAdESSignatureParameters params) {
-		DigestAlgorithm digestAlgorithm = params.getReferenceDigestAlgorithm() != null ? params.getReferenceDigestAlgorithm() : params.getDigestAlgorithm();
-		if (digestAlgorithm == null || digestAlgorithm.getUri() == null) {
-			throw new IllegalArgumentException(String.format("The Reference DigestAlgorithm '%s' is not supported for XAdES creation! " +
-					"Define another algorithm within #setReferenceDigestAlgorithm method.", digestAlgorithm));
+		DigestAlgorithm digestAlgorithm;
+		if (params.getReferenceDigestAlgorithm() != null) {
+			digestAlgorithm = params.getReferenceDigestAlgorithm();
+
+			if (digestAlgorithm == null || digestAlgorithm.getUri() == null) {
+				throw new IllegalArgumentException(String.format("The Reference DigestAlgorithm '%s' is not supported for XAdES creation! " +
+						"Define another algorithm within #setReferenceDigestAlgorithm method.", digestAlgorithm));
+			}
+
+		} else {
+			digestAlgorithm = params.getDigestAlgorithm();
+			if (digestAlgorithm == null || digestAlgorithm.getUri() == null) {
+				LOG.debug("No reference digest algorithm detected and the signature digest algorithm is {} " +
+						"not supported for XAdES references! Defaulting to SHA-512.", digestAlgorithm);
+				digestAlgorithm = DigestAlgorithm.SHA512;
+			}
 		}
 		return digestAlgorithm;
 	}

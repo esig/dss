@@ -23,13 +23,22 @@ package eu.europa.esig.dss.model;
 import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.stream.Stream;
+
 class SignatureAlgorithmParameterizedTest {
 
-	@ParameterizedTest(name = "SignatureAlgorithm {index} : {0}")
-	@EnumSource(SignatureAlgorithm.class)
+    static Stream<SignatureAlgorithm> nonPQCAlgorithms() {
+        return Stream.of(SignatureAlgorithm.values())
+                .filter(signatureAlgorithm -> !signatureAlgorithm.isPQCAlgorithm());
+    }
+
+
+    @ParameterizedTest(name = "SignatureAlgorithm {index} : {0}")
+	@MethodSource("nonPQCAlgorithms")
 	void test(SignatureAlgorithm signatureAlgo) {
 		SignatureAlgorithm retrieved = SignatureAlgorithm.getAlgorithm(signatureAlgo.getEncryptionAlgorithm(), signatureAlgo.getDigestAlgorithm());
 		assertEquals(signatureAlgo, retrieved);

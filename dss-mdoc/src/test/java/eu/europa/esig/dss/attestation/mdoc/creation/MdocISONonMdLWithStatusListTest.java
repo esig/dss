@@ -20,14 +20,14 @@
  */
 package eu.europa.esig.dss.attestation.mdoc.creation;
 
-import eu.europa.esig.dss.cbades.signature.CBAdESSignatureParameters;
-import eu.europa.esig.dss.diagnostic.DiagnosticData;
-import eu.europa.esig.dss.diagnostic.AttestationRevocationWrapper;
-import eu.europa.esig.dss.diagnostic.AttestationWrapper;
 import eu.europa.esig.dss.attestation.mdoc.MdocConstants;
 import eu.europa.esig.dss.attestation.mdoc.pki.PKICWTStatusListSource;
-import eu.europa.esig.dss.enumerations.DigestAlgorithm;
+import eu.europa.esig.dss.cbades.signature.CBAdESSignatureParameters;
+import eu.europa.esig.dss.diagnostic.AttestationRevocationWrapper;
+import eu.europa.esig.dss.diagnostic.AttestationWrapper;
+import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.enumerations.AttestationStatus;
+import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.spi.attestation.revocation.AttestationRevocationSource;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -45,6 +45,8 @@ public class MdocISONonMdLWithStatusListTest extends AbstractMdocIssuerSignedTes
         payloadParameters = new MdocPayloadParameters();
         payloadParameters.setDocType(MdocConstants.ISO23220_1_MID_DOC_TYPE);
         payloadParameters.setDeviceKey(getSigningCert());
+        payloadParameters.selectivelyDisclosable().setGivenName("John");
+        payloadParameters.selectivelyDisclosable().setFamilyName("Doe");
 
         payloadParameters.setStatusList(0, "https://dss.nowina.lu/pki-factory/eaa/status_list");
 
@@ -78,11 +80,6 @@ public class MdocISONonMdLWithStatusListTest extends AbstractMdocIssuerSignedTes
     @Override
     protected CBAdESSignatureParameters getSignatureParameters() {
         return signatureParameters;
-    }
-
-    @Override
-    protected boolean disclosuresPresent() {
-        return false;
     }
 
     @Override

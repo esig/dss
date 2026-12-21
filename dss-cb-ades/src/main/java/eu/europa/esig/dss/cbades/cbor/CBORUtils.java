@@ -20,12 +20,11 @@
  */
 package eu.europa.esig.dss.cbades.cbor;
 
-import co.nstant.in.cbor.CborDecoder;
-import co.nstant.in.cbor.CborEncoder;
-import co.nstant.in.cbor.CborException;
-import co.nstant.in.cbor.model.DataItem;
-import co.nstant.in.cbor.model.Tag;
-import co.nstant.in.cbor.model.UnicodeString;
+import eu.europa.ec.digit.cddl4j.cbor.CBOR;
+import eu.europa.ec.digit.cddl4j.cbor.CBORDecodeException;
+import eu.europa.ec.digit.cddl4j.cbor.CBORDecoder;
+import eu.europa.ec.digit.cddl4j.cbor.CBORTags;
+import eu.europa.ec.digit.cddl4j.cbor.CBORValue;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
@@ -37,11 +36,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.Instant;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
+import java.util.Collections;
 import java.util.Date;
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -49,7 +51,10 @@ import java.util.stream.Stream;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.ADO_TST;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.ALG;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.CONTENT_TYPE;
-import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE;
+import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE0_RFC_8152;
+import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE0_RFC_9338;
+import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE_RFC_8152;
+import static eu.europa.esig.dss.cbades.COSEHeaderParameter.COUNTER_SIGNATURE_RFC_9338;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.CRIT;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.CWT_CLAIMS;
 import static eu.europa.esig.dss.cbades.COSEHeaderParameter.IV;
@@ -75,29 +80,36 @@ public final class CBORUtils {
     private static final Logger LOG = LoggerFactory.getLogger(CBORUtils.class);
 
     /** An empty btsr value */
-    public static final CBORByteString EMPTY_BYTE_STRING;
+    public static final CBORValue EMPTY_BYTE_STRING;
 
     /** The binary content encoding (RFC 2045) */
     public static final String CONTENT_ENCODING_BINARY = "binary";
 
-    /** Tag for the CBOR "full-date" object */
+    /**
+     * Tag for the CBOR "full-date" object
+     *
+     * @deprecated since DSS 6.6. Please use {@link CBORTags#FULL_DATE} instead.
+     */
+    @Deprecated
     public static final long CBOR_FULL_DATE_TAG = 1004;
-
-    /** Tag for the CBOR "uri" object */
-    private static final long CBOR_URI_TAG = 32;
 
     /**
      * Contains protected header names that are supported and can be present in the critical ('crit') attribute
      */
-    private static final Set<CBORObject> supportedCriticalHeaders;
+    private static final Set<CBORValue> supportedCriticalHeaders;
 
     /**
      * Contains protected header names that are required to be present in the critical ('crit') attribute, when used
      */
-    private static final Set<CBORObject> requiredCriticalHeaders;
+    private static final Set<CBORValue> requiredCriticalHeaders;
+
+    /**
+     * Set of supported COSE counter signature headers
+     */
+    private static final Set<CBORValue> coseCounterSignatureHeaders;
 
     static {
-        EMPTY_BYTE_STRING = new CBORByteString();
+        EMPTY_BYTE_STRING = CBOR.bytes(new byte[0]);
 
         supportedCriticalHeaders = Stream.of(
                 /* RFC 9052 */
@@ -105,7 +117,7 @@ public final class CBORUtils {
                 /* RFC 9360 */
                 X5BAG.cbor(), X5CHAIN.cbor(), X5T.cbor(), X5U.cbor(),
                 /* RFC 8152 */
-                COUNTER_SIGNATURE.cbor(),
+                COUNTER_SIGNATURE_RFC_8152.cbor(),
                 /* RFC 9597 */
                 CWT_CLAIMS.cbor(),
                 /* CB-AdES TS 119 152-1 headers */
@@ -115,6 +127,11 @@ public final class CBORUtils {
         requiredCriticalHeaders = Stream.of(
                 /* CB-AdES TS 119 152-1 headers */
                 SIG_D.cbor()
+        ).collect(Collectors.toSet());
+
+        coseCounterSignatureHeaders = Stream.of(
+                COUNTER_SIGNATURE_RFC_8152.cbor(), COUNTER_SIGNATURE0_RFC_8152.cbor(),
+                COUNTER_SIGNATURE_RFC_9338.cbor(), COUNTER_SIGNATURE0_RFC_9338.cbor()
         ).collect(Collectors.toSet());
     }
 
@@ -126,60 +143,36 @@ public final class CBORUtils {
     }
 
     /**
-     * This method creates a Tag object from the given Long value
-     *
-     * @param longValue {@link Long} value to convert
-     * @return {@link Tag}
-     */
-    public static Tag toTag(Long longValue) {
-        if (longValue == null) {
-            return null;
-        }
-        return new Tag(longValue);
-    }
-
-    /**
-     * This method parses a {@code DSSDocument} and returns a {@code CBORObject},
+     * This method parses a {@code DSSDocument} and returns a {@code CBORValue},
      * representing the CBOR object structure
      *
      * @param document {@link DSSDocument} to parse
-     * @return {@link CBORObject}
-     * @throws CborException if an error occurs on document parsing
+     * @return {@link CBORValue}
+     * @throws CBORDecodeException if an error occurs on document parsing
      */
-    public static CBORObject parseCbor(DSSDocument document) throws CborException {
+    public static CBORValue parseCbor(DSSDocument document) throws CBORDecodeException {
         try (InputStream is = document.openStream()) {
-            CborDecoder cborDecoder = new CborDecoder(is);
-            List<DataItem> dataItems = cborDecoder.decode();
-            return toCBORObject(dataItems);
+            return CBORDecoder.decode(is);
         } catch (IOException e) {
             throw new DSSException(String.format("Unable to read document with name '%s' : %s", document.getName(), e.getMessage()), e);
         }
     }
 
     /**
-     * This method parses a byte array and returns a list of {@code DataItem}s,
+     * This method parses a byte array and returns a {@code CBORValue},
      * representing the CBOR object structure
      *
      * @param bytes byte array to parse
-     * @return a list of {@link DataItem}s
+     * @return {@link CBORValue}
      */
-    public static CBORObject parseCbor(byte[] bytes) {
+    public static CBORValue parseCbor(byte[] bytes) {
         try {
-            List<DataItem> dataItems = CborDecoder.decode(bytes);
-            return toCBORObject(dataItems);
-        } catch (CborException e) {
+            return CBORDecoder.decode(bytes);
+        } catch (CBORDecodeException e) {
             if (LOG.isDebugEnabled()) {
                 LOG.debug("Error on parsing binaries: {}", Utils.toBase64(bytes));
             }
             throw new DSSException(String.format("Unable to parse binaries : %s. More detail in debug mode.", e.getMessage()), e);
-        }
-    }
-
-    private static CBORObject toCBORObject(List<DataItem> dataItems) {
-        if (Utils.collectionSize(dataItems) == 1) {
-            return CBORObjectFactory.toCBORObject(dataItems.iterator().next());
-        } else {
-            return new CBORArray(dataItems);
         }
     }
 
@@ -210,13 +203,7 @@ public final class CBORUtils {
      * @return TRUE if the InputStream is CBOR, FALSE otherwise
      */
     public static boolean isCbor(InputStream inputStream) {
-        try (InputStream is = inputStream) {
-            return new CborDecoder(is).decode() != null;
-        } catch (CborException e) {
-            return false;
-        } catch (IOException e) {
-            throw new DSSException(String.format("Unable to read InputStream : %s", e.getMessage()), e);
-        }
+        return CBORDecoder.isCbor(inputStream);
     }
 
     /**
@@ -224,13 +211,26 @@ public final class CBORUtils {
      *
      * @param cborObject {@link CBORObject} to be serialized
      * @return serialized byte array
+     * @deprecated since DSS 6.6. Use {@link #serializeCbor(CBORValue)} instead.
      */
+    @Deprecated
     public static byte[] serializeCborObject(CBORObject cborObject) {
-        try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
-            CborEncoder cborEncoder = new CborEncoder(baos).nonCanonical(); // TODO: order of elements is to be ensured on our side ?
-            cborEncoder.encode(cborObject.toDataItem());
-            return baos.toByteArray();
-        } catch (CborException | IOException e) {
+        if (cborObject != null) {
+            return serializeCbor(cborObject.toCBORValue());
+        }
+        return null;
+    }
+
+    /**
+     * Serialized a given CBOR value to a byte array
+     *
+     * @param cborValue {@link CBORValue} to be serialized
+     * @return serialized byte array
+     */
+    public static byte[] serializeCbor(CBORValue cborValue) {
+        try {
+            return cborValue.encodeToBytes();
+        } catch (Exception e) {
             throw new DSSException(String.format("Unable to serialize CBOR object : %s", e.getMessage()), e);
         }
     }
@@ -240,9 +240,11 @@ public final class CBORUtils {
      *
      * @param cborObject {@link CBORObject} to serialized and incorporate into CBOR Byte String type
      * @return {@link CBORByteString}
+     * @deprecated since DSS 6.6. Use {@link CBOR#bytes(byte[])} from {@link #serializeCbor(CBORValue)}.
      */
+    @Deprecated
     public static CBORByteString toCborBtsrWrapped(CBORObject cborObject) {
-        return new CBORByteString(serializeCborObject(cborObject));
+        return new CBORByteString(serializeCbor(cborObject.toCBORValue()));
     }
 
     /**
@@ -250,18 +252,18 @@ public final class CBORUtils {
      *
      * @param cborObject {@link CBORObject} to serialized and incorporate into CBOR Byte String type
      * @return {@link CBORByteString}
+     * @deprecated since DSS 6.6. Use {@link CBORTags#encodedCbor(byte[])} from {@link #serializeCbor(CBORValue)}.
      */
+    @Deprecated
     public static CBORByteString toCborBtsrWrappedTagged(CBORObject cborObject) {
-        CBORByteString cborBtsrWrapped = toCborBtsrWrapped(cborObject);
-        cborBtsrWrapped.setTag(24L);
-        return cborBtsrWrapped;
+        return new CBORByteString(CBORTags.encodedCbor(serializeCbor(cborObject.toCBORValue())));
     }
 
     /**
      * Gets {@code DigestAlgorithm} safely for a given {@code digestAlgoId}
      *
      * @param digestAlgoId {@link Long} IANA COSE Digest Algorithm identifier
-     * @return {@link DigestAlgorithm} if supported, NULL otherwise
+     * @return {@link DigestAlgorithm} if supported, null otherwise
      */
     public static DigestAlgorithm getDigestAlgorithmForCoseId(Long digestAlgoId) {
         if (digestAlgoId == null) {
@@ -293,8 +295,8 @@ public final class CBORUtils {
      *
      * @return a set of supported protected critical header identifiers
      */
-    public static Set<CBORObject> getSupportedProtectedCriticalHeaders() {
-        return supportedCriticalHeaders;
+    public static Set<CBORValue> getSupportedProtectedCriticalHeaders() {
+        return Collections.unmodifiableSet(supportedCriticalHeaders);
     }
 
     /**
@@ -302,9 +304,33 @@ public final class CBORUtils {
      *
      * @param headerId {@link CBORObject} header key to check
      * @return TRUE if the header is required within 'crit' header when used, FALSE otherwise
+     * @deprecated since DSS 6.6. Please use {@link #isRequiredCriticalHeader(CBORValue)} instead.
      */
+    @Deprecated
     public static boolean isRequiredCriticalHeader(CBORObject headerId) {
+        if (headerId == null) {
+            return false;
+        }
+        return isRequiredCriticalHeader(headerId.toCBORValue());
+    }
+
+    /**
+     * Checks if the given {@code headerId} is required to be incorporated within 'crit' header, when used
+     *
+     * @param headerId {@link CBORValue} header key to check
+     * @return TRUE if the header is required within 'crit' header when used, FALSE otherwise
+     */
+    public static boolean isRequiredCriticalHeader(CBORValue headerId) {
         return requiredCriticalHeaders.contains(headerId);
+    }
+
+    /**
+     * Gets a set of supported COSE counter signature header parameters
+     *
+     * @return a set of {@link CBORValue}s
+     */
+    public static Set<CBORValue> getCoseCounterSignatureHeaders() {
+        return Collections.unmodifiableSet(coseCounterSignatureHeaders);
     }
 
     /**
@@ -312,7 +338,9 @@ public final class CBORUtils {
      *
      * @param uHeader {@link CBORObject} to check
      * @return TRUE if the object is an instance of CBOR btsr type, FALSE otherwise
+     * @deprecated since DSS 6.6. Use {@link CBORValue#isByteString()}
      */
+    @Deprecated
     public static boolean isCborByteStringWrappedFormat(CBORObject uHeader) {
         return uHeader.isByteString();
     }
@@ -322,11 +350,26 @@ public final class CBORUtils {
      *
      * @param uHeaders {@link CBORArray} to check
      * @return TRUE if all the components are CBOR byte string encoded, FALSE otherwise
+     * @deprecated since DSS 6.6. Use {@link #areAllCborBtsrComponents(CBORValue)} instead.
      */
+    @Deprecated
     public static boolean areAllCborBtsrComponents(CBORArray uHeaders) {
-        if (uHeaders != null && !uHeaders.isEmpty()) {
-            for (CBORObject component : uHeaders.getValueAsList()) {
-                if (!isCborByteStringWrappedFormat(component)) {
+        if (uHeaders != null) {
+            return areAllCborBtsrComponents(uHeaders.toCBORValue());
+        }
+        return true;
+    }
+
+    /**
+     * Checks if the all components are CBOR byte string encoded
+     *
+     * @param uHeaders {@link CBORValue} to check
+     * @return TRUE if all the components are CBOR byte string encoded, FALSE otherwise
+     */
+    public static boolean areAllCborBtsrComponents(CBORValue uHeaders) {
+        if (uHeaders != null && uHeaders.isArray() && uHeaders.size() != 0) {
+            for (CBORValue component : uHeaders.getElements()) {
+                if (!component.isByteString()) {
                     return false;
                 }
             }
@@ -340,11 +383,27 @@ public final class CBORUtils {
      *
      * @param uHeadersEntry {@link CBORObject} to parse
      * @return {@link CBORMap} if parsing is successful, NULL otherwise
+     * @deprecated since DSS 6.6. Use {@link #parseUHeadersEntry(CBORValue)}.
      */
+    @Deprecated
     public static CBORMap parseUHeadersEntry(CBORObject uHeadersEntry) {
+        if (uHeadersEntry != null) {
+            return new CBORMap(parseUHeadersEntry(uHeadersEntry.toCBORValue()));
+        }
+        return null;
+    }
+
+    /**
+     * This method parses a {@code CBORObject} representing a component of 'uHeaders' unsigned header parameter,
+     * returning a value of the entry in the unified form {@code CBORMap}
+     *
+     * @param uHeadersEntry {@link CBORValue} to parse
+     * @return {@link CBORValue} representing a CBOR map if parsing is successful, NULL otherwise
+     */
+    public static CBORValue parseUHeadersEntry(CBORValue uHeadersEntry) {
         if (uHeadersEntry.isByteString()) {
             LOG.trace("CBOR Byte String encoded 'uHeader' component found. Parse to CBORMap.");
-            byte[] componentSerialized = ((CBORByteString) uHeadersEntry).getValueAsBytes();
+            byte[] componentSerialized = uHeadersEntry.asBytes();
             try {
                 uHeadersEntry = CBORUtils.parseCbor(componentSerialized);
             } catch (Exception e) {
@@ -365,29 +424,27 @@ public final class CBORUtils {
             LOG.warn("Encoded component of 'uHeaders' unsigned header parameter shall be of CBORMap type! Entry is skipped.");
             return null;
         }
-
-        CBORMap uHeadersEntryMap = (CBORMap) uHeadersEntry;
-        if (uHeadersEntryMap.getSize() != 1) {
+        if (uHeadersEntry.size() != 1) {
             LOG.warn("Only one entry is allowed within an 'uHeaders' component! Entry is skipped.");
             return null;
         }
-        return uHeadersEntryMap;
+        return uHeadersEntry;
     }
 
     /**
      * Generates a CBOR 'full-date' object for the {@code Date}
      *
      * @param date {@link Date}
-     * @return {@link CBORObject}
+     * @return {@link CBORValue}
+     * @deprecated since DSS 6.6. Please use {@link CBORTags#fullDate(Date)} instead.
      */
-    public static CBORObject toFullDate(Date date) {
+    @Deprecated
+    public static CBORValue toFullDate(Date date) {
         if (date == null) {
             return null;
         }
         String dateString = DSSUtils.formatDateToISO8601(date);
-        CBORObject cborObject = CBORObjectFactory.toCBORObject(dateString);
-        cborObject.setTag(CBOR_FULL_DATE_TAG);
-        return cborObject;
+        return CBOR.tag(CBOR_FULL_DATE_TAG, CBOR.text(dateString));
     }
 
     /**
@@ -395,56 +452,122 @@ public final class CBORUtils {
      *
      * @param cborObject {@link CBORObject}
      * @return {@link Date}
+     * @deprecated since DSS 6.6. Please use {@link #fromNumericDate(CBORValue)} instead.
      */
+    @Deprecated
     public static Date fromNumericDate(CBORObject cborObject) {
         if (cborObject == null) {
             return null;
         }
+        return fromNumericDate(cborObject.toCBORValue());
+    }
+
+    /**
+     * Obtains a CBOR object represented by a NumericDate and returns the resulted {@code Date}
+     *
+     * @param cborValue {@link CBORValue}
+     * @return {@link Date}
+     */
+    public static Date fromNumericDate(CBORValue cborValue) {
+        if (cborValue == null) {
+            return null;
+        }
         long timeValueInMilliseconds;
-        if (cborObject.isUnsignedInteger() || cborObject.isNegativeInteger()) {
-            CBORSimpleObject iat = (CBORSimpleObject) cborObject;
-            timeValueInMilliseconds = DSSUtils.getTimeValueInMilliseconds(iat.getValueAsLong());
-        } else if (cborObject.isFloatingPointNumber()) {
-            CBORSimpleObject iat = (CBORSimpleObject) cborObject;
-            timeValueInMilliseconds = DSSUtils.getTimeValueInMilliseconds(iat.getValueAsDouble());
+        if (cborValue.isInteger()) {
+            timeValueInMilliseconds = DSSUtils.getTimeValueInMilliseconds(cborValue.asInteger().longValue());
+        } else if (cborValue.isFloatingPoint()) {
+            timeValueInMilliseconds = DSSUtils.getTimeValueInMilliseconds(cborValue.asDouble());
         } else {
-            LOG.warn("NumericDate is expected. Obtained value : {}", cborObject);
+            LOG.warn("NumericDate is expected. Obtained value : {}", cborValue);
             return null;
         }
         return DSSUtils.getDateFromMilliseconds(timeValueInMilliseconds);
     }
 
     /**
-     * Produces a tagged CBOR Uri object (tag #6.32(tstr)).
-     * NOTE: The method is meant to provide a smooth migration to cddl4j project. To be removed later.
+     * Creates a formatted string from the supplied date.
+     * The date/time is encoded according to RFC 3339 with second precision.
+     * Fractional seconds are omitted to preserve the existing DSS date
+     * serialization behavior.
      *
-     * @param uri {@link String}
-     * @return {@link CBORObject}
+     * @param date {@link Date} to encode
+     * @return the RFC 3339 date/time string
      */
-    public static CBORObject toCborUri(String uri) {
-        CBORSimpleObject cborObject = new CBORSimpleObject(new UnicodeString(uri));
-        cborObject.setTag(CBOR_URI_TAG);
-        return cborObject;
+    public static String formatToTDate(final Date date) {
+        if (date == null) {
+            return "N/A";
+        }
+
+        Instant instant = date.toInstant().truncatedTo(ChronoUnit.SECONDS);
+        return DateTimeFormatter.ISO_INSTANT.format(instant);
     }
 
     /**
-     * Obtains a String extracted from a uri encoded CBOR tagged value #6.32(tstr).
-     * NOTE: The method is meant to provide a smooth migration to cddl4j project.
-     * To be changed to accept CBORValue later.
+     * Checks whether a date string value is a valid RFC 3339 date/time.
+     * NOTE: This method is different from {@link DSSUtils#isRFCDate(String)},
+     * as it also handles strings with fractional seconds, as opposed to the
+     * former method.
      *
-     * @param cborValue {@link CBORObject}
+     * @param dateString {@link String} the date to check
+     * @return {@code true} if the string is a valid RFC 3339 date/time,
+     *     {@code false} otherwise
+     */
+    public static boolean isTDate(final String dateString) {
+        if (dateString == null) {
+            return false;
+        }
+
+        try {
+            Instant.parse(dateString);
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Parses a date string value to a {@link Date}.
+     * NOTE: This method is different from {@link DSSUtils#parseRFCDate(String)},
+     * as it also handles strings with milliseconds, as opposite to the former method.
+     *
+     * @param dateString {@link String} the date to parse
+     * @return {@link Date}
+     */
+    public static Date parseTDate(final String dateString) {
+        if (dateString == null) {
+            return null;
+        }
+
+        try {
+            Instant instant = Instant.parse(dateString);
+            return Date.from(instant);
+        } catch (DateTimeParseException e) {
+            String errorMessage = "Invalid RFC 3339 date/time : {}";
+            if (LOG.isDebugEnabled()) {
+                LOG.warn(errorMessage, e.getMessage(), e);
+            } else {
+                LOG.warn(errorMessage, e.getMessage());
+            }
+            return null;
+        }
+    }
+
+    /**
+     * Obtains a String extracted from a uri encoded CBOR tagged value #6.32(tstr)
+     *
+     * @param cborValue {@link CBORValue}
      * @return {@link String}
      */
-    public static String fromUri(CBORObject cborValue) {
+    public static String fromUri(CBORValue cborValue) {
         if (cborValue == null) {
             return null;
         }
-        if (cborValue.isTagged() && cborValue.getTag().getValue() == 32) {
-            return cborValue.getValueAsString();
+        if (cborValue.isTag() && cborValue.getTag().longValue() == 32) {
+            return cborValue.getTaggedValue().asString();
 
-        } else if (cborValue.isUnicodeString()) {
+        } else if (cborValue.isTextString()) {
             LOG.warn("uri encoded (#6.32(tstr)) CBOR value is expected. Obtained String : {}", cborValue);
-            return cborValue.getValueAsString();
+            return cborValue.asString(); // TODO : legacy handling (6.5.1, 6.6). Remove ?
         }
         LOG.warn("uri encoded (#6.32(tstr)) CBOR value is expected. Obtained value : {}", cborValue);
         return null;

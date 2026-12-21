@@ -21,26 +21,39 @@
 package eu.europa.esig.dss.pdf.pdfbox;
 
 import eu.europa.esig.dss.model.DSSDocument;
+import eu.europa.esig.dss.model.DSSException;
+import eu.europa.esig.dss.model.FileDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.pades.PAdESSignatureParameters;
+import eu.europa.esig.dss.pades.PAdESUtils;
+import eu.europa.esig.dss.pades.validation.PdfByteRangeDocument;
 import eu.europa.esig.dss.pdf.PdfDocumentReader;
 import eu.europa.esig.dss.pdf.PdfDssDict;
+import eu.europa.esig.dss.pdf.PdfMemoryUsageSetting;
+import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.test.PKIFactoryAccess;
-
+import eu.europa.esig.dss.utils.Utils;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.encryption.AccessPermission;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 class PdfBoxDocumentReaderTest extends PKIFactoryAccess {
 
@@ -225,6 +238,40 @@ class PdfBoxDocumentReaderTest extends PKIFactoryAccess {
 
 		documentReader.setVersion(2.0f);
 		assertEquals(2.0f, documentReader.getVersion());
+	}
+
+	@Test
+	void fileRevisionTest() throws IOException {
+		DSSDocument document = new InMemoryDocument(getClass().getResourceAsStream("/validation/PAdES-LT.pdf"));
+		document = toFileDocument(document);
+
+		List<PdfByteRangeDocument> revisions = PAdESUtils.extractRevisions(document);
+		assertEquals(8, revisions.size());
+		for (PdfByteRangeDocument revision : revisions) {
+			try (PdfBoxDocumentReader fileReader = new PdfBoxDocumentReader(revision, null, PdfMemoryUsageSetting.fileOnly());
+				 PdfBoxDocumentReader memoryReader = new PdfBoxDocumentReader(new InMemoryDocument(DSSUtils.toByteArray(revision)))) {
+				assertEquals(memoryReader.getNumberOfPages(), fileReader.getNumberOfPages());
+				assertEquals(memoryReader.extractSigDictionaries().size(), fileReader.extractSigDictionaries().size());
+				assertArrayEquals(DSSUtils.toByteArray(memoryReader.getPDDocument().getPage(0).getContents()),
+						DSSUtils.toByteArray(fileReader.getPDDocument().getPage(0).getContents()));
+			}
+		}
+	}
+
+	private FileDocument toFileDocument(DSSDocument document) {
+		try {
+			File originalDoc = Files.createTempFile("dss", document.getName()).toFile();
+			try (FileOutputStream fos = new FileOutputStream(originalDoc); InputStream is = document.openStream()) {
+				Utils.copy(is, fos);
+			} catch (IOException e) {
+				throw new DSSException("Unable to create the original document", e);
+			}
+			return new FileDocument(originalDoc);
+
+		} catch (IOException e) {
+			fail(e);
+			return null;
+		}
 	}
 
 	@Override

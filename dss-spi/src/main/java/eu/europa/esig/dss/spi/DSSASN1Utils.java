@@ -48,6 +48,7 @@ import org.bouncycastle.asn1.DERIA5String;
 import org.bouncycastle.asn1.DERNull;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
+import org.bouncycastle.asn1.DERSet;
 import org.bouncycastle.asn1.DLSequence;
 import org.bouncycastle.asn1.DLSet;
 import org.bouncycastle.asn1.cms.Attribute;
@@ -55,7 +56,11 @@ import org.bouncycastle.asn1.cms.AttributeTable;
 import org.bouncycastle.asn1.cms.Attributes;
 import org.bouncycastle.asn1.cms.Time;
 import org.bouncycastle.asn1.esf.RevocationValues;
+import org.bouncycastle.asn1.ess.ESSCertID;
+import org.bouncycastle.asn1.ess.ESSCertIDv2;
 import org.bouncycastle.asn1.ess.OtherCertID;
+import org.bouncycastle.asn1.ess.SigningCertificate;
+import org.bouncycastle.asn1.ess.SigningCertificateV2;
 import org.bouncycastle.asn1.ocsp.BasicOCSPResponse;
 import org.bouncycastle.asn1.ocsp.OCSPResponse;
 import org.bouncycastle.asn1.x500.AttributeTypeAndValue;
@@ -98,6 +103,9 @@ import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+
+import static org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_signingCertificate;
+import static org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_signingCertificateV2;
 
 /**
  * Utility class that contains some ASN1 related method.
@@ -473,6 +481,10 @@ public final class DSSASN1Utils {
 			// Special case, requiring the parameter definition. BC handles only the signature algorithm properly.
 			ASN1ObjectIdentifier asn1OID = new ASN1ObjectIdentifier(DigestAlgorithm.SHAKE256_512.getOid());
 			return new AlgorithmIdentifier(asn1OID, new ASN1Integer(512));
+		} else if (DigestAlgorithm.SHAKE128_256 == digestAlgorithm) {
+			// Same special case as above
+			ASN1ObjectIdentifier asn1OID = new ASN1ObjectIdentifier(DigestAlgorithm.SHAKE128_256.getOid());
+			return new AlgorithmIdentifier(asn1OID, new ASN1Integer(256));
 		} else {
 			// General handling
 			return new DefaultDigestAlgorithmIdentifierFinder().find(digestAlgorithm.getOid());
@@ -1217,6 +1229,44 @@ public final class DSSASN1Utils {
 			spDocSpecification = new DERIA5String(oidOrUri);
 		}
 		return spDocSpecification;
+	}
+
+	/**
+	 * Method to create signing certificate to ASN.1 DER encoded signed attribute.
+	 * signing-certificate or signing-certificate-v2 attribute is to be returned depending
+	 * on digest algorithm being used.
+	 *
+	 * @param digestAlgorithm
+	 *            the digest algorithm to be used
+	 * @param signingToken
+	 *            The signing certificate to be appended
+	 */
+	public static Attribute createSigningCertificateAttribute(final DigestAlgorithm digestAlgorithm, CertificateToken signingToken) {
+
+		final IssuerSerial issuerSerial = DSSASN1Utils.getIssuerSerial(signingToken);
+
+		final byte[] certHash = signingToken.getDigest(digestAlgorithm);
+		if (LOG.isDebugEnabled()) {
+			LOG.debug("Adding Certificate Hash {} with algorithm {}", Utils.toHex(certHash), digestAlgorithm.getName());
+		}
+
+		Attribute attribute;
+		if (digestAlgorithm == DigestAlgorithm.SHA1) {
+			final ESSCertID essCertID = new ESSCertID(certHash, issuerSerial);
+			SigningCertificate signingCertificate = new SigningCertificate(essCertID);
+			attribute = new Attribute(id_aa_signingCertificate, new DERSet(signingCertificate));
+		} else {
+			ESSCertIDv2 essCertIdv2;
+			if (DigestAlgorithm.SHA256 == digestAlgorithm) {
+				// SHA-256 is default
+				essCertIdv2 = new ESSCertIDv2(null, certHash, issuerSerial);
+			} else {
+				essCertIdv2 = new ESSCertIDv2(DSSASN1Utils.getAlgorithmIdentifier(digestAlgorithm), certHash, issuerSerial);
+			}
+			SigningCertificateV2 signingCertificateV2 = new SigningCertificateV2(essCertIdv2);
+			attribute = new Attribute(id_aa_signingCertificateV2, new DERSet(signingCertificateV2));
+		}
+		return attribute;
 	}
 
 }

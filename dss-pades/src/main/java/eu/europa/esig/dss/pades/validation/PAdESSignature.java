@@ -49,6 +49,8 @@ import eu.europa.esig.dss.spi.x509.revocation.crl.OfflineCRLSource;
 import eu.europa.esig.dss.spi.x509.revocation.ocsp.OfflineOCSPSource;
 import eu.europa.esig.dss.spi.x509.tsp.TimestampToken;
 import eu.europa.esig.dss.utils.Utils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Collections;
 import java.util.Date;
@@ -60,6 +62,8 @@ import java.util.List;
 public class PAdESSignature extends CAdESSignature {
 
 	private static final long serialVersionUID = 3818555396958720967L;
+
+	private static final Logger LOG = LoggerFactory.getLogger(PAdESSignature.class);
 
 	/** Represents the corresponding PDF revision */
 	private final PdfSignatureRevision pdfSignatureRevision;
@@ -209,7 +213,29 @@ public class PAdESSignature extends CAdESSignature {
 
 	@Override
 	public Date getSigningTime() {
-		return pdfSignatureRevision.getSigningDate();
+		Date signingTime = super.getSigningTime(); // CMS signing-time signed attribute
+		Date pdfSigningDate = pdfSignatureRevision.getSigningDate(); // PDF /M entry
+		if (signingTime != null && pdfSigningDate != null) {
+			if (LOG.isDebugEnabled()) {
+				LOG.debug("The signing-time is present in both PDF /M entry and CMS signing-time signed attribute.");
+			}
+			if (signingTime.compareTo(pdfSigningDate) != 0) {
+				if (LOG.isDebugEnabled()) {
+					LOG.debug("The signing-time definition is not consistent! PDF /M entry : {}; CMS signing-time signed attribute : {}",
+							DSSUtils.formatDateToRFC(pdfSigningDate), DSSUtils.formatDateToRFC(signingTime));
+				}
+				// NOTE : we return the PDF /M field date in case of conflict for backwards compatibility purposes,
+				// to prevent signature invalidation
+				return pdfSigningDate;
+			}
+			return signingTime;
+		} else if (signingTime != null) {
+			return signingTime;
+		} else if (pdfSigningDate != null) {
+			return pdfSigningDate;
+		}
+		// if no signing-time attribute found
+		return null;
 	}
 
 	@Override

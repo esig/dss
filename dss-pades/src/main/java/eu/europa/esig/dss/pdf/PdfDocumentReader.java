@@ -43,7 +43,7 @@ public interface PdfDocumentReader extends Closeable {
 	
 	/**
 	 * Extracts PdfSignatureDictionaries present in the signature
-	 *
+	 * 
 	 * @return a list of {@link PdfSignatureDictionary}s
 	 */
 	List<PdfSignatureDictionary> extractSigDictionaries();

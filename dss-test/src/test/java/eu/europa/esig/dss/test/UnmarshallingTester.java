@@ -485,14 +485,13 @@ public class UnmarshallingTester {
 	private static void compareXmlBasicSignature(XmlBasicSignature basicSignature1, XmlBasicSignature basicSignature2) {
 		assertEquals(basicSignature1 == null, basicSignature2 == null);
 		if (basicSignature1 != null) {
-			assertEquals(basicSignature1.getEncryptionAlgoUsedToSignThisToken(), basicSignature2.getEncryptionAlgoUsedToSignThisToken());
+			assertEquals(basicSignature1.getSignatureAlgoUsedToSignThisToken(), basicSignature2.getSignatureAlgoUsedToSignThisToken());
 			assertEquals(basicSignature1.getKeyLengthUsedToSignThisToken(), basicSignature2.getKeyLengthUsedToSignThisToken());
-			assertEquals(basicSignature1.getDigestAlgoUsedToSignThisToken(), basicSignature2.getDigestAlgoUsedToSignThisToken());
 			assertEquals(basicSignature1.isSignatureIntact(), basicSignature2.isSignatureIntact());
 			assertEquals(basicSignature1.isSignatureValid(), basicSignature2.isSignatureValid());
 		}
 	}
-	
+
 	private static void compareSigningCertificate(XmlSigningCertificate signingCertificate1, XmlSigningCertificate signingCertificate2) {
 		assertEquals(signingCertificate1 == null, signingCertificate2 == null);
 		if (signingCertificate1 != null) {

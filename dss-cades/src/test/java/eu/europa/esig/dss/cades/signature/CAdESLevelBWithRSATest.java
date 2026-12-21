@@ -23,6 +23,7 @@ package eu.europa.esig.dss.cades.signature;
 import eu.europa.esig.dss.cades.CAdESSignatureParameters;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.enumerations.EncryptionAlgorithm;
+import eu.europa.esig.dss.enumerations.SignatureAlgorithm;
 import eu.europa.esig.dss.enumerations.SignatureLevel;
 import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
@@ -34,9 +35,11 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @Tag("slow")
 class CAdESLevelBWithRSATest extends AbstractCAdESTestSignature {
@@ -51,35 +54,16 @@ class CAdESLevelBWithRSATest extends AbstractCAdESTestSignature {
 
 		List<Arguments> args = new ArrayList<>();
 
-		List<DigestAlgorithm> digestAlgos = Arrays.asList(DigestAlgorithm.SHA224, DigestAlgorithm.SHA256, DigestAlgorithm.SHA384, DigestAlgorithm.SHA512,
-				DigestAlgorithm.SHA3_224, DigestAlgorithm.SHA3_256, DigestAlgorithm.SHA3_384, DigestAlgorithm.SHA3_512);
+		DigestAlgorithm[] digestAlgos = DigestAlgorithm.values();
 		for (DigestAlgorithm digest1 : digestAlgos) {
 			for (DigestAlgorithm digest2 : digestAlgos) {
-				args.add(Arguments.of(digest1, digest2, EncryptionAlgorithm.RSA));
-				args.add(Arguments.of(digest1, digest2, EncryptionAlgorithm.RSASSA_PSS));
+				if (SignatureAlgorithm.getAlgorithm(EncryptionAlgorithm.RSA, digest2) != null) {
+					args.add(Arguments.of(digest1, digest2, EncryptionAlgorithm.RSA));
+				}
+				if (isSha(digest1) && SignatureAlgorithm.getAlgorithm(EncryptionAlgorithm.RSASSA_PSS, digest2) != null) {
+					args.add(Arguments.of(digest1, digest2, EncryptionAlgorithm.RSASSA_PSS));
+				}
 			}
-		}
-
-		List<DigestAlgorithm> messageDigestAlgos = Arrays.asList(DigestAlgorithm.RIPEMD160, DigestAlgorithm.MD2, DigestAlgorithm.MD5);
-		for (DigestAlgorithm digest1 : messageDigestAlgos) {
-			args.add(Arguments.of(digest1, digest1, EncryptionAlgorithm.RSA));
-			for (DigestAlgorithm digest2 : digestAlgos) {
-				args.add(Arguments.of(digest1, digest2, EncryptionAlgorithm.RSA));
-			}
-		}
-
-		// DigestAlgorithm.WHIRLPOOL
-		for (DigestAlgorithm digest : digestAlgos) {
-			args.add(Arguments.of(DigestAlgorithm.WHIRLPOOL, digest, EncryptionAlgorithm.RSA));
-		}
-
-		// Due to
-		// org.bouncycastle.cms.DefaultCMSSignatureEncryptionAlgorithmFinder.findEncryptionAlgorithm(AlgorithmIdentifier)
-		List<DigestAlgorithm> digestAlgosWithSha1 = new ArrayList<>(digestAlgos);
-		digestAlgosWithSha1.add(DigestAlgorithm.SHA1);
-		for (DigestAlgorithm digest : digestAlgosWithSha1) {
-			args.add(Arguments.of(DigestAlgorithm.SHA1, digest, EncryptionAlgorithm.RSA));
-			args.add(Arguments.of(DigestAlgorithm.SHA1, digest, EncryptionAlgorithm.RSASSA_PSS));
 		}
 
 		return args.stream();
@@ -103,7 +87,34 @@ class CAdESLevelBWithRSATest extends AbstractCAdESTestSignature {
 
 		service = new CAdESService(getOfflineCertificateVerifier());
 
-		super.signAndVerify();
+		if (isSha(digestAlgo)) {
+			super.signAndVerify();
+		} else {
+			if (digestAlgo == messageDigestAlgo) {
+				super.signAndVerify();
+			} else {
+				Exception exception = assertThrows(IllegalArgumentException.class, super::signAndVerify);
+				assertEquals(String.format("The message digest algorithm shall be the same as the one used within " +
+								"the signature algorithm %s. Found reference digest algorithm : %s",
+						SignatureAlgorithm.getAlgorithm(encryptionAlgorithm, digestAlgo).getName(), messageDigestAlgo.getName()), exception.getMessage());
+			}
+		}
+	}
+
+	private static boolean isSha(DigestAlgorithm digestAlgorithm) {
+		switch (digestAlgorithm) {
+			case SHA224:
+			case SHA256:
+			case SHA384:
+			case SHA512:
+			case SHA3_224:
+			case SHA3_256:
+			case SHA3_384:
+			case SHA3_512:
+				return true;
+			default:
+				return false;
+		}
 	}
 
 	@Override

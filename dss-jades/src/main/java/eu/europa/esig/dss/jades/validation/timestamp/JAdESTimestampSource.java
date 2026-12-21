@@ -528,9 +528,11 @@ public class JAdESTimestampSource extends SignatureTimestampSource<JAdESSignatur
 		if (Utils.isMapNotEmpty(tstContainer)) {
 			List<?> tstTokens = DSSJsonUtils.getAsList(tstContainer, JAdESHeaderParameterNames.TST_TOKENS);
 			if (Utils.isCollectionNotEmpty(tstTokens)) {
+				String canonicalizationMethod = DSSJsonUtils.getAsString(tstContainer, JAdESHeaderParameterNames.CANON_ALG);
 				for (int i = 0; i < tstTokens.size(); i++) {
 					Object tstToken = tstTokens.get(i);
-					TimestampToken timestampToken = toTimestampToken(tstToken, signatureAttribute, i, timestampType, references);
+					TimestampToken timestampToken = toTimestampToken(tstToken, canonicalizationMethod,
+							signatureAttribute, i, timestampType, references);
 					if (timestampToken != null) {
 						timestampAttributeMap.put(timestampToken, signatureAttribute);
 						result.add(timestampToken);
@@ -545,7 +547,8 @@ public class JAdESTimestampSource extends SignatureTimestampSource<JAdESSignatur
 		return result;
 	}
 
-	private TimestampToken toTimestampToken(Object tstToken, JAdESAttribute signatureAttribute, Integer orderWithinAttribute,
+	private TimestampToken toTimestampToken(Object tstToken, String canonicalizationMethod,
+											JAdESAttribute signatureAttribute, Integer orderWithinAttribute,
 											TimestampType timestampType, List<TimestampedReference> references) {
 		Map<?, ?> tstTokenMap = DSSJsonUtils.toMap(tstToken);
 		if (Utils.isMapNotEmpty(tstTokenMap)) {
@@ -560,7 +563,10 @@ public class JAdESTimestampSource extends SignatureTimestampSource<JAdESSignatur
 								.setAttribute(signatureAttribute)
 								.setOrderOfAttribute(getAttributeOrder(signatureAttribute))
 								.setOrderWithinAttribute(orderWithinAttribute);
-						return new TimestampToken(binaries, timestampType, references, identifierBuilder);
+						TimestampToken timestampToken = new TimestampToken(binaries, timestampType, references, identifierBuilder);
+						timestampToken.setCanonicalizationMethod(canonicalizationMethod);
+						return timestampToken;
+
 					} catch (Exception e) {
 						LOG.warn("Unable to create timestamp from base64-encoded string '{}'. Reason : {}", tstBase64, e.getMessage(), e);
 					}

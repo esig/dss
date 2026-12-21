@@ -108,4 +108,15 @@ class LOTEJsonUtilsTest {
         assertFalse(errors.isEmpty(), errors.toString());
     }
 
+    @Test
+    void loteTagTest() {
+        InputStream is = LOTEJsonUtilsTest.class.getResourceAsStream("/eudi-lote-wallet.json");
+        JsonObjectWrapper jsonObject = new JSONParser().parse(is);
+
+        assertNotNull(jsonObject);
+
+        List<String> errors = LOTEJsonUtils.getInstance().validateAgainstSchema(jsonObject);
+        assertTrue(errors.isEmpty(), errors.toString());
+    }
+
 }

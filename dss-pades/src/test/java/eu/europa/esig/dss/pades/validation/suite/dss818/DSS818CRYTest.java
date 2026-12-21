@@ -45,7 +45,7 @@ class DSS818CRYTest extends AbstractDSS818Test {
 	@Override
 	protected void checkBLevelValid(DiagnosticData diagnosticData) {
 		super.checkBLevelValid(diagnosticData);
-		assertEquals(SignatureLevel.PAdES_BES, diagnosticData.getSignatureFormat(diagnosticData.getFirstSignatureId()));
+		assertEquals(SignatureLevel.PAdES_BASELINE_B, diagnosticData.getSignatureFormat(diagnosticData.getFirstSignatureId()));
 	}
 
 }

@@ -20,8 +20,6 @@
  */
 package eu.europa.esig.dss.validation.job.cache;
 
-import eu.europa.esig.dss.spi.DSSUtils;
-
 import java.util.Objects;
 
 /**
@@ -42,7 +40,7 @@ public class CacheKey {
 	 */
 	public CacheKey(final String url) {
 		Objects.requireNonNull(url, "URL cannot be null.");
-		this.key = DSSUtils.getNormalizedString(url);
+		this.key = url;
 	}
 
 	/**

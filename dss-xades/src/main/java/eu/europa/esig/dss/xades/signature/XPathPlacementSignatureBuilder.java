@@ -29,7 +29,7 @@ import eu.europa.esig.dss.xades.XAdESSignatureParameters;
 import eu.europa.esig.dss.xml.common.definition.xmldsig.XMLDSigAttribute;
 import eu.europa.esig.dss.xml.common.definition.xmldsig.XMLDSigPath;
 import eu.europa.esig.dss.xml.utils.DomUtils;
-import eu.europa.esig.dss.xml.utils.xpath.XPathQueryExecutorLoader;
+import eu.europa.esig.dss.xml.utils.xpath.XPathStringExecutor;
 import eu.europa.esig.dss.xml.utils.xpath.XPathUtils;
 import org.apache.xml.security.transforms.Transforms;
 import org.w3c.dom.Element;
@@ -153,7 +153,8 @@ public abstract class XPathPlacementSignatureBuilder extends XAdESSignatureBuild
     protected Node getParentNodeOfSignature() {
         final String xPathLocationString = params.getXPathLocationString();
         if (Utils.isStringNotEmpty(xPathLocationString)) {
-            NodeList nodeList = new XPathQueryExecutorLoader().getXPathStringExecutor().getNodeList(documentDom, xPathLocationString);
+            final XPathStringExecutor executor = XPathUtils.getXPathStringExecutor();
+            NodeList nodeList = executor.getNodeList(documentDom, xPathLocationString);
             if (nodeList != null && nodeList.getLength() == 1) {
                 return nodeList.item(0);
             }

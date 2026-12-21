@@ -86,7 +86,7 @@ class DefaultCryptographicSuiteTest {
             args.add(Arguments.of(cryptographicSuiteCatalogue.getCryptographicSuite()));
         }
 
-        assertEquals(3, args.size()); // ensure number (default policy + xml and json crypto suites)
+        assertEquals(4, args.size()); // ensure number (default policy + xml and 2 json (211 and 221) crypto suites)
 
         return args.stream();
     }
@@ -111,6 +111,8 @@ class DefaultCryptographicSuiteTest {
 
         expectedMap.put(DigestAlgorithm.RIPEMD160, createEvaluations(new EvaluationDTO("2014-08-01")));
         expectedMap.put(DigestAlgorithm.WHIRLPOOL, createEvaluations(new EvaluationDTO("2020-12-01")));
+
+        expectedMap.put(DigestAlgorithm.SHAKE256_512, createEvaluations()); // to support Ed448
 
         assertAlgorithmsEquals(expectedMap, acceptableDigestAlgorithms);
     }
@@ -144,49 +146,49 @@ class DefaultCryptographicSuiteTest {
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SHA256, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO("2035-01-01", Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SHA384, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO("2035-01-01", Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SHA512, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO("2035-01-01", Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SHA3_256, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO("2035-01-01", Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SHA3_384, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO("2035-01-01", Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SHA3_512, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO("2035-01-01", Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_RIPEMD160, createEvaluations(
@@ -208,49 +210,49 @@ class DefaultCryptographicSuiteTest {
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SSA_PSS_SHA256_MGF1, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SSA_PSS_SHA384_MGF1, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SSA_PSS_SHA512_MGF1, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SSA_PSS_SHA3_256_MGF1, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SSA_PSS_SHA3_384_MGF1, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.RSA_SSA_PSS_SHA3_512_MGF1, createEvaluations(
                 new EvaluationDTO("2010-08-01", Collections.singletonList(new ParameterDTO(786, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1024, MODULES_LENGTH))),
                 new EvaluationDTO("2019-10-01", Collections.singletonList(new ParameterDTO(1536, MODULES_LENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, MODULES_LENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, MODULES_LENGTH)))
         ));
 
@@ -261,37 +263,37 @@ class DefaultCryptographicSuiteTest {
         ));
         expectedMap.put(SignatureAlgorithm.DSA_SHA224, createEvaluations(
                 new EvaluationDTO("2015-12-01", Collections.singletonList(new ParameterDTO(1024, PLENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
                 new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(3000, PLENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.DSA_SHA256, createEvaluations(
                 new EvaluationDTO("2015-12-01", Collections.singletonList(new ParameterDTO(1024, PLENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, PLENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.DSA_SHA384, createEvaluations(
                 new EvaluationDTO("2015-12-01", Collections.singletonList(new ParameterDTO(1024, PLENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, PLENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.DSA_SHA512, createEvaluations(
                 new EvaluationDTO("2015-12-01", Collections.singletonList(new ParameterDTO(1024, PLENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, PLENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.DSA_SHA3_256, createEvaluations(
                 new EvaluationDTO("2015-12-01", Collections.singletonList(new ParameterDTO(1024, PLENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, PLENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.DSA_SHA3_384, createEvaluations(
                 new EvaluationDTO("2015-12-01", Collections.singletonList(new ParameterDTO(1024, PLENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, PLENGTH)))
         ));
         expectedMap.put(SignatureAlgorithm.DSA_SHA3_512, createEvaluations(
                 new EvaluationDTO("2015-12-01", Collections.singletonList(new ParameterDTO(1024, PLENGTH))),
-                new EvaluationDTO("2027-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
+                new EvaluationDTO("2029-01-01", Collections.singletonList(new ParameterDTO(1900, PLENGTH))),
                 new EvaluationDTO(null, Collections.singletonList(new ParameterDTO(3000, PLENGTH)))
         ));
 
@@ -405,6 +407,31 @@ class DefaultCryptographicSuiteTest {
                 new EvaluationDTO("2014-08-01", Collections.singletonList(new ParameterDTO(256, PLENGTH)))
         ));
 
+        expectedMap.put(SignatureAlgorithm.ED25519, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.ED448, createEvaluations(new EvaluationDTO(null, null)));
+
+        expectedMap.put(SignatureAlgorithm.ML_DSA_44, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.ML_DSA_65, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.ML_DSA_87, createEvaluations(new EvaluationDTO(null, null)));
+
+        expectedMap.put(SignatureAlgorithm.SLH_DSA_SHA2_192S, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.SLH_DSA_SHA2_192F, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.SLH_DSA_SHA2_256S, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.SLH_DSA_SHA2_256F, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.SLH_DSA_SHAKE_192S, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.SLH_DSA_SHAKE_192F, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.SLH_DSA_SHAKE_256S, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.SLH_DSA_SHAKE_256F, createEvaluations(new EvaluationDTO(null, null)));
+
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192S_SHA512, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_192F_SHA512, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256S_SHA512, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHA2_256F_SHA512, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192S_SHAKE256, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_192F_SHAKE256, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256S_SHAKE256, createEvaluations(new EvaluationDTO(null, null)));
+        expectedMap.put(SignatureAlgorithm.HASH_SLH_DSA_SHAKE_256F_SHAKE256, createEvaluations(new EvaluationDTO(null, null)));
+
         assertAlgorithmsEquals(expectedMap, acceptableSignatureAlgorithms);
     }
 
@@ -415,7 +442,7 @@ class DefaultCryptographicSuiteTest {
         calendar.setTimeZone(TimeZone.getTimeZone("UTC"));
         calendar.clear();
 
-        calendar.set(2026, Calendar.FEBRUARY, 1);
+        calendar.set(2026, Calendar.NOVEMBER, 1);
 
         assertEquals(calendar.getTime(), cryptographicSuite.getCryptographicSuiteUpdateDate());
     }
@@ -525,7 +552,8 @@ class DefaultCryptographicSuiteTest {
     private boolean checkEvaluationEquals(CryptographicSuiteEvaluation evaluationOne, CryptographicSuiteEvaluation evaluationTwo) {
         // NOTE: we compare manually because default XML Validation Policy does not create all parameters, defined in the cryptographic suites
         return Objects.equals(evaluationOne.getAlgorithmUsage(), evaluationTwo.getAlgorithmUsage()) &&
-                Objects.equals(evaluationOne.getValidityStart(), evaluationTwo.getValidityStart()) &&
+                // TODO Currently the XML validation policy does not allow to set a start-date
+                //Objects.equals(evaluationOne.getValidityStart(), evaluationTwo.getValidityStart()) &&
                 Objects.equals(evaluationOne.getValidityEnd(), evaluationTwo.getValidityEnd()) &&
                 Objects.equals(filterSupportedParameters(evaluationOne.getParameterList()), filterSupportedParameters(evaluationTwo.getParameterList()));
     }

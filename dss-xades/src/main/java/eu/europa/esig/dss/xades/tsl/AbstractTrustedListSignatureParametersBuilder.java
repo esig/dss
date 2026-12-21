@@ -52,7 +52,9 @@ public abstract class AbstractTrustedListSignatureParametersBuilder extends Abst
      */
     private static final String DEFAULT_CANONICALIZATION = CanonicalizationMethod.EXCLUSIVE;
 
-    /** The default prefix for an enveloped signature reference id */
+    /**
+     * The default prefix for an enveloped signature reference id
+     */
     private static final String DEFAULT_REFERENCE_PREFIX = "ref-enveloped-signature";
 
     /**
@@ -116,7 +118,11 @@ public abstract class AbstractTrustedListSignatureParametersBuilder extends Abst
         final XAdESSignatureParameters signatureParameters = super.build();
 
         signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPED);
-        signatureParameters.setSignatureLevel(SignatureLevel.XAdES_BASELINE_B);
+        if (isEn319132()) {
+            signatureParameters.setSignatureLevel(SignatureLevel.XAdES_BASELINE_B);
+        } else {
+            signatureParameters.setSignatureLevel(SignatureLevel.XAdES_BES);
+        }
         signatureParameters.setEn319132(isEn319132());
 
         final List<DSSReference> references = getReferences();
@@ -176,7 +182,7 @@ public abstract class AbstractTrustedListSignatureParametersBuilder extends Abst
      * This method helps to determine whether the chosen signature parameters builders is applicable to the given document.
      * Thus, it verifies whether the provided document representing the XML Trusted List is conformant to the definition 
      * and the target version.
-     * NOTE: this method requires 'dss-validation' module.
+     * NOTE: this method requires 'specs-trusted-list' module.
      *
      * @throws IllegalInputException if the provided XML Trusted List has invalid structure
      * @throws DSSException is other error occurred during the processing

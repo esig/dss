@@ -41,7 +41,7 @@ import eu.europa.esig.dss.signature.CounterSignatureService;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
 import org.junit.jupiter.api.BeforeEach;
 
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
@@ -84,7 +84,7 @@ class ASiCECAdESCounterSignatureTest extends AbstractASiCCAdESCounterSignatureTe
 		SignerLocation signerLocation = new SignerLocation();
 		signerLocation.setLocality("Kehlen");
 		signatureParameters.bLevel().setSignerLocation(signerLocation);
-		signatureParameters.bLevel().setCommitmentTypeIndications(Arrays.asList(CommitmentTypeEnum.ProofOfCreation));
+		signatureParameters.bLevel().setCommitmentTypeIndications(Collections.singletonList(CommitmentTypeEnum.ProofOfCreation));
 		return signatureParameters;
 	}
 

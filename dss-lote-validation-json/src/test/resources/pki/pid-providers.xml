@@ -86,7 +86,7 @@
         <issuer serialNumber="100100">Test-RootCA</issuer>
         <notBefore month="-6"/>
         <notAfter month="6"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -106,7 +106,7 @@
         <issuer serialNumber="100100">Test-RootCA</issuer>
         <notBefore year="-3"/>
         <notAfter year="3"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>
@@ -171,7 +171,7 @@
         <issuer serialNumber="200100">Test-not-trusted</issuer>
         <notBefore year="-3"/>
         <notAfter year="3"/>
-        <keyAlgo encryption="RSA" length="2048"/>
+        <keyAlgo encryption="RSA" length="3072"/>
         <digestAlgo>SHA256</digestAlgo>
         <keyUsages>
             <keyUsage>digitalSignature</keyUsage>

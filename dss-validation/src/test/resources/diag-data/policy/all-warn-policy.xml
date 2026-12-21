@@ -21,6 +21,7 @@
 		<ManifestFilePresent Level="WARN" />
 		<SignedFilesPresent Level="WARN" />
 		<FilenameAdherence Level="WARN" />
+		<FilenameNoDuplicate Level="WARN" />
 		<AllFilesSigned Level="WARN" />
 	</ContainerConstraints>
 	<PDFAConstraints>
@@ -58,6 +59,7 @@
 			<ByteRange Level="WARN" />
 			<ByteRangeCollision Level="WARN" />
 			<PdfSignatureDictionary Level="WARN" />
+			<PdfRevision Level="WARN" />
 			<PdfPageDifference Level="WARN" />
 			<PdfAnnotationOverlap Level="WARN" />
 			<PdfVisualDifference Level="WARN" />
@@ -360,6 +362,7 @@
 			<ByteRange Level="WARN" />
 			<ByteRangeCollision Level="WARN" />
 			<PdfSignatureDictionary Level="WARN" />
+			<PdfRevision Level="WARN" />
 			<PdfPageDifference Level="WARN" />
 			<PdfAnnotationOverlap Level="WARN" />
 			<PdfVisualDifference Level="WARN" />

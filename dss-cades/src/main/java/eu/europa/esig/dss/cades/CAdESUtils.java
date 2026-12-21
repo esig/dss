@@ -41,7 +41,6 @@ import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.ASN1Set;
 import org.bouncycastle.asn1.ASN1UTCTime;
 import org.bouncycastle.asn1.DEROctetString;
-import org.bouncycastle.asn1.DERSet;
 import org.bouncycastle.asn1.DERTaggedObject;
 import org.bouncycastle.asn1.DLSet;
 import org.bouncycastle.asn1.cms.Attribute;
@@ -49,15 +48,9 @@ import org.bouncycastle.asn1.cms.AttributeTable;
 import org.bouncycastle.asn1.cms.Attributes;
 import org.bouncycastle.asn1.cms.ContentInfo;
 import org.bouncycastle.asn1.cms.OtherRevocationInfoFormat;
-import org.bouncycastle.asn1.ess.ESSCertID;
-import org.bouncycastle.asn1.ess.ESSCertIDv2;
-import org.bouncycastle.asn1.ess.SigningCertificate;
-import org.bouncycastle.asn1.ess.SigningCertificateV2;
 import org.bouncycastle.asn1.tsp.ArchiveTimeStamp;
 import org.bouncycastle.asn1.tsp.ArchiveTimeStampChain;
 import org.bouncycastle.asn1.tsp.ArchiveTimeStampSequence;
-import org.bouncycastle.asn1.x509.IssuerSerial;
-import org.bouncycastle.cms.CMSException;
 import org.bouncycastle.cms.CMSSignedData;
 import org.bouncycastle.cms.SignerInformation;
 import org.bouncycastle.tsp.TSPException;
@@ -85,8 +78,6 @@ import static org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_ets_certCRL
 import static org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_ets_contentTimestamp;
 import static org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_ets_escTimeStamp;
 import static org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_signatureTimeStampToken;
-import static org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_signingCertificate;
-import static org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers.id_aa_signingCertificateV2;
 
 /**
  * The utils for dealing with CMS and related objects
@@ -208,33 +199,9 @@ public final class CAdESUtils {
 	 * @param signingToken
 	 *            The signing certificate to be appended
 	 */
-	public static void addSigningCertificateAttribute(final ASN1EncodableVector signedAttributes, final DigestAlgorithm digestAlgorithm,
-			CertificateToken signingToken) {
-
-		final IssuerSerial issuerSerial = DSSASN1Utils.getIssuerSerial(signingToken);
-
-		final byte[] certHash = signingToken.getDigest(digestAlgorithm);
-		if (LOG.isDebugEnabled()) {
-			LOG.debug("Adding Certificate Hash {} with algorithm {}", Utils.toHex(certHash), digestAlgorithm.getName());
-		}
-
-		Attribute attribute;
-		if (digestAlgorithm == DigestAlgorithm.SHA1) {
-			final ESSCertID essCertID = new ESSCertID(certHash, issuerSerial);
-			SigningCertificate signingCertificate = new SigningCertificate(essCertID);
-			attribute = new Attribute(id_aa_signingCertificate, new DERSet(signingCertificate));
-		} else {
-			ESSCertIDv2 essCertIdv2;
-			if (DigestAlgorithm.SHA256 == digestAlgorithm) {
-				// SHA-256 is default
-				essCertIdv2 = new ESSCertIDv2(null, certHash, issuerSerial);
-			} else {
-				essCertIdv2 = new ESSCertIDv2(DSSASN1Utils.getAlgorithmIdentifier(digestAlgorithm), certHash, issuerSerial);
-			}
-			SigningCertificateV2 signingCertificateV2 = new SigningCertificateV2(essCertIdv2);
-			attribute = new Attribute(id_aa_signingCertificateV2, new DERSet(signingCertificateV2));
-		}
-		signedAttributes.add(attribute);
+	public static void addSigningCertificateAttribute(final ASN1EncodableVector signedAttributes,
+			final DigestAlgorithm digestAlgorithm, final CertificateToken signingToken) {
+		signedAttributes.add(DSSASN1Utils.createSigningCertificateAttribute(digestAlgorithm, signingToken));
 	}
 	
 	/**
@@ -693,7 +660,7 @@ public final class CAdESUtils {
 			if (signedData != null) {
 				return new TimeStampToken(signedData);
 			}
-		} catch (IOException | CMSException | TSPException e) {
+		} catch (Exception e) {
 			LOG.warn("The given TimeStampToken cannot be created! Reason: [{}]", e.getMessage(), e);
 		}
 		return null;
@@ -705,18 +672,15 @@ public final class CAdESUtils {
 	 * @param attribute {@link Attribute} to generate {@link CMSSignedData} from
 	 * @return {@link CMSSignedData}
 	 * @throws IOException in case of encoding exception
-	 * @throws CMSException in case if the provided {@code attribute} cannot be converted to {@link CMSSignedData}
 	 */
-	public static CMSSignedData getCMSSignedData(Attribute attribute) throws CMSException, IOException {
+	public static CMSSignedData getCMSSignedData(Attribute attribute) throws IOException {
 		ASN1Encodable value = DSSASN1Utils.getAsn1Encodable(attribute);
 		if (value != null) {
 			if (value instanceof DEROctetString) {
 				LOG.warn("Illegal content for CMSSignedData (OID : {}) : OCTET STRING is not allowed !", attribute.getAttrType());
 			} else {
 				ASN1Primitive asn1Primitive = value.toASN1Primitive();
-				try (ByteArrayInputStream bais = new ByteArrayInputStream(asn1Primitive.getEncoded())) {
-					return new CMSSignedData(bais);
-				}
+				return DSSUtils.toCMSSignedData(asn1Primitive.getEncoded());
 			}
 		}
 		return null;
@@ -753,6 +717,19 @@ public final class CAdESUtils {
 		// false value specifies an implicit encoding method
 		DERTaggedObject derTaggedObject = new DERTaggedObject(false, 1, otherRevocationInfoFormat);
 		return DSSASN1Utils.getDEREncoded(derTaggedObject);
+	}
+
+	/**
+	 * Returns digest algorithm used for message digest computation.
+	 * Returns {@code referenceDigestAlgorithm} if exists, f not, it returns {@code digestAlgorithm}.
+	 *
+	 * @param digestAlgorithm {@link DigestAlgorithm} used on signature creation
+	 * @param referenceDigestAlgorithm {@link DigestAlgorithm} used on references creation, if defined
+	 * @return {@link DigestAlgorithm}
+	 */
+	public static DigestAlgorithm getMessageDigestAlgorithmOrDefault(
+			DigestAlgorithm digestAlgorithm, DigestAlgorithm referenceDigestAlgorithm) {
+		return referenceDigestAlgorithm != null ? referenceDigestAlgorithm : digestAlgorithm;
 	}
 
 }

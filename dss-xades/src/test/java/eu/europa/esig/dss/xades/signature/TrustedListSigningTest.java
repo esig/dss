@@ -69,7 +69,7 @@ class TrustedListSigningTest extends AbstractXAdESTestSignature {
 
 	@BeforeEach
 	void init() throws Exception {
-		documentToSign = new FileDocument(new File("src/test/resources/eu-lotl-no-sig.xml"));
+		documentToSign = new FileDocument(new File("src/test/resources/tl/eu-lotl-no-sig.xml"));
 		service = new XAdESService(getOfflineCertificateVerifier());
 
 		signatureParameters = new XAdESSignatureParameters();
@@ -77,7 +77,7 @@ class TrustedListSigningTest extends AbstractXAdESTestSignature {
 		signatureParameters.setSigningCertificate(getSigningCert());
 		signatureParameters.setCertificateChain(getCertificateChain());
 		signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPED);
-		signatureParameters.setSignatureLevel(SignatureLevel.XAdES_BASELINE_B);
+		signatureParameters.setSignatureLevel(SignatureLevel.XAdES_BES);
 		signatureParameters.setEn319132(false);
 
 		final List<DSSReference> references = new ArrayList<>();
