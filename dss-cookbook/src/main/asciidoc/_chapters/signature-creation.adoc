@@ -249,6 +249,8 @@ For CAdES and PAdES, DSS checks the CMS message digest against the signature par
 | ML-DSA-87; SLH-DSA / HashSLH-DSA 256 | SHA-512, SHA3-512 or SHAKE256-512
 |===
 
+For ML-DSA in CMS, `SHAKE256_512` and `SHAKE256` both encode the 512-bit message digest as `id-shake256` with absent parameters (RFC 9882, section 3.3).
+
 See RFC 9882 (cf. <<R46>>) for ML-DSA and RFC 9814 (cf. <<R45>>) for SLH-DSA CMS conventions, and apply the relevant validation policy and profile.
 
 [[DSSDocuments]]

@@ -21,6 +21,8 @@
 package eu.europa.esig.dss.cades.signature;
 
 import eu.europa.esig.dss.cades.CAdESSignatureParameters;
+import eu.europa.esig.dss.cms.CMS;
+import eu.europa.esig.dss.cms.CMSUtils;
 import eu.europa.esig.dss.diagnostic.DiagnosticData;
 import eu.europa.esig.dss.diagnostic.SignatureWrapper;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
@@ -31,6 +33,8 @@ import eu.europa.esig.dss.enumerations.SignaturePackaging;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.InMemoryDocument;
 import eu.europa.esig.dss.signature.DocumentSignatureService;
+import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
+import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -39,12 +43,14 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -92,7 +98,8 @@ class CAdESLevelBWithMLDSATest extends AbstractCAdESTestSignature {
 		signatureParameters = new CAdESSignatureParameters();
 		signatureParameters.setSigningCertificate(getSigningCert());
 		signatureParameters.setCertificateChain(getCertificateChain());
-		signatureParameters.setSignaturePackaging(SignaturePackaging.ENVELOPING);
+		signatureParameters.setSignaturePackaging(DigestAlgorithm.SHAKE256 == messageDigestAlgorithm
+				|| DigestAlgorithm.SHAKE256_512 == messageDigestAlgorithm ? SignaturePackaging.DETACHED : SignaturePackaging.ENVELOPING);
 		signatureParameters.setSignatureLevel(SignatureLevel.CAdES_BASELINE_B);
         signatureParameters.setDigestAlgorithm(DigestAlgorithm.SHAKE256_512);
         signatureParameters.setReferenceDigestAlgorithm(messageDigestAlgorithm);
@@ -126,6 +133,26 @@ class CAdESLevelBWithMLDSATest extends AbstractCAdESTestSignature {
                 default:
 					fail(String.format("Unexpected signature algorithm : %s", signatureAlgorithm.getName()));
 			}
+		}
+	}
+
+	@Override
+	protected List<DSSDocument> getDetachedContents() {
+		return SignaturePackaging.DETACHED == signatureParameters.getSignaturePackaging()
+				? Collections.singletonList(documentToSign) : Collections.emptyList();
+	}
+
+	@Override
+	protected void onDocumentSigned(byte[] byteArray) {
+		super.onDocumentSigned(byteArray);
+		DigestAlgorithm digest = signatureParameters.getReferenceDigestAlgorithm();
+		if (DigestAlgorithm.SHAKE256 == digest || DigestAlgorithm.SHAKE256_512 == digest) {
+			CMS cms = CMSUtils.parseToCMS(new InMemoryDocument(byteArray));
+			AlgorithmIdentifier digestIdentifier = cms.getSignerInfos().iterator().next().getDigestAlgorithmID();
+			assertEquals(NISTObjectIdentifiers.id_shake256, digestIdentifier.getAlgorithm());
+			assertNull(digestIdentifier.getParameters());
+			assertEquals(1, cms.getDigestAlgorithmIDs().size());
+			assertEquals(digestIdentifier, cms.getDigestAlgorithmIDs().iterator().next());
 		}
 	}
 
