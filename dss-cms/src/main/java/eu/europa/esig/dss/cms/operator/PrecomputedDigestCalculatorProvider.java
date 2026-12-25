@@ -23,9 +23,11 @@ package eu.europa.esig.dss.cms.operator;
 import eu.europa.esig.dss.enumerations.DigestAlgorithm;
 import eu.europa.esig.dss.model.DSSDocument;
 import eu.europa.esig.dss.model.DSSException;
+import eu.europa.esig.dss.model.DigestDocument;
 import eu.europa.esig.dss.spi.DSSUtils;
 import eu.europa.esig.dss.utils.Utils;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
+import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.operator.DigestCalculator;
 import org.bouncycastle.operator.DigestCalculatorProvider;
@@ -88,9 +90,24 @@ public class PrecomputedDigestCalculatorProvider implements DigestCalculatorProv
 		};
 	}
 
+	private byte[] getShake256Digest() {
+		if (digestDocument instanceof DigestDocument) {
+			try {
+				return digestDocument.getDigestValue(DigestAlgorithm.SHAKE256);
+			} catch (IllegalArgumentException e) {
+				// The precomputed digest can also be indexed by its fixed output size.
+			}
+		}
+		return digestDocument.getDigestValue(DigestAlgorithm.SHAKE256_512);
+	}
+
 	private byte[] getDigestBase64(AlgorithmIdentifier digestAlgorithmIdentifier) {
 		try {
 			ASN1ObjectIdentifier algorithmOid = digestAlgorithmIdentifier.getAlgorithm();
+			if (NISTObjectIdentifiers.id_shake256.equals(algorithmOid) && digestAlgorithmIdentifier.getParameters() == null) {
+				// RFC 8702 requires 512 output bits for id-shake256 in CMS.
+				return getShake256Digest();
+			}
 			return digestDocument.getDigestValue(DigestAlgorithm.forOID(algorithmOid.getId()));
 		} catch (Exception e) {
 			LOG.warn("Unable to retrieve digest value for an algorithm '{}'. Reason : {}",

@@ -29,7 +29,9 @@ import eu.europa.esig.dss.model.DigestDocument;
 import eu.europa.esig.dss.model.x509.CertificateToken;
 import eu.europa.esig.dss.spi.DSSASN1Utils;
 import eu.europa.esig.dss.spi.DSSUtils;
+import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.cms.AttributeTable;
+import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.cms.SignerId;
 import org.bouncycastle.cms.SignerInfoGenerator;
@@ -128,9 +130,23 @@ public class CMSSignerInfoGeneratorBuilder {
      * @return {@link SignerInfoGenerator}
      */
     public SignerInfoGenerator build(DSSDocument toSignDocument, ContentSigner contentSigner) {
-        DigestCalculatorProvider digestCalculatorProvider = getDigestCalculatorProvider(toSignDocument);
+        DigestCalculatorProvider digestCalculatorProvider;
+        if (toSignDocument != null && DigestAlgorithm.SHAKE256_512 == digestAlgorithm && isMLDSA(contentSigner)) {
+            // RFC 9882 section 3.3 encodes the 512-bit CMS digest as id-shake256 without parameters.
+            byte[] digest = DSSUtils.digest(digestAlgorithm, toSignDocument);
+            digestCalculatorProvider = new CustomMessageDigestCalculatorProvider(DigestAlgorithm.SHAKE256, digest);
+        } else {
+            digestCalculatorProvider = getDigestCalculatorProvider(toSignDocument);
+        }
         SignerInfoGeneratorBuilder signerInfoGeneratorBuilder = getSignerInfoGeneratorBuilder(digestCalculatorProvider);
         return getSignerInfoGenerator(signerInfoGeneratorBuilder, contentSigner);
+    }
+
+    private boolean isMLDSA(ContentSigner contentSigner) {
+        ASN1ObjectIdentifier oid = contentSigner.getAlgorithmIdentifier().getAlgorithm();
+        return NISTObjectIdentifiers.id_ml_dsa_44.equals(oid)
+                || NISTObjectIdentifiers.id_ml_dsa_65.equals(oid)
+                || NISTObjectIdentifiers.id_ml_dsa_87.equals(oid);
     }
 
     /**
